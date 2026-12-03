@@ -23,7 +23,7 @@
         { "id": "reels-suites", "nom": "Réels et suites", "ref": "9.1", "sujets": 13, "poids": 3, "cartes": true, "parcours": 4 },
         { "id": "series", "nom": "Séries numériques", "ref": "9.2", "sujets": 5, "poids": 2, "cartes": true },
         { "id": "fonctions", "nom": "Continuité, dérivabilité, fonctions usuelles", "ref": "9.3 – 9.5", "sujets": 10, "poids": 2, "cartes": true },
-        { "id": "integration", "nom": "Intégration et intégrales à paramètre", "ref": "9.6 – 9.10", "sujets": 6, "poids": 3, "cartes": true },
+        { "id": "integration", "nom": "Intégration et intégrales à paramètre", "ref": "9.6 – 9.10", "sujets": 6, "poids": 3, "cartes": true, "parcours": 5 },
         { "id": "analyse-numerique", "nom": "Analyse numérique", "ref": "9.11", "sujets": 0, "poids": 1, "cartes": true },
         { "id": "series-entieres", "nom": "Séries entières", "ref": "9.12", "sujets": 4, "poids": 1, "cartes": true },
         { "id": "topologie", "nom": "Topologie et espaces normés", "ref": "10.1 – 10.6, 10.8", "sujets": 13, "poids": 3, "cartes": true, "parcours": 4 },
