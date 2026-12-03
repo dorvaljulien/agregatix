@@ -8,7 +8,7 @@
       "chapitres": [
         { "id": "arithmetique", "nom": "Arithmétique et nombres", "ref": "3.1", "sujets": 6, "poids": 2, "cartes": true },
         { "id": "anneaux-polynomes", "nom": "Anneaux, corps, polynômes", "ref": "3.2 – 3.4", "sujets": 12, "poids": 3, "cartes": true, "parcours": 4 },
-        { "id": "groupes", "nom": "Groupes", "ref": "4", "sujets": 9, "poids": 2, "cartes": true },
+        { "id": "groupes", "nom": "Groupes", "ref": "4", "sujets": 9, "poids": 2, "cartes": true, "parcours": 7 },
         { "id": "espaces-vectoriels", "nom": "Espaces vectoriels et matrices", "ref": "5.1 – 5.4", "sujets": 20, "poids": 3, "cartes": true, "parcours": 3 },
         { "id": "determinants-dualite", "nom": "Déterminants et dualité", "ref": "5.5 – 5.6", "sujets": 7, "poids": 2, "cartes": true },
         { "id": "reduction", "nom": "Réduction des endomorphismes", "ref": "5.7 – 5.8", "sujets": 17, "poids": 3, "cartes": true, "parcours": 4 },
