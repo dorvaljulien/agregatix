@@ -1,0 +1,716 @@
+[
+  {
+    "id": "geometrie-affine-euclidienne-vf-01", "ch": "geometrie-affine-euclidienne", "type": "vf",
+    "enonce": "Soit $E$ un espace affine réel de dimension finie, $F$ et $G$ deux sous-espaces affines de directions $\\vec F$ et $\\vec G$ telles que $\\vec F + \\vec G = \\vec E$. Alors $F \\cap G \\neq \\emptyset$.",
+    "reponse": true,
+    "explication": "Soient $A \\in F$ et $B \\in G$. On écrit $\\vec{AB} = u + v$ avec $u \\in \\vec F$ et $v \\in \\vec G$. Le point $A + u = B - v$ appartient à $F$ et à $G$. Exemple : deux plans non parallèles de l'espace se coupent."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-vf-02", "ch": "geometrie-affine-euclidienne", "type": "vf",
+    "enonce": "Dans un espace affine réel de dimension $3$, deux droites de directions distinctes sont sécantes.",
+    "reponse": false,
+    "explication": "Elles peuvent être non coplanaires. Contre-exemple dans $\\mathbb R^3$ : $D_1 = \\{(t, 0, 0),\\ t \\in \\mathbb R\\}$ et $D_2 = \\{(0, 1, t),\\ t \\in \\mathbb R\\}$ ont des directions distinctes et aucun point commun (deuxième coordonnée $0$ contre $1$). C'est vrai pour deux droites coplanaires : la somme de leurs directions est alors toute la direction du plan."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-vf-03", "ch": "geometrie-affine-euclidienne", "type": "vf",
+    "enonce": "Soit $E$ un espace affine réel de dimension finie et $f : E \\to E$ une application affine telle que $f \\circ f = f$. Alors $f$ est la projection sur un sous-espace affine $F$ parallèlement à un sous-espace vectoriel $G$ supplémentaire de $\\vec F$.",
+    "reponse": true,
+    "explication": "La partie linéaire vérifie $\\vec f \\circ \\vec f = \\vec f$ : c'est un projecteur, et $\\vec E = \\mathrm{Im}\\,\\vec f \\oplus \\ker \\vec f$. On prend $F = f(E)$, qui est l'ensemble des points fixes, de direction $\\mathrm{Im}\\,\\vec f$, et $G = \\ker \\vec f$ : pour tout $M$, $\\vec f\\big(\\vec{Mf(M)}\\big) = \\vec{f(M)f(f(M))} = \\vec 0$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-vf-04", "ch": "geometrie-affine-euclidienne", "type": "vf",
+    "enonce": "Soit $f$ une application affine d'un espace affine réel de dimension finie dans lui-même, dont la partie linéaire $\\vec f$ n'admet pas $1$ pour valeur propre. Alors $f$ admet un unique point fixe.",
+    "reponse": true,
+    "explication": "On fixe une origine $O$. Le point $O + x$ est fixe si et seulement si $f(O) + \\vec f(x) = O + x$, soit $(\\vec f - \\mathrm{id})(x) = \\vec{Of(O)}$. Comme $\\vec f - \\mathrm{id}$ est inversible, cette équation a une unique solution."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-vf-05", "ch": "geometrie-affine-euclidienne", "type": "vf",
+    "enonce": "Soit $f$ une application affine d'un espace affine réel de dimension finie dans lui-même, dont la partie linéaire admet $1$ pour valeur propre. Alors $f$ admet au moins un point fixe.",
+    "reponse": false,
+    "explication": "Contre-exemple : une translation de vecteur non nul a pour partie linéaire l'identité et n'a aucun point fixe. Dans ce cas, l'ensemble des points fixes est soit vide, soit un sous-espace affine de direction $\\ker(\\vec f - \\mathrm{id})$, donc de dimension au moins $1$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-vf-06", "ch": "geometrie-affine-euclidienne", "type": "vf",
+    "enonce": "Dans le plan affine euclidien, une application affine dont la partie linéaire a pour déterminant $1$ conserve les distances.",
+    "reponse": false,
+    "explication": "Elle conserve les aires, pas les distances. Contre-exemple dans un repère orthonormé : la transvection $(x, y) \\mapsto (x + y, y)$ a pour déterminant $1$, fixe l'origine et envoie $(0, 1)$ sur $(1, 1)$ : la distance à l'origine passe de $1$ à $\\sqrt 2$. Il faut une partie linéaire orthogonale. Le déterminant est une notion affine, la distance une notion métrique."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-vf-07", "ch": "geometrie-affine-euclidienne", "type": "vf",
+    "enonce": "Soit $E$ un espace affine réel de dimension finie et $f : E \\to E$ une bijection affine telle que, pour toute droite $D$, la droite $f(D)$ soit parallèle à $D$. Alors $f$ est une homothétie ou une translation.",
+    "reponse": true,
+    "explication": "La partie linéaire $\\vec f$ envoie tout vecteur sur un vecteur colinéaire. Un endomorphisme dont tout vecteur non nul est propre est une homothétie vectorielle $\\lambda\\,\\mathrm{id}$, avec ici $\\lambda \\neq 0$. Si $\\lambda = 1$, $f$ est une translation ; sinon $f$ a un unique point fixe et c'est l'homothétie de rapport $\\lambda$ centrée en ce point."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-vf-08", "ch": "geometrie-affine-euclidienne", "type": "vf",
+    "enonce": "Soit $f : \\mathbb R^2 \\to \\mathbb R$ une application continue et $C$ une partie convexe de $\\mathbb R$. Alors $f^{-1}(C)$ est une partie convexe de $\\mathbb R^2$.",
+    "reponse": false,
+    "explication": "Confusion entre convexe et connexe, relevée par le jury. Contre-exemple : $f(x, y) = x^2 + y^2$ et $C = [1, 4]$. $f^{-1}(C)$ est une couronne, qui contient $(1, 0)$ et $(-1, 0)$ mais pas leur milieu $(0, 0)$. L'énoncé devient vrai si $f$ est affine."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-vf-09", "ch": "geometrie-affine-euclidienne", "type": "vf",
+    "enonce": "L'enveloppe convexe d'une partie fermée de $\\mathbb R^2$ est fermée.",
+    "reponse": false,
+    "explication": "Contre-exemple : $A$, réunion de l'axe des abscisses et du point $(0, 1)$, est fermée. Son enveloppe convexe est $\\{(x, y) : 0 \\le y < 1\\} \\cup \\{(0, 1)\\}$. Elle ne contient pas $(1, 1)$, limite des points $(1, 1 - \\frac1n)$ qui lui appartiennent. L'enveloppe convexe d'une partie finie, en revanche, est un polygone convexe, compact."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-vf-10", "ch": "geometrie-affine-euclidienne", "type": "vf",
+    "enonce": "Soit $E$ un espace affine euclidien de dimension finie. Toute application $f : E \\to E$ qui conserve les distances est affine.",
+    "reponse": true,
+    "explication": "Dans un espace euclidien, $M \\in [AB]$ avec $AM = t\\,AB$ équivaut à $AM + MB = AB$ et $AM = t\\,AB$ (cas d'égalité de l'inégalité triangulaire). Ces conditions sont conservées par $f$, qui conserve donc les barycentres de deux points à poids positifs ; les autres cas s'y ramènent en permutant les rôles des points. Une application qui conserve les barycentres est affine."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-vf-11", "ch": "geometrie-affine-euclidienne", "type": "vf",
+    "enonce": "Dans le plan affine euclidien, la composée de deux rotations est une rotation (l'identité étant la rotation d'angle nul).",
+    "reponse": false,
+    "explication": "Contre-exemple : pour $A \\neq B$, les symétries centrales $s_A$ et $s_B$ sont des rotations d'angle $\\pi$, et $s_A \\circ s_B(M) = M + 2\\vec{BA}$ : c'est une translation de vecteur non nul. En général, la composée de rotations d'angles $\\theta$ et $\\theta'$ est une rotation d'angle $\\theta + \\theta'$ si $\\theta + \\theta' \\not\\equiv 0 \\pmod{2\\pi}$, une translation sinon."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-vf-12", "ch": "geometrie-affine-euclidienne", "type": "vf",
+    "enonce": "Dans le plan affine euclidien, la composée de trois réflexions est une réflexion.",
+    "reponse": false,
+    "explication": "Dans un repère orthonormé, soient $s_1, s_2, s_3$ les réflexions d'axes $x = 0$, $x = 1$ et $y = 0$. Alors $s_3 \\circ s_2 \\circ s_1(x, y) = (x + 2, -y)$, qui n'a aucun point fixe : c'est une symétrie glissée, pas une réflexion. La composée de trois réflexions est une réflexion lorsque les trois axes sont concourants ou parallèles."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-vf-13", "ch": "geometrie-affine-euclidienne", "type": "vf",
+    "enonce": "Toute similitude du plan affine euclidien, directe ou indirecte, de rapport $k \\neq 1$ admet un unique point fixe.",
+    "reponse": true,
+    "explication": "Sa partie linéaire s'écrit $k\\rho$ avec $\\rho$ orthogonale : ses valeurs propres complexes sont de module $k \\neq 1$, donc $1$ n'en est pas une, et une application affine dont la partie linéaire n'a pas la valeur propre $1$ a un unique point fixe. Pour $k = 1$, translations et symétries glissées n'en ont aucun."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-vf-14", "ch": "geometrie-affine-euclidienne", "type": "vf",
+    "enonce": "Soient $A, B, C, D$ quatre points distincts du plan, trois à trois non alignés. Ils sont cocycliques si et seulement si les angles orientés de vecteurs vérifient $(\\vec{CA}, \\vec{CB}) \\equiv (\\vec{DA}, \\vec{DB}) \\pmod{2\\pi}$.",
+    "reponse": false,
+    "explication": "Contre-exemple : $A(1, 0)$, $B(-1, 0)$, $C(0, 1)$, $D(0, -1)$ sont sur le cercle unité, mais $(\\vec{CA}, \\vec{CB}) \\equiv -\\frac\\pi2$ et $(\\vec{DA}, \\vec{DB}) \\equiv \\frac\\pi2 \\pmod{2\\pi}$ : $C$ et $D$ sont de part et d'autre de $(AB)$. La caractérisation correcte utilise les angles orientés de **droites**, modulo $\\pi$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-vf-15", "figure": {"quand":"apres","x":[-0.9,4.9],"y":[-1.7,3.7],"axes":false,"legende":"$O$, $G$, $H$ sont alignés sur la droite d'Euler, avec $OH = 3\\,OG$.","el":[{"t":"cercle","o":[2,1],"r":2.2361,"c":"d"},{"t":"poly","pts":[[1,3],[0,0],[4,0]]},{"t":"droite","a":[2,1],"b":[1,1],"c":"m","tirets":true},{"t":"pt","p":[1,3],"n":"A","pos":"n","c":"t"},{"t":"pt","p":[0,0],"n":"B","pos":"so","c":"t"},{"t":"pt","p":[4,0],"n":"C","pos":"se","c":"t"},{"t":"pt","p":[2,1],"n":"O","pos":"se","c":"m"},{"t":"pt","p":[1.6667,1],"n":"G","pos":"n","c":"m"},{"t":"pt","p":[1,1],"n":"H","pos":"no","c":"m"}]}, "ch": "geometrie-affine-euclidienne", "type": "vf",
+    "enonce": "Soit $ABC$ un triangle, $O$ le centre de son cercle circonscrit, $G$ son centre de gravité et $H$ son orthocentre. Alors $\\vec{OH} = 3\\,\\vec{OG}$.",
+    "reponse": true,
+    "explication": "Soit $H'$ défini par $\\vec{OH'} = \\vec{OA} + \\vec{OB} + \\vec{OC}$. Alors $\\vec{AH'} \\cdot \\vec{BC} = (\\vec{OB} + \\vec{OC}) \\cdot (\\vec{OC} - \\vec{OB}) = OC^2 - OB^2 = 0$, et de même pour les autres sommets : $H' = H$. Enfin $\\vec{OA} + \\vec{OB} + \\vec{OC} = 3\\vec{OG}$. C'est la droite d'Euler."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-qcm-01", "ch": "geometrie-affine-euclidienne", "type": "qcm",
+    "enonce": "Décomposition canonique.\nSoit $u$ une isométrie d'un espace affine euclidien de dimension finie. Il existe un unique couple $(t, f)$, où $t$ est une translation et $f$ une isométrie admettant au moins un point fixe, tel que $u = t \\circ f$ et **[ ? ]**.",
+    "choix": [
+      "$t \\circ f = f \\circ t$",
+      "$f$ est un déplacement",
+      "$f$ admet un unique point fixe",
+      "$t \\neq \\mathrm{id}$"
+    ],
+    "bonne": 0,
+    "explication": "La commutation équivaut à $\\vec u(v) = v$, où $v$ est le vecteur de $t$. Sans elle, plus d'unicité : pour une rotation $u$ du plan et tout vecteur $w$, $u = t_w \\circ (t_{-w} \\circ u)$ et $t_{-w} \\circ u$ est encore une rotation. « $f$ déplacement » exclut les isométries indirectes, « unique point fixe » exclut les réflexions, et « $t \\neq \\mathrm{id}$ » ruine l'unicité dès que $u$ a un point fixe."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-qcm-02", "ch": "geometrie-affine-euclidienne", "type": "qcm",
+    "enonce": "Le plan est identifié à $\\mathbb C$ par un repère orthonormé direct. L'application $u : z \\mapsto i\\bar z + 1$ est **[ ? ]**.",
+    "choix": [
+      "la symétrie glissée d'axe la droite $y = x - \\frac12$ et de vecteur d'affixe $\\frac{1+i}2$",
+      "la réflexion d'axe la droite $y = x - \\frac12$",
+      "la symétrie glissée d'axe la droite $y = x$ et de vecteur d'affixe $\\frac{1+i}2$",
+      "la rotation de centre le point d'affixe $\\frac{1+i}2$ et d'angle $\\frac\\pi2$"
+    ],
+    "bonne": 0,
+    "explication": "La présence de $\\bar z$ rend $u$ indirecte : ce n'est pas une rotation. Avec $z = x + iy$, $u(z) = (y + 1) + ix$ ; un point fixe vérifierait $x = y + 1$ et $y = x$, impossible : c'est une symétrie glissée. $u \\circ u(z) = z + 1 + i$ donne le vecteur $\\frac{1+i}2$, et l'axe, de direction $1 + i$, passe par $\\frac12$, milieu de $0$ et $u(0) = 1$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-qcm-03", "ch": "geometrie-affine-euclidienne", "type": "qcm",
+    "enonce": "Le groupe des isométries de l'espace laissant stable un tétraèdre régulier est isomorphe à **[ ? ]**.",
+    "choix": [
+      "$\\mathfrak S_4$",
+      "$\\mathfrak A_4$",
+      "$\\mathfrak A_4 \\times \\mathbb Z/2\\mathbb Z$",
+      "$\\mathfrak S_4 \\times \\mathbb Z/2\\mathbb Z$"
+    ],
+    "bonne": 0,
+    "explication": "Une telle isométrie permute les 4 sommets et est déterminée par cette permutation, car les sommets forment un repère affine : on a un morphisme injectif vers $\\mathfrak S_4$. Il est surjectif : la réflexion par rapport au plan médiateur de $[AB]$ échange $A$ et $B$ et fixe $C$ et $D$, et les transpositions engendrent $\\mathfrak S_4$. $\\mathfrak A_4$ correspond aux seuls déplacements ; $\\mathfrak S_4 \\times \\mathbb Z/2\\mathbb Z$ est le groupe du cube, qui contient la symétrie centrale."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-qcm-04", "ch": "geometrie-affine-euclidienne", "type": "qcm",
+    "enonce": "Soit $P$ un polygone régulier à $n \\ge 3$ sommets et $G$ le groupe des isométries du plan qui laissent stable l'ensemble de ses sommets. Tout élément de $G$ **[ ? ]**.",
+    "choix": [
+      "fixe le centre de $P$",
+      "fixe au moins un sommet de $P$",
+      "est un déplacement",
+      "commute avec toutes les rotations de centre le centre de $P$"
+    ],
+    "bonne": 0,
+    "explication": "Une isométrie est affine : elle envoie l'isobarycentre des sommets sur l'isobarycentre de leurs images, qui sont les mêmes sommets permutés. $G$ est le groupe diédral d'ordre $2n$ : $n$ rotations, qui ne fixent aucun sommet sauf l'identité, et $n$ réflexions, indirectes, qui vérifient $s \\circ r \\circ s = r^{-1} \\neq r$ pour la rotation $r$ d'angle $\\frac{2\\pi}n$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-qcm-05", "ch": "geometrie-affine-euclidienne", "type": "qcm",
+    "enonce": "Soit $ABC$ un triangle de côtés $a = BC$, $b = CA$, $c = AB$. Le centre du cercle inscrit est le barycentre de **[ ? ]**.",
+    "choix": [
+      "$(A, a)$, $(B, b)$, $(C, c)$",
+      "$(A, 1)$, $(B, 1)$, $(C, 1)$",
+      "$(A, b + c)$, $(B, c + a)$, $(C, a + b)$",
+      "$(A, a^2)$, $(B, b^2)$, $(C, c^2)$"
+    ],
+    "bonne": 0,
+    "explication": "Le pied $A'$ de la bissectrice issue de $A$ vérifie $\\frac{A'B}{A'C} = \\frac cb$ : c'est le barycentre de $(B, b)$ et $(C, c)$. Par associativité, le barycentre de $(A, a)$, $(B, b)$, $(C, c)$ est sur $(AA')$, et de même sur les deux autres bissectrices. Les poids égaux donnent le centre de gravité ; les autres choix donnent d'autres points, distincts du centre du cercle inscrit en général."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-qcm-06", "figure": {"quand":"apres","x":[-2,4.4],"y":[-2.4,2.4],"axes":false,"legende":"L'axe radical : perpendiculaire à $(O_1O_2)$, même pour des cercles disjoints.","el":[{"t":"cercle","o":[0,0],"r":1.5},{"t":"cercle","o":[3,0],"r":1},{"t":"droite","a":[0,0],"b":[3,0],"c":"d","tirets":true},{"t":"droite","a":[1.7083,0],"b":[1.7083,1],"c":"m"},{"t":"pt","p":[0,0],"n":"O₁","pos":"so","c":"t"},{"t":"pt","p":[3,0],"n":"O₂","pos":"se","c":"t"}]}, "ch": "geometrie-affine-euclidienne", "type": "qcm",
+    "enonce": "Soient $\\mathcal C_1$ et $\\mathcal C_2$ deux cercles du plan, de centres distincts $O_1$, $O_2$ et de rayons $R_1$, $R_2$. L'ensemble des points ayant même puissance par rapport à $\\mathcal C_1$ et $\\mathcal C_2$ est **[ ? ]**.",
+    "choix": [
+      "une droite perpendiculaire à $(O_1O_2)$",
+      "la médiatrice de $[O_1O_2]$",
+      "la droite passant par les deux points d'intersection des cercles",
+      "un cercle centré au milieu de $[O_1O_2]$"
+    ],
+    "bonne": 0,
+    "explication": "Avec $I$ milieu de $[O_1O_2]$, $MO_1^2 - MO_2^2 = 2\\,\\vec{MI} \\cdot \\vec{O_2O_1}$, et la condition $MO_1^2 - R_1^2 = MO_2^2 - R_2^2$ définit une droite orthogonale à $(O_1O_2)$ : c'est l'axe radical. C'est la médiatrice seulement si $R_1 = R_2$. Il passe par les points d'intersection quand il y en a, mais existe aussi pour des cercles disjoints."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-qcm-07", "ch": "geometrie-affine-euclidienne", "type": "qcm",
+    "enonce": "Soit $ABC$ un triangle de côtés $a = BC$, $b = CA$, $c = AB$, et $R$ le rayon de son cercle circonscrit. L'aire de $ABC$ vaut **[ ? ]**.",
+    "choix": [
+      "$\\frac{abc}{4R}$",
+      "$\\frac{abc}{2R}$",
+      "$\\frac12 ab \\cos \\widehat C$",
+      "$\\frac{(a + b + c)R}{2}$"
+    ],
+    "bonne": 0,
+    "explication": "Loi des sinus : $\\frac{a}{\\sin \\widehat A} = 2R$. L'aire vaut $\\frac12 bc \\sin \\widehat A = \\frac{abc}{4R}$. C'est le sinus qui intervient dans l'aire, et la formule $\\frac{(a + b + c)r}{2}$ utilise le rayon $r$ du cercle **inscrit**. Contrôle sur le triangle équilatéral de côté $1$ : aire $\\frac{\\sqrt 3}4$ et $R = \\frac1{\\sqrt 3}$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-qcm-08", "ch": "geometrie-affine-euclidienne", "type": "qcm",
+    "enonce": "Soit $E$ un espace affine réel de dimension finie. L'application $f \\mapsto \\vec f$, qui associe à une bijection affine de $E$ sa partie linéaire, est un morphisme de groupes de $GA(E)$ dans $GL(\\vec E)$ **[ ? ]**.",
+    "choix": [
+      "surjectif, de noyau le groupe des translations",
+      "injectif",
+      "surjectif, de noyau le groupe des homothéties et translations",
+      "d'image $SL(\\vec E)$"
+    ],
+    "bonne": 0,
+    "explication": "C'est un morphisme pour la composition : $\\vec{g \\circ f} = \\vec g \\circ \\vec f$ (et non un morphisme additif). Son noyau est formé des bijections affines de partie linéaire $\\mathrm{id}$, les translations. Il est surjectif : pour $O$ fixé, $O + x \\mapsto O + \\varphi(x)$ a pour partie linéaire $\\varphi$ ; sa restriction au stabilisateur de $O$ est un isomorphisme. Une homothétie de rapport $\\lambda \\neq 1$ a pour partie linéaire $\\lambda\\,\\mathrm{id} \\neq \\mathrm{id}$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-qcm-09", "ch": "geometrie-affine-euclidienne", "type": "qcm",
+    "enonce": "Le plan est identifié à $\\mathbb C$ par un repère orthonormé direct. L'application $z \\mapsto (1 + i)z + 1$ est la similitude directe **[ ? ]**.",
+    "choix": [
+      "de centre le point d'affixe $i$, de rapport $\\sqrt 2$ et d'angle $\\frac\\pi4$",
+      "de centre le point d'affixe $-i$, de rapport $\\sqrt 2$ et d'angle $\\frac\\pi4$",
+      "de centre le point d'affixe $i$, de rapport $2$ et d'angle $\\frac\\pi4$",
+      "de centre le point d'affixe $i$, de rapport $\\sqrt 2$ et d'angle $\\frac\\pi2$"
+    ],
+    "bonne": 0,
+    "explication": "Pour $z \\mapsto az + b$ avec $a \\neq 1$ : le centre a pour affixe $\\omega = \\frac{b}{1 - a}$, le rapport est $|a|$ et l'angle $\\arg a$. Ici $\\omega = \\frac{1}{-i} = i$, et l'on vérifie $(1 + i)i + 1 = i$. Enfin $1 + i = \\sqrt 2\\,e^{i\\pi/4}$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-err-01", "ch": "geometrie-affine-euclidienne", "type": "erreur",
+    "enonce": "Le plan est muni d'un repère orthonormé. On veut la nature de $u : (x, y) \\mapsto (y + 1, x)$. Voici une copie.",
+    "lignes": [
+      "La partie linéaire de $u$ est $(x, y) \\mapsto (y, x)$, réflexion vectorielle d'axe la droite $y = x$ : $u$ est une isométrie indirecte.",
+      "Un point fixe vérifierait $x = y + 1$ et $y = x$ : $u$ n'a aucun point fixe.",
+      "On a $u = t \\circ s$, où $s$ est la réflexion d'axe $y = x$ et $t$ la translation de vecteur $(1, 0)$.",
+      "Comme $s$ a des points fixes, c'est la décomposition canonique : $u$ est la symétrie glissée d'axe $y = x$ et de vecteur $(1, 0)$."
+    ],
+    "fausse": 3,
+    "explication": "La décomposition canonique exige aussi $t \\circ s = s \\circ t$, c'est-à-dire un vecteur de translation qui dirige l'axe ; $(1, 0)$ ne dirige pas la droite $y = x$. On calcule $u \\circ u(x, y) = (x + 1, y + 1)$ : le vecteur est $(\\frac12, \\frac12)$, et l'axe passe par $(\\frac12, 0)$, milieu de $O$ et $u(O)$ : c'est la droite $y = x - \\frac12$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-err-02", "ch": "geometrie-affine-euclidienne", "type": "erreur",
+    "enonce": "On veut montrer que les trois hauteurs d'un triangle $ABC$ sont concourantes. Voici une copie.",
+    "lignes": [
+      "Il existe une bijection affine $f$ du plan qui envoie $A$, $B$, $C$ sur les sommets $A'$, $B'$, $C'$ d'un triangle équilatéral.",
+      "Dans le triangle équilatéral $A'B'C'$, chaque hauteur est aussi une médiane : les hauteurs sont concourantes au centre de gravité.",
+      "$f$ transforme les hauteurs de $ABC$ en les hauteurs de $A'B'C'$.",
+      "Comme $f^{-1}$ conserve le concours des droites, les hauteurs de $ABC$ sont concourantes."
+    ],
+    "fausse": 2,
+    "explication": "Une application affine conserve l'alignement, le parallélisme, les milieux et les barycentres, mais pas l'orthogonalité, qui est une notion métrique. Ce raisonnement démontre correctement le concours des **médianes**, pas celui des hauteurs. Pour les hauteurs : relation d'Euler, ou bien ce sont les médiatrices du triangle dont $ABC$ est le triangle des milieux."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-err-03", "ch": "geometrie-affine-euclidienne", "type": "erreur",
+    "enonce": "Soient $A$, $B$, $C$ trois points non alignés et $G$ le barycentre de $(A, 1)$, $(B, -1)$, $(C, 1)$. Voici une copie qui cherche à placer $G$.",
+    "lignes": [
+      "La somme des coefficients vaut $1 - 1 + 1 = 1 \\neq 0$, donc $G$ existe.",
+      "Par associativité, $G$ est le barycentre de $(H, 0)$ et $(C, 1)$, où $H$ est le barycentre de $(A, 1)$ et $(B, -1)$.",
+      "Pour tout point $M$, $\\vec{MG} = \\vec{MA} - \\vec{MB} + \\vec{MC}$.",
+      "Avec $M = C$, on obtient $\\vec{CG} = \\vec{BA}$ : $ABCG$ est un parallélogramme."
+    ],
+    "fausse": 1,
+    "explication": "L'associativité ne s'applique qu'à des sous-familles de poids total non nul : le barycentre de $(A, 1)$ et $(B, -1)$ n'existe pas. On regroupe plutôt $A$ et $C$ : $G$ est le barycentre de $(J, 2)$ et $(B, -1)$, où $J$ est le milieu de $[AC]$, d'où $\\vec{JG} = \\vec{BJ}$ : $G$ est le symétrique de $B$ par rapport à $J$, ce qui confirme la dernière ligne."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-err-04", "ch": "geometrie-affine-euclidienne", "type": "erreur",
+    "enonce": "Soient $D$ et $D'$ deux droites du plan sécantes en $O$, et $\\theta$ une mesure de l'angle orienté de droites $(D, D')$. On note $s_D$ la réflexion d'axe $D$. On veut identifier $s_{D'} \\circ s_D$. Voici une copie.",
+    "lignes": [
+      "$s_{D'} \\circ s_D$ est la composée de deux isométries indirectes : c'est un déplacement.",
+      "Elle fixe le point $O$.",
+      "C'est donc une rotation de centre $O$.",
+      "Son angle est $\\theta$."
+    ],
+    "fausse": 3,
+    "explication": "L'angle est $2\\theta$, bien défini modulo $2\\pi$ puisque $\\theta$ l'est modulo $\\pi$. Pour $M \\in D$ distinct de $O$, $s_D(M) = M$, et $s_{D'}(M)$ est le symétrique de $M$ par rapport à $D'$ : l'angle de $\\vec{OM}$ à $\\vec{Os_{D'}(M)}$ est le double de l'angle de $D$ à $D'$. Exemple : deux droites perpendiculaires donnent la symétrie centrale de centre $O$, d'angle $\\pi$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-err-05", "ch": "geometrie-affine-euclidienne", "type": "erreur",
+    "enonce": "L'espace est muni d'un repère orthonormé direct $(O ; e_1, e_2, e_3)$. On étudie $u : (x, y, z) \\mapsto (-y, x, z + 1)$. Voici une copie.",
+    "lignes": [
+      "La partie linéaire de $u$ est la rotation d'axe dirigé par $e_3$ et d'angle $\\frac\\pi2$ : $u$ est un déplacement.",
+      "Un point fixe vérifierait $z = z + 1$ : $u$ n'a aucun point fixe.",
+      "Un déplacement de l'espace sans point fixe est une translation.",
+      "$u \\circ u \\circ u \\circ u$ est la translation de vecteur $4e_3$."
+    ],
+    "fausse": 2,
+    "explication": "Les déplacements de l'espace sans point fixe sont les translations **et les vissages**. Une translation a pour partie linéaire l'identité, ce qui n'est pas le cas ici. La décomposition canonique est $u = t \\circ r = r \\circ t$, avec $r$ la rotation d'axe $(O, e_3)$ et d'angle $\\frac\\pi2$ et $t$ la translation de vecteur $e_3$, qui dirige l'axe : $u$ est un vissage."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-err-06", "ch": "geometrie-affine-euclidienne", "type": "erreur",
+    "enonce": "Soient $\\Delta$ et $\\Delta'$ deux droites distinctes sécantes en $M$, $A \\neq B$ deux points de $\\Delta$ et $C$, $D$ deux points de $\\Delta'$, tous distincts de $M$. Une copie prétend que si $MA \\cdot MB = MC \\cdot MD$, alors $A$, $B$, $C$, $D$ sont cocycliques.",
+    "lignes": [
+      "$A$, $B$, $C$ ne sont pas alignés ; soit $\\Gamma$ le cercle circonscrit au triangle $ABC$.",
+      "La droite $\\Delta'$ recoupe $\\Gamma$ en un point $D_1$, avec $D_1 = C$ si $\\Delta'$ est tangente à $\\Gamma$.",
+      "La puissance de $M$ par rapport à $\\Gamma$ donne $MA \\cdot MB = MC \\cdot MD_1$.",
+      "Avec l'hypothèse, $MD_1 = MD$, donc $D_1 = D$ et $D \\in \\Gamma$."
+    ],
+    "fausse": 3,
+    "explication": "$MD_1 = MD$ laisse deux possibilités sur $\\Delta'$ : $D_1 = D$, ou $D_1$ symétrique de $D$ par rapport à $M$. Il faut des mesures algébriques : $\\overline{MA} \\cdot \\overline{MB} = \\overline{MC} \\cdot \\overline{MD}$. Contre-exemple : $M = (0, 0)$, $A = (1, 0)$, $B = (2, 0)$, $C = (0, 1)$, $D = (0, -2)$. Les produits de longueurs valent $2$, mais le cercle passant par $A$, $B$, $C$, de centre $(\\frac32, \\frac32)$, ne passe pas par $D$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-err-07", "ch": "geometrie-affine-euclidienne", "type": "erreur",
+    "enonce": "On veut montrer que toute isométrie $u$ de l'espace affine euclidien de dimension $3$ est composée d'au plus $3$ réflexions. Voici une copie.",
+    "lignes": [
+      "Toute isométrie vectorielle d'un espace euclidien de dimension $3$ est composée d'au plus $3$ réflexions.",
+      "Soit $O$ un point. On écrit $u = t \\circ f$, où $t$ est la translation de vecteur $\\vec{Ou(O)}$ et $f = t^{-1} \\circ u$ fixe $O$.",
+      "Comme $f$ fixe $O$, elle est composée d'au plus $3$ réflexions par rapport à des plans passant par $O$.",
+      "La translation $t$ ne change pas ce compte, donc $u$ est composée d'au plus $3$ réflexions."
+    ],
+    "fausse": 3,
+    "explication": "Une translation non triviale est elle-même composée de **deux** réflexions par rapport à des plans parallèles. Le bon résultat est « au plus $4$ ». L'énoncé visé est d'ailleurs faux : un vissage est un déplacement, donc composé d'un nombre pair de réflexions, et deux réflexions donnent une rotation ou une translation, jamais un vissage."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-piste-01", "ch": "geometrie-affine-euclidienne", "type": "piste",
+    "enonce": "Soit $ABCD$ un tétraèdre de l'espace. Montrer que les trois segments joignant les milieux de deux arêtes opposées ont le même milieu $G$, et que les quatre droites joignant un sommet au centre de gravité de la face opposée passent aussi par $G$.",
+    "choix": [
+      {
+        "titre": "Isobarycentre et associativité",
+        "info": "Le barycentre d'une famille pondérée de poids total non nul ne change pas si l'on remplace une sous-famille de poids total non nul par son barycentre, affecté de ce poids total.",
+        "verdict": "bon",
+        "retour": "On regroupe les quatre sommets deux par deux, puis trois plus un : tout en découle sans calcul."
+      },
+      {
+        "titre": "Théorème des milieux dans les faces",
+        "info": "Dans un triangle, le segment joignant les milieux de deux côtés est parallèle au troisième côté et de longueur moitié.",
+        "verdict": "possible",
+        "retour": "Avec $I, J, K, L$ milieux de $[AB], [CD], [AC], [BD]$, $IKJL$ est un parallélogramme, donc $[IJ]$ et $[KL]$ ont le même milieu. Cela traite la première partie, pas les droites issues des sommets."
+      },
+      {
+        "titre": "Coordonnées dans le repère $(A ; \\vec{AB}, \\vec{AC}, \\vec{AD})$",
+        "info": "Dans un repère affine, les coordonnées du milieu de $[PQ]$ sont les demi-sommes de celles de $P$ et $Q$ ; une droite se paramètre par un point et un vecteur directeur.",
+        "verdict": "possible",
+        "retour": "Tout se calcule, mais il faut écrire sept points et quatre droites."
+      },
+      {
+        "titre": "Se ramener à un tétraèdre régulier par une isométrie",
+        "info": "Une isométrie conserve les distances, les milieux, les centres de gravité et l'alignement.",
+        "verdict": "impasse",
+        "retour": "Un tétraèdre quelconque n'est pas isométrique à un tétraèdre régulier : ses arêtes n'ont pas toutes la même longueur."
+      }
+    ],
+    "direction": "Soit $G$ l'isobarycentre de $A, B, C, D$. Avec les poids $2 + 2$, $G$ est le milieu de $[IJ]$, où $I$ et $J$ sont les milieux de $[AB]$ et $[CD]$, et de même pour les deux autres paires. Avec les poids $1 + 3$, $G$ est le barycentre de $(A, 1)$ et $(G_A, 3)$, où $G_A$ est le centre de gravité de $BCD$ : $G \\in (AG_A)$ et $\\vec{AG} = \\frac34\\vec{AG_A}$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-piste-02", "ch": "geometrie-affine-euclidienne", "type": "piste",
+    "enonce": "Soit $E$ un espace affine réel de dimension finie, $h_1$ l'homothétie de centre $O_1$ et de rapport $k_1$, $h_2$ celle de centre $O_2$ et de rapport $k_2$, avec $k_1, k_2$ non nuls et $k_1k_2 \\neq 1$. Montrer que $h_2 \\circ h_1$ est une homothétie et que son centre est sur la droite $(O_1O_2)$ lorsque $O_1 \\neq O_2$.",
+    "choix": [
+      {
+        "titre": "Partie linéaire et point fixe",
+        "info": "La partie linéaire d'une composée est la composée des parties linéaires. Une application affine de partie linéaire $\\lambda\\,\\mathrm{id}$, avec $\\lambda \\neq 1$, est l'homothétie de rapport $\\lambda$ centrée en son unique point fixe.",
+        "verdict": "bon",
+        "retour": "La partie linéaire $k_1k_2\\,\\mathrm{id}$ donne la nature ; l'équation du point fixe donne le centre."
+      },
+      {
+        "titre": "Droites stables",
+        "info": "Les droites stables par une homothétie de rapport différent de $1$ sont exactement les droites passant par son centre.",
+        "verdict": "possible",
+        "retour": "La droite $(O_1O_2)$ est stable par $h_1$ et $h_2$, donc par la composée : cela localise le centre, une fois établi que $h_2 \\circ h_1$ est une homothétie."
+      },
+      {
+        "titre": "Nombres complexes",
+        "info": "Dans le plan identifié à $\\mathbb C$, l'homothétie de centre d'affixe $\\omega$ et de rapport $k$ s'écrit $z \\mapsto \\omega + k(z - \\omega)$.",
+        "verdict": "possible",
+        "retour": "Le calcul est immédiat, mais il ne traite que la dimension $2$."
+      },
+      {
+        "titre": "Décomposer chaque homothétie en réflexions",
+        "info": "Dans un espace affine euclidien, toute isométrie est composée de réflexions.",
+        "verdict": "impasse",
+        "retour": "Une homothétie de rapport différent de $\\pm 1$ ne conserve pas les distances : ce n'est pas une isométrie. Et le problème est purement affine."
+      }
+    ],
+    "direction": "$\\vec{h_2 \\circ h_1} = k_1k_2\\,\\mathrm{id}$ avec $k_1k_2 \\neq 1$ : c'est une homothétie de rapport $k_1k_2$. On a $h_2 \\circ h_1(M) = k_1k_2 M + k_2(1 - k_1)O_1 + (1 - k_2)O_2$ (écriture barycentrique), donc le centre est le barycentre de $(O_1, k_2(1 - k_1))$ et $(O_2, 1 - k_2)$, de poids total $1 - k_1k_2 \\neq 0$ : il est sur $(O_1O_2)$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-piste-03", "ch": "geometrie-affine-euclidienne", "type": "piste",
+    "enonce": "L'espace est muni d'un repère orthonormé direct. Déterminer la nature et les éléments géométriques de $u : (x, y, z) \\mapsto (z + 1, x, y)$.",
+    "choix": [
+      {
+        "titre": "Partie linéaire, puis décomposition canonique",
+        "info": "Toute isométrie s'écrit de façon unique $u = t \\circ f = f \\circ t$, avec $t$ translation de vecteur $v$ et $f$ isométrie ayant un point fixe ; $v$ est alors invariant par la partie linéaire $\\vec u$.",
+        "verdict": "bon",
+        "retour": "La partie linéaire est une rotation d'axe dirigé par $(1, 1, 1)$ ; on cherche le vecteur de translation dans cette direction."
+      },
+      {
+        "titre": "Recherche des points fixes",
+        "info": "L'ensemble des points fixes d'une application affine est vide ou c'est un sous-espace affine de direction $\\ker(\\vec u - \\mathrm{id})$.",
+        "verdict": "possible",
+        "retour": "Le système $x = z + 1$, $y = x$, $z = y$ n'a pas de solution : cela exclut une rotation, mais ne donne ni l'axe ni le vecteur."
+      },
+      {
+        "titre": "Diagonaliser la matrice de la partie linéaire dans $M_3(\\mathbb R)$",
+        "info": "Une matrice de $M_3(\\mathbb R)$ est diagonalisable dans $M_3(\\mathbb R)$ si et seulement si son polynôme caractéristique est scindé sur $\\mathbb R$ et chaque sous-espace propre a pour dimension la multiplicité de la valeur propre.",
+        "verdict": "impasse",
+        "retour": "Le polynôme caractéristique est $X^3 - 1$, non scindé sur $\\mathbb R$ : la matrice n'est pas diagonalisable sur $\\mathbb R$."
+      },
+      {
+        "titre": "Écrire $u$ comme composée de réflexions",
+        "info": "Toute isométrie de l'espace affine euclidien de dimension $3$ est composée d'au plus $4$ réflexions.",
+        "verdict": "impasse",
+        "retour": "C'est un résultat d'existence : trouver les réflexions suppose de connaître déjà la nature de $u$."
+      }
+    ],
+    "direction": "La partie linéaire, de matrice de permutation circulaire, est la rotation d'axe dirigé et orienté par $a = (1, 1, 1)$, d'angle $\\frac{2\\pi}3$. Les points $M$ tels que $\\vec{Mu(M)}$ soit colinéaire à $a$ forment la droite $\\Delta$ passant par $(\\frac13, 0, -\\frac13)$ et dirigée par $a$, avec $\\vec{Mu(M)} = \\frac13 a$. $u$ est le vissage d'axe $\\Delta$, d'angle $\\frac{2\\pi}3$ et de vecteur $\\frac13(1, 1, 1)$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-piste-04", "ch": "geometrie-affine-euclidienne", "type": "piste",
+    "enonce": "Soient $A$ et $B$ deux points distincts du plan orienté, $r_A$ et $r_B$ les rotations de centres respectifs $A$ et $B$ et d'angle $\\frac\\pi2$. Déterminer la nature et les éléments géométriques de $r_A \\circ r_B$.",
+    "choix": [
+      {
+        "titre": "Nombres complexes",
+        "info": "Dans un repère orthonormé direct, la rotation de centre d'affixe $\\omega$ et d'angle $\\theta$ s'écrit $z \\mapsto \\omega + e^{i\\theta}(z - \\omega)$.",
+        "verdict": "bon",
+        "retour": "Avec un repère où $a = 0$ et $b = 1$, la composée s'écrit en une ligne."
+      },
+      {
+        "titre": "Décomposer les rotations en réflexions",
+        "info": "Si $D$ et $D'$ sont sécantes en $O$, $s_{D'} \\circ s_D$ est la rotation de centre $O$ et d'angle $2(D, D')$. Toute rotation de centre $O$ s'écrit ainsi, l'une des deux droites étant choisie arbitrairement parmi celles qui passent par $O$.",
+        "verdict": "bon",
+        "retour": "En prenant $(AB)$ comme droite commune, les deux réflexions d'axe $(AB)$ se simplifient."
+      },
+      {
+        "titre": "Partie linéaire",
+        "info": "La partie linéaire d'une composée est la composée des parties linéaires. Une application affine dont la partie linéaire n'admet pas la valeur propre $1$ a un unique point fixe.",
+        "verdict": "possible",
+        "retour": "La partie linéaire est $-\\mathrm{id}$ : c'est une symétrie centrale. Le centre reste à trouver, par exemple comme milieu de $B$ et de son image $r_A(B)$."
+      },
+      {
+        "titre": "Le milieu de $[AB]$, par symétrie de la figure",
+        "info": "Toute isométrie qui échange $A$ et $B$ fixe le milieu de $[AB]$.",
+        "verdict": "impasse",
+        "retour": "$r_A \\circ r_B$ envoie $B$ sur $r_A(B) \\neq A$ : elle n'échange pas $A$ et $B$, et son centre n'est pas le milieu de $[AB]$."
+      }
+    ],
+    "direction": "Avec $a = 0$ et $b = 1$ : $r_B(z) = 1 + i(z - 1)$ et $r_A(z) = iz$, d'où $r_A \\circ r_B(z) = -z + 1 + i$. C'est la symétrie centrale de centre le point d'affixe $\\frac{1+i}2$, sommet du triangle rectangle isocèle de base $[AB]$ situé à gauche de $\\vec{AB}$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-piste-05", "ch": "geometrie-affine-euclidienne", "type": "piste",
+    "enonce": "Soit $ABCD$ un rectangle non carré du plan euclidien. Déterminer le groupe $G$ des isométries du plan qui laissent stable l'ensemble $\\{A, B, C, D\\}$.",
+    "choix": [
+      {
+        "titre": "Centre fixe, puis isométries fixant ce centre",
+        "info": "Une isométrie est affine et conserve les barycentres. Une isométrie du plan qui fixe un point $O$ est une rotation de centre $O$ ou une réflexion d'axe passant par $O$.",
+        "verdict": "bon",
+        "retour": "Le centre $O$ du rectangle est fixé ; il reste à trier les rotations de centre $O$ et les réflexions d'axe passant par $O$."
+      },
+      {
+        "titre": "Action sur les sommets",
+        "info": "Un élément de $G$ permute $A, B, C, D$, et il est déterminé par les images de trois points non alignés : on obtient un morphisme injectif de $G$ dans $\\mathfrak S_4$.",
+        "verdict": "possible",
+        "retour": "Il faut ensuite trier les $24$ permutations : une isométrie conserve les longueurs, et $AB \\neq BC$, ce qui en élimine la plupart."
+      },
+      {
+        "titre": "Groupe diédral du carré",
+        "info": "Le groupe des isométries qui laissent stable un carré est le groupe diédral d'ordre $8$, formé de $4$ rotations et de $4$ réflexions.",
+        "verdict": "impasse",
+        "retour": "Les diagonales d'un rectangle non carré ne sont pas perpendiculaires : la rotation d'angle $\\frac\\pi2$ et les réflexions d'axes les diagonales envoient des sommets hors de l'ensemble des sommets."
+      },
+      {
+        "titre": "Théorème de Lagrange",
+        "info": "Dans un groupe fini, l'ordre d'un sous-groupe divise l'ordre du groupe.",
+        "verdict": "impasse",
+        "retour": "Vu dans $\\mathfrak S_4$, $|G|$ divise $24$ : c'est une contrainte, pas une détermination de $G$."
+      }
+    ],
+    "direction": "Tout élément de $G$ fixe le centre $O$. Les rotations de centre $O$ qui conviennent sont l'identité et la symétrie centrale $s_O$ ; les réflexions sont celles d'axes les deux médiatrices des côtés. $G = \\{\\mathrm{id}, s_O, s_1, s_2\\}$ est d'ordre $4$ et ses éléments non triviaux sont d'ordre $2$ : c'est le groupe de Klein $(\\mathbb Z/2\\mathbb Z)^2$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-piste-06", "ch": "geometrie-affine-euclidienne", "type": "piste",
+    "enonce": "Soit $ABC$ un triangle dont les trois angles sont strictement inférieurs à $\\frac{2\\pi}3$. Déterminer la valeur minimale de $MA + MB + MC$ lorsque $M$ décrit le plan, et un point où elle est atteinte.",
+    "choix": [
+      {
+        "titre": "Rotation de centre $A$ et d'angle $\\frac\\pi3$",
+        "info": "Si $r$ est une rotation de centre $A$ et d'angle $\\pm\\frac\\pi3$, alors pour tout point $M \\neq A$, le triangle $AMr(M)$ est équilatéral ; et $r$ conserve les distances.",
+        "verdict": "bon",
+        "retour": "La somme devient la longueur d'une ligne brisée joignant deux points fixes."
+      },
+      {
+        "titre": "Centre de gravité et fonction de Leibniz",
+        "info": "Pour tout point $M$, $MA^2 + MB^2 + MC^2 = 3MG^2 + GA^2 + GB^2 + GC^2$, où $G$ est le centre de gravité de $ABC$.",
+        "verdict": "impasse",
+        "retour": "Cela minimise la somme des **carrés** des distances ; le point qui minimise la somme des distances est en général différent de $G$."
+      },
+      {
+        "titre": "Gradient nul en un minimum",
+        "info": "Si une fonction différentiable sur un ouvert $U$ de $\\mathbb R^2$ atteint un minimum en un point de $U$, son gradient y est nul. $M \\mapsto MA$ est différentiable hors de $A$, de gradient $\\frac{\\vec{AM}}{AM}$.",
+        "verdict": "possible",
+        "retour": "On trouve que les trois vecteurs unitaires se compensent, d'où des angles de $\\frac{2\\pi}3$. Mais il faut justifier l'existence du minimum, écarter les sommets, et la valeur minimale reste à calculer."
+      },
+      {
+        "titre": "Inégalité triangulaire sur chaque paire de sommets",
+        "info": "Pour tous points $M, P, Q$ : $MP + MQ \\ge PQ$, avec égalité si et seulement si $M \\in [PQ]$.",
+        "verdict": "impasse",
+        "retour": "En sommant, $MA + MB + MC \\ge \\frac{AB + BC + CA}2$, minorant jamais atteint : aucun point n'est sur les trois côtés à la fois."
+      }
+    ],
+    "direction": "Soit $r$ la rotation de centre $A$ et d'angle $\\pm\\frac\\pi3$, le sens étant choisi pour que $C' = r(C)$ soit du côté de $(AC)$ opposé à $B$, et $M' = r(M)$. Alors $MA = MM'$ et $MC = M'C'$, donc $MA + MB + MC = BM + MM' + M'C' \\ge BC'$. Le minimum vaut $BC'$ ; il est atteint au point de Fermat, d'où l'on voit chaque côté sous l'angle $\\frac{2\\pi}3$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-piste-07", "ch": "geometrie-affine-euclidienne", "type": "piste",
+    "enonce": "Soient $A, B, C$ trois points du plan euclidien et $\\alpha, \\beta, \\gamma$ trois réels strictement positifs. Déterminer le point $M$ qui minimise $f(M) = \\alpha MA^2 + \\beta MB^2 + \\gamma MC^2$.",
+    "choix": [
+      {
+        "titre": "Barycentre et réduction de Leibniz",
+        "info": "Si $\\alpha + \\beta + \\gamma \\neq 0$, soit $G$ le barycentre de $(A, \\alpha), (B, \\beta), (C, \\gamma)$. On développe $MA^2 = \\|\\vec{MG} + \\vec{GA}\\|^2$ et de même pour $B$ et $C$ : les termes croisés se compensent.",
+        "verdict": "bon",
+        "retour": "On obtient $f(M) = (\\alpha + \\beta + \\gamma)MG^2 + f(G)$."
+      },
+      {
+        "titre": "Coordonnées et dérivées partielles",
+        "info": "Une fonction polynomiale de degré $2$ en $(x, y)$ dont la partie quadratique est définie positive atteint son minimum en l'unique point où ses dérivées partielles s'annulent.",
+        "verdict": "possible",
+        "retour": "Ça aboutit : on retrouve les coordonnées du barycentre, mais le calcul masque la géométrie."
+      },
+      {
+        "titre": "Point de Fermat",
+        "info": "Dans un triangle dont les angles sont inférieurs à $\\frac{2\\pi}3$, le point de Fermat minimise $MA + MB + MC$.",
+        "verdict": "impasse",
+        "retour": "Il s'agit ici de carrés de distances, pondérés : ce n'est pas le même problème."
+      },
+      {
+        "titre": "Chercher le minimum parmi les sommets $A$, $B$, $C$",
+        "info": "Une fonction convexe sur un segment atteint son **maximum** en l'une des extrémités.",
+        "verdict": "impasse",
+        "retour": "C'est le maximum, pas le minimum, qui est atteint aux extrémités ; et ici on minimise sur tout le plan."
+      }
+    ],
+    "direction": "Avec $G$ barycentre de $(A, \\alpha), (B, \\beta), (C, \\gamma)$, on a $\\alpha\\vec{GA} + \\beta\\vec{GB} + \\gamma\\vec{GC} = \\vec 0$, donc $f(M) = (\\alpha + \\beta + \\gamma)MG^2 + f(G)$. Comme $\\alpha + \\beta + \\gamma > 0$, le minimum est atteint en $G$ et seulement en $G$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-piste-08", "ch": "geometrie-affine-euclidienne", "type": "piste",
+    "enonce": "Soit $\\mathcal C$ un cercle de centre $O$ et de rayon $R$, $M$ un point du plan et $D$ une droite passant par $M$ qui coupe $\\mathcal C$ en $A$ et $B$ (confondus si $D$ est tangente). Montrer que $\\overline{MA} \\cdot \\overline{MB} = MO^2 - R^2$.",
+    "choix": [
+      {
+        "titre": "Projeté orthogonal $H$ de $O$ sur $D$",
+        "info": "Le projeté orthogonal du centre d'un cercle sur une droite qui le coupe en $A$ et $B$ est le milieu de $[AB]$. Théorème de Pythagore dans un triangle rectangle.",
+        "verdict": "bon",
+        "retour": "On écrit $\\overline{MA} = \\overline{MH} + \\overline{HA}$ et $\\overline{MB} = \\overline{MH} - \\overline{HA}$."
+      },
+      {
+        "titre": "Point diamétralement opposé et produit scalaire",
+        "info": "Si $[AA^*]$ est un diamètre de $\\mathcal C$, tout point $B$ de $\\mathcal C$ distinct de $A$ et $A^*$ vérifie $\\vec{BA} \\cdot \\vec{BA^*} = 0$.",
+        "verdict": "bon",
+        "retour": "$B$ est le projeté orthogonal de $A^*$ sur $D$, d'où $\\overline{MA} \\cdot \\overline{MB} = \\vec{MA} \\cdot \\vec{MA^*}$, puis on fait apparaître $O$."
+      },
+      {
+        "titre": "Triangles semblables par les angles inscrits",
+        "info": "Deux angles inscrits qui interceptent le même arc sont égaux ; deux triangles ayant deux angles égaux sont semblables.",
+        "verdict": "possible",
+        "retour": "Avec une seconde sécante, on obtient l'égalité des produits de longueurs, au prix de cas de figure ; la sécante passant par $O$ donne ensuite $|MO^2 - R^2|$, et le signe reste à discuter."
+      },
+      {
+        "titre": "Théorème de Thalès",
+        "info": "Deux droites sécantes coupées par deux droites **parallèles** déterminent des segments proportionnels.",
+        "verdict": "impasse",
+        "retour": "La figure ne contient aucune paire de droites parallèles."
+      }
+    ],
+    "direction": "Avec $H$ milieu de $[AB]$ : $\\overline{MA} \\cdot \\overline{MB} = (\\overline{MH} + \\overline{HA})(\\overline{MH} - \\overline{HA}) = MH^2 - HA^2$. Pythagore donne $MH^2 = MO^2 - OH^2$ et $HA^2 = R^2 - OH^2$, d'où le résultat : c'est la puissance de $M$ par rapport à $\\mathcal C$, indépendante de $D$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-piste-09", "ch": "geometrie-affine-euclidienne", "type": "piste",
+    "enonce": "Soient $\\mathcal C_1, \\mathcal C_2, \\mathcal C_3$ trois cercles du plan dont les centres $O_1, O_2, O_3$ ne sont pas alignés. Montrer qu'il existe un unique point ayant même puissance par rapport aux trois cercles.",
+    "choix": [
+      {
+        "titre": "Axes radicaux",
+        "info": "Pour deux cercles de centres distincts, l'ensemble des points ayant même puissance par rapport aux deux est une droite orthogonale à la droite des centres.",
+        "verdict": "bon",
+        "retour": "Deux des trois axes radicaux se coupent, et leur point commun est sur le troisième."
+      },
+      {
+        "titre": "Points d'intersection des cercles deux à deux",
+        "info": "Si deux cercles se coupent en deux points, la droite qui joint ces points est l'ensemble des points de même puissance par rapport aux deux cercles.",
+        "verdict": "impasse",
+        "retour": "Les cercles ne sont pas supposés sécants : cette description n'est pas disponible en général."
+      },
+      {
+        "titre": "Médiatrices du triangle $O_1O_2O_3$",
+        "info": "Les trois médiatrices d'un triangle sont concourantes au centre du cercle circonscrit.",
+        "verdict": "impasse",
+        "retour": "Les axes radicaux sont orthogonaux aux côtés de $O_1O_2O_3$, mais ne passent par leurs milieux que si les rayons sont égaux."
+      },
+      {
+        "titre": "Cercle orthogonal aux trois cercles",
+        "info": "Un cercle de centre $P$ et de rayon $\\rho$ est orthogonal à $\\mathcal C_i$ si et seulement si la puissance de $P$ par rapport à $\\mathcal C_i$ vaut $\\rho^2$.",
+        "verdict": "impasse",
+        "retour": "Cela suppose le point déjà construit, et ne s'applique que s'il est extérieur aux trois cercles."
+      }
+    ],
+    "direction": "On note $p_i$ la puissance par rapport à $\\mathcal C_i$. Les axes radicaux $\\Delta_{12}$ et $\\Delta_{23}$ sont orthogonaux aux droites non parallèles $(O_1O_2)$ et $(O_2O_3)$ : ils se coupent en un unique point $P$. Alors $p_1(P) = p_2(P) = p_3(P)$, donc $P \\in \\Delta_{13}$. Tout point convenable est sur $\\Delta_{12} \\cap \\Delta_{23}$, d'où l'unicité."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-piste-10", "ch": "geometrie-affine-euclidienne", "type": "piste",
+    "enonce": "Soit $\\mathcal C$ un cercle de centre $O$ et de rayon $R$, et $A$, $B$ deux points distincts d'une même demi-droite d'origine $O$ tels que $OA \\cdot OB = R^2$. Soit $\\Gamma$ un cercle passant par $A$ et $B$, de centre $\\Omega$ et de rayon $\\rho$. Montrer que $\\Gamma$ est orthogonal à $\\mathcal C$, c'est-à-dire que $O\\Omega^2 = R^2 + \\rho^2$.",
+    "choix": [
+      {
+        "titre": "Puissance du point $O$ par rapport à $\\Gamma$",
+        "info": "Pour toute droite passant par $M$ et coupant un cercle de centre $\\Omega$ et de rayon $\\rho$ en $P$ et $Q$, on a $\\overline{MP} \\cdot \\overline{MQ} = M\\Omega^2 - \\rho^2$.",
+        "verdict": "bon",
+        "retour": "La droite $(OA)$ coupe $\\Gamma$ exactement en $A$ et $B$."
+      },
+      {
+        "titre": "Équations cartésiennes",
+        "info": "Dans un repère orthonormé, le cercle de centre $(a, b)$ et de rayon $\\rho$ a pour équation $(x - a)^2 + (y - b)^2 = \\rho^2$.",
+        "verdict": "possible",
+        "retour": "Avec $O$ à l'origine et $A$, $B$ sur l'axe des abscisses, le calcul aboutit, mais il refait à la main la notion de puissance."
+      },
+      {
+        "titre": "Angle inscrit",
+        "info": "Un angle inscrit dans un cercle vaut la moitié de l'angle au centre qui intercepte le même arc.",
+        "verdict": "impasse",
+        "retour": "L'hypothèse $OA \\cdot OB = R^2$ est métrique : aucun angle n'est donné."
+      },
+      {
+        "titre": "Tangentes perpendiculaires en un point commun",
+        "info": "Deux cercles sécants en $T$, de centres $O$ et $\\Omega$, sont orthogonaux si et seulement si $(OT)$ et $(\\Omega T)$ sont perpendiculaires.",
+        "verdict": "possible",
+        "retour": "Il faut d'abord montrer que les cercles se coupent, puis relier $OT$ à l'hypothèse : on retombe sur la puissance de $O$."
+      }
+    ],
+    "direction": "La droite $(OA)$ coupe $\\Gamma$ en $A$ et $B$, situés du même côté de $O$ : la puissance de $O$ par rapport à $\\Gamma$ vaut $\\overline{OA} \\cdot \\overline{OB} = OA \\cdot OB = R^2$. Elle vaut aussi $O\\Omega^2 - \\rho^2$, d'où $O\\Omega^2 = R^2 + \\rho^2$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-piste-11", "figure": {"x":[-0.9,4.9],"y":[-1.9,3.7],"axes":false,"el":[{"t":"cercle","o":[2,1],"r":2.2361,"c":"d"},{"t":"poly","pts":[[1,3],[0,0],[4,0]]},{"t":"seg","a":[1,3],"b":[1,-1],"c":"m","tirets":true},{"t":"seg","a":[0,0],"b":[2.5,2.5],"c":"d","tirets":true},{"t":"pt","p":[1,3],"n":"A","pos":"n","c":"t"},{"t":"pt","p":[0,0],"n":"B","pos":"so","c":"t"},{"t":"pt","p":[4,0],"n":"C","pos":"se","c":"t"},{"t":"pt","p":[1,1],"n":"H","pos":"no","c":"m"},{"t":"pt","p":[1,-1],"n":"H'","pos":"so","c":"m"}]}, "ch": "geometrie-affine-euclidienne", "type": "piste",
+    "enonce": "Soit $ABC$ un triangle, $\\mathcal C$ son cercle circonscrit et $H$ son orthocentre. Montrer que le symétrique $H'$ de $H$ par rapport à la droite $(BC)$ appartient à $\\mathcal C$.",
+    "choix": [
+      {
+        "titre": "Nombres complexes, avec $\\mathcal C$ cercle unité",
+        "info": "Si l'origine est le centre du cercle circonscrit, l'orthocentre a pour affixe $h = a + b + c$. Si $|b| = |c| = 1$, la réflexion d'axe $(BC)$ s'écrit $z \\mapsto b + c - bc\\,\\bar z$.",
+        "verdict": "bon",
+        "retour": "Le calcul tient en une ligne grâce à $\\bar a = \\frac1a$ pour $|a| = 1$."
+      },
+      {
+        "titre": "Angles orientés de droites et cocyclicité",
+        "info": "Quatre points $P, Q, R, S$, trois à trois non alignés, sont cocycliques si et seulement si $(RP, RQ) = (SP, SQ)$, en angles orientés de droites modulo $\\pi$.",
+        "verdict": "bon",
+        "retour": "On compare les angles sous lesquels on voit $[BC]$ depuis $H'$ et depuis $A$ ; les angles de droites évitent de distinguer triangle aigu et obtus."
+      },
+      {
+        "titre": "Homothétie de centre $H$ et de rapport $2$",
+        "info": "Le cercle d'Euler passe par les pieds des hauteurs et les milieux des côtés, et l'homothétie de centre $H$ et de rapport $2$ l'envoie sur le cercle circonscrit.",
+        "verdict": "possible",
+        "retour": "Elle envoie le pied de la hauteur issue de $A$ sur $H'$. Mais il faut avoir établi le cercle d'Euler sans utiliser le résultat demandé."
+      },
+      {
+        "titre": "$(BC)$ médiatrice de $[HH']$",
+        "info": "Par définition du symétrique, $(BC)$ est la médiatrice de $[HH']$ : $BH' = BH$ et $CH' = CH$.",
+        "verdict": "impasse",
+        "retour": "C'est la définition reformulée : elle donne deux longueurs, sans relier $H'$ au cercle."
+      }
+    ],
+    "direction": "Avec $O$ pour origine et $\\mathcal C$ cercle unité : $h = a + b + c$, et $H'$ a pour affixe $b + c - bc(\\bar a + \\bar b + \\bar c) = b + c - \\frac{bc}a - c - b = -\\frac{bc}a$, de module $1$. Donc $H' \\in \\mathcal C$ : c'est le second point d'intersection de la hauteur issue de $A$ avec $\\mathcal C$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-piste-12", "ch": "geometrie-affine-euclidienne", "type": "piste",
+    "enonce": "Le plan est identifié à $\\mathbb C$ par un repère orthonormé direct, et $j = e^{2i\\pi/3}$. Montrer que le triangle $ABC$, de sommets d'affixes $a, b, c$, est équilatéral direct, c'est-à-dire équilatéral avec $(\\vec{AB}, \\vec{AC}) \\equiv \\frac\\pi3 \\pmod{2\\pi}$, si et seulement si $a + jb + j^2c = 0$.",
+    "choix": [
+      {
+        "titre": "Rotation de centre $A$ et d'angle $\\frac\\pi3$",
+        "info": "$ABC$ est équilatéral direct si et seulement si $C$ est l'image de $B$ par la rotation de centre $A$ et d'angle $\\frac\\pi3$, soit $c - a = e^{i\\pi/3}(b - a)$.",
+        "verdict": "bon",
+        "retour": "Il reste à exprimer $e^{i\\pi/3}$ à l'aide de $j$ et à utiliser $1 + j + j^2 = 0$."
+      },
+      {
+        "titre": "Image du triangle $(1, j, j^2)$ par une similitude directe",
+        "info": "Les points d'affixes $1, j, j^2$ forment un triangle équilatéral direct, et les triangles équilatéraux directs sont exactement ses images par les similitudes directes $z \\mapsto \\alpha z + \\beta$, $\\alpha \\neq 0$.",
+        "verdict": "possible",
+        "retour": "Le sens direct est immédiat ; la réciproque demande de résoudre un petit système en $\\alpha, \\beta$."
+      },
+      {
+        "titre": "Égalité des trois longueurs",
+        "info": "$ABC$ est équilatéral si et seulement si $|b - a| = |c - b| = |a - c|$.",
+        "verdict": "impasse",
+        "retour": "Les modules perdent l'orientation, et ces égalités ne se transforment pas en une relation linéaire entre $a$, $b$, $c$."
+      },
+      {
+        "titre": "Centre de gravité",
+        "info": "Le centre de gravité de $ABC$ a pour affixe $\\frac{a + b + c}3$.",
+        "verdict": "impasse",
+        "retour": "La relation $a + b + c = 0$ dit seulement que le centre de gravité est l'origine, ce qui ne caractérise pas un triangle équilatéral."
+      }
+    ],
+    "direction": "$e^{i\\pi/3} = -j^2$. La condition $c - a = -j^2(b - a)$ s'écrit $c + j^2b - (1 + j^2)a = 0$, soit $ja + j^2b + c = 0$ puisque $1 + j + j^2 = 0$. En multipliant par $j^2$ et avec $j^3 = 1$ : $a + jb + j^2c = 0$. Toutes les étapes sont des équivalences."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-piste-13", "figure": {"x":[-0.6,6.6],"y":[-0.8,5.2],"axes":false,"el":[{"t":"poly","pts":[[1.9286,0.6429],[3.8571,1.2857],[1.7143,2.5714]],"plein":true,"c":"m"},{"t":"poly","pts":[[1.5,4.5],[0,0],[6,0]]},{"t":"seg","a":[1.5,4.5],"b":[2,0],"c":"d"},{"t":"seg","a":[0,0],"b":[4.5,1.5],"c":"d"},{"t":"seg","a":[6,0],"b":[1,3],"c":"d"},{"t":"pt","p":[1.5,4.5],"n":"A","pos":"n","c":"t"},{"t":"pt","p":[0,0],"n":"B","pos":"so","c":"t"},{"t":"pt","p":[6,0],"n":"C","pos":"se","c":"t"},{"t":"pt","p":[2,0],"n":"A'","pos":"s","c":"t"},{"t":"pt","p":[4.5,1.5],"n":"B'","pos":"ne","c":"t"},{"t":"pt","p":[1,3],"n":"C'","pos":"no","c":"t"}]}, "ch": "geometrie-affine-euclidienne", "type": "piste",
+    "enonce": "Soit $ABC$ un triangle. On définit $A' \\in [BC]$, $B' \\in [CA]$, $C' \\in [AB]$ par $\\vec{BA'} = \\frac13\\vec{BC}$, $\\vec{CB'} = \\frac13\\vec{CA}$, $\\vec{AC'} = \\frac13\\vec{AB}$. Les droites $(AA')$, $(BB')$, $(CC')$ délimitent un triangle. Montrer que son aire vaut le septième de celle de $ABC$.",
+    "choix": [
+      {
+        "titre": "Se ramener à un triangle particulier par une application affine",
+        "info": "Il existe une bijection affine envoyant trois points non alignés donnés sur trois points non alignés quelconques. Une bijection affine conserve les barycentres et l'alignement, et multiplie toutes les aires par $|\\det \\vec f|$.",
+        "verdict": "bon",
+        "retour": "Le rapport des aires est invariant : on peut calculer avec $A(0, 0)$, $B(1, 0)$, $C(0, 1)$."
+      },
+      {
+        "titre": "Aire par la formule $\\frac12 bc\\sin \\widehat A$",
+        "info": "L'aire d'un triangle vaut le demi-produit de deux côtés par le sinus de l'angle qu'ils forment.",
+        "verdict": "possible",
+        "retour": "Dans un triangle quelconque, il faut exprimer les côtés et les angles du petit triangle : faisable en principe, mais très lourd."
+      },
+      {
+        "titre": "Formule de Héron",
+        "info": "L'aire d'un triangle de côtés $a, b, c$ et de demi-périmètre $p$ vaut $\\sqrt{p(p - a)(p - b)(p - c)}$.",
+        "verdict": "impasse",
+        "retour": "Les côtés du petit triangle ne s'expriment pas simplement à partir de ceux de $ABC$ : la formule n'est pas exploitable ici."
+      },
+      {
+        "titre": "Se ramener au triangle équilatéral par une isométrie",
+        "info": "Une isométrie conserve les longueurs, les aires et l'alignement.",
+        "verdict": "impasse",
+        "retour": "Un triangle quelconque n'est pas isométrique à un triangle équilatéral. Le problème est affine : c'est une application affine qu'il faut utiliser."
+      }
+    ],
+    "direction": "Avec $A(0, 0)$, $B(1, 0)$, $C(0, 1)$ : $A' = (\\frac23, \\frac13)$, $B' = (0, \\frac23)$, $C' = (\\frac13, 0)$. Les trois droites se coupent deux à deux en $(\\frac27, \\frac17)$, $(\\frac47, \\frac27)$ et $(\\frac17, \\frac47)$, et ce triangle a pour aire $\\frac1{14}$, le septième de $\\frac12$. Une bijection affine multiplie toutes les aires par le même facteur, d'où le cas général."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-cours-01", "ch": "geometrie-affine-euclidienne", "type": "cours",
+    "titre": "Applications affines",
+    "enonce": "Une application est affine si et seulement si elle conserve les barycentres ; elle est déterminée par l'image d'un repère affine. Si $1$ n'est pas valeur propre de la partie linéaire $\\vec f$, alors $f$ a un unique point fixe. **Méthode** pour identifier une composée : déterminer la partie linéaire (les rapports d'homothéties se multiplient), puis l'image d'un point bien choisi.",
+    "question": "Soient $A \\neq B$, $h$ l'homothétie de centre $A$ et de rapport $2$, $h'$ l'homothétie de centre $B$ et de rapport $\\frac12$. Alors $h' \\circ h$ est :",
+    "choix": ["la translation de vecteur $\\frac12\\overrightarrow{AB}$","l'identité","la translation de vecteur $\\overrightarrow{AB}$","une homothétie de centre le milieu de $[AB]$"],
+    "bonne": 0,
+    "explication": "La partie linéaire est $\\frac12 \\times 2\\,\\mathrm{id} = \\mathrm{id}$ : c'est une translation. Son vecteur se lit sur un point : $h' \\circ h(A) = h'(A)$ est le milieu $I$ de $[AB]$, et $\\overrightarrow{AI} = \\frac12\\overrightarrow{AB}$."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-cours-02", "ch": "geometrie-affine-euclidienne", "type": "cours",
+    "titre": "Isométries du plan",
+    "enonce": "Déplacements : translations et rotations. Antidéplacements : réflexions et symétries glissées. La composée $s_{D'} \\circ s_D$ de deux réflexions d'axes sécants en $O$ est la rotation de centre $O$ et d'angle $2(D, D')$ ; d'axes parallèles, c'est une translation. En complexes : $z \\mapsto az + b$ (directe) ou $z \\mapsto a\\bar z + b$ (indirecte), avec $|a| = 1$.",
+    "figure": {"x":[-1.2,3.2],"y":[-1.3,2.7],"axes":false,"legende":"$M_1 = s_D(M)$ puis $M_2 = s_{D'}(M_1)$ : on a tourné de $2\\theta$ autour de $O$.","el":[{"t":"droite","a":[0,0],"b":[1,0],"c":"d"},{"t":"droite","a":[0,0],"b":[0.819,0.574],"c":"d"},{"t":"seg","a":[0,0],"b":[2,0.5],"tirets":true},{"t":"seg","a":[0,0],"b":[0.214,2.05],"tirets":true},{"t":"seg","a":[2,0.5],"b":[2,-0.5],"c":"m","tirets":true},{"t":"seg","a":[2,-0.5],"b":[0.214,2.05],"c":"m","tirets":true},{"t":"pt","p":[0,0],"n":"O","pos":"so","c":"t"},{"t":"pt","p":[2,0.5],"n":"M","pos":"ne"},{"t":"pt","p":[2,-0.5],"n":"M₁","pos":"se","c":"m"},{"t":"pt","p":[0.214,2.05],"n":"M₂","pos":"ne"},{"t":"txt","p":[3,0],"s":"D","pos":"n"},{"t":"txt","p":[2.5,1.75],"s":"D'","pos":"so"}]},
+    "question": "Dans le plan complexe, l'application $z \\mapsto iz + 1 - i$ est :",
+    "choix": ["la rotation de centre $1$ et d'angle $\\frac\\pi2$","la rotation de centre $1 - i$ et d'angle $\\frac\\pi2$","la rotation de centre $1$ et d'angle $-\\frac\\pi2$","une symétrie glissée"],
+    "bonne": 0,
+    "explication": "$a = i = e^{i\\pi/2}$ : isométrie directe d'angle $\\frac\\pi2$, donc une rotation. Son centre est le point fixe : $z = iz + 1 - i$ donne $z(1 - i) = 1 - i$, soit $z = 1$. Le terme constant n'est pas le centre."
+  },
+  {
+    "id": "geometrie-affine-euclidienne-cours-03", "ch": "geometrie-affine-euclidienne", "type": "cours",
+    "titre": "Angle inscrit et points cocycliques",
+    "enonce": "Angle inscrit : si $A$, $B$, $M$ sont sur un cercle de centre $O$, alors $(\\overrightarrow{OA}, \\overrightarrow{OB}) = 2(\\overrightarrow{MA}, \\overrightarrow{MB}) \\pmod{2\\pi}$. Quatre points distincts $A, B, C, D$, trois à trois non alignés, sont cocycliques si et seulement si les angles de **droites** vérifient $(CA, CB) = (DA, DB) \\pmod\\pi$. En complexes : le birapport est réel.",
+    "figure": {"x":[-2.7,2.7],"y":[-2.6,2.8],"axes":false,"legende":"Depuis le grand arc : l'angle en $M$ est la moitié de l'angle au centre.","el":[{"t":"cercle","o":[0,0],"r":2,"c":"d"},{"t":"seg","a":[0,0],"b":[-1.532,-1.286],"c":"m"},{"t":"seg","a":[0,0],"b":[1.532,-1.286],"c":"m"},{"t":"seg","a":[0.347,1.97],"b":[-1.532,-1.286]},{"t":"seg","a":[0.347,1.97],"b":[1.532,-1.286]},{"t":"pt","p":[0,0],"n":"O","pos":"n","c":"m"},{"t":"pt","p":[-1.532,-1.286],"n":"A","pos":"so","c":"t"},{"t":"pt","p":[1.532,-1.286],"n":"B","pos":"se","c":"t"},{"t":"pt","p":[0.347,1.97],"n":"M","pos":"ne"}]},
+    "question": "Sur un cercle de centre $O$, soient $A$ et $B$ tels que l'angle géométrique $\\widehat{AOB}$ mesure $100^\\circ$, et $M$ un point du **petit** arc $AB$. L'angle $\\widehat{AMB}$ mesure :",
+    "choix": ["$130^\\circ$","$50^\\circ$","$100^\\circ$","$80^\\circ$"],
+    "bonne": 0,
+    "explication": "Depuis le grand arc, on voit $[AB]$ sous l'angle $50^\\circ$, moitié de l'angle au centre. Depuis le petit arc, l'angle au centre à considérer est $260^\\circ$ : on trouve $130^\\circ = 180^\\circ - 50^\\circ$. C'est pourquoi le critère de cocyclicité est modulo $\\pi$."
+  }
+]

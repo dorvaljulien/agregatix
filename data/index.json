@@ -38,7 +38,7 @@
       "nom": "Géométrie",
       "couleur": "#5fd3a6",
       "chapitres": [
-        { "id": "geometrie-affine-euclidienne", "nom": "Géométrie affine et euclidienne", "ref": "7, 8.1 – 8.3", "sujets": 2, "poids": 1 },
+        { "id": "geometrie-affine-euclidienne", "nom": "Géométrie affine et euclidienne", "ref": "7, 8.1 – 8.3", "sujets": 2, "poids": 1, "cartes": true },
         { "id": "coniques", "nom": "Coniques", "ref": "8.4", "sujets": 1, "poids": 1, "cartes": true },
         { "id": "courbes", "nom": "Courbes et géométrie différentielle", "ref": "11", "sujets": 1, "poids": 1, "cartes": true }
       ]
@@ -59,7 +59,7 @@
       "couleur": "#b0b6c8",
       "chapitres": [
         { "id": "logique-ensembles", "nom": "Ensembles et logique", "ref": "1", "sujets": 9, "poids": 2, "cartes": true },
-        { "id": "algorithmique", "nom": "Algorithmique", "ref": "2", "sujets": 2, "poids": 1 }
+        { "id": "algorithmique", "nom": "Algorithmique", "ref": "2", "sujets": 2, "poids": 1, "cartes": true }
       ]
     }
   ]

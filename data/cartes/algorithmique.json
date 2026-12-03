@@ -1,0 +1,558 @@
+[
+  {
+    "id": "algorithmique-vf-01",
+    "ch": "algorithmique",
+    "type": "vf",
+    "enonce": "On considère la fonction Python suivante.\n```\ndef f(n):\n    s = 0\n    for k in range(n):\n        s = s + k\n    return s\n```\nL'appel `f(5)` renvoie $15 = 1 + 2 + 3 + 4 + 5$.",
+    "reponse": false,
+    "explication": "`range(5)` parcourt $0, 1, 2, 3, 4$ : la borne de droite est exclue. La fonction renvoie $0 + 1 + 2 + 3 + 4 = 10$. Pour sommer de $1$ à $n$, il faut `range(1, n + 1)`."
+  },
+  {
+    "id": "algorithmique-vf-02",
+    "ch": "algorithmique",
+    "type": "vf",
+    "enonce": "On considère la fonction Python suivante.\n```\ndef pgcd(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n```\nPour tous entiers naturels `a` et `b`, l'appel `pgcd(a, b)` termine.",
+    "reponse": true,
+    "explication": "Variant de boucle : `b` est un entier naturel, et sa nouvelle valeur `a % b` appartient à $[0, b[$. Donc `b` décroît strictement à chaque tour, et une suite strictement décroissante d'entiers naturels est finie. Si $a < b$, le premier tour échange simplement `a` et `b`."
+  },
+  {
+    "id": "algorithmique-vf-03",
+    "ch": "algorithmique",
+    "type": "vf",
+    "enonce": "On considère la fonction Python suivante, pour $n$ entier naturel.\n```\ndef p(x, n):\n    if n == 0:\n        return 1\n    if n % 2 == 0:\n        return p(x, n // 2) * p(x, n // 2)\n    return x * p(x, n - 1)\n```\nComme `n` est divisé par 2 dès qu'il est pair, le nombre d'appels à `p` lors du calcul de `p(x, n)` est un $O(\\ln n)$.",
+    "reponse": false,
+    "explication": "Pour $n$ pair, la fonction s'appelle **deux fois** sur `n // 2`. Le nombre d'appels $C(n)$ vérifie $C(1) = 2$ et $C(2^k) = 1 + 2\\,C(2^{k-1})$, d'où $C(2^k) = 3 \\cdot 2^k - 1$ : le coût est linéaire en $n$. Il faut calculer `y = p(x, n // 2)` une seule fois et renvoyer `y * y`."
+  },
+  {
+    "id": "algorithmique-vf-04",
+    "ch": "algorithmique",
+    "type": "vf",
+    "enonce": "En Python, l'expression `0.1 + 0.2 == 0.3` vaut `True`.",
+    "reponse": false,
+    "explication": "Les flottants sont des nombres dyadiques : $0{,}1$, $0{,}2$ et $0{,}3$ ne sont pas représentables exactement, et les arrondis ne se compensent pas. `0.1 + 0.2` vaut `0.30000000000000004`. On compare des flottants à une tolérance près, par exemple `abs(x - y) < 1e-9`."
+  },
+  {
+    "id": "algorithmique-vf-05",
+    "ch": "algorithmique",
+    "type": "vf",
+    "enonce": "On considère la fonction Python suivante.\n```\ndef f(n):\n    if n == 0:\n        return 1\n    return 2 * f(n - 1)\n```\nL'appel `f(-1)` renvoie une valeur.",
+    "reponse": false,
+    "explication": "Les appels successifs portent sur $-1, -2, -3, \\dots$ : le cas de base `n == 0` n'est jamais atteint et la récursion est infinie. En Python, la pile d'appels déborde (`RecursionError`, vers 1000 appels) : l'exécution s'interrompt sur une erreur, sans renvoyer de valeur. Avec le test `n <= 0`, l'appel terminerait pour tout entier."
+  },
+  {
+    "id": "algorithmique-vf-06",
+    "ch": "algorithmique",
+    "type": "vf",
+    "enonce": "On exécute le programme Python suivant.\n```\ndef ajoute(L):\n    L.append(0)\n    return len(L)\nM = [1, 2]\najoute(M)\nprint(M)\n```\nIl affiche `[1, 2]`.",
+    "reponse": false,
+    "explication": "Le paramètre `L` désigne la même liste que `M` : `L.append(0)` modifie cette liste en place (effet de bord), et le programme affiche `[1, 2, 0]`. Pour ne pas toucher à `M`, la fonction doit travailler sur une copie, par exemple `L = L + [0]`."
+  },
+  {
+    "id": "algorithmique-vf-07",
+    "ch": "algorithmique",
+    "type": "vf",
+    "enonce": "On exécute le programme Python suivant.\n```\nx = 5\ndef f():\n    x = 3\n    return x\nf()\nprint(x)\n```\nIl affiche `5`.",
+    "reponse": true,
+    "explication": "L'affectation `x = 3` dans le corps de `f` crée une variable **locale** à `f`, distincte de la variable globale `x`, qui n'est pas modifiée. L'appel `f()` renvoie `3`, valeur ici ignorée."
+  },
+  {
+    "id": "algorithmique-vf-08",
+    "ch": "algorithmique",
+    "type": "vf",
+    "enonce": "En Python, `-7 // 2` vaut `-4` et `-7 % 2` vaut `1`.",
+    "reponse": true,
+    "explication": "`a // b` est la partie entière inférieure de $a/b$, et `a % b` le reste correspondant : $-7 = 2 \\times (-4) + 1$ avec $0 \\le 1 < 2$. Pour $b > 0$, c'est la division euclidienne dans $\\mathbb Z$. Piège : `int(-7 / 2)` vaut `-3`, car `int` tronque vers $0$."
+  },
+  {
+    "id": "algorithmique-vf-09",
+    "ch": "algorithmique",
+    "type": "vf",
+    "enonce": "Soit `f` une fonction continue sur $[0, 1]$, à valeurs réelles, et la fonction Python suivante.\n```\ndef dicho(f, a, b, eps):\n    while b - a > eps:\n        m = (a + b) / 2\n        if f(a) * f(m) <= 0:\n            b = m\n        else:\n            a = m\n    return a\n```\nL'appel `dicho(f, 0, 1, 1e-3)` effectue exactement 10 tours de boucle.",
+    "reponse": true,
+    "explication": "Chaque tour divise `b - a` par $2$ : après $k$ tours, `b - a` vaut $2^{-k}$, calculé exactement en flottants (nombres dyadiques). La boucle s'arrête au premier $k$ tel que $2^{-k} \\le 10^{-3}$, soit $k = 10$ car $2^9 = 512$ et $2^{10} = 1024$. Ce nombre ne dépend pas de `f`."
+  },
+  {
+    "id": "algorithmique-vf-10",
+    "ch": "algorithmique",
+    "type": "vf",
+    "enonce": "On considère la fonction Python suivante.\n```\nfrom random import random\ndef mc(n):\n    c = 0\n    for i in range(n):\n        x, y = random(), random()\n        if x * x + y * y <= 1:\n            c = c + 1\n    return 4 * c / n\n```\nOn modélise les appels à `random()` par des variables aléatoires indépendantes de loi uniforme sur $[0, 1[$. Alors `mc(n)` converge en probabilité vers $\\pi$ quand $n \\to +\\infty$.",
+    "reponse": true,
+    "explication": "`c` est la somme de $n$ variables de Bernoulli indépendantes de paramètre $p = P(X^2 + Y^2 \\le 1) = \\frac\\pi4$, aire du quart de disque unité. Par la loi faible des grands nombres, $\\frac cn$ converge en probabilité vers $\\frac\\pi4$. L'erreur typique est de l'ordre de $\\frac1{\\sqrt n}$."
+  },
+  {
+    "id": "algorithmique-qcm-01",
+    "ch": "algorithmique",
+    "type": "qcm",
+    "enonce": "Exponentiation rapide. Pour $a$ réel et $N$ entier naturel :\n```\ndef puiss(a, N):\n    r, x, n = 1, a, N\n    while n > 0:\n        if n % 2 == 1:\n            r = r * x\n        x = x * x\n        n = n // 2\n    return r\n```\nÀ chaque évaluation du test `n > 0`, on a **[ ? ]**.",
+    "choix": [
+      "$r\\,x^n = a^N$",
+      "$r = a^{N-n}$",
+      "$x^n = a^N$",
+      "$r = x^{N-n}$"
+    ],
+    "bonne": 0,
+    "explication": "Si `n` est pair, $x^n = (x^2)^{n/2}$ ; s'il est impair, $r\\,x^n = (rx)(x^2)^{(n-1)/2}$ : la quantité $r\\,x^n$ est conservée. À la sortie, $n = 0$, donc `r` vaut $a^N$. Les trois autres relations sont vraies au départ mais cassent dès le premier tour : pour $N = 3$, on obtient $r = a$, $x = a^2$, $n = 1$."
+  },
+  {
+    "id": "algorithmique-qcm-02",
+    "ch": "algorithmique",
+    "type": "qcm",
+    "enonce": "On considère la fonction Python suivante.\n```\ndef f(n):\n    c = 0\n    while n > 0:\n        n = n // 2\n        c = c + 1\n    return c\n```\nPour tout entier $n \\ge 1$, `f(n)` renvoie **[ ? ]**.",
+    "choix": [
+      "$\\lfloor \\log_2 n \\rfloor + 1$",
+      "$\\lfloor \\log_2 n \\rfloor$",
+      "$\\lceil \\log_2 n \\rceil$",
+      "$\\lfloor n/2 \\rfloor$"
+    ],
+    "bonne": 0,
+    "explication": "`f(n)` compte les divisions entières par $2$ nécessaires pour atteindre $0$, c'est-à-dire le nombre de chiffres de $n$ en base 2. Si $2^{k-1} \\le n < 2^k$, il y a $k = \\lfloor \\log_2 n \\rfloor + 1$ tours. Le leurre $\\lceil \\log_2 n \\rceil$ échoue sur les puissances de 2 : `f(8)` renvoie $4$."
+  },
+  {
+    "id": "algorithmique-qcm-03",
+    "ch": "algorithmique",
+    "type": "qcm",
+    "enonce": "Méthode des trapèzes.\n```\ndef T(f, a, b, n):\n    h = (b - a) / n\n    s = (f(a) + f(b)) / 2\n    for k in range(1, n):\n        s = s + f(a + k * h)\n    return h * s\n```\nSoit $I = \\int_0^1 e^x\\,\\mathrm dx$ et $T_n$ la valeur de `T(exp, 0, 1, n)`. Quand on double `n`, l'erreur $|T_n - I|$ est environ :",
+    "choix": [
+      "divisée par $4$",
+      "divisée par $2$",
+      "divisée par $8$",
+      "divisée par $16$"
+    ],
+    "bonne": 0,
+    "explication": "Pour $f$ de classe $\\mathcal C^2$, l'erreur est majorée par $\\frac{(b-a)^3}{12n^2}\\sup|f''|$. Ici elle est même équivalente à $\\frac{e-1}{12n^2}$ : $1{,}43 \\cdot 10^{-3}$ pour $n = 10$, $3{,}58 \\cdot 10^{-4}$ pour $n = 20$. Une division par $2$ serait le comportement de la méthode des rectangles, en $\\frac1n$."
+  },
+  {
+    "id": "algorithmique-qcm-04",
+    "ch": "algorithmique",
+    "type": "qcm",
+    "enonce": "Méthode de Newton pour $\\sqrt 2$, depuis un flottant `x > 0`.\n```\ndef newton(x, n):\n    for k in range(n):\n        x = x - (x * x - 2) / (2 * x)\n    return x\n```\nD'un tour de boucle au suivant, tant qu'on reste loin de la précision machine, le nombre de décimales exactes de `x` :",
+    "choix": [
+      "double environ",
+      "augmente d'environ $1$",
+      "augmente d'environ $0{,}3$",
+      "reste borné : la suite ne converge pas vers $\\sqrt 2$"
+    ],
+    "bonne": 0,
+    "explication": "Pour $f(x) = x^2 - 2$, on a $x_{k+1} - \\sqrt 2 = \\frac{(x_k - \\sqrt 2)^2}{2x_k}$ : convergence quadratique. Depuis $x_0 = 1$, les erreurs sont $8{,}6 \\cdot 10^{-2}$, $2{,}5 \\cdot 10^{-3}$, $2{,}1 \\cdot 10^{-6}$, $1{,}6 \\cdot 10^{-12}$. Le gain de $0{,}3$ décimale par tour (un bit) est celui de la dichotomie."
+  },
+  {
+    "id": "algorithmique-qcm-05",
+    "ch": "algorithmique",
+    "type": "qcm",
+    "enonce": "Simulation.\n```\nfrom random import randint\ndef X():\n    n = 1\n    while randint(1, 6) != 6:\n        n = n + 1\n    return n\n```\nLa valeur renvoyée par `X()` suit la loi :",
+    "choix": [
+      "géométrique de paramètre $\\frac16$",
+      "géométrique de paramètre $\\frac56$",
+      "uniforme sur $\\{1, \\dots, 6\\}$",
+      "binomiale $\\mathcal B\\left(6, \\frac16\\right)$"
+    ],
+    "bonne": 0,
+    "explication": "`randint(1, 6)` renvoie un entier uniforme entre $1$ et $6$, **bornes comprises**. `n` compte les lancers jusqu'au premier 6 inclus : $P(X = k) = \\left(\\frac56\\right)^{k-1} \\frac16$ pour $k \\ge 1$, rang du premier succès dans des épreuves de Bernoulli indépendantes de paramètre $\\frac16$. En particulier $E(X) = 6$."
+  },
+  {
+    "id": "algorithmique-qcm-06",
+    "ch": "algorithmique",
+    "type": "qcm",
+    "enonce": "Fibonacci récursif.\n```\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n```\nCombien d'appels à `fib` le calcul de `fib(5)` provoque-t-il, appel initial compris ?",
+    "choix": [
+      "$15$",
+      "$9$",
+      "$8$",
+      "$5$"
+    ],
+    "bonne": 0,
+    "explication": "Le nombre d'appels vérifie $C(0) = C(1) = 1$ et $C(n) = 1 + C(n-1) + C(n-2)$ : $C(2) = 3$, $C(3) = 5$, $C(4) = 9$, $C(5) = 15$. En général $C(n) = 2F_{n+1} - 1$ : croissance exponentielle, car les mêmes valeurs sont recalculées. Une boucle à deux variables ne fait que $n$ tours."
+  },
+  {
+    "id": "algorithmique-err-01",
+    "ch": "algorithmique",
+    "type": "erreur",
+    "enonce": "La fonction `euclide(a, b)` doit renvoyer, pour des entiers naturels `a` et `b`, un triplet `(d, u, v)` avec $d = a \\wedge b$ et $au + bv = d$. Voici une copie.",
+    "lignes": [
+      "`def euclide(a, b):`",
+      "`    if b == 0:`",
+      "`        return (a, 1, 0)`",
+      "`    d, u, v = euclide(b, a % b)`",
+      "`    return (d, u - (a // b) * v, v)`"
+    ],
+    "fausse": 4,
+    "explication": "L'appel récursif fournit $bu + (a - qb)v = d$ où $q$ est `a // b`, soit $av + b(u - qv) = d$. Il faut renvoyer `(d, v, u - (a // b) * v)` : les rôles de `a` et `b` sont échangés dans l'appel récursif. Le cas de base est juste : $a \\cdot 1 + 0 \\cdot 0 = a = a \\wedge 0$."
+  },
+  {
+    "id": "algorithmique-err-02",
+    "ch": "algorithmique",
+    "type": "erreur",
+    "enonce": "La fonction `tri(L)` doit trier la liste `L` en place, par ordre croissant, par sélection du minimum. Voici une copie.",
+    "lignes": [
+      "`def tri(L):`",
+      "`    n = len(L)`",
+      "`    for i in range(n):`",
+      "`        m = i`",
+      "`        for j in range(i + 1, n - 1):`",
+      "`            if L[j] < L[m]:`",
+      "`                m = j`",
+      "`        L[i], L[m] = L[m], L[i]`"
+    ],
+    "fausse": 4,
+    "explication": "`range(i + 1, n - 1)` s'arrête à `n - 2` : le dernier élément n'est jamais comparé. Avec `L = [3, 1, 2]`, on obtient `[1, 3, 2]`. Il faut `range(i + 1, n)`. Invariant : après le tour `i`, `L[0], ..., L[i]` sont les $i + 1$ plus petits éléments, dans l'ordre."
+  },
+  {
+    "id": "algorithmique-err-03",
+    "ch": "algorithmique",
+    "type": "erreur",
+    "enonce": "$f$ est continue sur $[a, b]$ avec $f(a)f(b) \\le 0$ ; `a`, `b`, `eps` sont des flottants, `eps > 0`. `dicho` doit renvoyer une valeur approchée à `eps` près d'un zéro de $f$. Voici une copie.",
+    "lignes": [
+      "`def dicho(f, a, b, eps):`",
+      "`    while b - a > eps:`",
+      "`        m = (a + b) // 2`",
+      "`        if f(a) * f(m) <= 0:`",
+      "`            b = m`",
+      "`        else:`",
+      "`            a = m`",
+      "`    return (a + b) / 2`"
+    ],
+    "fausse": 2,
+    "explication": "`//` est la division **entière** (partie entière inférieure), même entre flottants. Avec $f(x) = x^2 - 2$, `a = 1.0` et `b = 2.0`, `m` vaut `1.0` : l'intervalle ne rétrécit plus et la boucle ne termine pas. Il faut `m = (a + b) / 2`. Le reste préserve bien l'invariant $f(a)f(b) \\le 0$."
+  },
+  {
+    "id": "algorithmique-err-04",
+    "ch": "algorithmique",
+    "type": "erreur",
+    "enonce": "Pour `L = [a0, a1, ..., an]`, `horner(L, x)` doit renvoyer $P(x) = a_0 + a_1x + \\dots + a_nx^n$ par la méthode de Horner. Voici une copie.",
+    "lignes": [
+      "`def horner(L, x):`",
+      "`    s = 0`",
+      "`    for a in L:`",
+      "`        s = s * x + a`",
+      "`    return s`"
+    ],
+    "fausse": 2,
+    "explication": "Avec `for a in L`, on calcule $a_0x^n + a_1x^{n-1} + \\dots + a_n$ : les coefficients sont lus dans le mauvais sens. Horner part du coefficient dominant, $P(x) = (\\dots(a_nx + a_{n-1})x + \\dots)x + a_0$, d'où `for a in reversed(L)`. Exemple : `L = [1, 2, 3]` et `x = 10` donnent `123` au lieu de `321`."
+  },
+  {
+    "id": "algorithmique-err-05",
+    "ch": "algorithmique",
+    "type": "erreur",
+    "enonce": "On veut estimer la probabilité que la somme de deux dés équilibrés indépendants vaille 7, par la fréquence observée sur `n` expériences. Voici une copie.",
+    "lignes": [
+      "`from random import randint`",
+      "`def freq(n):`",
+      "`    c = 0`",
+      "`    for i in range(n):`",
+      "`        d = randint(1, 6)`",
+      "`        if d + d == 7:`",
+      "`            c = c + 1`",
+      "`    return c / n`"
+    ],
+    "fausse": 5,
+    "explication": "`d + d` est le double d'un **seul** lancer : il est pair, ne vaut jamais 7, et la fonction renvoie toujours 0. Il faut un second tirage indépendant : `if d + randint(1, 6) == 7:`. La fréquence tend alors vers $\\frac{6}{36} = \\frac16$."
+  },
+  {
+    "id": "algorithmique-err-06",
+    "ch": "algorithmique",
+    "type": "erreur",
+    "enonce": "`premier(n)` doit renvoyer `True` si et seulement si l'entier $n \\ge 2$ est premier. Voici une copie.",
+    "lignes": [
+      "`def premier(n):`",
+      "`    d = 2`",
+      "`    while d * d < n:`",
+      "`        if n % d == 0:`",
+      "`            return False`",
+      "`        d = d + 1`",
+      "`    return True`"
+    ],
+    "fausse": 2,
+    "explication": "Avec l'inégalité stricte, le diviseur $d = \\sqrt n$ n'est jamais testé : `premier(4)`, `premier(9)`, `premier(25)` renvoient `True`. Il faut `while d * d <= n`. Justification : si $n$ est composé, il a un diviseur $d$ tel que $2 \\le d \\le \\sqrt n$."
+  },
+  {
+    "id": "algorithmique-piste-01",
+    "ch": "algorithmique",
+    "type": "piste",
+    "enonce": "Soit $n \\ge 1$ un entier. Montrer que l'appel `f(n)` termine et déterminer la valeur renvoyée.\n```\ndef f(n):\n    s, k = 0, 0\n    while s < n:\n        k = k + 1\n        s = s + 2 * k - 1\n    return k\n```",
+    "choix": [
+      {
+        "titre": "Invariant de boucle",
+        "info": "Propriété des variables vraie avant la boucle et conservée par chaque tour. À la sortie, jointe à la négation de la condition du `while`, elle renseigne sur le résultat.",
+        "verdict": "bon",
+        "retour": "Comme $k^2 = (k-1)^2 + 2k - 1$, l'invariant $s = k^2$ donne la valeur renvoyée."
+      },
+      {
+        "titre": "Variant de boucle",
+        "info": "Quantité à valeurs entières, positive tant que la boucle tourne, qui décroît strictement à chaque tour : la boucle termine.",
+        "verdict": "bon",
+        "retour": "$n - s$ est un entier strictement positif tant que la boucle tourne, et il diminue de $2k - 1 \\ge 1$ à chaque tour : c'est la terminaison."
+      },
+      {
+        "titre": "Récurrence sur $n$",
+        "info": "On établit la propriété pour $n = 1$, puis on montre qu'elle passe de $n$ à $n + 1$.",
+        "verdict": "impasse",
+        "retour": "`n` n'est jamais modifié par la boucle : relier `f(n)` à `f(n + 1)` n'a rien de naturel. La récurrence utile porte sur le nombre de tours, et c'est exactement l'invariant."
+      },
+      {
+        "titre": "Exécuter le programme sur des exemples",
+        "info": "Faire tourner le programme, à la main ou sur machine, pour quelques petites valeurs de `n` et observer les résultats.",
+        "verdict": "impasse",
+        "retour": "Utile au brouillon pour conjecturer la réponse, mais un nombre fini d'essais ne démontre rien pour tout $n$."
+      }
+    ],
+    "direction": "Invariant $s = k^2$, variant $n - s$. À la sortie, $k^2 \\ge n$ ; au dernier test vrai, $(k-1)^2 < n$. Donc `f(n)` renvoie le plus petit entier $k$ tel que $k^2 \\ge n$, c'est-à-dire $\\lceil \\sqrt n \\rceil$."
+  },
+  {
+    "id": "algorithmique-piste-02",
+    "ch": "algorithmique",
+    "type": "piste",
+    "enonce": "Écrire une fonction qui, pour deux entiers naturels non nuls $a$ et $b$, renvoie un couple d'entiers $(u, v)$ tel que $au + bv = a \\wedge b$.",
+    "choix": [
+      {
+        "titre": "Algorithme d'Euclide étendu",
+        "info": "On fait tourner l'algorithme d'Euclide sur des triplets $(r, u, v)$ en maintenant l'invariant $au + bv = r$. Le dernier reste non nul est $a \\wedge b$.",
+        "verdict": "bon",
+        "retour": "Chaque nouveau triplet est une combinaison linéaire des deux précédents, donc l'invariant est conservé : on lit $(u, v)$ à côté du dernier reste non nul."
+      },
+      {
+        "titre": "Recherche exhaustive",
+        "info": "Tester tous les couples $(u, v)$ avec $|u| \\le b$ et $|v| \\le a$ jusqu'à trouver $au + bv = a \\wedge b$.",
+        "verdict": "possible",
+        "retour": "Une solution existe dans ce domaine, donc le programme aboutit, mais au prix de $O(ab)$ essais, et il faut calculer $a \\wedge b$ à part."
+      },
+      {
+        "titre": "Décomposition en facteurs premiers",
+        "info": "Tout entier $n \\ge 2$ s'écrit de façon unique comme produit de nombres premiers ; $a \\wedge b$ s'obtient en gardant chaque facteur commun avec le plus petit exposant.",
+        "verdict": "impasse",
+        "retour": "Elle donne $a \\wedge b$, mais aucun couple $(u, v)$. Et factoriser est coûteux."
+      },
+      {
+        "titre": "Petit théorème de Fermat et exponentiation rapide",
+        "info": "Si $p$ est premier et ne divise pas $a$, alors $a^{p-1} \\equiv 1 \\ [p]$, donc $a^{p-2}$ est un inverse de $a$ modulo $p$, calculable en $O(\\ln p)$ multiplications.",
+        "verdict": "impasse",
+        "retour": "Il faudrait $b$ premier et ne divisant pas $a$. En général $b$ n'est pas premier et $a \\wedge b \\ne 1$."
+      }
+    ],
+    "direction": "On part de $(a, 1, 0)$ et $(b, 0, 1)$, qui vérifient $au + bv = r$. Tant que le second reste est non nul, avec $q$ le quotient des deux restes, on remplace le couple de triplets $(T_0, T_1)$ par $(T_1, T_0 - qT_1)$. À la fin, le premier triplet est $(a \\wedge b, u, v)$."
+  },
+  {
+    "id": "algorithmique-piste-03",
+    "ch": "algorithmique",
+    "type": "piste",
+    "enonce": "Écrire une fonction Python qui renvoie une valeur approchée de $\\sqrt 2$ à $10^{-10}$ près, sans utiliser `sqrt`, en justifiant la précision (aux erreurs d'arrondi près).",
+    "choix": [
+      {
+        "titre": "Dichotomie sur $x^2 - 2$",
+        "info": "Si $f$ est continue sur $[a, b]$ avec $f(a)f(b) \\le 0$, on coupe l'intervalle en deux et on garde une moitié où $f$ change de signe. Après $k$ tours, la longueur est $\\frac{b-a}{2^k}$.",
+        "verdict": "bon",
+        "retour": "Sur $[1, 2]$, $34$ tours suffisent car $2^{-34} < 10^{-10}$. La précision est garantie par construction."
+      },
+      {
+        "titre": "Méthode de Newton",
+        "info": "Pour $f$ dérivable, on itère $x_{k+1} = x_k - \\frac{f(x_k)}{f'(x_k)}$. Près d'une racine simple d'une fonction de classe $\\mathcal C^2$, la convergence est quadratique.",
+        "verdict": "bon",
+        "retour": "Avec $x_0 = 2$, $x_{k+1} = \\frac12\\left(x_k + \\frac2{x_k}\\right)$ décroît vers $\\sqrt 2$ et $\\frac2{x_k} \\le \\sqrt 2 \\le x_k$ : on s'arrête quand $x_k - \\frac2{x_k} \\le 10^{-10}$, au bout de 4 tours."
+      },
+      {
+        "titre": "Méthode de Monte-Carlo",
+        "info": "On estime une probabilité ou une aire par la fréquence observée sur $n$ tirages aléatoires indépendants ; l'erreur est de l'ordre de $\\frac1{\\sqrt n}$, avec une probabilité contrôlée par Bienaymé-Tchebychev.",
+        "verdict": "impasse",
+        "retour": "Aucune garantie déterministe, et une précision de $10^{-10}$ demanderait de l'ordre de $10^{20}$ tirages."
+      },
+      {
+        "titre": "Balayage à pas constant",
+        "info": "On parcourt $1, 1 + h, 1 + 2h, \\dots$ et on s'arrête au premier point $x$ tel que $x^2 \\ge 2$ ; l'erreur est au plus $h$.",
+        "verdict": "possible",
+        "retour": "Juste avec $h = 10^{-10}$, mais il faut environ $4 \\cdot 10^9$ tours : des heures en Python."
+      }
+    ],
+    "direction": "Dichotomie : 34 tours, précision garantie. Newton : 4 tours depuis $x_0 = 2$, en prenant l'encadrement $\\frac2{x_k} \\le \\sqrt 2 \\le x_k$ comme critère d'arrêt. Dans les deux cas, une boucle `while` sur la longueur de l'intervalle d'encadrement."
+  },
+  {
+    "id": "algorithmique-piste-04",
+    "ch": "algorithmique",
+    "type": "piste",
+    "enonce": "Écrire un programme qui renvoie une valeur approchée de $I = \\displaystyle\\int_0^1 e^{-x^2}\\,\\mathrm dx$ à $10^{-6}$ près, avec une erreur garantie (aux erreurs d'arrondi près).",
+    "choix": [
+      {
+        "titre": "Méthode des trapèzes",
+        "info": "Pour $f$ de classe $\\mathcal C^2$ sur $[a, b]$, la méthode des trapèzes à $n$ sous-intervalles commet une erreur au plus égale à $\\frac{(b-a)^3}{12n^2}\\sup|f''|$.",
+        "verdict": "bon",
+        "retour": "Ici $f''(x) = (4x^2 - 2)e^{-x^2}$ et $|f''| \\le 2$ sur $[0, 1]$ : $n = 409$ suffit."
+      },
+      {
+        "titre": "Développement en série entière",
+        "info": "$e^{-x^2} = \\sum_{k \\ge 0} \\frac{(-1)^k x^{2k}}{k!}$ pour tout réel $x$, et une série entière s'intègre terme à terme sur un segment inclus dans l'intervalle ouvert de convergence.",
+        "verdict": "bon",
+        "retour": "$I = \\sum_{k \\ge 0} \\frac{(-1)^k}{(2k+1)\\,k!}$, série alternée dont le reste est majoré par le premier terme omis : les termes $k = 0, \\dots, 8$ suffisent."
+      },
+      {
+        "titre": "Méthode de Monte-Carlo",
+        "info": "$I = E\\left(e^{-U^2}\\right)$ pour $U$ uniforme sur $[0, 1]$ ; on estime cette espérance par la moyenne de $n$ tirages indépendants (loi faible des grands nombres).",
+        "verdict": "impasse",
+        "retour": "L'erreur n'est contrôlée qu'en probabilité, et elle décroît en $\\frac1{\\sqrt n}$ : aucune garantie à $10^{-6}$."
+      },
+      {
+        "titre": "Calcul d'une primitive",
+        "info": "Si $F$ est une primitive de $f$ continue sur $[a, b]$, alors $\\int_a^b f = F(b) - F(a)$.",
+        "verdict": "impasse",
+        "retour": "$x \\mapsto e^{-x^2}$ n'a pas de primitive qui s'exprime avec les fonctions usuelles."
+      }
+    ],
+    "direction": "Trapèzes avec $n = 409$, ou somme des termes $k = 0, \\dots, 8$ de la série alternée (reste $\\le \\frac{1}{19 \\cdot 9!} < 2 \\cdot 10^{-7}$), bien plus rapide. On trouve $I \\approx 0{,}746824$."
+  },
+  {
+    "id": "algorithmique-piste-05",
+    "ch": "algorithmique",
+    "type": "piste",
+    "enonce": "Montrer que, pour tout entier naturel $n$, l'appel `g(n)` termine.\n```\ndef g(n):\n    if n <= 1:\n        return n\n    if n % 2 == 0:\n        return g(n // 2)\n    return g(n + 1)\n```",
+    "choix": [
+      {
+        "titre": "Récurrence forte sur $n$",
+        "info": "Si $P(0)$ est vraie et si, pour tout $n \\ge 1$, la validité de $P(m)$ pour tous les $m < n$ entraîne $P(n)$, alors $P(n)$ est vraie pour tout $n \\in \\mathbb N$.",
+        "verdict": "bon",
+        "retour": "Pour $n$ pair, `g(n)` appelle `g(n // 2)` avec $\\frac n2 < n$. Pour $n \\ge 3$ impair, `g(n)` appelle `g(n + 1)`, qui appelle aussitôt `g((n + 1) // 2)`, avec $\\frac{n+1}2 < n$."
+      },
+      {
+        "titre": "$n$ comme variant",
+        "info": "Si un entier naturel attaché aux appels décroît strictement d'un appel au suivant, la suite des appels récursifs est finie.",
+        "verdict": "impasse",
+        "retour": "Pour $n$ impair, l'appel suivant porte sur $n + 1 > n$ : `n` ne décroît pas à chaque appel."
+      },
+      {
+        "titre": "Montrer que `g(n)` renvoie $1$ pour $n \\ge 1$",
+        "info": "Correction partielle : si l'appel termine, la valeur renvoyée vérifie la spécification. On la prouve en supposant que les appels récursifs renvoient la bonne valeur.",
+        "verdict": "impasse",
+        "retour": "Prouver ce que renvoie `g` suppose déjà que les appels terminent : c'est précisément la question posée."
+      },
+      {
+        "titre": "Analogie avec la suite de Syracuse",
+        "info": "La suite de Syracuse ($n \\mapsto \\frac n2$ si $n$ est pair, $3n + 1$ sinon) atteint $1$ pour tous les entiers testés, mais aucune preuve n'en est connue.",
+        "verdict": "impasse",
+        "retour": "Ressemblance trompeuse : ici l'étape impaire est $n + 1$, bien plus douce, et une preuve directe existe."
+      }
+    ],
+    "direction": "Récurrence forte : `g(0)` et `g(1)` terminent. Si $n \\ge 2$ est pair, `g(n)` appelle `g` sur $\\frac n2 < n$. Si $n \\ge 3$ est impair, `g(n)` appelle `g(n + 1)`, qui appelle `g` sur $\\frac{n+1}2 < n$. On voit au passage que le nombre d'appels est un $O(\\ln n)$."
+  },
+  {
+    "id": "algorithmique-piste-06",
+    "ch": "algorithmique",
+    "type": "piste",
+    "enonce": "Une urne contient 3 boules rouges et 2 boules noires. On tire les boules une à une **sans remise** jusqu'à obtenir une boule noire, et on note $X$ le nombre de tirages. Écrire une fonction Python qui simule $X$.",
+    "choix": [
+      {
+        "titre": "Liste représentant l'urne, retrait d'un élément au hasard",
+        "info": "On code l'urne par une liste, par exemple `U = ['R', 'R', 'R', 'N', 'N']`. `U.pop(randint(0, len(U) - 1))` retire de `U` et renvoie un élément choisi uniformément.",
+        "verdict": "bon",
+        "retour": "La liste se vide au fil des tirages : le sans remise est modélisé exactement. On compte les tirages jusqu'à obtenir `'N'`."
+      },
+      {
+        "titre": "Mélanger l'urne, puis chercher la première noire",
+        "info": "`shuffle(U)`, du module `random`, permute la liste `U` uniformément au hasard. `U.index('N')` renvoie l'indice de la première occurrence de `'N'`.",
+        "verdict": "bon",
+        "retour": "Tirer sans remise jusqu'au bout revient à choisir une permutation uniforme de l'urne : $X$ vaut `U.index('N') + 1`."
+      },
+      {
+        "titre": "Tirages indépendants et loi géométrique",
+        "info": "Le rang du premier succès dans des épreuves de Bernoulli indépendantes de même paramètre $p$ suit la loi géométrique $\\mathcal G(p)$ : on répète un tirage jusqu'au succès.",
+        "verdict": "impasse",
+        "retour": "Sans remise, les tirages ne sont ni indépendants ni de même loi : $X$ vaut au plus $4$, alors qu'une variable géométrique n'est pas bornée."
+      },
+      {
+        "titre": "Calculer la loi de $X$, puis la simuler",
+        "info": "Si $X$ prend les valeurs $x_1 < \\dots < x_m$ avec les probabilités $p_1, \\dots, p_m$, on simule $X$ en tirant `u = random()` et en renvoyant le premier $x_j$ tel que $u < p_1 + \\dots + p_j$.",
+        "verdict": "possible",
+        "retour": "Correct, mais il faut d'abord calculer la loi : $\\frac25, \\frac3{10}, \\frac15, \\frac1{10}$ pour $X = 1, 2, 3, 4$. La simulation directe dispense de ce calcul."
+      }
+    ],
+    "direction": "`U = ['R', 'R', 'R', 'N', 'N']`, puis une boucle `while` qui retire une boule au hasard avec `pop` et compte les tirages jusqu'à `'N'`. Ou bien `shuffle(U)` et renvoyer `U.index('N') + 1`. Sur de nombreuses simulations, la moyenne approche $E(X) = 2$."
+  },
+  {
+    "id": "algorithmique-piste-07",
+    "ch": "algorithmique",
+    "type": "piste",
+    "enonce": "Soient $a > b > 0$ deux entiers. On note $r_0 = a$, $r_1 = b$, et $r_{k+2}$ le reste de la division euclidienne de $r_k$ par $r_{k+1}$ tant que $r_{k+1} \\ne 0$. Montrer que l'algorithme d'Euclide effectue $O(\\ln b)$ divisions.",
+    "choix": [
+      {
+        "titre": "Comparer $r_{k+2}$ à $\\frac{r_k}{2}$",
+        "info": "Division euclidienne : $r_k = q\\,r_{k+1} + r_{k+2}$ avec $0 \\le r_{k+2} < r_{k+1}$, et ici $q \\ge 1$ puisque $r_{k+1} < r_k$.",
+        "verdict": "bon",
+        "retour": "Si $r_{k+1} \\le \\frac{r_k}2$, alors $r_{k+2} < r_{k+1} \\le \\frac{r_k}2$ ; sinon $q = 1$ et $r_{k+2} = r_k - r_{k+1} < \\frac{r_k}2$. Le reste est au moins divisé par $2$ toutes les deux étapes."
+      },
+      {
+        "titre": "Théorème de Lamé (suite de Fibonacci)",
+        "info": "Si l'algorithme effectue $k$ divisions sur $(a, b)$ avec $a > b > 0$, alors $b \\ge F_{k+1}$, où $F_1 = F_2 = 1$ et $F_{n+2} = F_{n+1} + F_n$. Hors programme, à redémontrer.",
+        "verdict": "possible",
+        "retour": "Avec $F_n \\ge \\varphi^{n-2}$, on conclut, mais il faut d'abord démontrer le résultat par récurrence : c'est plus long."
+      },
+      {
+        "titre": "Variant : les restes décroissent strictement",
+        "info": "La suite des restes est une suite strictement décroissante d'entiers naturels, donc l'algorithme termine.",
+        "verdict": "impasse",
+        "retour": "Ce variant ne garantit que $b$ divisions au plus : une borne linéaire, pas logarithmique."
+      },
+      {
+        "titre": "Invariant $a \\wedge b = b \\wedge r$",
+        "info": "Si $a = bq + r$, les diviseurs communs à $a$ et $b$ sont ceux de $b$ et $r$, donc $a \\wedge b = b \\wedge r$.",
+        "verdict": "impasse",
+        "retour": "Il prouve que l'algorithme calcule le PGCD, mais ne dit rien du nombre d'étapes."
+      }
+    ],
+    "direction": "On montre $r_{k+2} < \\frac{r_k}2$, d'où $r_{2j+1} < \\frac{b}{2^j}$ pour $j \\ge 1$. Dès que $2^j \\ge b$, ce reste est nul : au plus $2\\log_2 b + 2$ divisions."
+  },
+  {
+    "id": "algorithmique-piste-08",
+    "ch": "algorithmique",
+    "type": "piste",
+    "enonce": "Soit $(u_n)$ définie par $u_0 = 0$ et $u_{n+1} = \\sqrt{2 + u_n}$. On admet que $(u_n)$ est croissante et converge vers $2$. Écrire une fonction Python qui renvoie le plus petit entier $n$ tel que $2 - u_n < 10^{-6}$.",
+    "choix": [
+      {
+        "titre": "Boucle `while` avec compteur",
+        "info": "`while condition:` répète le bloc tant que la condition est vraie. Le nombre de tours n'a pas à être connu à l'avance, mais il faut s'assurer que la condition finit par devenir fausse.",
+        "verdict": "bon",
+        "retour": "Tant que $2 - u \\ge 10^{-6}$, on calcule le terme suivant et on incrémente le compteur. La convergence vers $2$ garantit l'arrêt."
+      },
+      {
+        "titre": "Boucle `for` sur un nombre de tours fixé",
+        "info": "`for k in range(N):` exécute au plus `N` tours, `N` étant connu avant d'entrer dans la boucle. Un `return` dans le corps interrompt la boucle.",
+        "verdict": "possible",
+        "retour": "Il faut une borne `N` connue à l'avance et sortir par `return` dès que la condition est atteinte : ça marche, mais c'est un `while` déguisé."
+      },
+      {
+        "titre": "Boucle jusqu'à $u = 2$",
+        "info": "`while u != 2:` calcule le terme suivant tant que la suite n'a pas atteint sa limite.",
+        "verdict": "impasse",
+        "retour": "Mathématiquement $u_n < 2$ pour tout $n$ : la condition ne serait jamais fausse. En flottants, la boucle s'arrête (au bout de 28 tours) par un accident d'arrondi, sans rapport avec la précision demandée."
+      },
+      {
+        "titre": "Fonction récursive `u(n)`, appelée pour `n = 0, 1, 2, ...`",
+        "info": "On programme `u(n)` récursivement : `u(0)` vaut `0` et `u(n)` vaut `sqrt(2 + u(n - 1))`. On teste ensuite `n = 0, 1, 2, ...` jusqu'à la condition.",
+        "verdict": "possible",
+        "retour": "Correct, mais chaque terme est recalculé depuis $u_0$ : $O(n^2)$ opérations au lieu de $O(n)$."
+      }
+    ],
+    "direction": "Boucle `while` : tant que $2 - u \\ge 10^{-6}$, on remplace `u` par `sqrt(2 + u)` et on incrémente `n`. On trouve $n = 11$, ce que confirme $u_n = 2\\cos\\frac{\\pi}{2^{n+1}}$, d'où $2 - u_n \\approx \\frac{\\pi^2}{4^{n+1}}$."
+  },
+  {
+    "id": "algorithmique-cours-01", "ch": "algorithmique", "type": "cours",
+    "titre": "Ordres de grandeur de complexité",
+    "enonce": "Recherche dichotomique dans un tableau trié : $O(\\log n)$. Tri par insertion ou par sélection : $O(n^2)$ ; tri fusion : $O(n\\log n)$, par la récurrence $T(n) = 2T(n/2) + O(n)$. Exponentiation rapide : $O(\\log n)$ multiplications. Algorithme d'Euclide : $O(\\log\\min(a, b))$ divisions.",
+    "question": "Par exponentiation rapide (élévations au carré successives), le calcul de $a^{1000}$ demande un nombre de multiplications de l'ordre de :",
+    "choix": ["une quinzaine","un millier","cinq cents","une centaine"],
+    "bonne": 0,
+    "explication": "$1000$ s'écrit $1111101000$ en base $2$ : $10$ chiffres dont $6$ égaux à $1$. Il faut $9$ élévations au carré et $5$ multiplications supplémentaires, soit $14$, de l'ordre de $2\\log_2 n$ au plus."
+  },
+  {
+    "id": "algorithmique-cours-02", "ch": "algorithmique", "type": "cours",
+    "titre": "Invariant et variant de boucle",
+    "enonce": "**Correction** d'une boucle : exhiber un invariant, propriété vraie avant la boucle et conservée par chaque tour ; joint à la condition de sortie, il donne le résultat. **Terminaison** : exhiber un variant, quantité entière positive qui décroît strictement à chaque tour.",
+    "question": "Dans l'algorithme d'Euclide (tant que $b \\neq 0$, remplacer $(a, b)$ par $(b,\\ a \\bmod b)$), un invariant et un variant sont :",
+    "choix": ["invariant : $\\mathrm{pgcd}(a, b)$ ; variant : $b$","invariant : $a + b$ ; variant : $b$","invariant : $\\mathrm{pgcd}(a, b)$ ; variant : $a - b$","invariant : $b$ ; variant : $\\mathrm{pgcd}(a, b)$"],
+    "bonne": 0,
+    "explication": "$\\mathrm{pgcd}(a, b) = \\mathrm{pgcd}(b, a \\bmod b)$ : le pgcd est conservé. Et $0 \\le a \\bmod b < b$ : le second terme est un entier naturel qui décroît strictement. À la sortie $b = 0$ et le pgcd, inchangé, vaut $a$."
+  },
+  {
+    "id": "algorithmique-cours-03", "ch": "algorithmique", "type": "cours",
+    "titre": "Récursivité",
+    "enonce": "Une fonction récursive a un ou plusieurs **cas de base**, et des appels sur des données strictement plus petites, ce qui assure la terminaison. Son coût s'obtient en résolvant une récurrence. Si les mêmes sous-problèmes sont recalculés, le coût explose : on y remédie par mémoïsation ou par une version itérative.",
+    "question": "Une fonction récursive `fib(n)` renvoie `n` si `n < 2`, et sinon `fib(n - 1) + fib(n - 2)`. Le nombre d'appels effectués pour calculer `fib(n)` croît :",
+    "choix": ["exponentiellement en $n$","linéairement en $n$","quadratiquement en $n$","logarithmiquement en $n$"],
+    "bonne": 0,
+    "explication": "Le nombre d'appels $A_n$ vérifie $A_n = 1 + A_{n-1} + A_{n-2}$ : il croît comme la suite de Fibonacci elle-même, en $\\varphi^n$ avec $\\varphi = \\frac{1 + \\sqrt5}{2}$. En mémorisant les valeurs déjà calculées, on tombe à $O(n)$ additions."
+  }
+]
