@@ -1,0 +1,1375 @@
+{
+ "ch": "fonctions",
+ "intro": "Continuité, dérivabilité et fonctions usuelles forment la boîte à outils de toute l'analyse : on s'en sert dans presque chaque problème, pour une étude de fonction, une inégalité, une limite par développement limité, ou l'existence d'une solution. On repart des définitions, puis on revoit un à un les grands théorèmes, Taylor, la convexité et les fonctions usuelles.",
+ "niveaux": [
+  {
+   "id": "fonctions-n1",
+   "titre": "Limites et continuité",
+   "objectif": "Retrouver la définition de la limite d'une fonction et de la continuité, savoir prolonger par continuité, et prouver qu'une limite n'existe pas.",
+   "etapes": [
+    {
+     "titre": "Limite d'une fonction en un point",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "L'idée est la même que pour les suites : $f(x)$ tend vers $\\ell$ quand $x$ tend vers $a$ si $f(x)$ est aussi proche qu'on veut de $\\ell$, pourvu que $x$ soit assez proche de $a$. « Aussi proche qu'on veut » : une tolérance $\\varepsilon$. « Assez proche » : une distance $\\delta$, qui dépend de $\\varepsilon$."
+      },
+      {
+       "k": "def",
+       "titre": "Limite finie en un point",
+       "t": "Soit $f$ définie sur un intervalle $I$, et $a$ un point de $I$ ou une extrémité de $I$. $$f(x) \\xrightarrow[x \\to a]{} \\ell \\iff \\forall \\varepsilon > 0,\\ \\exists \\delta > 0,\\ \\forall x \\in I,\\ |x - a| \\le \\delta \\Rightarrow |f(x) - \\ell| \\le \\varepsilon.$$ En $+\\infty$, on remplace « $|x - a| \\le \\delta$ » par « $x \\ge A$ »."
+      },
+      {
+       "k": "def",
+       "titre": "Limites à droite et à gauche",
+       "t": "On parle de limite **à droite** en $a$ (notée $x \\to a^+$) si l'on ne regarde que les $x > a$, et **à gauche** ($x \\to a^-$) si l'on ne regarde que les $x < a$."
+      },
+      {
+       "k": "ex",
+       "t": "$f(x) = \\frac{x}{|x|}$ vaut $1$ pour $x > 0$ et $-1$ pour $x < 0$. Sa limite à droite en $0$ est $1$, sa limite à gauche est $-1$ : elle n'a pas de limite en $0$."
+      },
+      {
+       "k": "thm",
+       "titre": "Outils de calcul",
+       "t": "- Opérations et composition : comme pour les suites, avec les mêmes formes indéterminées.\n- Croissances comparées : pour $\\alpha, \\beta > 0$, $\\frac{(\\ln x)^\\beta}{x^\\alpha} \\to 0$ et $\\frac{x^\\alpha}{e^{\\beta x}} \\to 0$ en $+\\infty$ ; $x^\\alpha|\\ln x|^\\beta \\to 0$ en $0^+$.\n- Limite monotone : si $f$ est croissante sur $]a, b[$, elle a une limite en $b^-$, finie si et seulement si $f$ est majorée."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "$\\lim_{x \\to 0^+} x\\ln x$ vaut :",
+       "choix": [
+        "$0$",
+        "$-\\infty$",
+        "$1$",
+        "elle n'existe pas"
+       ],
+       "bonne": 0,
+       "explication": "Croissances comparées : la puissance $x$ l'emporte sur le logarithme. Le leurre $-\\infty$ vient de $\\ln x \\to -\\infty$ ; mais il est multiplié par $x \\to 0$."
+      },
+      {
+       "type": "vf",
+       "enonce": "$x \\mapsto \\frac{x}{|x|}$ a une limite en $0$.",
+       "reponse": false,
+       "explication": "Limite à droite $1$, limite à gauche $-1$ : elles diffèrent, donc pas de limite."
+      },
+      {
+       "type": "vf",
+       "enonce": "Une fonction croissante et majorée sur $]0, 1[$ a une limite finie en $1^-$.",
+       "reponse": true,
+       "explication": "C'est le théorème de la limite monotone, comme pour les suites croissantes majorées."
+      }
+     ]
+    },
+    {
+     "titre": "Continuité et prolongement",
+     "blocs": [
+      {
+       "k": "def",
+       "titre": "Continuité",
+       "t": "$f$ est **continue en $a$** si $f(x) \\to f(a)$ quand $x \\to a$. Elle est continue sur $I$ si elle l'est en chaque point de $I$. Sommes, produits, quotients (dénominateur non nul) et composées de fonctions continues sont continues."
+      },
+      {
+       "k": "def",
+       "titre": "Prolongement par continuité",
+       "t": "Si $f$ est définie sur $I$ privé de $a$, et si $f(x)$ a une limite **finie** $\\ell$ quand $x \\to a$, on prolonge $f$ en posant $f(a) = \\ell$. La fonction obtenue est continue en $a$."
+      },
+      {
+       "k": "ex",
+       "t": "- $\\frac{\\sin x}{x}$ se prolonge par $1$ en $0$, car $\\sin x \\sim x$.\n- $x\\sin\\frac1x$ se prolonge par $0$ en $0$ : c'est une fonction bornée, $\\sin\\frac1x$, multipliée par $x \\to 0$.\n- $\\sin\\frac1x$ ne se prolonge pas : elle oscille entre $-1$ et $1$ de plus en plus vite près de $0$."
+      },
+      {
+       "k": "att",
+       "t": "La continuité à droite ne suffit pas. La partie entière est continue à droite en $1$ (elle vaut $1$ sur $[1, 2[$), mais pas à gauche (elle vaut $0$ juste avant) : elle n'est pas continue en $1$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "$x \\mapsto \\sin\\frac1x$ est prolongeable par continuité en $0$.",
+       "reponse": false,
+       "explication": "Elle n'a pas de limite en $0$ : elle prend une infinité de fois les valeurs $1$ et $-1$ dans tout voisinage de $0$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "La fonction $x \\mapsto x\\sin\\frac1x$, définie sur $\\mathbb R^*$ :",
+       "choix": [
+        "se prolonge par continuité en posant $f(0) = 0$",
+        "se prolonge par continuité en posant $f(0) = 1$",
+        "ne se prolonge pas par continuité",
+        "se prolonge avec n'importe quelle valeur en $0$"
+       ],
+       "bonne": 0,
+       "explication": "$\\left|x\\sin\\frac1x\\right| \\le |x| \\to 0$ : la limite est $0$. Le leurre $1$ confond avec $\\frac{\\sin x}{x}$."
+      },
+      {
+       "type": "vf",
+       "enonce": "La partie entière est continue à droite en tout point de $\\mathbb R$.",
+       "reponse": true,
+       "explication": "Sur $[n, n + 1[$, elle est constante égale à $n$ : en chaque point, la valeur est celle qu'on trouve juste à droite."
+      }
+     ]
+    },
+    {
+     "titre": "La caractérisation séquentielle",
+     "blocs": [
+      {
+       "k": "thm",
+       "titre": "Caractérisation séquentielle de la limite",
+       "t": "$f(x) \\to \\ell$ quand $x \\to a$ si et seulement si, **pour toute** suite $(x_n)$ d'éléments de $I$ qui tend vers $a$, $f(x_n) \\to \\ell$."
+      },
+      {
+       "k": "met",
+       "titre": "Prouver qu'une limite n'existe pas",
+       "t": "Trouver deux suites $(x_n)$ et $(y_n)$ qui tendent vers $a$, telles que $f(x_n)$ et $f(y_n)$ aient des limites différentes. Pour $\\sin\\frac1x$ en $0$ : $x_n = \\frac{1}{2n\\pi}$ donne $f(x_n) = 0$, et $y_n = \\frac{1}{2n\\pi + \\pi/2}$ donne $f(y_n) = 1$."
+      },
+      {
+       "k": "p",
+       "t": "Dans l'autre sens, la caractérisation sert à passer à la limite dans une relation entre suites : si $u_n \\to \\ell$ et si $f$ est continue en $\\ell$, alors $f(u_n) \\to f(\\ell)$. C'est ce qu'on utilise pour les suites récurrentes $u_{n+1} = f(u_n)$."
+      },
+      {
+       "k": "att",
+       "t": "Une seule suite ne suffit pas à prouver qu'une limite existe. $f(x) = \\sin\\frac\\pi x$ vérifie $f\\left(\\frac1n\\right) = \\sin(n\\pi) = 0$ pour tout $n$, et pourtant $f$ n'a pas de limite en $0$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "Pour montrer que $\\cos x$ n'a pas de limite en $+\\infty$, on peut :",
+       "choix": [
+        "utiliser $x_n = 2n\\pi$ et $y_n = 2n\\pi + \\pi$, qui donnent $1$ et $-1$",
+        "remarquer que $\\cos$ n'est pas monotone",
+        "remarquer que $\\cos$ est bornée",
+        "utiliser une seule suite $x_n = n$"
+       ],
+       "bonne": 0,
+       "explication": "Deux suites qui tendent vers $+\\infty$ avec des images de limites différentes : c'est la méthode standard. Ne pas être monotone ne suffit pas ($\\frac{\\sin x}{x}$ n'est pas monotone et tend vers $0$)."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $f\\left(\\frac1n\\right) \\to \\ell$, alors $f(x) \\to \\ell$ quand $x \\to 0^+$.",
+       "reponse": false,
+       "explication": "Il faut que ce soit vrai pour **toutes** les suites qui tendent vers $0$. $\\sin\\frac\\pi x$ est nulle en chaque $\\frac1n$ mais n'a pas de limite en $0$."
+      },
+      {
+       "type": "vf",
+       "enonce": "La fonction qui vaut $1$ sur $\\mathbb Q$ et $0$ ailleurs est continue en $0$.",
+       "reponse": false,
+       "explication": "Des irrationnels $\\frac{\\sqrt2}{n}$ tendent vers $0$ avec des images nulles, alors que $f(0) = 1$. Cette fonction n'est continue nulle part."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fonctions-n2",
+   "titre": "Les grands théorèmes de la continuité",
+   "objectif": "Utiliser le théorème des valeurs intermédiaires, celui des bornes atteintes, le théorème de la bijection, et connaître la continuité uniforme et le théorème de Weierstrass.",
+   "etapes": [
+    {
+     "titre": "Le théorème des valeurs intermédiaires",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "L'image intuitive : une fonction continue sur un intervalle se trace « sans lever le crayon ». Si elle part sous une droite horizontale et arrive au-dessus, elle a dû la traverser."
+      },
+      {
+       "k": "thm",
+       "titre": "Théorème des valeurs intermédiaires",
+       "t": "Si $f$ est continue sur un **intervalle** $I$, si $a, b \\in I$ et si $k$ est compris entre $f(a)$ et $f(b)$, alors il existe $c$ entre $a$ et $b$ tel que $f(c) = k$. Autrement dit : **l'image d'un intervalle par une fonction continue est un intervalle**."
+      },
+      {
+       "k": "fig",
+       "figure": {
+        "x": [
+         -0.3,
+         2.5
+        ],
+        "y": [
+         -0.4,
+         1.6
+        ],
+        "legende": "Théorème des valeurs intermédiaires : $f$ est continue sur $[a, b]$, et $k$ est compris entre $f(a)$ et $f(b)$. La courbe doit traverser la droite $y = k$ au moins une fois ; ici, elle le fait trois fois : le $c$ du théorème n'est pas unique.",
+        "el": [
+         {
+          "t": "f",
+          "e": "0.2+2.4*x-2.4*x*x+0.7*x*x*x",
+          "de": 0,
+          "a": 2.2
+         },
+         {
+          "t": "droite",
+          "a": [
+           0,
+           0.85
+          ],
+          "b": [
+           1,
+           0.85
+          ],
+          "c": "m",
+          "tirets": true
+         },
+         {
+          "t": "txt",
+          "p": [
+           2.38,
+           0.85
+          ],
+          "s": "y = k",
+          "pos": "n"
+         },
+         {
+          "t": "pt",
+          "p": [
+           0.439,
+           0.85
+          ],
+          "n": "c₁",
+          "pos": "no",
+          "c": "m"
+         },
+         {
+          "t": "pt",
+          "p": [
+           1.152,
+           0.85
+          ],
+          "n": "c₂",
+          "pos": "n",
+          "c": "m"
+         },
+         {
+          "t": "pt",
+          "p": [
+           1.838,
+           0.85
+          ],
+          "n": "c₃",
+          "pos": "no",
+          "c": "m"
+         },
+         {
+          "t": "pt",
+          "p": [
+           0,
+           0.2
+          ],
+          "n": "f(a)",
+          "pos": "e"
+         },
+         {
+          "t": "pt",
+          "p": [
+           2.2,
+           1.3176
+          ],
+          "n": "f(b)",
+          "pos": "e"
+         }
+        ]
+       }
+      },
+      {
+       "k": "met",
+       "titre": "Montrer qu'une équation a une solution",
+       "t": "Pour résoudre $f(x) = 0$ sur $[a, b]$ : vérifier que $f$ est continue et que $f(a)$ et $f(b)$ sont de signes contraires. Pour l'**unicité**, montrer en plus que $f$ est strictement monotone.\n\nExemple : $f(x) = x^n + x - 1$ sur $[0, 1]$ vaut $-1$ en $0$ et $1$ en $1$, et elle est strictement croissante : l'équation $x^n + x = 1$ a une unique solution dans $[0, 1]$."
+      },
+      {
+       "k": "ex",
+       "t": "Toute fonction continue $f : [0, 1] \\to [0, 1]$ a un point fixe. On pose $g(x) = f(x) - x$ : $g(0) = f(0) \\ge 0$ et $g(1) = f(1) - 1 \\le 0$, donc $g$ s'annule.",
+       "titre": "Le point fixe, un classique"
+      },
+      {
+       "k": "att",
+       "t": "Il faut un intervalle et la continuité. Sur $[0, 1] \\cup [2, 3]$, une fonction continue peut passer de $0$ à $1$ sans prendre la valeur $\\frac12$. Et la partie entière passe de $0$ à $1$ sans jamais valoir $\\frac12$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Tout polynôme réel de degré impair a au moins une racine réelle.",
+       "reponse": true,
+       "explication": "Ses limites en $-\\infty$ et $+\\infty$ sont infinies et de signes contraires : il change de signe, donc s'annule par le théorème des valeurs intermédiaires."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $f$ est continue sur $[0, 1]$, avec $f(0) = -1$ et $f(1) = 2$, alors $f$ s'annule exactement une fois.",
+       "reponse": false,
+       "explication": "Elle s'annule **au moins** une fois. Pour « exactement une fois », il faudrait la stricte monotonie ; la figure montre une courbe qui traverse trois fois."
+      },
+      {
+       "type": "qcm",
+       "enonce": "L'équation $x^5 + x - 1 = 0$, sur $[0, 1]$ :",
+       "choix": [
+        "a exactement une solution",
+        "n'a pas de solution",
+        "a exactement deux solutions",
+        "on ne peut pas savoir sans la résoudre"
+       ],
+       "bonne": 0,
+       "explication": "La fonction vaut $-1$ en $0$ et $1$ en $1$ (existence), et elle est strictement croissante comme somme de deux fonctions strictement croissantes (unicité)."
+      }
+     ]
+    },
+    {
+     "titre": "Les bornes atteintes sur un segment",
+     "blocs": [
+      {
+       "k": "thm",
+       "titre": "Théorème des bornes atteintes",
+       "t": "Une fonction continue sur un **segment** $[a, b]$ est bornée et **atteint** ses bornes : il existe $x_1, x_2 \\in [a, b]$ tels que $f(x_1) = \\min f$ et $f(x_2) = \\max f$. Avec le théorème des valeurs intermédiaires : $f([a, b]) = [m, M]$ est un segment."
+      },
+      {
+       "k": "p",
+       "t": "La preuve repose sur le théorème de Bolzano-Weierstrass : on prend une suite $(x_n)$ telle que $f(x_n)$ tend vers le sup, on en extrait une sous-suite convergente, et la continuité fait le reste. C'est là que le segment, fermé et borné, est indispensable."
+      },
+      {
+       "k": "att",
+       "t": "Sur un intervalle qui n'est pas un segment, tout peut échouer :\n- $\\frac1x$ est continue sur $]0, 1]$ mais pas bornée ;\n- $x \\mapsto x$ est bornée sur $]0, 1[$, mais n'atteint ni $0$ ni $1$ ;\n- $e^{-x}$ sur $[0, +\\infty[$ s'approche de $0$ sans l'atteindre."
+      },
+      {
+       "k": "met",
+       "titre": "Se ramener à un segment",
+       "t": "Si $f$ est continue sur $\\mathbb R$ et tend vers $+\\infty$ en $-\\infty$ et en $+\\infty$, elle a un minimum. En effet, $f$ dépasse $f(0)$ en dehors d'un segment $[-A, A]$ ; sur ce segment, elle a un minimum, qui est au plus $f(0)$, et c'est le minimum global."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Une fonction continue et bornée sur $]0, 1[$ atteint ses bornes.",
+       "reponse": false,
+       "explication": "$x \\mapsto x$ est bornée sur $]0, 1[$ mais n'atteint ni $0$ ni $1$. Le théorème demande un segment."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $f$ est continue sur $[a, b]$, alors $f([a, b])$ est un segment.",
+       "reponse": true,
+       "explication": "Bornes atteintes et valeurs intermédiaires réunies : $f([a, b]) = [\\min f, \\max f]$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Si $f$ est continue sur $\\mathbb R$ et tend vers $+\\infty$ en $-\\infty$ et en $+\\infty$, alors $f$ :",
+       "choix": [
+        "admet un minimum",
+        "admet un maximum",
+        "est bornée",
+        "est monotone"
+       ],
+       "bonne": 0,
+       "explication": "On se ramène à un segment en dehors duquel $f$ est grande. Elle n'est évidemment pas majorée, donc ni maximum ni bornée."
+      }
+     ]
+    },
+    {
+     "titre": "Fonctions réciproques",
+     "blocs": [
+      {
+       "k": "thm",
+       "titre": "Théorème de la bijection",
+       "t": "Si $f$ est continue et **strictement monotone** sur un intervalle $I$, alors $J = f(I)$ est un intervalle, $f$ est une bijection de $I$ sur $J$, et sa réciproque $f^{-1}$ est **continue** et strictement monotone, de même sens que $f$."
+      },
+      {
+       "k": "p",
+       "t": "Le graphe de $f^{-1}$ est le symétrique de celui de $f$ par rapport à la droite $y = x$. C'est ainsi que sont construits $\\ln$ (réciproque de $\\exp$), $\\arcsin$, $\\arctan$, ou $\\sqrt[n]{x}$."
+      },
+      {
+       "k": "thm",
+       "titre": "Continue et injective",
+       "t": "Sur un **intervalle**, une fonction continue et injective est strictement monotone."
+      },
+      {
+       "k": "ex",
+       "t": "$f(x) = x + e^x$ est continue, strictement croissante, tend vers $-\\infty$ en $-\\infty$ et vers $+\\infty$ en $+\\infty$ : c'est une bijection de $\\mathbb R$ sur $\\mathbb R$, de réciproque continue, même si on ne sait pas l'écrire."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Si $f$ est continue et strictement monotone sur un intervalle, sa réciproque est continue.",
+       "reponse": true,
+       "explication": "C'est une partie du théorème de la bijection : on n'a pas à le vérifier à la main."
+      },
+      {
+       "type": "vf",
+       "enonce": "Une fonction continue et injective sur $[0, 1] \\cup [2, 3]$ est strictement monotone.",
+       "reponse": false,
+       "explication": "$f(x) = x$ sur $[0, 1]$ et $f(x) = 5 - x$ sur $[2, 3]$ est continue et injective, mais pas monotone. Le résultat demande un intervalle."
+      },
+      {
+       "type": "qcm",
+       "enonce": "$f(x) = x + e^x$ réalise une bijection de $\\mathbb R$ sur :",
+       "choix": [
+        "$\\mathbb R$",
+        "$]0, +\\infty[$",
+        "$[1, +\\infty[$",
+        "$]-\\infty, 1]$"
+       ],
+       "bonne": 0,
+       "explication": "Elle est strictement croissante, de limite $-\\infty$ en $-\\infty$ (car $e^x \\to 0$) et $+\\infty$ en $+\\infty$."
+      }
+     ]
+    },
+    {
+     "titre": "Continuité uniforme, Heine, Weierstrass",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Dans la définition de la continuité en $a$, le $\\delta$ dépend de $\\varepsilon$, mais aussi du point $a$. Quand on peut choisir **le même $\\delta$ pour tous les points**, on parle de continuité uniforme."
+      },
+      {
+       "k": "def",
+       "titre": "Continuité uniforme",
+       "t": "$f$ est uniformément continue sur $I$ si $$\\forall \\varepsilon > 0,\\ \\exists \\delta > 0,\\ \\forall x, y \\in I,\\ |x - y| \\le \\delta \\Rightarrow |f(x) - f(y)| \\le \\varepsilon.$$"
+      },
+      {
+       "k": "ex",
+       "t": "- Une fonction lipschitzienne ($|f(x) - f(y)| \\le k|x - y|$) est uniformément continue : $\\delta = \\frac\\varepsilon k$ convient.\n- $x \\mapsto x^2$ ne l'est pas sur $\\mathbb R$ : $\\left(n + \\frac1n\\right)^2 - n^2 = 2 + \\frac{1}{n^2} \\ge 2$, alors que les points sont aussi proches qu'on veut.\n- $\\frac1x$ n'est pas uniformément continue sur $]0, 1]$ : elle varie de plus en plus vite près de $0$."
+      },
+      {
+       "k": "thm",
+       "titre": "Théorème de Heine",
+       "t": "Une fonction continue sur un **segment** est uniformément continue."
+      },
+      {
+       "k": "thm",
+       "titre": "Théorème de Weierstrass",
+       "t": "Toute fonction continue sur un **segment** $[a, b]$ est limite uniforme sur $[a, b]$ d'une suite de polynômes. Elle est aussi limite uniforme de fonctions en escalier, et de fonctions affines par morceaux."
+      },
+      {
+       "k": "att",
+       "t": "Weierstrass ne vaut que sur un segment. Sur $\\mathbb R$, une limite uniforme de polynômes est un polynôme, car un polynôme borné sur $\\mathbb R$ est constant. Ainsi $e^x$ n'est pas limite uniforme de polynômes sur $\\mathbb R$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Toute fonction continue sur $]0, 1]$ est uniformément continue sur $]0, 1]$.",
+       "reponse": false,
+       "explication": "$\\frac1x$ est un contre-exemple. Heine demande un segment, et $]0, 1]$ n'en est pas un."
+      },
+      {
+       "type": "vf",
+       "enonce": "Une fonction lipschitzienne est uniformément continue.",
+       "reponse": true,
+       "explication": "On prend $\\delta = \\frac\\varepsilon k$, qui ne dépend pas du point."
+      },
+      {
+       "type": "vf",
+       "enonce": "La fonction exponentielle est limite uniforme sur $\\mathbb R$ d'une suite de polynômes.",
+       "reponse": false,
+       "explication": "Sur tout **segment**, oui (Weierstrass, ou les sommes partielles de la série). Sur $\\mathbb R$ entier, la limite serait un polynôme."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fonctions-n3",
+   "titre": "Dérivabilité",
+   "objectif": "Dériver une composée et une réciproque, utiliser Rolle et les accroissements finis, en tirer sens de variation et inégalités, et manier les dérivées successives.",
+   "etapes": [
+    {
+     "titre": "Dérivée en un point",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Le taux d'accroissement $\\frac{f(x) - f(a)}{x - a}$ est la pente de la corde entre les points d'abscisses $a$ et $x$. Quand $x$ se rapproche de $a$, la corde pivote et tend vers la tangente : sa pente limite est la dérivée."
+      },
+      {
+       "k": "def",
+       "titre": "Dérivabilité",
+       "t": "$f$ est dérivable en $a$ si $\\frac{f(x) - f(a)}{x - a}$ a une limite **finie** quand $x \\to a$, notée $f'(a)$. De façon équivalente : $$f(a + h) = f(a) + f'(a)\\,h + o(h) \\quad (h \\to 0).$$ Dérivée à droite, à gauche : même chose avec $x \\to a^+$ ou $x \\to a^-$."
+      },
+      {
+       "k": "thm",
+       "titre": "Dérivable entraîne continue",
+       "t": "Une fonction dérivable en $a$ est continue en $a$. La réciproque est fausse : $|x|$ est continue en $0$, avec une dérivée à droite $1$ et une dérivée à gauche $-1$ ; elle n'est pas dérivable en $0$."
+      },
+      {
+       "k": "thm",
+       "titre": "Composée et réciproque",
+       "t": "- $(g \\circ f)'(a) = f'(a)\\,g'(f(a))$.\n- Si $f$ est continue, strictement monotone sur un intervalle, dérivable en $a$ avec $f'(a) \\ne 0$, alors $f^{-1}$ est dérivable en $b = f(a)$ et $$(f^{-1})'(b) = \\frac{1}{f'(a)} = \\frac{1}{f'(f^{-1}(b))}.$$"
+      },
+      {
+       "k": "ex",
+       "t": "$\\arcsin$ est la réciproque de $\\sin$ sur $\\left[-\\frac\\pi2, \\frac\\pi2\\right]$ : $\\arcsin'(x) = \\frac{1}{\\cos(\\arcsin x)} = \\frac{1}{\\sqrt{1 - x^2}}$ pour $|x| < 1$. Si $f'(a) = 0$, la réciproque a une tangente verticale : $\\sqrt[3]{x}$, réciproque de $x^3$, n'est pas dérivable en $0$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Une fonction continue en $a$ est dérivable en $a$.",
+       "reponse": false,
+       "explication": "$|x|$ en $0$ est le contre-exemple de référence : un point anguleux."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Par la formule de la réciproque, la dérivée de $\\arctan$ en $x$ est :",
+       "choix": [
+        "$\\frac{1}{1 + x^2}$",
+        "$\\frac{1}{\\cos^2 x}$",
+        "$1 + x^2$",
+        "$\\frac{1}{\\sqrt{1 - x^2}}$"
+       ],
+       "bonne": 0,
+       "explication": "$\\tan' = 1 + \\tan^2$, donc $\\arctan'(x) = \\frac{1}{1 + \\tan^2(\\arctan x)} = \\frac{1}{1 + x^2}$. Le leurre $\\frac{1}{\\cos^2 x}$ est la dérivée de $\\tan$ en $x$, pas celle de $\\arctan$."
+      },
+      {
+       "type": "vf",
+       "enonce": "$x \\mapsto \\sqrt[3]{x}$ est dérivable en $0$.",
+       "reponse": false,
+       "explication": "C'est la réciproque de $x^3$, dont la dérivée est nulle en $0$ : tangente verticale. Le taux $\\frac{\\sqrt[3]{x}}{x} = x^{-2/3}$ tend vers $+\\infty$."
+      }
+     ]
+    },
+    {
+     "titre": "Rolle et les accroissements finis",
+     "blocs": [
+      {
+       "k": "thm",
+       "titre": "Théorème de Rolle",
+       "t": "Si $f$, à valeurs **réelles**, est continue sur $[a, b]$, dérivable sur $]a, b[$, et si $f(a) = f(b)$, alors il existe $c \\in ]a, b[$ tel que $f'(c) = 0$."
+      },
+      {
+       "k": "p",
+       "t": "L'idée : $f$ atteint un maximum ou un minimum sur $[a, b]$ (bornes atteintes). Si $f$ n'est pas constante, l'un des deux est atteint à l'intérieur, et la tangente y est horizontale."
+      },
+      {
+       "k": "thm",
+       "titre": "Égalité des accroissements finis",
+       "t": "Si $f$, à valeurs réelles, est continue sur $[a, b]$ et dérivable sur $]a, b[$, il existe $c \\in ]a, b[$ tel que $$f(b) - f(a) = f'(c)\\,(b - a).$$ Géométriquement : une tangente est parallèle à la corde."
+      },
+      {
+       "k": "fig",
+       "figure": {
+        "x": [
+         -0.3,
+         4.5
+        ],
+        "y": [
+         -0.3,
+         2.6
+        ],
+        "legende": "Accroissements finis : entre $a$ et $b$, il existe un point $c$ où la tangente (orange) est parallèle à la corde (en tirets). Ici $f(x) = \\sqrt x$, $a = \\frac14$, $b = 4$, et $c = \\frac{25}{16}$.",
+        "el": [
+         {
+          "t": "f",
+          "e": "sqrt(x)",
+          "de": 0,
+          "a": 4.4
+         },
+         {
+          "t": "seg",
+          "a": [
+           0.25,
+           0.5
+          ],
+          "b": [
+           4,
+           2
+          ],
+          "c": "d",
+          "tirets": true
+         },
+         {
+          "t": "seg",
+          "a": [
+           0,
+           0.625
+          ],
+          "b": [
+           4.3,
+           2.345
+          ],
+          "c": "m"
+         },
+         {
+          "t": "pt",
+          "p": [
+           0.25,
+           0.5
+          ],
+          "n": "A",
+          "pos": "no"
+         },
+         {
+          "t": "pt",
+          "p": [
+           4,
+           2
+          ],
+          "n": "B",
+          "pos": "se"
+         },
+         {
+          "t": "pt",
+          "p": [
+           1.5625,
+           1.25
+          ],
+          "n": "c",
+          "pos": "no",
+          "c": "m"
+         }
+        ]
+       }
+      },
+      {
+       "k": "att",
+       "t": "C'est faux pour les fonctions à valeurs **complexes**. $f(t) = e^{it}$ vérifie $f(0) = f(2\\pi)$, mais $f'(t) = ie^{it}$ ne s'annule jamais. Pour les fonctions complexes, il ne reste que l'**inégalité** des accroissements finis (étape suivante)."
+      },
+      {
+       "k": "met",
+       "titre": "Rolle en cascade",
+       "t": "Si un polynôme réel $P$ a $n$ racines réelles distinctes, Rolle appliqué entre deux racines consécutives fournit $n - 1$ racines distinctes de $P'$. C'est l'argument clé pour les racines des polynômes de Legendre."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Le théorème de Rolle est vrai pour les fonctions à valeurs complexes.",
+       "reponse": false,
+       "explication": "$e^{it}$ prend la même valeur en $0$ et en $2\\pi$, mais sa dérivée ne s'annule pas."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si un polynôme réel a trois racines réelles distinctes, sa dérivée a au moins deux racines réelles distinctes.",
+       "reponse": true,
+       "explication": "Rolle entre la première et la deuxième racine, puis entre la deuxième et la troisième : deux points distincts, dans des intervalles disjoints."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Les accroissements finis appliqués à $\\sin$ entre $0$ et $x > 0$ donnent un $c \\in ]0, x[$ tel que :",
+       "choix": [
+        "$\\sin x = x\\cos c$",
+        "$\\sin x = \\cos c$",
+        "$\\sin x = x\\sin c$",
+        "$\\sin x = c\\cos x$"
+       ],
+       "bonne": 0,
+       "explication": "$\\sin x - \\sin 0 = \\sin'(c)\\,(x - 0) = x\\cos c$. On en tire par exemple $\\sin x \\le x$."
+      }
+     ]
+    },
+    {
+     "titre": "Variations, inégalité des accroissements finis",
+     "blocs": [
+      {
+       "k": "thm",
+       "titre": "Dérivée et sens de variation",
+       "t": "Soit $f$ dérivable sur un **intervalle** $I$.\n- $f$ est croissante sur $I$ si et seulement si $f' \\ge 0$ sur $I$.\n- $f$ est constante sur $I$ si et seulement si $f' = 0$ sur $I$.\n- Si $f' > 0$ sur $I$ (sauf peut-être en un nombre fini de points), $f$ est strictement croissante."
+      },
+      {
+       "k": "att",
+       "t": "- L'intervalle compte : $\\frac{x}{|x|}$ a une dérivée nulle sur $\\mathbb R^*$ sans être constante.\n- Strictement croissante n'entraîne pas $f' > 0 $ : $x^3$ est strictement croissante et $f'(0) = 0$."
+      },
+      {
+       "k": "thm",
+       "titre": "Inégalité des accroissements finis",
+       "t": "Si $f$ est dérivable sur un intervalle $I$ et si $|f'| \\le M$ sur $I$, alors $$|f(x) - f(y)| \\le M\\,|x - y| \\quad \\text{pour tous } x, y \\in I :$$ $f$ est $M$-lipschitzienne. C'est vrai aussi pour $f$ à **valeurs complexes**."
+      },
+      {
+       "k": "ex",
+       "t": "$|\\sin x - \\sin y| \\le |x - y|$, car $|\\cos| \\le 1$. Et $|e^{ib} - e^{ia}| \\le |b - a|$ pour $a, b$ réels, car la dérivée de $t \\mapsto e^{it}$ est de module $1$."
+      },
+      {
+       "k": "thm",
+       "titre": "Limite de la dérivée",
+       "t": "Si $f$ est continue sur $[a, b]$, dérivable sur $]a, b]$, et si $f'(x) \\to \\ell$ (finie) quand $x \\to a^+$, alors $f$ est dérivable en $a$ et $f'(a) = \\ell$. La preuve : accroissements finis sur $[a, x]$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Si $f$ est dérivable et strictement croissante sur $\\mathbb R$, alors $f' > 0$ sur $\\mathbb R$.",
+       "reponse": false,
+       "explication": "$x^3$ est strictement croissante mais sa dérivée s'annule en $0$. On a seulement $f' \\ge 0$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $f' = 0$ sur $\\mathbb R^*$, alors $f$ est constante sur $\\mathbb R^*$.",
+       "reponse": false,
+       "explication": "$\\mathbb R^*$ n'est pas un intervalle : $f$ peut prendre une constante sur $]-\\infty, 0[$ et une autre sur $]0, +\\infty[$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "$f$ est continue sur $[0, 1]$, dérivable sur $]0, 1]$, et $f'(x) \\to 2$ quand $x \\to 0^+$. Alors :",
+       "choix": [
+        "$f$ est dérivable en $0$ et $f'(0) = 2$",
+        "$f$ n'est pas dérivable en $0$",
+        "$f$ est dérivable en $0$ et $f'(0) = 0$",
+        "on ne peut rien dire sur $f'(0)$"
+       ],
+       "bonne": 0,
+       "explication": "C'est le théorème de la limite de la dérivée. La continuité de $f$ en $0$ est indispensable, et elle est donnée."
+      }
+     ]
+    },
+    {
+     "titre": "Dérivées successives",
+     "blocs": [
+      {
+       "k": "def",
+       "titre": "Classe $\\mathcal C^k$",
+       "t": "$f$ est de classe $\\mathcal C^k$ si elle est $k$ fois dérivable et si $f^{(k)}$ est continue. Elle est $\\mathcal C^\\infty$ si elle est $\\mathcal C^k$ pour tout $k$. Sommes, produits et composées de fonctions $\\mathcal C^k$ sont $\\mathcal C^k$."
+      },
+      {
+       "k": "thm",
+       "titre": "Formule de Leibniz",
+       "t": "Si $f$ et $g$ sont $n$ fois dérivables : $$(fg)^{(n)} = \\sum_{k=0}^n \\binom nk f^{(k)}\\,g^{(n-k)}.$$ C'est la formule du binôme, avec des dérivées à la place des puissances."
+      },
+      {
+       "k": "ex",
+       "t": "Pour $(x^2e^x)^{(n)}$ : les dérivées de $x^2$ sont nulles à partir de la troisième, donc seuls trois termes restent : $$(x^2e^x)^{(n)} = \\left(x^2 + 2nx + n(n - 1)\\right)e^x.$$"
+      },
+      {
+       "k": "att",
+       "t": "Dérivable n'entraîne pas $\\mathcal C^1$. $f(x) = x^2\\sin\\frac1x$, prolongée par $f(0) = 0$, est dérivable en $0$ avec $f'(0) = 0$, mais $f'(x) = 2x\\sin\\frac1x - \\cos\\frac1x$ n'a pas de limite en $0$ : $f'$ n'est pas continue."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Toute fonction dérivable sur $\\mathbb R$ est de classe $\\mathcal C^1$.",
+       "reponse": false,
+       "explication": "$x^2\\sin\\frac1x$ (prolongée par $0$) est dérivable partout, mais sa dérivée n'est pas continue en $0$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "La dérivée $n$-ième de $x \\mapsto xe^x$ est :",
+       "choix": [
+        "$(x + n)e^x$",
+        "$xe^x$",
+        "$nxe^x$",
+        "$(x + 1)^n e^x$"
+       ],
+       "bonne": 0,
+       "explication": "Leibniz : seuls deux termes restent, $x\\,e^x$ et $\\binom n1 \\times 1 \\times e^x$."
+      },
+      {
+       "type": "vf",
+       "enonce": "La composée de deux fonctions de classe $\\mathcal C^k$ est de classe $\\mathcal C^k$.",
+       "reponse": true,
+       "explication": "C'est un résultat du programme ; il se démontre par récurrence sur $k$ avec la formule $(g \\circ f)' = f' \\times g' \\circ f$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fonctions-n4",
+   "titre": "Taylor et développements limités",
+   "objectif": "Comparer des fonctions au voisinage d'un point, choisir la bonne formule de Taylor, calculer des développements limités simples, et étudier une fonction localement.",
+   "etapes": [
+    {
+     "titre": "Comparer des fonctions au voisinage d'un point",
+     "blocs": [
+      {
+       "k": "def",
+       "titre": "Négligeable, équivalent",
+       "t": "Au voisinage de $a$ (réel ou infini), et pour $g$ qui ne s'annule pas près de $a$ (sauf peut-être en $a$) : $f = o(g)$ si $\\frac fg \\to 0$ ; $f \\sim g$ si $\\frac fg \\to 1$. Ce sont les mêmes notions que pour les suites, et les mêmes règles : on multiplie et on divise les équivalents, on ne les **additionne** pas, on ne les **compose** pas."
+      },
+      {
+       "k": "thm",
+       "titre": "Équivalents usuels en $0$",
+       "t": "$$\\sin x \\sim x, \\quad \\tan x \\sim x, \\quad \\arctan x \\sim x, \\quad \\ln(1 + x) \\sim x, \\quad e^x - 1 \\sim x,$$ $$1 - \\cos x \\sim \\frac{x^2}{2}, \\qquad (1 + x)^\\alpha - 1 \\sim \\alpha x.$$"
+      },
+      {
+       "k": "met",
+       "titre": "En un point $a \\ne 0$",
+       "t": "On se ramène en $0$ en posant $x = a + h$. Par exemple, en $1$ : $\\ln x = \\ln(1 + h)$ avec $h = x - 1 \\to 0$, donc $\\ln x \\sim x - 1$."
+      },
+      {
+       "k": "att",
+       "t": "Le terme qui domine dépend du point. En $0$, $x + x^2 \\sim x$ (le plus petit exposant gagne) ; en $+\\infty$, $x + x^2 \\sim x^2$ (le plus grand gagne)."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "Un équivalent de $\\ln x$ quand $x \\to 1$ est :",
+       "choix": [
+        "$x - 1$",
+        "$x$",
+        "$1$",
+        "$\\frac1x$"
+       ],
+       "bonne": 0,
+       "explication": "On pose $h = x - 1 \\to 0$ : $\\ln(1 + h) \\sim h$. Les autres choix ne tendent pas vers $0$, alors que $\\ln x \\to 0$."
+      },
+      {
+       "type": "vf",
+       "enonce": "$x + x^2 \\sim x$ quand $x \\to 0$.",
+       "reponse": true,
+       "explication": "$\\frac{x + x^2}{x} = 1 + x \\to 1$."
+      },
+      {
+       "type": "vf",
+       "enonce": "$x + x^2 \\sim x^2$ quand $x \\to 0$.",
+       "reponse": false,
+       "explication": "C'est vrai en $+\\infty$. En $0$, $\\frac{x + x^2}{x^2} = \\frac1x + 1$ explose."
+      }
+     ]
+    },
+    {
+     "titre": "Les trois formules de Taylor",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "L'idée : près de $a$, on approche $f$ par le polynôme qui a les mêmes dérivées que $f$ en $a$, jusqu'à l'ordre $n$ : $$T_n(x) = \\sum_{k=0}^n \\frac{f^{(k)}(a)}{k!}(x - a)^k.$$ Les trois formules disent toutes que l'erreur $f(x) - T_n(x)$ est petite, mais de trois façons différentes."
+      },
+      {
+       "k": "thm",
+       "titre": "Taylor-Young : une information locale",
+       "t": "Si $f$ est de classe $\\mathcal C^n$ (il suffit même $n$ fois dérivable en $a$) : $$f(x) = T_n(x) + o\\left((x - a)^n\\right) \\quad (x \\to a).$$ C'est l'outil des **limites** et des **développements limités**. Il ne dit rien sur la taille de l'erreur pour un $x$ donné."
+      },
+      {
+       "k": "thm",
+       "titre": "Taylor-Lagrange : une majoration",
+       "t": "Si $f$ est de classe $\\mathcal C^{n+1}$ sur un intervalle $I$ contenant $a$ et $x$, et si $|f^{(n+1)}| \\le M$ sur $I$ : $$|f(x) - T_n(x)| \\le \\frac{M\\,|x - a|^{n+1}}{(n + 1)!}.$$ C'est l'outil des **inégalités** et des **erreurs d'approximation**."
+      },
+      {
+       "k": "thm",
+       "titre": "Reste intégral : une égalité exacte",
+       "t": "Si $f$ est de classe $\\mathcal C^{n+1}$ sur $I$ : $$f(x) = T_n(x) + \\int_a^x \\frac{(x - t)^n}{n!}\\,f^{(n+1)}(t)\\,\\mathrm dt.$$ C'est le plus précis : il donne par exemple le **signe** de l'erreur. On le démontre par intégrations par parties successives."
+      },
+      {
+       "k": "ex",
+       "t": "$e^x = \\lim_n \\sum_{k=0}^n \\frac{x^k}{k!}$ pour tout réel $x$. Taylor-Lagrange en $a = 0$, avec $M = e^{|x|}$ : $$\\left|e^x - \\sum_{k=0}^n \\frac{x^k}{k!}\\right| \\le \\frac{e^{|x|}\\,|x|^{n+1}}{(n + 1)!} \\to 0.$$"
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "Pour montrer que $e^x = \\sum_{k=0}^{+\\infty} \\frac{x^k}{k!}$ pour **tout** réel $x$, on utilise :",
+       "choix": [
+        "une formule globale : Taylor-Lagrange ou le reste intégral",
+        "Taylor-Young",
+        "le théorème de Rolle",
+        "le théorème des valeurs intermédiaires"
+       ],
+       "bonne": 0,
+       "explication": "Il faut contrôler l'erreur pour un $x$ fixé, même loin de $0$, quand $n \\to +\\infty$. Taylor-Young ne parle que de $x \\to 0$, à $n$ fixé."
+      },
+      {
+       "type": "vf",
+       "enonce": "Taylor-Young donne une majoration de l'erreur $|f(x) - T_n(x)|$ sur tout un intervalle.",
+       "reponse": false,
+       "explication": "Il ne dit que : l'erreur est négligeable devant $(x - a)^n$ quand $x \\to a$. Pour une majoration chiffrée, c'est Taylor-Lagrange."
+      },
+      {
+       "type": "vf",
+       "enonce": "Pour tout réel $x$, $|\\sin x - x| \\le \\frac{|x|^3}{6}$.",
+       "reponse": true,
+       "explication": "Taylor-Lagrange à l'ordre $2$ en $0$ : $T_2(x) = x$ (car $\\sin''(0) = 0$), et $|\\sin'''| \\le 1$, d'où l'erreur au plus $\\frac{|x|^3}{3!}$."
+      }
+     ]
+    },
+    {
+     "titre": "Développements limités usuels et opérations",
+     "blocs": [
+      {
+       "k": "thm",
+       "titre": "Développements limités en $0$ à connaître",
+       "t": "$$e^x = 1 + x + \\frac{x^2}{2} + \\frac{x^3}{6} + o(x^3) \\qquad \\frac{1}{1 - x} = 1 + x + x^2 + \\dots + x^n + o(x^n)$$ $$\\ln(1 + x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} + o(x^3) \\qquad (1 + x)^\\alpha = 1 + \\alpha x + \\frac{\\alpha(\\alpha - 1)}{2}x^2 + o(x^2)$$ $$\\sin x = x - \\frac{x^3}{6} + o(x^3) \\qquad \\cos x = 1 - \\frac{x^2}{2} + \\frac{x^4}{24} + o(x^4)$$ $$\\arctan x = x - \\frac{x^3}{3} + o(x^3)$$"
+      },
+      {
+       "k": "met",
+       "titre": "Opérations",
+       "t": "- Somme et produit : on développe, et on ne garde que les termes jusqu'à l'ordre voulu.\n- Composée $g(u(x))$ : il faut $u(x) \\to 0$ ; on remplace dans le développement de $g$.\n- Quotient : on se ramène à $\\frac{1}{1 - u} = 1 + u + u^2 + \\dots$\n\nExemple : $e^{\\sin x}$ à l'ordre $3$. Avec $u = \\sin x = x - \\frac{x^3}{6} + o(x^3)$ : $$e^u = 1 + u + \\frac{u^2}{2} + \\frac{u^3}{6} + o(u^3) = 1 + x + \\frac{x^2}{2} + o(x^3),$$ les termes en $x^3$ se compensant ($-\\frac16 + \\frac16$)."
+      },
+      {
+       "k": "ex",
+       "t": "$\\lim_{x \\to 0}\\left(\\frac{1}{\\sin^2 x} - \\frac{1}{x^2}\\right) = \\frac13$. En effet $\\sin^2 x = x^2\\left(1 - \\frac{x^2}{3} + o(x^2)\\right)$, donc $\\frac{1}{\\sin^2 x} = \\frac{1}{x^2}\\left(1 + \\frac{x^2}{3} + o(x^2)\\right) = \\frac{1}{x^2} + \\frac13 + o(1)$."
+      },
+      {
+       "k": "att",
+       "t": "Un développement limité à l'ordre $2$ n'entraîne pas la dérivabilité seconde. $x^3\\sin\\frac1x$ (prolongée par $0$) vérifie $f(x) = o(x^2)$, donc a un développement limité à l'ordre $2$ (nul), mais $f''(0)$ n'existe pas. L'ordre $1$, en revanche, équivaut à la dérivabilité."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "$\\lim_{x \\to 0} \\dfrac{e^x - 1 - x}{x^2}$ vaut :",
+       "choix": [
+        "$\\frac12$",
+        "$0$",
+        "$1$",
+        "$+\\infty$"
+       ],
+       "bonne": 0,
+       "explication": "$e^x - 1 - x = \\frac{x^2}{2} + o(x^2)$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "$\\lim_{x \\to 0} \\dfrac{\\sin x - x}{x^3}$ vaut :",
+       "choix": [
+        "$-\\frac16$",
+        "$\\frac16$",
+        "$0$",
+        "$-\\frac13$"
+       ],
+       "bonne": 0,
+       "explication": "$\\sin x - x = -\\frac{x^3}{6} + o(x^3)$. Le leurre $-\\frac13$ vient du développement de $\\arctan$ ou de $\\tan$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $f$ admet un développement limité à l'ordre $2$ en $0$, alors $f$ est deux fois dérivable en $0$.",
+       "reponse": false,
+       "explication": "$x^3\\sin\\frac1x$ est le contre-exemple : $o(x^2)$ en $0$, mais $f'$ n'est pas dérivable en $0$."
+      }
+     ]
+    },
+    {
+     "titre": "Étude locale et extremums",
+     "blocs": [
+      {
+       "k": "thm",
+       "titre": "Condition nécessaire d'extremum",
+       "t": "Si $f$ est dérivable en un point $a$ **intérieur** à l'intervalle, et si $f$ a un extremum local en $a$, alors $f'(a) = 0$."
+      },
+      {
+       "k": "att",
+       "t": "- La réciproque est fausse : $x^3$ a une dérivée nulle en $0$ sans extremum.\n- Au bord, la condition ne vaut pas : $x \\mapsto x$ sur $[0, 1]$ a un minimum en $0$, où sa dérivée vaut $1$."
+      },
+      {
+       "k": "met",
+       "titre": "Décider avec un développement limité",
+       "t": "Si $f(x) = f(a) + c\\,(x - a)^p + o\\left((x - a)^p\\right)$ avec $c \\ne 0$ :\n- $p$ pair : extremum local strict (minimum si $c > 0$, maximum si $c < 0$) ;\n- $p$ impair : pas d'extremum, $f(x) - f(a)$ change de signe en $a$.\n\nCas particulier : $f'(a) = 0$ et $f''(a) > 0$ donnent un minimum local strict. Le même raisonnement, appliqué à $f(x) - f(a) - f'(a)(x - a)$, donne la position de la courbe par rapport à sa tangente."
+      },
+      {
+       "k": "ex",
+       "t": "$f(x) = \\sin x - x = -\\frac{x^3}{6} + o(x^3)$ : $f'(0) = 0$ mais l'exposant $3$ est impair, donc pas d'extremum en $0$. Et $\\cos x - 1 + \\frac{x^2}{2} = \\frac{x^4}{24} + o(x^4)$ : minimum local strict en $0$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Si $f'(a) = 0$, alors $f$ a un extremum local en $a$.",
+       "reponse": false,
+       "explication": "$x^3$ en $0$ : dérivée nulle, mais la fonction change de signe."
+      },
+      {
+       "type": "qcm",
+       "enonce": "En $0$, la fonction $x \\mapsto x^4$ :",
+       "choix": [
+        "a un minimum local strict, bien que $f''(0) = 0$",
+        "n'a pas d'extremum, car $f''(0) = 0$",
+        "a un maximum local",
+        "a un point d'inflexion"
+       ],
+       "bonne": 0,
+       "explication": "Le premier terme non nul est $x^4$, d'exposant pair et de coefficient positif. Le critère « $f''(a) > 0$ » est suffisant, pas nécessaire."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $f$ est dérivable sur $[0, 1]$ et atteint son minimum en $0$, alors $f'(0) = 0$.",
+       "reponse": false,
+       "explication": "$0$ est une extrémité, pas un point intérieur. On a seulement $f'(0) \\ge 0$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fonctions-n5",
+   "titre": "Convexité",
+   "objectif": "Reconnaître une fonction convexe par ses cordes, ses tangentes ou ses dérivées, et s'en servir pour démontrer des inégalités.",
+   "etapes": [
+    {
+     "titre": "Définition : la courbe sous ses cordes",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Une fonction convexe a une courbe « en forme de bol » : quand on relie deux points de la courbe par un segment (une corde), la courbe reste en dessous de ce segment entre ces deux points."
+      },
+      {
+       "k": "def",
+       "titre": "Fonction convexe",
+       "t": "$f$ est convexe sur l'intervalle $I$ si, pour tous $x, y \\in I$ et tout $\\lambda \\in [0, 1]$ : $$f(\\lambda x + (1 - \\lambda)y) \\le \\lambda f(x) + (1 - \\lambda)f(y).$$ Cela revient à dire que l'**épigraphe** (la région au-dessus de la courbe) est convexe. $f$ est concave si $-f$ est convexe."
+      },
+      {
+       "k": "thm",
+       "titre": "Inégalité des pentes",
+       "t": "$f$ est convexe si et seulement si, pour tout $a \\in I$, la pente $x \\mapsto \\frac{f(x) - f(a)}{x - a}$ est croissante sur $I$ privé de $a$."
+      },
+      {
+       "k": "fig",
+       "figure": {
+        "x": [
+         -0.3,
+         3.2
+        ],
+        "y": [
+         -0.5,
+         3.3
+        ],
+        "legende": "Une fonction convexe : sa courbe est **sous ses cordes** (en tirets) et **au-dessus de ses tangentes** (en orange).",
+        "el": [
+         {
+          "t": "f",
+          "e": "0.3+0.35*x*x",
+          "de": -0.3,
+          "a": 2.9
+         },
+         {
+          "t": "seg",
+          "a": [
+           0.5,
+           0.3875
+          ],
+          "b": [
+           2.6,
+           2.666
+          ],
+          "c": "d",
+          "tirets": true
+         },
+         {
+          "t": "seg",
+          "a": [
+           0.45,
+           -0.015
+          ],
+          "b": [
+           3,
+           2.6625
+          ],
+          "c": "m"
+         },
+         {
+          "t": "pt",
+          "p": [
+           0.5,
+           0.3875
+          ],
+          "c": "d"
+         },
+         {
+          "t": "pt",
+          "p": [
+           2.6,
+           2.666
+          ],
+          "c": "d"
+         },
+         {
+          "t": "pt",
+          "p": [
+           1.5,
+           1.0875
+          ],
+          "n": "a",
+          "pos": "se",
+          "c": "m"
+         }
+        ]
+       }
+      },
+      {
+       "k": "ex",
+       "t": "$x^2$, $|x|$, $e^x$ sont convexes sur $\\mathbb R$ ; $\\ln$ et $x \\mapsto \\sqrt x$ sont concaves sur $]0, +\\infty[$ ; une fonction affine est à la fois convexe et concave. Une somme de fonctions convexes est convexe."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "$x \\mapsto |x|$ est convexe sur $\\mathbb R$.",
+       "reponse": true,
+       "explication": "Sa courbe est un « V » : toute corde reste au-dessus. Elle n'est pas dérivable en $0$, ce qui n'empêche pas la convexité."
+      },
+      {
+       "type": "vf",
+       "enonce": "Le produit de deux fonctions convexes sur $\\mathbb R$ est convexe.",
+       "reponse": false,
+       "explication": "$x$ (affine, donc convexe) et $x^2$ sont convexes, mais leur produit $x^3$ ne l'est pas sur $]-\\infty, 0]$. La **somme** de fonctions convexes, elle, est convexe."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Laquelle de ces fonctions est concave sur $]0, +\\infty[$ ?",
+       "choix": [
+        "$\\ln$",
+        "$\\exp$",
+        "$x \\mapsto x^2$",
+        "$x \\mapsto \\frac1x$"
+       ],
+       "bonne": 0,
+       "explication": "$\\ln'' (x) = -\\frac{1}{x^2} < 0$. Les trois autres ont une dérivée seconde positive sur $]0, +\\infty[$."
+      }
+     ]
+    },
+    {
+     "titre": "Convexité et dérivées",
+     "blocs": [
+      {
+       "k": "thm",
+       "titre": "Caractérisations par la dérivée",
+       "t": "Si $f$ est dérivable sur $I$, les propriétés suivantes sont équivalentes :\n- $f$ est convexe ;\n- $f'$ est croissante ;\n- la courbe est **au-dessus de chacune de ses tangentes** : $f(x) \\ge f(a) + f'(a)(x - a)$ pour tous $a, x$.\n\nSi $f$ est deux fois dérivable : $f$ est convexe si et seulement si $f'' \\ge 0$."
+      },
+      {
+       "k": "ex",
+       "t": "$\\exp'' = \\exp > 0$ : convexe. $\\ln''(x) = -\\frac1{x^2} < 0$ : concave. $\\sin'' = -\\sin \\le 0$ sur $[0, \\pi]$ : $\\sin$ est concave sur $[0, \\pi]$."
+      },
+      {
+       "k": "ex",
+       "t": "Une fonction convexe de classe $\\mathcal C^1$ et majorée sur $\\mathbb R$ est constante. Sinon, il y a un point $a$ où $f'(a) \\ne 0$ ; la tangente en $a$ tend vers $+\\infty$ d'un côté, et la courbe, au-dessus, aussi.",
+       "titre": "Un argument type"
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Si $f$ est convexe et dérivable, alors $f(x) \\ge f(a) + f'(a)(x - a)$ pour tous $a, x$.",
+       "reponse": true,
+       "explication": "C'est la position au-dessus des tangentes."
+      },
+      {
+       "type": "vf",
+       "enonce": "Une fonction convexe de classe $\\mathcal C^1$ et majorée sur $\\mathbb R$ est constante.",
+       "reponse": true,
+       "explication": "Une tangente non horizontale part vers $+\\infty$ d'un côté, et la courbe reste au-dessus d'elle."
+      },
+      {
+       "type": "qcm",
+       "enonce": "La fonction $x \\mapsto x^3$ :",
+       "choix": [
+        "est convexe sur $[0, +\\infty[$ et concave sur $]-\\infty, 0]$",
+        "est convexe sur $\\mathbb R$",
+        "est concave sur $\\mathbb R$",
+        "n'est ni convexe ni concave sur aucun intervalle"
+       ],
+       "bonne": 0,
+       "explication": "Sa dérivée seconde $6x$ est positive pour $x \\ge 0$ et négative pour $x \\le 0$. Le point $0$ est un point d'inflexion."
+      }
+     ]
+    },
+    {
+     "titre": "Démontrer des inégalités",
+     "blocs": [
+      {
+       "k": "met",
+       "titre": "Inégalités de tangente",
+       "t": "Une fonction convexe est au-dessus de ses tangentes, une fonction concave en dessous. On obtient ainsi, en $0$ :\n- $e^x \\ge 1 + x$ pour tout réel $x$ ;\n- $\\ln(1 + x) \\le x$ pour tout $x > -1$ ;\n- $\\sin x \\le x$ pour tout $x \\ge 0$."
+      },
+      {
+       "k": "met",
+       "titre": "Inégalités de corde",
+       "t": "Une fonction concave est **au-dessus** de ses cordes. $\\sin$ est concave sur $\\left[0, \\frac\\pi2\\right]$, et la corde entre $(0, 0)$ et $\\left(\\frac\\pi2, 1\\right)$ est la droite $y = \\frac2\\pi x$, d'où $$\\sin x \\ge \\frac2\\pi x \\quad \\text{sur } \\left[0, \\tfrac\\pi2\\right].$$"
+      },
+      {
+       "k": "thm",
+       "titre": "Inégalité de Jensen",
+       "t": "Si $f$ est convexe sur $I$, si $x_1, \\dots, x_n \\in I$ et si $\\lambda_1, \\dots, \\lambda_n \\ge 0$ avec $\\sum \\lambda_i = 1$ : $$f\\left(\\sum_{i=1}^n \\lambda_i x_i\\right) \\le \\sum_{i=1}^n \\lambda_i f(x_i).$$"
+      },
+      {
+       "k": "ex",
+       "t": "Inégalité arithmético-géométrique : $\\ln$ est concave, donc Jensen (inversé) avec $\\lambda_i = \\frac1n$ donne $\\ln\\frac{x_1 + \\dots + x_n}{n} \\ge \\frac{\\ln x_1 + \\dots + \\ln x_n}{n}$. En passant à l'exponentielle : $$\\sqrt[n]{x_1 \\cdots x_n} \\le \\frac{x_1 + \\dots + x_n}{n}.$$"
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "$e^x \\ge 1 + x$ pour tout réel $x$.",
+       "reponse": true,
+       "explication": "$1 + x$ est la tangente en $0$ de la fonction convexe $\\exp$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "On a $\\sin x \\ge \\frac2\\pi x$ sur $\\left[0, \\frac\\pi2\\right]$ parce que :",
+       "choix": [
+        "$\\sin$ est concave sur cet intervalle, donc au-dessus de sa corde",
+        "$\\sin$ est convexe sur cet intervalle",
+        "$\\sin$ est croissante sur cet intervalle",
+        "$\\sin x \\le x$"
+       ],
+       "bonne": 0,
+       "explication": "Pour une fonction concave, la courbe est au-dessus des cordes. La croissance ne suffit pas, et $\\sin x \\le x$ va dans l'autre sens."
+      },
+      {
+       "type": "vf",
+       "enonce": "L'inégalité arithmético-géométrique se déduit de la concavité de $\\ln$.",
+       "reponse": true,
+       "explication": "Jensen pour la fonction concave $\\ln$, avec des poids égaux à $\\frac1n$, puis on passe à l'exponentielle, qui est croissante."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fonctions-n6",
+   "titre": "Fonctions usuelles",
+   "objectif": "Retrouver les propriétés de l'exponentielle, du logarithme, des puissances, des fonctions hyperboliques et des fonctions circulaires réciproques, avec leurs dérivées et leurs pièges.",
+   "etapes": [
+    {
+     "titre": "Exponentielle, logarithme, puissances",
+     "blocs": [
+      {
+       "k": "def",
+       "titre": "Logarithme et exponentielle",
+       "t": "$\\ln$ est l'unique primitive de $x \\mapsto \\frac1x$ sur $]0, +\\infty[$ qui s'annule en $1$. Elle vérifie $\\ln(xy) = \\ln x + \\ln y$. C'est une bijection de $]0, +\\infty[$ sur $\\mathbb R$, dont la réciproque est $\\exp$."
+      },
+      {
+       "k": "def",
+       "titre": "Puissances",
+       "t": "Pour $a > 0$ et $x$ réel, $a^x = e^{x\\ln a}$. Pour $x > 0$ et $\\alpha$ réel, $x^\\alpha = e^{\\alpha\\ln x}$. On en déduit les dérivées : $(a^x)' = (\\ln a)\\,a^x$ et $(x^\\alpha)' = \\alpha x^{\\alpha - 1}$."
+      },
+      {
+       "k": "met",
+       "titre": "Dériver une puissance variable",
+       "t": "Pour une fonction de la forme $u(x)^{v(x)}$, on l'écrit **toujours** $e^{v(x)\\ln u(x)}$ avant de dériver. Par exemple, $x^x = e^{x\\ln x}$ a pour dérivée $(\\ln x + 1)\\,x^x$."
+      },
+      {
+       "k": "thm",
+       "titre": "Équations fonctionnelles (parmi les fonctions continues)",
+       "t": "- $f(x + y) = f(x) + f(y)$ pour tous $x, y$ : $f(x) = ax$.\n- $f(x + y) = f(x)f(y)$ : $f = 0$ ou $f(x) = e^{ax}$.\n- $f(xy) = f(x) + f(y)$ sur $]0, +\\infty[$ : $f(x) = a\\ln x$."
+      },
+      {
+       "k": "p",
+       "t": "La méthode pour la première : on montre $f(n) = nf(1)$ pour $n$ entier, puis $f\\left(\\frac pq\\right) = \\frac pq f(1)$ pour les rationnels, et on conclut par continuité, car tout réel est limite de rationnels."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "La dérivée de $x \\mapsto x^x$ sur $]0, +\\infty[$ est :",
+       "choix": [
+        "$(1 + \\ln x)\\,x^x$",
+        "$x \\cdot x^{x-1}$",
+        "$x^x\\ln x$",
+        "$x^x$"
+       ],
+       "bonne": 0,
+       "explication": "On écrit $x^x = e^{x\\ln x}$ et on dérive l'exposant : $\\ln x + 1$. Le leurre $x \\cdot x^{x-1}$ applique à tort la formule de $x^\\alpha$ avec un exposant qui varie."
+      },
+      {
+       "type": "vf",
+       "enonce": "Une fonction continue $f : \\mathbb R \\to \\mathbb R$ telle que $f(x + y) = f(x) + f(y)$ pour tous $x, y$ est de la forme $x \\mapsto ax$.",
+       "reponse": true,
+       "explication": "Linéarité sur les rationnels, puis continuité et densité de $\\mathbb Q$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Les fonctions continues $f : \\mathbb R \\to \\mathbb R$ telles que $f(x + y) = f(x)f(y)$ sont :",
+       "choix": [
+        "la fonction nulle et les $x \\mapsto e^{ax}$",
+        "seulement $\\exp$",
+        "les $x \\mapsto ax$",
+        "les fonctions constantes"
+       ],
+       "bonne": 0,
+       "explication": "Si $f$ ne s'annule pas, $f = f\\left(\\frac x2\\right)^2 > 0$ et $\\ln f$ vérifie l'équation additive. Et la fonction nulle convient aussi."
+      }
+     ]
+    },
+    {
+     "titre": "Fonctions hyperboliques",
+     "blocs": [
+      {
+       "k": "def",
+       "titre": "Cosinus, sinus et tangente hyperboliques",
+       "t": "$$\\operatorname{ch} x = \\frac{e^x + e^{-x}}{2}, \\qquad \\operatorname{sh} x = \\frac{e^x - e^{-x}}{2}, \\qquad \\operatorname{th} x = \\frac{\\operatorname{sh} x}{\\operatorname{ch} x}.$$ $\\operatorname{ch}$ est paire, $\\operatorname{sh}$ et $\\operatorname{th}$ sont impaires."
+      },
+      {
+       "k": "thm",
+       "titre": "Formules",
+       "t": "- $\\operatorname{ch}^2 x - \\operatorname{sh}^2 x = 1$ : c'est l'analogue de $\\cos^2 + \\sin^2 = 1$, avec une hyperbole à la place du cercle.\n- $\\operatorname{ch}' = \\operatorname{sh}$, $\\operatorname{sh}' = \\operatorname{ch}$, $\\operatorname{th}' = 1 - \\operatorname{th}^2 = \\frac{1}{\\operatorname{ch}^2}$."
+      },
+      {
+       "k": "def",
+       "titre": "Réciproques",
+       "t": "- $\\operatorname{sh}$ est une bijection de $\\mathbb R$ sur $\\mathbb R$ ; sa réciproque est $\\operatorname{argsh} x = \\ln\\left(x + \\sqrt{x^2 + 1}\\right)$, de dérivée $\\frac{1}{\\sqrt{x^2 + 1}}$.\n- $\\operatorname{ch}$ est une bijection de $[0, +\\infty[$ sur $[1, +\\infty[$ ; sa réciproque est $\\operatorname{argch} x = \\ln\\left(x + \\sqrt{x^2 - 1}\\right)$, de dérivée $\\frac{1}{\\sqrt{x^2 - 1}}$ pour $x > 1$.\n- $\\operatorname{th}$ est une bijection de $\\mathbb R$ sur $]-1, 1[$ ; sa réciproque est $\\operatorname{argth} x = \\frac12\\ln\\frac{1 + x}{1 - x}$, de dérivée $\\frac{1}{1 - x^2}$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "$\\operatorname{ch}^2 x - \\operatorname{sh}^2 x = 1$ pour tout réel $x$.",
+       "reponse": true,
+       "explication": "En développant : $\\frac{(e^x + e^{-x})^2 - (e^x - e^{-x})^2}{4} = \\frac{4}{4} = 1$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Une primitive de $\\dfrac{1}{\\sqrt{x^2 + 1}}$ sur $\\mathbb R$ est :",
+       "choix": [
+        "$\\ln\\left(x + \\sqrt{x^2 + 1}\\right)$",
+        "$\\arcsin x$",
+        "$\\arctan x$",
+        "$\\sqrt{x^2 + 1}$"
+       ],
+       "bonne": 0,
+       "explication": "C'est $\\operatorname{argsh}$. Le leurre $\\arcsin$ correspond à $\\frac{1}{\\sqrt{1 - x^2}}$, avec le signe inverse sous la racine."
+      },
+      {
+       "type": "vf",
+       "enonce": "$\\operatorname{sh}$ réalise une bijection de $\\mathbb R$ sur $\\mathbb R$.",
+       "reponse": true,
+       "explication": "Elle est strictement croissante (sa dérivée $\\operatorname{ch}$ est $\\ge 1$), de limites $-\\infty$ et $+\\infty$."
+      }
+     ]
+    },
+    {
+     "titre": "Fonctions circulaires réciproques",
+     "blocs": [
+      {
+       "k": "def",
+       "titre": "$\\arcsin$, $\\arccos$, $\\arctan$",
+       "t": "- $\\arcsin$ : réciproque de $\\sin$ restreinte à $\\left[-\\frac\\pi2, \\frac\\pi2\\right]$ ; de $[-1, 1]$ dans $\\left[-\\frac\\pi2, \\frac\\pi2\\right]$.\n- $\\arccos$ : réciproque de $\\cos$ restreinte à $[0, \\pi]$ ; de $[-1, 1]$ dans $[0, \\pi]$.\n- $\\arctan$ : réciproque de $\\tan$ restreinte à $\\left]-\\frac\\pi2, \\frac\\pi2\\right[$ ; de $\\mathbb R$ dans $\\left]-\\frac\\pi2, \\frac\\pi2\\right[$."
+      },
+      {
+       "k": "thm",
+       "titre": "Dérivées",
+       "t": "$$\\arcsin'(x) = \\frac{1}{\\sqrt{1 - x^2}}, \\qquad \\arccos'(x) = -\\frac{1}{\\sqrt{1 - x^2}} \\quad (|x| < 1), \\qquad \\arctan'(x) = \\frac{1}{1 + x^2}.$$"
+      },
+      {
+       "k": "att",
+       "t": "$\\arcsin(\\sin x) = x$ seulement pour $x \\in \\left[-\\frac\\pi2, \\frac\\pi2\\right]$. Par exemple, $\\arcsin(\\sin \\pi) = \\arcsin 0 = 0$, et non $\\pi$. Dans l'autre sens, $\\sin(\\arcsin y) = y$ est toujours vrai pour $y \\in [-1, 1]$."
+      },
+      {
+       "k": "thm",
+       "titre": "Deux relations à connaître",
+       "t": "- $\\arcsin x + \\arccos x = \\frac\\pi2$ pour $x \\in [-1, 1]$.\n- $\\arctan x + \\arctan\\frac1x = \\frac\\pi2$ si $x > 0$, et $-\\frac\\pi2$ si $x < 0$."
+      },
+      {
+       "k": "met",
+       "titre": "Démontrer une relation de ce type",
+       "t": "On dérive l'expression : si la dérivée est nulle sur un **intervalle**, l'expression y est constante, et on trouve la constante en évaluant en un point. Sur $\\mathbb R^*$, qui n'est pas un intervalle, on travaille séparément sur $]-\\infty, 0[$ et $]0, +\\infty[$ : c'est ce qui explique les deux constantes pour $\\arctan x + \\arctan\\frac1x$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "$\\arcsin\\left(\\sin\\frac{3\\pi}{4}\\right)$ vaut :",
+       "choix": [
+        "$\\frac\\pi4$",
+        "$\\frac{3\\pi}{4}$",
+        "$-\\frac\\pi4$",
+        "$\\frac{\\sqrt2}{2}$"
+       ],
+       "bonne": 0,
+       "explication": "$\\sin\\frac{3\\pi}{4} = \\sin\\frac\\pi4$, et $\\frac\\pi4$ est dans $\\left[-\\frac\\pi2, \\frac\\pi2\\right]$. Le leurre $\\frac{3\\pi}{4}$ oublie que $\\arcsin$ prend ses valeurs dans cet intervalle."
+      },
+      {
+       "type": "vf",
+       "enonce": "$\\arctan x + \\arctan\\frac1x = \\frac\\pi2$ pour tout réel $x \\ne 0$.",
+       "reponse": false,
+       "explication": "Pour $x < 0$, la somme vaut $-\\frac\\pi2$ (les deux termes sont négatifs). La dérivée est nulle sur $\\mathbb R^*$, mais $\\mathbb R^*$ n'est pas un intervalle."
+      },
+      {
+       "type": "qcm",
+       "enonce": "La dérivée de $\\arccos$ sur $]-1, 1[$ est :",
+       "choix": [
+        "$-\\frac{1}{\\sqrt{1 - x^2}}$",
+        "$\\frac{1}{\\sqrt{1 - x^2}}$",
+        "$-\\frac{1}{1 + x^2}$",
+        "$-\\sin x$"
+       ],
+       "bonne": 0,
+       "explication": "Comme $\\arccos = \\frac\\pi2 - \\arcsin$, sa dérivée est l'opposée de celle d'$\\arcsin$. Le leurre $-\\sin x$ est la dérivée de $\\cos$."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
