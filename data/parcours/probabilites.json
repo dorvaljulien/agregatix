@@ -1,0 +1,522 @@
+{
+ "ch": "probabilites",
+ "intro": "Les probabilités de l'écrit d'analyse demandent peu de théorèmes, mais beaucoup de soin : nommer les événements, dire ce qui est indépendant, reconnaître une loi. Ce sont des points très rentables si l'on rédige proprement.",
+ "niveaux": [
+  {
+   "id": "probabilites-n1",
+   "titre": "Événements, conditionnement, indépendance",
+   "objectif": "Traduire un énoncé en événements et utiliser les trois formules : composées, totales, Bayes.",
+   "etapes": [
+    {
+     "titre": "Le modèle",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Un énoncé de probabilités raconte une histoire. La première tâche est de la traduire : quels événements ? Que sait-on d'eux ? Le calcul vient après."
+      },
+      {
+       "k": "def",
+       "titre": "Espace probabilisé",
+       "t": "Un triplet $(\\Omega, \\mathcal A, P)$ : $\\Omega$ est l'ensemble des issues, $\\mathcal A$ une tribu (les événements dont on peut parler), $P : \\mathcal A \\to [0, 1]$ une probabilité, c'est-à-dire $P(\\Omega) = 1$ et, pour des événements **deux à deux disjoints**, $P\\left(\\displaystyle\\bigcup_{n}A_n\\right) = \\sum_nP(A_n)$."
+      },
+      {
+       "k": "thm",
+       "titre": "Règles de calcul",
+       "t": "- $P(\\overline A) = 1 - P(A)$.\n- $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.\n- **Continuité** : si $(A_n)$ est croissante, $P\\left(\\bigcup A_n\\right) = \\lim P(A_n)$ ; si elle est décroissante, $P\\left(\\bigcap A_n\\right) = \\lim P(A_n)$."
+      },
+      {
+       "k": "met",
+       "titre": "Traduire",
+       "t": "« Au moins un » : passe au **complémentaire** « aucun ». « Tous » : une intersection. « L'un des » : une réunion. « Jamais » : une intersection infinie, dont la probabilité est une limite."
+      },
+      {
+       "k": "ex",
+       "t": "On lance un dé équilibré indéfiniment. Soit $A_n$ : « aucun $6$ lors des $n$ premiers lancers ». $P(A_n) = \\left(\\frac56\\right)^n$. Les $A_n$ décroissent, donc $P(\\text{jamais de }6) = \\lim\\left(\\frac56\\right)^n = 0$. L'événement n'est pas vide, mais il est **négligeable**."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "On lance $4$ fois un dé équilibré. La probabilité d'obtenir au moins un $6$ est :",
+       "choix": [
+        "$1 - \\left(\\frac56\\right)^4$",
+        "$\\frac46$",
+        "$\\left(\\frac16\\right)^4$",
+        "$1 - \\left(\\frac16\\right)^4$"
+       ],
+       "bonne": 0,
+       "explication": "Le contraire est « aucun $6$ », de probabilité $\\left(\\frac56\\right)^4$. Cela fait environ $0{,}52$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Un événement de probabilité nulle est impossible.",
+       "reponse": false,
+       "explication": "« Ne jamais obtenir de $6$ » est de probabilité nulle, mais il n'est pas vide."
+      },
+      {
+       "type": "vf",
+       "enonce": "On a toujours $P(A \\cup B) \\le P(A) + P(B)$.",
+       "reponse": true,
+       "explication": "On retire $P(A \\cap B) \\ge 0$. Cette majoration s'étend aux réunions dénombrables."
+      }
+     ]
+    },
+    {
+     "titre": "Conditionner",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Une information change les chances. $P(A \\mid B)$, notée aussi $P_B(A)$, est la probabilité de $A$ quand on sait que $B$ est réalisé : on ne regarde plus que l'intérieur de $B$."
+      },
+      {
+       "k": "def",
+       "titre": "Probabilité conditionnelle",
+       "t": "Si $P(B) > 0$, $P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}$."
+      },
+      {
+       "k": "thm",
+       "titre": "Les trois formules",
+       "t": "- **Composées** : $P(A_1 \\cap \\dots \\cap A_n) = P(A_1)P(A_2 \\mid A_1)\\cdots P(A_n \\mid A_1 \\cap \\dots \\cap A_{n-1})$. On suit une branche de l'arbre.\n- **Totales** : si $(B_i)$ est un système complet d'événements, $P(A) = \\displaystyle\\sum_iP(A \\mid B_i)P(B_i)$. On additionne les branches qui mènent à $A$.\n- **Bayes** : $P(B \\mid A) = \\dfrac{P(A \\mid B)P(B)}{P(A)}$. On remonte l'arbre."
+      },
+      {
+       "k": "ex",
+       "t": "Une maladie touche $1\\,\\%$ des gens. Un test est positif pour $99\\,\\%$ des malades et $5\\,\\%$ des bien portants. $P(T) = 0{,}99 \\times 0{,}01 + 0{,}05 \\times 0{,}99 = 0{,}0594$. Donc $P(M \\mid T) = \\dfrac{0{,}0099}{0{,}0594} = \\dfrac16$. Un test positif ne donne qu'une chance sur six d'être malade : les bien portants sont très nombreux."
+      },
+      {
+       "k": "met",
+       "titre": "À l'écrit",
+       "t": "Écris « les événements $(B_i)$ forment un système complet d'événements, donc par la formule des probabilités totales… ». Cette phrase est notée. Dans une marche aléatoire ou une chaîne, conditionne par l'étape $n$ pour obtenir $p_{n+1}$ en fonction de $p_n$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "$P(A \\mid B) = P(B \\mid A)$.",
+       "reponse": false,
+       "explication": "Dans l'exemple : $P(T \\mid M) = 0{,}99$ et $P(M \\mid T) = \\frac16$. C'est tout l'objet de la formule de Bayes."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Une urne contient $3$ boules rouges et $2$ noires. On tire deux boules sans remise. La probabilité d'avoir deux rouges est :",
+       "choix": [
+        "$\\frac3{10}$",
+        "$\\frac9{25}$",
+        "$\\frac35$",
+        "$\\frac12$"
+       ],
+       "bonne": 0,
+       "explication": "Probabilités composées : $\\frac35 \\times \\frac24 = \\frac3{10}$. Le leurre $\\frac9{25}$ est le tirage avec remise."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Un mobile change d'état avec la probabilité $\\frac13$ à chaque étape. Si $p_n$ est la probabilité d'être en $A$ (parmi deux états), alors $p_{n+1} =$",
+       "choix": [
+        "$\\frac23p_n + \\frac13(1 - p_n)$",
+        "$\\frac13p_n + \\frac23(1 - p_n)$",
+        "$\\frac23p_n$",
+        "$p_n + \\frac13$"
+       ],
+       "bonne": 0,
+       "explication": "Probabilités totales : être en $A$ et y rester, ou être en $B$ et changer."
+      }
+     ]
+    },
+    {
+     "titre": "Indépendance",
+     "blocs": [
+      {
+       "k": "def",
+       "titre": "Événements indépendants",
+       "t": "$A$ et $B$ sont indépendants si $P(A \\cap B) = P(A)P(B)$. Des événements $(A_i)$ sont **mutuellement** indépendants si $P\\left(\\displaystyle\\bigcap_{i \\in J}A_i\\right) = \\prod_{i \\in J}P(A_i)$ pour **toute** partie finie $J$."
+      },
+      {
+       "k": "att",
+       "t": "Indépendants ne veut pas dire disjoints ! Deux événements disjoints de probabilités non nulles ne sont **jamais** indépendants : si l'un se produit, l'autre est exclu."
+      },
+      {
+       "k": "ex",
+       "t": "On lance deux pièces. $A$ : « la première donne pile », $B$ : « la deuxième donne pile », $C$ : « les deux résultats sont identiques ». Ces événements sont indépendants deux à deux, mais $P(A \\cap B \\cap C) = \\frac14 \\neq \\frac18$ : ils ne sont pas mutuellement indépendants.",
+       "titre": "Deux à deux ne suffit pas"
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Si $A$ et $B$ sont indépendants, alors $A$ et $\\overline B$ le sont aussi.",
+       "reponse": true,
+       "explication": "$P(A \\cap \\overline B) = P(A) - P(A)P(B) = P(A)P(\\overline B)$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $A \\cap B = \\varnothing$, alors $A$ et $B$ sont indépendants.",
+       "reponse": false,
+       "explication": "$P(A \\cap B) = 0$, qui n'est égal à $P(A)P(B)$ que si l'un des deux est négligeable."
+      },
+      {
+       "type": "qcm",
+       "enonce": "$A$ et $B$ sont indépendants, $P(A) = \\frac12$, $P(B) = \\frac13$. $P(A \\cup B)$ vaut :",
+       "choix": [
+        "$\\frac23$",
+        "$\\frac56$",
+        "$\\frac16$",
+        "$\\frac12$"
+       ],
+       "bonne": 0,
+       "explication": "$\\frac12 + \\frac13 - \\frac16 = \\frac23$. Le leurre $\\frac56$ oublie l'intersection."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "probabilites-n2",
+   "titre": "Variables aléatoires discrètes",
+   "objectif": "Reconnaître les lois usuelles, et calculer une espérance et une variance sans se perdre.",
+   "etapes": [
+    {
+     "titre": "Reconnaître une loi",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Une variable aléatoire est un nombre qui dépend du hasard. Sa loi donne les valeurs possibles et leurs probabilités. Reconnaître une loi usuelle évite tout le calcul."
+      },
+      {
+       "k": "thm",
+       "titre": "Les lois à connaître",
+       "t": "- **Bernoulli** $\\mathcal B(p)$ : un succès ou un échec. Espérance $p$, variance $p(1 - p)$.\n- **Binomiale** $\\mathcal B(n, p)$ : nombre de succès en $n$ épreuves indépendantes. $P(X = k) = \\binom nkp^k(1 - p)^{n-k}$, espérance $np$, variance $np(1 - p)$.\n- **Géométrique** $\\mathcal G(p)$ : rang du premier succès. $P(X = k) = (1 - p)^{k-1}p$ pour $k \\ge 1$, espérance $\\frac1p$, variance $\\frac{1 - p}{p^2}$.\n- **Poisson** $\\mathcal P(\\lambda)$ : événements rares. $P(X = k) = e^{-\\lambda}\\frac{\\lambda^k}{k!}$, espérance $\\lambda$, variance $\\lambda$."
+      },
+      {
+       "k": "met",
+       "titre": "Rédiger une loi binomiale",
+       "t": "« On répète $n$ fois, de façon **indépendante**, une épreuve de Bernoulli dont le succès a pour probabilité $p$. $X$ compte les succès, donc $X$ suit la loi $\\mathcal B(n, p)$. » Les trois informations sont attendues."
+      },
+      {
+       "k": "thm",
+       "titre": "De la binomiale à la loi de Poisson",
+       "t": "Si $np_n \\to \\lambda > 0$ et $X_n \\sim \\mathcal B(n, p_n)$, alors pour tout $k$, $P(X_n = k) \\to e^{-\\lambda}\\dfrac{\\lambda^k}{k!}$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "On lance un dé équilibré jusqu'au premier $6$. Le nombre moyen de lancers est :",
+       "choix": [
+        "$6$",
+        "$3$",
+        "$3{,}5$",
+        "$36$"
+       ],
+       "bonne": 0,
+       "explication": "Loi géométrique de paramètre $\\frac16$, d'espérance $\\frac1{1/6} = 6$."
+      },
+      {
+       "type": "vf",
+       "enonce": "On tire $3$ boules sans remise dans une urne de $10$ boules dont $4$ rouges. Le nombre de rouges suit une loi binomiale.",
+       "reponse": false,
+       "explication": "Les tirages ne sont pas indépendants. C'est une loi hypergéométrique : $P(X = k) = \\dfrac{\\binom4k\\binom6{3-k}}{\\binom{10}3}$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "$X$ suit la loi de Poisson de paramètre $2$. $P(X \\ge 1)$ vaut :",
+       "choix": [
+        "$1 - e^{-2}$",
+        "$e^{-2}$",
+        "$2e^{-2}$",
+        "$1 - 2e^{-2}$"
+       ],
+       "bonne": 0,
+       "explication": "$P(X = 0) = e^{-2}$, et on passe au complémentaire."
+      }
+     ]
+    },
+    {
+     "titre": "L'espérance",
+     "blocs": [
+      {
+       "k": "def",
+       "titre": "Espérance",
+       "t": "$E(X) = \\displaystyle\\sum_xx\\,P(X = x)$, si cette série converge **absolument**. C'est la moyenne des valeurs, pondérée par leurs probabilités."
+      },
+      {
+       "k": "thm",
+       "titre": "Transfert et linéarité",
+       "t": "- **Transfert** : $E(g(X)) = \\displaystyle\\sum_xg(x)P(X = x)$, sans calculer la loi de $g(X)$.\n- **Linéarité** : $E(aX + bY) = aE(X) + bE(Y)$, **même si $X$ et $Y$ ne sont pas indépendantes**."
+      },
+      {
+       "k": "met",
+       "titre": "La technique des indicatrices",
+       "t": "Pour compter des objets, écris $X = X_1 + \\dots + X_n$ où $X_i$ vaut $1$ si le $i$-ème objet convient, $0$ sinon. Alors $E(X) = \\displaystyle\\sum P(X_i = 1)$. Pas besoin de la loi de $X$."
+      },
+      {
+       "k": "ex",
+       "t": "$n$ personnes reprennent au hasard un chapeau parmi leurs $n$ chapeaux. $X_i = 1$ si la $i$-ème retrouve le sien : $P(X_i = 1) = \\frac1n$. Donc $E(X) = n \\times \\frac1n = 1$, quel que soit $n$."
+      },
+      {
+       "k": "thm",
+       "titre": "Pour une variable à valeurs dans $\\mathbb N$",
+       "t": "$E(X) = \\displaystyle\\sum_{n=1}^{+\\infty}P(X \\ge n)$, que cette somme soit finie ou non."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "$E(X + Y) = E(X) + E(Y)$ exige que $X$ et $Y$ soient indépendantes.",
+       "reponse": false,
+       "explication": "La linéarité est toujours vraie (si les espérances existent). C'est $E(XY) = E(X)E(Y)$ qui utilise l'indépendance."
+      },
+      {
+       "type": "vf",
+       "enonce": "Toute variable aléatoire à valeurs dans $\\mathbb N$ a une espérance finie.",
+       "reponse": false,
+       "explication": "Si $P(X = n) = \\dfrac1{n(n + 1)}$ pour $n \\ge 1$, la somme $\\sum\\frac1{n + 1}$ diverge."
+      },
+      {
+       "type": "qcm",
+       "enonce": "On range au hasard et indépendamment $n$ boules dans $n$ urnes. Le nombre moyen d'urnes vides est :",
+       "choix": [
+        "$n\\left(1 - \\frac1n\\right)^n$",
+        "$1$",
+        "$\\frac n2$",
+        "$\\left(1 - \\frac1n\\right)^n$"
+       ],
+       "bonne": 0,
+       "explication": "Indicatrices : une urne donnée est vide avec la probabilité $\\left(1 - \\frac1n\\right)^n$. La moyenne est équivalente à $\\frac ne$."
+      }
+     ]
+    },
+    {
+     "titre": "Variance et indépendance",
+     "blocs": [
+      {
+       "k": "def",
+       "titre": "Variance",
+       "t": "$V(X) = E\\big((X - E(X))^2\\big) = E(X^2) - E(X)^2$. Elle mesure l'étalement autour de la moyenne. L'écart type est $\\sigma(X) = \\sqrt{V(X)}$."
+      },
+      {
+       "k": "thm",
+       "titre": "Règles",
+       "t": "- $V(aX + b) = a^2V(X)$.\n- $V(X + Y) = V(X) + V(Y) + 2\\operatorname{Cov}(X, Y)$, avec $\\operatorname{Cov}(X, Y) = E(XY) - E(X)E(Y)$.\n- Si $X$ et $Y$ sont **indépendantes** : $\\operatorname{Cov}(X, Y) = 0$ et $V(X + Y) = V(X) + V(Y)$."
+      },
+      {
+       "k": "att",
+       "t": "Covariance nulle n'entraîne pas indépendance. Prends $X$ uniforme sur $\\{-1, 0, 1\\}$ et $Y = X^2$ : $E(XY) = E(X^3) = 0 = E(X)E(Y)$, mais $Y$ est une fonction de $X$."
+      },
+      {
+       "k": "met",
+       "titre": "Astuce pour Poisson et la loi géométrique",
+       "t": "Calcule $E(X(X - 1))$ plutôt que $E(X^2)$ : le $k(k - 1)$ se simplifie avec $k!$, ou fait apparaître la dérivée seconde d'une série géométrique. Puis $V(X) = E(X(X - 1)) + E(X) - E(X)^2$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "Si $V(X) = 3$, alors $V(-2X + 5)$ vaut :",
+       "choix": [
+        "$12$",
+        "$-6$",
+        "$17$",
+        "$-1$"
+       ],
+       "bonne": 0,
+       "explication": "$(-2)^2 \\times 3 = 12$. Une translation ne change pas l'étalement."
+      },
+      {
+       "type": "qcm",
+       "enonce": "$X$ et $Y$ sont indépendantes de même variance $v$. $V(X - Y)$ vaut :",
+       "choix": [
+        "$2v$",
+        "$0$",
+        "$v$",
+        "$v^2$"
+       ],
+       "bonne": 0,
+       "explication": "$V(X - Y) = V(X) + (-1)^2V(Y)$. Les incertitudes s'ajoutent."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $V(X) = 0$, alors $X$ est constante presque sûrement.",
+       "reponse": true,
+       "explication": "$(X - E(X))^2$ est positive et d'espérance nulle, donc nulle presque sûrement."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "probabilites-n3",
+   "titre": "Grands nombres, densités et limites",
+   "objectif": "Utiliser Markov et Tchebychev, calculer avec une densité et énoncer la loi des grands nombres et le théorème central limite.",
+   "etapes": [
+    {
+     "titre": "Des inégalités à la loi des grands nombres",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Si une moyenne est petite, une variable positive ne peut pas être souvent grande. Cette idée presque évidente suffit à démontrer la loi des grands nombres."
+      },
+      {
+       "k": "thm",
+       "titre": "Inégalité de Markov",
+       "t": "Si $X \\ge 0$ et $a > 0$ : $P(X \\ge a) \\le \\dfrac{E(X)}a$. Preuve : $X \\ge a\\,\\mathbb 1_{\\{X \\ge a\\}}$, puis on prend l'espérance."
+      },
+      {
+       "k": "thm",
+       "titre": "Inégalité de Bienaymé-Tchebychev",
+       "t": "Si $X$ a une variance et $\\varepsilon > 0$ : $P\\big(|X - E(X)| \\ge \\varepsilon\\big) \\le \\dfrac{V(X)}{\\varepsilon^2}$. C'est Markov appliqué à $(X - E(X))^2$."
+      },
+      {
+       "k": "labo",
+       "id": "grands-nombres"
+      },
+      {
+       "k": "thm",
+       "titre": "Loi faible des grands nombres",
+       "t": "Soient $(X_i)$ des variables indépendantes de même loi, d'espérance $m$ et de variance $\\sigma^2$, et $M_n = \\frac1n(X_1 + \\dots + X_n)$. Pour tout $\\varepsilon > 0$ : $$P(|M_n - m| \\ge \\varepsilon) \\le \\frac{\\sigma^2}{n\\varepsilon^2} \\to 0.$$"
+      },
+      {
+       "k": "p",
+       "t": "La preuve tient en deux lignes : $E(M_n) = m$ et, par indépendance, $V(M_n) = \\frac{\\sigma^2}n$. On applique Tchebychev. À savoir refaire."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "$X \\ge 0$ et $E(X) = 2$. Markov donne $P(X \\ge 10) \\le$",
+       "choix": [
+        "$\\frac15$",
+        "$\\frac12$",
+        "$5$",
+        "$\\frac1{50}$"
+       ],
+       "bonne": 0,
+       "explication": "$\\frac2{10} = \\frac15$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Après dix « pile » de suite avec une pièce équilibrée, « face » est plus probable au lancer suivant.",
+       "reponse": false,
+       "explication": "Les lancers sont indépendants. La loi des grands nombres ne compense pas les écarts, elle les dilue dans un grand nombre de lancers."
+      },
+      {
+       "type": "qcm",
+       "enonce": "On lance $n$ fois une pièce équilibrée. Avec Tchebychev, quel $n$ garantit une fréquence de pile à moins de $0{,}1$ de $\\frac12$ avec une probabilité d'au moins $0{,}95$ ?",
+       "choix": [
+        "$n = 500$",
+        "$n = 25$",
+        "$n = 50$",
+        "$n = 100$"
+       ],
+       "bonne": 0,
+       "explication": "$\\dfrac{1/4}{n \\times 0{,}01} = \\dfrac{25}n \\le 0{,}05$ donne $n \\ge 500$. Tchebychev est grossier : le théorème central limite suggère environ $100$."
+      }
+     ]
+    },
+    {
+     "titre": "Variables à densité",
+     "blocs": [
+      {
+       "k": "def",
+       "titre": "Densité",
+       "t": "$X$ a pour densité $f$, positive et d'intégrale $1$ sur $\\mathbb R$, si $P(a \\le X \\le b) = \\displaystyle\\int_a^bf(t)\\,\\mathrm dt$. La **fonction de répartition** est $F(x) = P(X \\le x) = \\displaystyle\\int_{-\\infty}^xf$. On a $E(X) = \\displaystyle\\int_{-\\infty}^{+\\infty}tf(t)\\,\\mathrm dt$, si l'intégrale converge absolument."
+      },
+      {
+       "k": "thm",
+       "titre": "Lois à connaître",
+       "t": "- **Uniforme** sur $[a, b]$ : densité $\\frac1{b - a}$, espérance $\\frac{a + b}2$, variance $\\frac{(b - a)^2}{12}$.\n- **Exponentielle** $\\mathcal E(\\lambda)$ : densité $\\lambda e^{-\\lambda t}$ sur $[0, +\\infty[$, $P(X > t) = e^{-\\lambda t}$, espérance $\\frac1\\lambda$, variance $\\frac1{\\lambda^2}$. Elle est **sans mémoire**.\n- **Normale** $\\mathcal N(m, \\sigma^2)$ : densité $\\dfrac1{\\sigma\\sqrt{2\\pi}}e^{-\\frac{(t - m)^2}{2\\sigma^2}}$."
+      },
+      {
+       "k": "met",
+       "titre": "Trouver la loi de $Y = g(X)$",
+       "t": "Passe **toujours** par la fonction de répartition : écris $P(Y \\le y)$, ramène-toi à $X$, puis dérive. Pour un maximum : $P(\\max(X_1, \\dots, X_n) \\le x) = F(x)^n$ si les $X_i$ sont indépendantes de même loi. Pour un minimum : passe par $P(\\min > x) = (1 - F(x))^n$."
+      },
+      {
+       "k": "ex",
+       "t": "$U$ uniforme sur $]0, 1[$ et $Y = -\\ln U$. Pour $y \\ge 0$ : $P(Y > y) = P(U < e^{-y}) = e^{-y}$. Donc $Y$ suit $\\mathcal E(1)$. C'est ainsi qu'un ordinateur simule une loi exponentielle."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Une densité est toujours majorée par $1$.",
+       "reponse": false,
+       "explication": "La loi uniforme sur $\\left[0, \\frac12\\right]$ a pour densité $2$. C'est l'intégrale qui vaut $1$, pas la hauteur."
+      },
+      {
+       "type": "qcm",
+       "enonce": "$X$ et $Y$ sont indépendantes, de loi $\\mathcal E(1)$. $\\min(X, Y)$ suit :",
+       "choix": [
+        "$\\mathcal E(2)$",
+        "$\\mathcal E(1)$",
+        "$\\mathcal E\\left(\\frac12\\right)$",
+        "une loi qui n'est pas exponentielle"
+       ],
+       "bonne": 0,
+       "explication": "$P(\\min > t) = P(X > t)P(Y > t) = e^{-2t}$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Si $X$ a une densité, $P(X = 3)$ vaut :",
+       "choix": [
+        "$0$",
+        "$f(3)$",
+        "$F(3)$",
+        "$1$"
+       ],
+       "bonne": 0,
+       "explication": "$\\displaystyle\\int_3^3f = 0$. La densité n'est pas une probabilité."
+      }
+     ]
+    },
+    {
+     "titre": "Le théorème central limite",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "La loi des grands nombres dit que la moyenne tend vers $m$. Le théorème central limite dit **comment** : l'erreur est de l'ordre de $\\frac1{\\sqrt n}$, et sa forme est toujours la même cloche."
+      },
+      {
+       "k": "labo",
+       "id": "tcl"
+      },
+      {
+       "k": "thm",
+       "titre": "Théorème central limite",
+       "t": "Soient $(X_i)$ indépendantes, de même loi, d'espérance $m$ et de variance $\\sigma^2 > 0$. Si $S_n = X_1 + \\dots + X_n$, alors pour tous $a < b$ : $$P\\left(a \\le \\frac{S_n - nm}{\\sigma\\sqrt n} \\le b\\right) \\to \\frac1{\\sqrt{2\\pi}}\\int_a^be^{-t^2/2}\\,\\mathrm dt.$$"
+      },
+      {
+       "k": "met",
+       "titre": "Utilisation classique",
+       "t": "Interprète une limite comme une probabilité. Exemple : $\\displaystyle e^{-n}\\sum_{k=0}^n\\frac{n^k}{k!} \\to \\frac12$. En effet, c'est $P(S_n \\le n)$ où $S_n$ est une somme de $n$ variables indépendantes de loi $\\mathcal P(1)$, donc de loi $\\mathcal P(n)$, d'espérance $n$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "Pour diviser par $10$ l'incertitude d'une moyenne, il faut multiplier le nombre de mesures par :",
+       "choix": [
+        "$100$",
+        "$10$",
+        "$\\sqrt{10}$",
+        "$20$"
+       ],
+       "bonne": 0,
+       "explication": "L'écart type de la moyenne est $\\frac\\sigma{\\sqrt n}$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Le théorème central limite suppose que les $X_i$ suivent une loi normale.",
+       "reponse": false,
+       "explication": "C'est sa force : la loi de départ est quelconque, pourvu qu'elle ait une variance finie et non nulle."
+      },
+      {
+       "type": "vf",
+       "enonce": "Une somme de deux variables de Poisson indépendantes suit une loi de Poisson.",
+       "reponse": true,
+       "explication": "$\\mathcal P(\\lambda) + \\mathcal P(\\mu)$ donne $\\mathcal P(\\lambda + \\mu)$. Cela se démontre par la formule du binôme ou par les fonctions génératrices."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

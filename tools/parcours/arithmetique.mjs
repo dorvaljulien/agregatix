@@ -1,0 +1,94 @@
+import { r, chapitre, niveau, etape, p, def, thm, ex, att, met, labo, vf, qcm } from './_outils.mjs';
+
+export default chapitre(
+  r`L'arithmétique donne souvent les premières questions d'une partie d'algèbre : des points accessibles, à condition d'utiliser les bons théorèmes. Tout repose sur Bézout. Ce qui est vrai ici pour les entiers le sera aussi pour les polynômes.`,
+
+  niveau(r`PGCD, Bézout, Gauss`,
+    r`Calculer un PGCD, écrire une relation de Bézout, et résoudre $ax + by = c$.`,
+    etape(r`L'algorithme d'Euclide`, [
+      p(r`Pour carreler un rectangle $a \times b$ avec les plus grands carrés identiques possibles, il faut un carreau dont le côté divise $a$ et $b$. Le plus grand est leur PGCD.`),
+      labo('euclide'),
+      thm(r`Le principe`, r`Si $a = bq + r$, les diviseurs communs de $a$ et $b$ sont ceux de $b$ et $r$ : $a \wedge b = b \wedge r$. On recommence jusqu'à un reste nul ; le dernier reste non nul est le PGCD.`),
+      ex(r`$42 = 1 \times 30 + 12$ ; $30 = 2 \times 12 + 6$ ; $12 = 2 \times 6 + 0$. Donc $42 \wedge 30 = 6$. En remontant : $6 = 30 - 2 \times 12 = 30 - 2(42 - 30) = 3 \times 30 - 2 \times 42$.`),
+    ], [
+      qcm(r`$84 \wedge 36$ vaut :`, [r`$12$`, r`$6$`, r`$4$`, r`$18$`], r`$84 = 2 \times 36 + 12$ et $36 = 3 \times 12$.`),
+      vf(r`Pour tout entier $n$, $n \wedge (n + 1) = 1$.`, true, r`Un diviseur commun divise la différence, qui vaut $1$.`),
+      qcm(r`$(2n + 3) \wedge (n + 1)$ vaut, pour $n \in \mathbb N$ :`, [r`$1$`, r`$2$`, r`$n$`, r`cela dépend de $n$`], r`$(2n + 3) - 2(n + 1) = 1$ : c'est une relation de Bézout.`),
+    ]),
+    etape(r`Bézout et Gauss`, [
+      thm(r`Théorème de Bézout`, r`Pour $a, b \in \mathbb Z$, il existe $u, v \in \mathbb Z$ tels que $au + bv = a \wedge b$. De plus : $$a \wedge b = 1 \iff \exists u, v \in \mathbb Z,\ au + bv = 1.$$`),
+      att(r`L'équivalence ne vaut que pour $1$. De $au + bv = 6$, on déduit seulement que $a \wedge b$ **divise** $6$.`),
+      thm(r`Lemme de Gauss`, r`Si $a \mid bc$ et $a \wedge b = 1$, alors $a \mid c$.`),
+      p(r`Preuve en une ligne : $au + bv = 1$ donne $c = acu + bcv$, et $a$ divise les deux termes. C'est le modèle de presque toutes les preuves d'arithmétique : **multiplier une relation de Bézout**.`),
+      thm(r`Conséquences`, r`- Si $a \wedge b = 1$ et $a \wedge c = 1$, alors $a \wedge bc = 1$.
+- Si $a \mid n$, $b \mid n$ et $a \wedge b = 1$, alors $ab \mid n$.
+- Si un nombre **premier** $p$ divise $ab$, il divise $a$ ou $b$.`),
+    ], [
+      vf(r`Si $a \mid bc$, alors $a \mid b$ ou $a \mid c$.`, false, r`$6 \mid 4 \times 9$ mais $6 \nmid 4$ et $6 \nmid 9$. C'est vrai si $a$ est premier.`),
+      vf(r`Si $4 \mid n$ et $6 \mid n$, alors $24 \mid n$.`, false, r`$n = 12$. Il faudrait $4 \wedge 6 = 1$. On obtient seulement $4 \vee 6 = 12 \mid n$.`),
+      qcm(r`On sait que $5u + 7v = 1$ pour $u = 3$ et $v = -2$. L'inverse de $5$ modulo $7$ est :`, [r`$3$`, r`$-2$`, r`$5$`, r`$2$`], r`$5 \times 3 = 1 + 7 \times 2 \equiv 1 \pmod 7$. Bézout donne les inverses modulaires.`),
+    ]),
+    etape(r`L'équation $ax + by = c$`, [
+      met(r`La méthode complète`, r`1. Soit $d = a \wedge b$. Si $d \nmid c$, il n'y a **aucune** solution. 2. Sinon, on divise tout par $d$ : $a'x + b'y = c'$ avec $a' \wedge b' = 1$. 3. Une solution particulière $(x_0, y_0)$ vient de Bézout, multiplié par $c'$. 4. En soustrayant : $a'(x - x_0) = -b'(y - y_0)$. Par Gauss, $b' \mid x - x_0$. Les solutions sont $$(x_0 + kb',\ y_0 - ka'), \quad k \in \mathbb Z.$$ 5. On vérifie qu'elles conviennent.`),
+      ex(r`$42x + 30y = 18$ : $d = 6$ divise $18$, donc $7x + 5y = 3$. Bézout : $7 \times (-2) + 5 \times 3 = 1$, donc $(-6, 9)$ est une solution. Solutions : $(-6 + 5k,\ 9 - 7k)$, $k \in \mathbb Z$.`),
+      p(r`Tu retrouves la structure « une solution particulière plus les solutions de l'équation homogène », comme pour les systèmes linéaires et les équations différentielles.`),
+    ], [
+      qcm(r`L'équation $6x + 9y = 10$ a dans $\mathbb Z^2$ :`, [r`aucune solution`, r`une seule solution`, r`une infinité de solutions`, r`exactement $3$ solutions`], r`$6 \wedge 9 = 3$ ne divise pas $10$.`),
+      vf(r`Si $ax + by = c$ a une solution dans $\mathbb Z^2$, avec $(a, b) \neq (0, 0)$, elle en a une infinité.`, true, r`$(x_0 + kb, y_0 - ka)$ est solution pour tout $k \in \mathbb Z$.`),
+      qcm(r`$(1, 1)$ est solution de $3x + 5y = 8$. Les autres solutions sont :`, [r`$(1 + 5k, 1 - 3k)$`, r`$(1 + 3k, 1 - 5k)$`, r`$(k, k)$`, r`$(1 + 5k, 1 + 3k)$`], r`On ajoute à $x$ un multiple du coefficient **de $y$**. Vérification : $3 \times 5k - 5 \times 3k = 0$.`),
+    ]),
+  ),
+
+  niveau(r`Congruences et anneau $\mathbb Z/n\mathbb Z$`,
+    r`Calculer modulo $n$, reconnaître les éléments inversibles et résoudre un système de congruences.`,
+    etape(r`Calculer dans $\mathbb Z/n\mathbb Z$`, [
+      p(r`Sur une horloge, $9 + 5$ donne $2$. On ne retient que le reste modulo $12$. L'ensemble des restes, avec l'addition et la multiplication, est un anneau : $\mathbb Z/n\mathbb Z$.`),
+      def(r`Congruence`, r`$a \equiv b \pmod n$ si $n$ divise $a - b$. Les congruences s'additionnent, se multiplient et s'élèvent à une puissance. La classe de $a$ se note $\overline a$.`),
+      thm(r`Éléments inversibles`, r`$\overline a$ est inversible dans $\mathbb Z/n\mathbb Z$ si et seulement si $a \wedge n = 1$ ; l'inverse s'obtient par Bézout. Le nombre d'inversibles est l'**indicatrice d'Euler** $\varphi(n)$.`),
+      thm(r`Quand est-ce un corps ?`, r`$\mathbb Z/n\mathbb Z$ est un corps $\iff$ c'est un anneau intègre $\iff n$ est **premier** ($n \ge 2$).`),
+      att(r`On ne simplifie pas librement : $2 \times 3 \equiv 2 \times 0 \pmod 6$, mais $3 \not\equiv 0$. On peut simplifier par $a$ seulement si $a \wedge n = 1$.`),
+    ], [
+      qcm(r`Le reste de $7^{100}$ dans la division par $6$ est :`, [r`$1$`, r`$0$`, r`$7$`, r`$5$`], r`$7 \equiv 1 \pmod 6$, donc $7^{100} \equiv 1$.`),
+      qcm(r`Combien d'éléments inversibles dans $\mathbb Z/12\mathbb Z$ ?`, [r`$4$`, r`$11$`, r`$6$`, r`$12$`], r`Ce sont les classes de $1$, $5$, $7$ et $11$, premiers avec $12$.`),
+      vf(r`Dans $\mathbb Z/8\mathbb Z$, l'équation $x^2 = \overline1$ a exactement deux solutions.`, false, r`$1$, $3$, $5$ et $7$ conviennent : quatre solutions. Un polynôme de degré $2$ a au plus deux racines dans un **corps**, or $\mathbb Z/8\mathbb Z$ n'en est pas un.`),
+    ]),
+    etape(r`Le théorème chinois`, [
+      thm(r`Théorème chinois`, r`Si $m \wedge n = 1$, l'application $\overline x \mapsto (x \bmod m,\ x \bmod n)$ est un isomorphisme d'anneaux de $\mathbb Z/mn\mathbb Z$ sur $\mathbb Z/m\mathbb Z \times \mathbb Z/n\mathbb Z$. Autrement dit : $\begin{cases} x \equiv a \pmod m \\ x \equiv b \pmod n \end{cases}$ a une solution, unique modulo $mn$.`),
+      met(r`Résoudre le système`, r`Écris une relation de Bézout $mu + nv = 1$. Alors $nv \equiv 1 \pmod m$ et $nv \equiv 0 \pmod n$, et de même pour $mu$. Une solution est donc $$x_0 = a\,nv + b\,mu.$$`),
+      ex(r`$x \equiv 2 \pmod 5$ et $x \equiv 3 \pmod 7$. $5 \times 3 + 7 \times (-2) = 1$. $x_0 = 2 \times (-14) + 3 \times 15 = 17$. Solutions : $17 + 35k$. Vérification : $17 = 15 + 2 = 14 + 3$.`),
+      att(r`Si $m \wedge n \neq 1$, il peut n'y avoir aucune solution : $x \equiv 0 \pmod 4$ et $x \equiv 1 \pmod 6$ sont incompatibles (parité).`),
+    ], [
+      qcm(r`$x \equiv 1 \pmod 3$ et $x \equiv 1 \pmod 5$. Alors :`, [r`$x \equiv 1 \pmod{15}$`, r`$x \equiv 2 \pmod{15}$`, r`$x \equiv 1 \pmod 8$`, r`il n'y a pas de solution`], r`$x - 1$ est divisible par $3$ et par $5$, premiers entre eux, donc par $15$.`),
+      vf(r`$\mathbb Z/4\mathbb Z$ et $\mathbb Z/2\mathbb Z \times \mathbb Z/2\mathbb Z$ sont isomorphes.`, false, r`$2$ n'est pas premier avec $2$. Dans le second groupe, tout élément vérifie $2x = 0$ ; dans $\mathbb Z/4\mathbb Z$, $\overline1$ est d'ordre $4$.`),
+      vf(r`Si $m \wedge n = 1$, alors $\varphi(mn) = \varphi(m)\varphi(n)$.`, true, r`Un isomorphisme d'anneaux conserve les inversibles, et $(x, y)$ est inversible si et seulement si $x$ et $y$ le sont.`),
+    ]),
+  ),
+
+  niveau(r`Nombres premiers, Fermat, Euler`,
+    r`Exploiter la décomposition en facteurs premiers et réduire une grande puissance modulo $n$.`,
+    etape(r`Décomposition et valuations`, [
+      thm(r`Théorème fondamental`, r`Tout entier $n \ge 2$ s'écrit de façon unique, à l'ordre près, comme produit de nombres premiers. L'exposant de $p$ s'appelle la **valuation** $v_p(n)$.`),
+      met(r`Traduire en valuations`, r`- $a \mid b \iff v_p(a) \le v_p(b)$ pour tout $p$.
+- $v_p(ab) = v_p(a) + v_p(b)$.
+- PGCD : le minimum des valuations. PPCM : le maximum. D'où $(a \wedge b)(a \vee b) = |ab|$.
+- $n$ est un carré $\iff$ toutes ses valuations sont paires.`),
+      ex(r`$\sqrt2$ est irrationnel : si $\sqrt2 = \frac ab$, alors $a^2 = 2b^2$. La valuation $v_2$ est paire à gauche et impaire à droite : absurde.`, r`La preuve la plus courte`),
+      thm(r`Infinité des nombres premiers`, r`Si $p_1, \dots, p_k$ étaient tous les nombres premiers, $N = p_1\cdots p_k + 1$ aurait un diviseur premier, l'un des $p_i$, qui diviserait $N - p_1\cdots p_k = 1$ : absurde.`),
+      thm(r`Indicatrice d'Euler`, r`$\varphi(p^k) = p^k - p^{k-1}$, et $\varphi(n) = n\displaystyle\prod_{p \mid n}\left(1 - \frac1p\right)$.`),
+    ], [
+      qcm(r`Combien $360 = 2^3 \times 3^2 \times 5$ a-t-il de diviseurs positifs ?`, [r`$24$`, r`$6$`, r`$12$`, r`$30$`], r`$(3 + 1)(2 + 1)(1 + 1) = 24$ : on choisit chaque exposant, de $0$ au maximum.`),
+      qcm(r`$\varphi(20)$ vaut :`, [r`$8$`, r`$10$`, r`$19$`, r`$4$`], r`$20 \times \frac12 \times \frac45 = 8$.`),
+      vf(r`$N = p_1\cdots p_k + 1$ est toujours un nombre premier.`, false, r`$2 \times 3 \times 5 \times 7 \times 11 \times 13 + 1 = 30031 = 59 \times 509$. La preuve dit seulement que ses facteurs premiers sont **nouveaux**.`),
+    ]),
+    etape(r`Fermat et Euler`, [
+      thm(r`Petit théorème de Fermat`, r`Si $p$ est premier et $p \nmid a$, alors $a^{p-1} \equiv 1 \pmod p$. Pour tout $a \in \mathbb Z$ : $a^p \equiv a \pmod p$.`),
+      thm(r`Théorème d'Euler`, r`Si $a \wedge n = 1$, alors $a^{\varphi(n)} \equiv 1 \pmod n$. C'est le théorème de Lagrange dans le groupe des inversibles de $\mathbb Z/n\mathbb Z$, qui a $\varphi(n)$ éléments.`),
+      met(r`Réduire une grande puissance`, r`Pour $a^k \bmod n$ avec $a \wedge n = 1$ : écris $k = q\varphi(n) + s$, alors $a^k \equiv a^s$. Exemple : $3^{2027} \bmod 7$ : $\varphi(7) = 6$ et $2027 = 6 \times 337 + 5$, donc $3^{2027} \equiv 3^5 = 243 \equiv 5 \pmod 7$.`),
+      thm(r`Théorème de Wilson`, r`Pour $p \ge 2$ : $p$ est premier $\iff (p - 1)! \equiv -1 \pmod p$. Idée : dans le corps $\mathbb Z/p\mathbb Z$, chaque élément se simplifie avec son inverse, sauf $1$ et $-1$, qui sont leur propre inverse.`),
+    ], [
+      qcm(r`Le reste de $2^{100}$ dans la division par $11$ est :`, [r`$1$`, r`$2$`, r`$10$`, r`$5$`], r`$2^{10} \equiv 1 \pmod{11}$ par Fermat, et $100 = 10 \times 10$.`),
+      vf(r`Si $a^{n-1} \equiv 1 \pmod n$ pour un certain $a$, alors $n$ est premier.`, false, r`$2^{340} \equiv 1 \pmod{341}$ et $341 = 11 \times 31$. La réciproque de Fermat est fausse.`),
+      vf(r`$a^{\varphi(n)} \equiv 1 \pmod n$ pour tout entier $a$.`, false, r`Il faut $a \wedge n = 1$. Avec $a = 2$ et $n = 4$ : $2^2 \equiv 0 \pmod 4$.`),
+    ]),
+  ),
+);

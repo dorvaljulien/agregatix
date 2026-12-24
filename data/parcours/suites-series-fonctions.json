@@ -1,0 +1,340 @@
+{
+ "ch": "suites-series-fonctions",
+ "intro": "Quand une suite de fonctions converge, sa limite hérite-t-elle de leurs qualités ? Pas toujours. Ce chapitre explique la différence entre convergence simple et uniforme, puis donne les théorèmes qui permettent d'échanger limite, dérivée, intégrale et somme.",
+ "niveaux": [
+  {
+   "id": "suites-series-fonctions-n1",
+   "titre": "Convergence simple, convergence uniforme",
+   "objectif": "Voir la différence entre les deux convergences, et savoir prouver ou réfuter une convergence uniforme.",
+   "etapes": [
+    {
+     "titre": "Deux façons de converger",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Imagine une classe dont chaque élève progresse vers $20$. Convergence simple : chacun finit par approcher $20$, à son rythme. Convergence uniforme : à une date donnée, **toute la classe** est proche de $20$ en même temps."
+      },
+      {
+       "k": "def",
+       "titre": "Convergence simple",
+       "t": "$(f_n)$ converge simplement vers $f$ sur $I$ si, pour chaque $x \\in I$ **fixé**, $f_n(x) \\to f(x)$."
+      },
+      {
+       "k": "def",
+       "titre": "Convergence uniforme",
+       "t": "$(f_n)$ converge uniformément vers $f$ sur $I$ si $\\displaystyle\\|f_n - f\\|_\\infty = \\sup_{x \\in I}|f_n(x) - f(x)| \\to 0$ (cette borne étant finie à partir d'un certain rang). Le rang à partir duquel on est à $\\varepsilon$ près est le même pour tous les $x$."
+      },
+      {
+       "k": "labo",
+       "id": "convergence-uniforme"
+      },
+      {
+       "k": "thm",
+       "titre": "Lien",
+       "t": "La convergence uniforme entraîne la convergence simple, vers la même limite. La réciproque est fausse : $x^n$ sur $[0, 1[$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Si $(f_n)$ converge uniformément vers $f$ sur $I$, elle converge simplement vers $f$ sur $I$.",
+       "reponse": true,
+       "explication": "$|f_n(x) - f(x)| \\le \\|f_n - f\\|_\\infty$ pour chaque $x$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Sur $\\mathbb R$, $f_n(x) = \\dfrac xn$ converge vers $0$ :",
+       "choix": [
+        "simplement, pas uniformément",
+        "uniformément",
+        "ni simplement ni uniformément",
+        "uniformément sur $[0, +\\infty[$ seulement"
+       ],
+       "bonne": 0,
+       "explication": "À $x$ fixé, $\\frac xn \\to 0$. Mais $\\sup_{x \\in \\mathbb R}\\left|\\frac xn\\right| = +\\infty$ pour tout $n$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Sur $[-5, 5]$, $f_n(x) = \\dfrac xn$ converge uniformément vers $0$.",
+       "reponse": true,
+       "explication": "$\\sup_{[-5, 5]}\\left|\\frac xn\\right| = \\frac5n \\to 0$. L'intervalle compte autant que la suite."
+      }
+     ]
+    },
+    {
+     "titre": "Prouver ou réfuter",
+     "blocs": [
+      {
+       "k": "met",
+       "titre": "Prouver",
+       "t": "1. Trouver la limite simple $f$, à $x$ fixé. 2. Majorer $|f_n(x) - f(x)|$ par $\\alpha_n$ qui **ne dépend pas de $x$** et tend vers $0$. Si aucune majoration ne saute aux yeux, étudier les variations de $f_n - f$ pour trouver son maximum."
+      },
+      {
+       "k": "met",
+       "titre": "Réfuter",
+       "t": "- Trouver $x_n \\in I$ tel que $|f_n(x_n) - f(x_n)| \\not\\to 0$. On prend souvent le point où $f_n$ est maximale.\n- Ou : les $f_n$ sont continues et $f$ ne l'est pas.\n- Ou : les $f_n$ sont bornées et $f$ ne l'est pas."
+      },
+      {
+       "k": "ex",
+       "t": "$f_n(x) = nxe^{-nx}$ sur $[0, +\\infty[$. Limite simple : $0$. Mais $f_n\\left(\\frac1n\\right) = e^{-1}$ pour tout $n$ : pas de convergence uniforme. Sur $[a, +\\infty[$ avec $a > 0$, dès que $\\frac1n \\le a$, $f_n$ est décroissante et $0 \\le f_n(x) \\le f_n(a) \\to 0$ : convergence uniforme."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "$f_n(x) = \\dfrac{\\cos(nx)}{n + 1}$ sur $\\mathbb R$ converge vers $0$ :",
+       "choix": [
+        "uniformément",
+        "simplement, pas uniformément",
+        "seulement sur les segments, uniformément",
+        "pas du tout"
+       ],
+       "bonne": 0,
+       "explication": "$|f_n(x)| \\le \\dfrac1{n + 1}$, qui ne dépend pas de $x$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $(f_n)$ converge uniformément sur $[a, 1]$ pour tout $a \\in \\,]0, 1]$, alors elle converge uniformément sur $]0, 1]$.",
+       "reponse": false,
+       "explication": "$nxe^{-nx}$ est un contre-exemple : le problème se réfugie près de $0$. Uniforme sur tout segment ne veut pas dire uniforme."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Pour réfuter la convergence uniforme de $x^n$ sur $[0, 1[$, une bonne suite de points est :",
+       "choix": [
+        "$x_n = 1 - \\frac1n$",
+        "$x_n = \\frac12$",
+        "$x_n = \\frac1n$",
+        "$x_n = 0$"
+       ],
+       "bonne": 0,
+       "explication": "$\\left(1 - \\frac1n\\right)^n \\to \\frac1e \\neq 0$. Avec un point fixe, on n'observe que la convergence simple."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suites-series-fonctions-n2",
+   "titre": "Ce que transmet la convergence uniforme",
+   "objectif": "Utiliser les trois théorèmes de transfert : continuité, intégrale, dérivée.",
+   "etapes": [
+    {
+     "titre": "Continuité et limites",
+     "blocs": [
+      {
+       "k": "thm",
+       "titre": "Continuité de la limite",
+       "t": "Si les $f_n$ sont continues sur $I$ et convergent uniformément vers $f$ sur $I$, ou seulement **sur tout segment** de $I$, alors $f$ est continue sur $I$."
+      },
+      {
+       "k": "p",
+       "t": "L'idée de la preuve : $|f(x) - f(a)| \\le |f(x) - f_n(x)| + |f_n(x) - f_n(a)| + |f_n(a) - f(a)|$. Les termes extrêmes sont petits, uniformément, si $n$ est grand ; on fixe ce $n$, puis la continuité de $f_n$ rend celui du milieu petit. C'est « l'argument en trois $\\varepsilon$ »."
+      },
+      {
+       "k": "thm",
+       "titre": "Double limite",
+       "t": "Si $f_n \\to f$ **uniformément** sur $I$, et si $f_n(x) \\to \\ell_n$ (fini) quand $x \\to a$, où $a$ est une borne de $I$ (éventuellement infinie), alors $(\\ell_n)$ converge et $\\displaystyle\\lim_{x \\to a}f(x) = \\lim_{n \\to \\infty}\\ell_n$."
+      },
+      {
+       "k": "met",
+       "titre": "Le réflexe à l'écrit",
+       "t": "La continuité est une propriété **locale** : la convergence uniforme sur tout segment suffit. Pour une limite au bord (en $0$, en $+\\infty$), il faut l'uniformité **jusqu'au bord**."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Une limite simple de fonctions continues est continue.",
+       "reponse": false,
+       "explication": "$x^n$ sur $[0, 1]$ : la limite vaut $0$ sur $[0, 1[$ et $1$ en $1$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si une limite simple de fonctions continues est continue, alors la convergence est uniforme.",
+       "reponse": false,
+       "explication": "$nxe^{-nx}$ converge simplement vers $0$, qui est continue, sans convergence uniforme sur $[0, +\\infty[$. La réciproque du théorème est fausse."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Pour prouver que $f$ est continue sur $]0, +\\infty[$, il suffit que les $f_n$ soient continues et que $f_n \\to f$ uniformément :",
+       "choix": [
+        "sur $[a, b]$ pour tous $0 < a < b$",
+        "sur $]0, 1[$",
+        "en chaque point",
+        "sur $[1, +\\infty[$"
+       ],
+       "bonne": 0,
+       "explication": "Tout point de $]0, +\\infty[$ est à l'intérieur d'un tel segment. « En chaque point » serait la convergence simple."
+      }
+     ]
+    },
+    {
+     "titre": "Intégrale et dérivée",
+     "blocs": [
+      {
+       "k": "thm",
+       "titre": "Intégrale sur un segment",
+       "t": "Si les $f_n$ sont continues et convergent uniformément vers $f$ sur le **segment** $[a, b]$, alors $\\displaystyle\\int_a^bf_n \\to \\int_a^bf$. En effet $\\left|\\int_a^b(f_n - f)\\right| \\le (b - a)\\|f_n - f\\|_\\infty$."
+      },
+      {
+       "k": "att",
+       "t": "Sur un intervalle non borné, c'est faux : $f_n = \\frac1n$ sur $[0, n]$, prolongée continûment par une fonction positive qui descend vite à $0$, converge uniformément vers $0$, mais son intégrale est au moins $1$. On utilise alors la **convergence dominée**."
+      },
+      {
+       "k": "thm",
+       "titre": "Dérivation",
+       "t": "Si les $f_n$ sont de classe $\\mathcal C^1$ sur $I$, si $(f_n)$ converge **simplement** vers $f$ et si $(f_n')$ converge **uniformément** sur tout segment vers $g$, alors $f$ est de classe $\\mathcal C^1$ et $f' = g$."
+      },
+      {
+       "k": "att",
+       "t": "C'est la suite des **dérivées** qui doit converger uniformément. $f_n(x) = \\dfrac{\\sin(nx)}{\\sqrt n}$ converge uniformément vers $0$, mais $f_n'(x) = \\sqrt n\\cos(nx)$ ne converge pas, par exemple en $0$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Une limite uniforme de fonctions dérivables est dérivable.",
+       "reponse": false,
+       "explication": "$\\sqrt{x^2 + \\frac1n}$ converge uniformément vers $|x|$ sur $\\mathbb R$, et $|x|$ n'est pas dérivable en $0$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "$\\displaystyle\\lim_{n \\to \\infty}\\int_0^1\\frac{\\mathrm dx}{1 + x^n}$ vaut :",
+       "choix": [
+        "$1$",
+        "$\\frac12$",
+        "$0$",
+        "$\\ln2$"
+       ],
+       "bonne": 0,
+       "explication": "L'intégrande tend vers $1$ sur $[0, 1[$, dominée par $1$ sur $[0, 1]$ : par convergence dominée, la limite est $1$. La convergence n'est pas uniforme, mais la domination suffit."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Pour dériver la limite d'une suite de fonctions de classe $\\mathcal C^1$, il faut la convergence uniforme sur tout segment :",
+       "choix": [
+        "de $(f_n')$",
+        "de $(f_n)$ seulement",
+        "des primitives de $f_n$",
+        "de $(f_n^2)$"
+       ],
+       "bonne": 0,
+       "explication": "Pour $(f_n)$ elle-même, la convergence simple suffit."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suites-series-fonctions-n3",
+   "titre": "Séries de fonctions",
+   "objectif": "Utiliser la convergence normale pour étudier une fonction définie par une série.",
+   "etapes": [
+    {
+     "titre": "La convergence normale",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Une série de fonctions est la suite de ses sommes partielles : tout ce qui précède s'applique. Mais il existe un outil bien plus maniable, qui ramène tout à une série de nombres."
+      },
+      {
+       "k": "def",
+       "titre": "Convergence normale",
+       "t": "$\\sum f_n$ converge **normalement** sur $I$ si la série numérique $\\sum\\|f_n\\|_\\infty$ converge, où $\\|f_n\\|_\\infty = \\sup_I|f_n|$. En pratique : trouver $\\alpha_n$, **indépendant de $x$**, avec $|f_n(x)| \\le \\alpha_n$ sur $I$ et $\\sum\\alpha_n$ convergente."
+      },
+      {
+       "k": "thm",
+       "titre": "Les implications",
+       "t": "Normale $\\Rightarrow$ uniforme $\\Rightarrow$ simple. Normale $\\Rightarrow$ absolue en chaque point. Aucune réciproque n'est vraie."
+      },
+      {
+       "k": "ex",
+       "t": "$\\displaystyle\\sum_{n \\ge 1}\\frac{\\sin(nx)}{n^2}$ : $\\left|\\frac{\\sin(nx)}{n^2}\\right| \\le \\frac1{n^2}$. La série converge normalement sur $\\mathbb R$, et sa somme est continue."
+      },
+      {
+       "k": "ex",
+       "t": "$\\displaystyle\\sum_{n \\ge 1}\\frac{(-1)^n}{n + x^2}$ ne converge pas normalement sur $\\mathbb R$, car le sup vaut $\\frac1n$. Mais elle converge **uniformément** : à $x$ fixé, critère des séries alternées, et $|R_n(x)| \\le \\dfrac1{n + 1 + x^2} \\le \\dfrac1{n + 1}$.",
+       "titre": "Uniforme sans être normale"
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "$\\displaystyle\\sum x^n$ converge normalement sur $]-1, 1[$.",
+       "reponse": false,
+       "explication": "$\\sup_{]-1, 1[}|x^n| = 1$. Elle converge normalement sur $[-a, a]$ pour tout $a \\in [0, 1[$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $\\sum f_n$ converge uniformément sur $I$, alors $(f_n)$ converge uniformément vers $0$ sur $I$.",
+       "reponse": true,
+       "explication": "$f_n$ est la différence de deux sommes partielles consécutives. C'est un bon test pour réfuter : $\\sum x^n$ ne converge pas uniformément sur $]-1, 1[$, car $\\|x^n\\|_\\infty = 1$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "$\\displaystyle\\sum_{n \\ge 1}\\frac{x^n}{n^2}$ converge normalement :",
+       "choix": [
+        "sur $[-1, 1]$",
+        "sur $\\mathbb R$",
+        "seulement sur $]-1, 1[$",
+        "nulle part"
+       ],
+       "bonne": 0,
+       "explication": "Pour $|x| \\le 1$, $\\left|\\frac{x^n}{n^2}\\right| \\le \\frac1{n^2}$. Pour $|x| > 1$, le terme général ne tend pas vers $0$."
+      }
+     ]
+    },
+    {
+     "titre": "Étudier une somme $S(x) = \\sum f_n(x)$",
+     "blocs": [
+      {
+       "k": "met",
+       "titre": "Le plan complet",
+       "t": "1. **Définition** : convergence simple, à $x$ fixé. 2. **Continuité** : $f_n$ continues et convergence normale sur tout segment. 3. **Dérivabilité** : $f_n$ de classe $\\mathcal C^1$ et $\\sum f_n'$ normalement convergente sur tout segment. 4. **Limite au bord** : double limite si la convergence est uniforme jusqu'au bord. 5. **Équivalent** : comparaison série-intégrale."
+      },
+      {
+       "k": "thm",
+       "titre": "Intégration terme à terme",
+       "t": "Sur un **segment** : si les $f_n$ sont continues et si $\\sum f_n$ converge uniformément, $\\displaystyle\\int_a^b\\sum f_n = \\sum\\int_a^bf_n$. Sur un intervalle quelconque : il suffit que les $f_n$ soient intégrables, que $\\sum f_n$ converge simplement vers une fonction continue par morceaux et que $\\sum\\int|f_n|$ converge."
+      },
+      {
+       "k": "ex",
+       "t": "$S(x) = \\displaystyle\\sum_{n \\ge 1}\\frac{e^{-nx}}{n^2}$ sur $[0, +\\infty[$. Domination par $\\frac1{n^2}$ : $S$ est continue sur $[0, +\\infty[$. Dérivées : $\\left|\\frac{-e^{-nx}}n\\right| \\le \\frac{e^{-na}}n$ pour $x \\ge a > 0$, série convergente : $S$ est de classe $\\mathcal C^1$ sur $]0, +\\infty[$. En $+\\infty$ : $S(x) \\to 0$."
+      },
+      {
+       "k": "att",
+       "t": "Écris « normalement sur tout segment de $I$ » et pas « normalement sur $I$ » si ce n'est pas vrai. C'est une faute fréquente, facile à éviter."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Si $\\sum f_n$ converge normalement sur tout segment de $I$ et si les $f_n$ sont continues, la somme est continue sur $I$.",
+       "reponse": true,
+       "explication": "La continuité est locale : elle est vraie sur chaque segment, donc sur $I$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Dans l'exemple ci-dessus, pourquoi travailler sur $[a, +\\infty[$ avec $a > 0$ pour dériver ?",
+       "choix": [
+        "En $x = 0$, la série des dérivées $\\sum\\frac{-1}n$ diverge",
+        "$S$ n'est pas définie en $0$",
+        "$e^{-nx}$ n'est pas dérivable en $0$",
+        "$S$ n'est pas continue en $0$"
+       ],
+       "bonne": 0,
+       "explication": "$S$ est bien définie et continue en $0$, mais la domination des dérivées n'y est plus possible."
+      },
+      {
+       "type": "vf",
+       "enonce": "Pour intégrer terme à terme sur $[0, +\\infty[$, la convergence normale de $\\sum f_n$ suffit.",
+       "reponse": false,
+       "explication": "L'intervalle n'est pas borné. Il faut vérifier que $\\sum\\int_0^{+\\infty}|f_n|$ converge, ou utiliser la convergence dominée sur les sommes partielles."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

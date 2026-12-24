@@ -1,0 +1,282 @@
+{
+ "ch": "series-entieres",
+ "intro": "Une série entière est un polynôme de degré infini : $\\sum a_nz^n$. Elle a un comportement très simple : tout va bien à l'intérieur d'un disque, tout va mal à l'extérieur. C'est l'outil qui relie suites, fonctions, équations différentielles et dénombrement.",
+ "niveaux": [
+  {
+   "id": "series-entieres-n1",
+   "titre": "Le rayon de convergence",
+   "objectif": "Déterminer un rayon de convergence et savoir ce qui est permis dans le disque ouvert.",
+   "etapes": [
+    {
+     "titre": "Un disque, une frontière",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Pour $\\sum z^n$, la frontière est nette : convergence si $|z| < 1$, divergence si $|z| \\ge 1$. Le lemme d'Abel dit que toutes les séries entières se comportent ainsi, avec un rayon qui dépend de $(a_n)$."
+      },
+      {
+       "k": "thm",
+       "titre": "Lemme d'Abel",
+       "t": "Si la suite $(a_nz_0^n)$ est **bornée**, alors $\\sum a_nz^n$ converge absolument pour tout $z$ tel que $|z| < |z_0|$. Preuve : $|a_nz^n| = |a_nz_0^n|\\left|\\dfrac z{z_0}\\right|^n \\le M\\left|\\dfrac z{z_0}\\right|^n$, série géométrique."
+      },
+      {
+       "k": "def",
+       "titre": "Rayon de convergence",
+       "t": "$R = \\sup\\{\\rho \\ge 0 : (a_n\\rho^n)\\text{ est bornée}\\} \\in [0, +\\infty]$.\n- Si $|z| < R$ : convergence absolue.\n- Si $|z| > R$ : divergence grossière.\n- Si $|z| = R$ : **tout est possible**, il faut étudier à part."
+      },
+      {
+       "k": "ex",
+       "t": "$R = 1$ pour les trois séries suivantes, mais sur le cercle : $\\sum z^n$ diverge partout ; $\\displaystyle\\sum\\frac{z^n}{n^2}$ converge partout ; $\\displaystyle\\sum\\frac{z^n}n$ diverge en $1$ et converge en $-1$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "$\\sum a_n3^n$ converge et $\\sum a_n5^n$ diverge. On peut affirmer que :",
+       "choix": [
+        "$3 \\le R \\le 5$",
+        "$R = 3$",
+        "$R = 5$",
+        "$R = 4$"
+       ],
+       "bonne": 0,
+       "explication": "La convergence en $3$ interdit $R < 3$ et la divergence en $5$ interdit $R > 5$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $R = 1$, la série diverge en $z = 1$.",
+       "reponse": false,
+       "explication": "$\\sum\\frac{z^n}{n^2}$ converge en $1$. Sur le cercle, aucune règle générale."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $\\sum a_nz_0^n$ converge sans converger absolument, alors $R = |z_0|$.",
+       "reponse": true,
+       "explication": "Si $|z_0| < R$, il y aurait convergence absolue ; si $|z_0| > R$, divergence."
+      }
+     ]
+    },
+    {
+     "titre": "Calculer $R$",
+     "blocs": [
+      {
+       "k": "met",
+       "titre": "Quatre outils",
+       "t": "1. **D'Alembert** sur les $a_n$ : si $\\left|\\dfrac{a_{n+1}}{a_n}\\right| \\to \\ell$, alors $R = \\dfrac1\\ell$. 2. **Comparaison** : si $|a_n| \\le |b_n|$, alors $R_a \\ge R_b$. Si $|a_n| \\sim |b_n|$, les rayons sont égaux. 3. **Directement** : pour quels $\\rho$ la suite $(a_n\\rho^n)$ est-elle bornée ? 4. $\\sum a_nz^n$ et $\\sum na_nz^n$ ont le **même rayon**."
+      },
+      {
+       "k": "att",
+       "t": "D'Alembert demande $a_n \\neq 0$. Pour une série lacunaire comme $\\sum 2^nz^{2n}$, applique la règle au terme complet : $\\left|\\dfrac{2^{n+1}z^{2n+2}}{2^nz^{2n}}\\right| = 2|z|^2 < 1$, donc $R = \\dfrac1{\\sqrt2}$."
+      },
+      {
+       "k": "thm",
+       "titre": "Somme et produit",
+       "t": "Le rayon de $\\sum(a_n + b_n)z^n$ est au moins $\\min(R_a, R_b)$, avec égalité si $R_a \\neq R_b$. Le produit de Cauchy a aussi un rayon au moins égal à $\\min(R_a, R_b)$."
+      },
+      {
+       "k": "ex",
+       "t": "$a_n = \\cos n$ : la suite est bornée, donc $R \\ge 1$ ; $(\\cos n)$ ne tend pas vers $0$, donc la série diverge en $1$ et $R \\le 1$. Conclusion : $R = 1$. Aucun quotient à calculer."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "Le rayon de $\\displaystyle\\sum\\frac{z^n}{n!}$ est :",
+       "choix": [
+        "$+\\infty$",
+        "$0$",
+        "$1$",
+        "$e$"
+       ],
+       "bonne": 0,
+       "explication": "$\\left|\\frac{a_{n+1}}{a_n}\\right| = \\frac1{n + 1} \\to 0$, donc $R = +\\infty$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Le rayon de $\\sum(2^n + 3^n)z^n$ est :",
+       "choix": [
+        "$\\frac13$",
+        "$\\frac12$",
+        "$3$",
+        "$5$"
+       ],
+       "bonne": 0,
+       "explication": "$2^n + 3^n \\sim 3^n$, de rayon $\\frac13$. C'est le plus petit rayon qui l'emporte."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $\\sum a_nz^n$ a pour rayon $R$, alors $\\sum n^3a_nz^n$ a le même rayon.",
+       "reponse": true,
+       "explication": "On multiplie trois fois de suite par $n$ : le rayon ne change pas. Face à une puissance, un polynôme ne compte pas."
+      }
+     ]
+    },
+    {
+     "titre": "Dans le disque, tout est permis",
+     "blocs": [
+      {
+       "k": "thm",
+       "titre": "Convergence normale",
+       "t": "$\\sum a_nz^n$ converge **normalement sur tout disque fermé** de rayon $\\rho < R$. Donc la somme est continue sur le disque ouvert."
+      },
+      {
+       "k": "thm",
+       "titre": "Dériver et intégrer",
+       "t": "Pour $x$ réel, la somme $S(x) = \\displaystyle\\sum_{n=0}^{+\\infty}a_nx^n$ est de classe $\\mathcal C^\\infty$ sur $]-R, R[$, et $$S'(x) = \\sum_{n=1}^{+\\infty}na_nx^{n-1}, \\qquad \\int_0^xS = \\sum_{n=0}^{+\\infty}a_n\\frac{x^{n+1}}{n + 1}.$$ De plus $a_n = \\dfrac{S^{(n)}(0)}{n!}$ : les coefficients sont **uniques**."
+      },
+      {
+       "k": "ex",
+       "t": "En dérivant $\\dfrac1{1 - x} = \\displaystyle\\sum_{n \\ge 0}x^n$ : $\\dfrac1{(1 - x)^2} = \\displaystyle\\sum_{n \\ge 1}nx^{n-1}$ sur $]-1, 1[$. En intégrant : $-\\ln(1 - x) = \\displaystyle\\sum_{n \\ge 1}\\frac{x^n}n$."
+      },
+      {
+       "k": "att",
+       "t": "N'écris pas « converge normalement sur $]-R, R[$ » : c'est faux en général. La convergence est normale sur tout segment de $]-R, R[$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "$\\displaystyle\\sum_{n=1}^{+\\infty}\\frac n{2^{n-1}}$ vaut :",
+       "choix": [
+        "$4$",
+        "$2$",
+        "$1$",
+        "$\\frac12$"
+       ],
+       "bonne": 0,
+       "explication": "$\\displaystyle\\sum_{n \\ge 1}nx^{n-1} = \\frac1{(1 - x)^2}$ en $x = \\frac12$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $\\displaystyle\\sum a_nx^n = \\sum b_nx^n$ sur $]-r, r[$ avec $r > 0$, alors $a_n = b_n$ pour tout $n$.",
+       "reponse": true,
+       "explication": "Les coefficients s'obtiennent par les dérivées en $0$. C'est ce qui permet d'identifier dans une équation différentielle."
+      },
+      {
+       "type": "vf",
+       "enonce": "La somme d'une série entière est continue sur le disque fermé de rayon $R$.",
+       "reponse": false,
+       "explication": "Elle n'y est même pas toujours définie : $\\sum x^n$ en $1$. Seul le disque ouvert est garanti."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "series-entieres-n2",
+   "titre": "Développements en série entière",
+   "objectif": "Connaître les développements usuels et en fabriquer d'autres : dérivation, produit, équation différentielle.",
+   "etapes": [
+    {
+     "titre": "Les développements usuels",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Un développement limité approche une fonction près de $0$. Un développement en série entière est **égal** à la fonction sur tout un intervalle. Regarde les polynômes de Taylor s'approcher de la courbe, et la frontière qu'ils ne franchissent pas toujours."
+      },
+      {
+       "k": "labo",
+       "id": "taylor"
+      },
+      {
+       "k": "thm",
+       "titre": "À connaître par cœur",
+       "t": "- $e^z = \\displaystyle\\sum\\frac{z^n}{n!}$, $R = +\\infty$.\n- $\\cos x = \\displaystyle\\sum\\frac{(-1)^nx^{2n}}{(2n)!}$, $\\sin x = \\displaystyle\\sum\\frac{(-1)^nx^{2n+1}}{(2n + 1)!}$, $R = +\\infty$.\n- $\\dfrac1{1 - z} = \\displaystyle\\sum z^n$, $R = 1$.\n- $\\ln(1 + x) = \\displaystyle\\sum_{n \\ge 1}\\frac{(-1)^{n-1}x^n}n$, $R = 1$.\n- $\\arctan x = \\displaystyle\\sum\\frac{(-1)^nx^{2n+1}}{2n + 1}$, $R = 1$.\n- $(1 + x)^\\alpha = 1 + \\displaystyle\\sum_{n \\ge 1}\\frac{\\alpha(\\alpha - 1)\\cdots(\\alpha - n + 1)}{n!}x^n$, $R = 1$ si $\\alpha \\notin \\mathbb N$."
+      },
+      {
+       "k": "att",
+       "t": "Être de classe $\\mathcal C^\\infty$ ne suffit pas. $f(x) = e^{-1/x^2}$, $f(0) = 0$, a toutes ses dérivées nulles en $0$ : sa série de Taylor est nulle, mais pas $f$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "Le développement en série entière de $\\dfrac1{1 + x^2}$ est :",
+       "choix": [
+        "$\\sum(-1)^nx^{2n}$",
+        "$\\sum x^{2n}$",
+        "$\\sum(-1)^nx^n$",
+        "$\\displaystyle\\sum\\frac{(-1)^nx^{2n}}{2n}$"
+       ],
+       "bonne": 0,
+       "explication": "On remplace $z$ par $-x^2$ dans $\\frac1{1 - z}$. En intégrant, on obtient $\\arctan$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Une fonction de classe $\\mathcal C^\\infty$ sur $\\mathbb R$ est égale à sa série de Taylor près de $0$.",
+       "reponse": false,
+       "explication": "$e^{-1/x^2}$ est le contre-exemple. Il faut que le reste de Taylor tende vers $0$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "$\\displaystyle\\sum_{n=0}^{+\\infty}\\frac{(-1)^n}{n!}2^n$ vaut :",
+       "choix": [
+        "$e^{-2}$",
+        "$e^2$",
+        "$-e^2$",
+        "$\\cos2$"
+       ],
+       "bonne": 0,
+       "explication": "C'est $e^z$ en $z = -2$."
+      }
+     ]
+    },
+    {
+     "titre": "Fabriquer un développement",
+     "blocs": [
+      {
+       "k": "met",
+       "titre": "Quatre techniques",
+       "t": "1. **Opérations** : somme, produit de Cauchy, substitution de $ax^k$. 2. **Dériver ou intégrer** un développement connu : idéal pour $\\ln$, $\\arctan$, $\\arcsin$. 3. **Fraction rationnelle** : décomposer en éléments simples, puis $\\dfrac1{a - x} = \\dfrac1a \\times \\dfrac1{1 - x/a}$. 4. **Équation différentielle** : trouver une équation linéaire vérifiée par $f$, injecter $\\sum a_nx^n$, en déduire une récurrence sur $a_n$."
+      },
+      {
+       "k": "ex",
+       "t": "$f(x) = \\dfrac1{(1 - x)(2 - x)} = \\dfrac1{1 - x} - \\dfrac1{2 - x} = \\displaystyle\\sum_{n \\ge 0}\\left(1 - \\frac1{2^{n+1}}\\right)x^n$, avec $R = 1$ : c'est la distance de $0$ au pôle le plus proche."
+      },
+      {
+       "k": "ex",
+       "t": "Trouver $y$ telle que $y' = 2xy$, $y(0) = 1$. On pose $y = \\sum a_nx^n$. En identifiant les coefficients de $x^{n+1}$ : $(n + 2)a_{n+2} = 2a_n$ et $a_1 = 0$. Donc $a_{2p+1} = 0$ et $a_{2p} = \\dfrac1{p!}$ : on reconnaît $y = e^{x^2}$.",
+       "titre": "La méthode de l'équation différentielle"
+      },
+      {
+       "k": "att",
+       "t": "Dans la méthode 4, conclus proprement : calcule le rayon de la série trouvée, vérifie qu'il est strictement positif, puis dis que la somme est solution sur $]-R, R[$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "Le rayon de convergence du développement en $0$ de $\\dfrac1{(x - 2)(x + 3)}$ est :",
+       "choix": [
+        "$2$",
+        "$3$",
+        "$1$",
+        "$6$"
+       ],
+       "bonne": 0,
+       "explication": "Le pôle le plus proche de $0$ est $2$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Dans $y'' = -y$ avec $y = \\sum a_nx^n$, on obtient :",
+       "choix": [
+        "$(n + 2)(n + 1)a_{n+2} = -a_n$",
+        "$a_{n+2} = -a_n$",
+        "$n(n - 1)a_n = -a_n$",
+        "$(n + 1)a_{n+1} = -a_n$"
+       ],
+       "bonne": 0,
+       "explication": "$y'' = \\displaystyle\\sum_{n \\ge 0}(n + 2)(n + 1)a_{n+2}x^n$. On retrouve $\\cos$ et $\\sin$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Le coefficient de $x^n$ dans $\\dfrac{e^x}{1 - x}$ est $\\displaystyle\\sum_{k=0}^n\\frac1{k!}$.",
+       "reponse": true,
+       "explication": "Produit de Cauchy avec $\\sum x^n$, dont tous les coefficients valent $1$ : on obtient les sommes partielles."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

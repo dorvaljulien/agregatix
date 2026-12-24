@@ -1,0 +1,320 @@
+{
+ "ch": "determinants-dualite",
+ "intro": "Le déterminant dit en un nombre si une matrice est inversible. La dualité, elle, étudie les équations : une forme linéaire est une équation, un hyperplan est l'ensemble de ses solutions. Deux niveaux suffisent pour l'essentiel.",
+ "niveaux": [
+  {
+   "id": "determinants-dualite-n1",
+   "titre": "Calculer et utiliser un déterminant",
+   "objectif": "Comprendre ce que mesure un déterminant, le calculer sans se noyer, et connaître celui de Vandermonde.",
+   "etapes": [
+    {
+     "titre": "Ce que mesure un déterminant",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "En dimension $2$, le déterminant est l'aire signée du parallélogramme construit sur les colonnes ; en dimension $3$, un volume. Il est nul exactement quand les colonnes sont liées, c'est-à-dire quand la figure est aplatie."
+      },
+      {
+       "k": "labo",
+       "id": "determinant"
+      },
+      {
+       "k": "thm",
+       "titre": "Ce qu'il faut savoir",
+       "t": "Pour $A, B \\in M_n(K)$ :\n- $A$ est inversible $\\iff \\det A \\neq 0$ ;\n- $\\det(AB) = \\det A\\,\\det B$ et $\\det(A^{-1}) = \\dfrac1{\\det A}$ ;\n- $\\det(A^{\\mathsf T}) = \\det A$ : tout ce qui vaut pour les colonnes vaut pour les lignes ;\n- $\\det(kA) = k^n\\det A$ ;\n- deux matrices semblables ont le même déterminant."
+      },
+      {
+       "k": "att",
+       "t": "$\\det(A + B) \\neq \\det A + \\det B$ en général. Avec $A = I_2$ et $B = -I_2$ : $\\det(A + B) = 0$, mais $\\det A + \\det B = 2$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "$A \\in M_3(\\mathbb R)$ et $\\det A = 5$. Que vaut $\\det(2A)$ ?",
+       "choix": [
+        "$40$",
+        "$10$",
+        "$30$",
+        "$20$"
+       ],
+       "bonne": 0,
+       "explication": "$2^3 \\times 5 = 40$ : chacune des trois colonnes est multipliée par $2$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $A^2 = A$, alors $\\det A \\in \\{0, 1\\}$.",
+       "reponse": true,
+       "explication": "$(\\det A)^2 = \\det A$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $A \\in M_3(\\mathbb R)$ est antisymétrique ($A^{\\mathsf T} = -A$), alors $A$ n'est pas inversible.",
+       "reponse": true,
+       "explication": "$\\det A = \\det(A^{\\mathsf T}) = \\det(-A) = (-1)^3\\det A = -\\det A$, donc $\\det A = 0$. En dimension paire, l'argument tombe."
+      }
+     ]
+    },
+    {
+     "titre": "Calculer sans se noyer",
+     "blocs": [
+      {
+       "k": "thm",
+       "titre": "Opérations",
+       "t": "- $C_i \\leftarrow C_i + kC_j$ ($j \\neq i$) : le déterminant ne change pas.\n- $C_i \\leftrightarrow C_j$ : il change de signe.\n- $C_i \\leftarrow kC_i$ : il est multiplié par $k$.\n- Matrice triangulaire, ou triangulaire par blocs : produit des (déterminants des blocs) diagonaux."
+      },
+      {
+       "k": "met",
+       "titre": "La stratégie",
+       "t": "1. Cherche une somme de lignes ou de colonnes constante : ajoute tout sur la première, factorise. 2. Fais apparaître des zéros par soustraction. 3. Seulement ensuite, développe selon la ligne ou la colonne la plus creuse."
+      },
+      {
+       "k": "ex",
+       "t": "$D = \\begin{vmatrix} a & b & b \\\\ b & a & b \\\\ b & b & a \\end{vmatrix}$. Chaque ligne a pour somme $a + 2b$. Avec $C_1 \\leftarrow C_1 + C_2 + C_3$, on factorise : $D = (a + 2b)\\begin{vmatrix} 1 & b & b \\\\ 1 & a & b \\\\ 1 & b & a \\end{vmatrix}$. Puis $L_2 \\leftarrow L_2 - L_1$ et $L_3 \\leftarrow L_3 - L_1$ : $D = (a + 2b)(a - b)^2$.",
+       "titre": "Le grand classique"
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "$\\begin{vmatrix} 3 & 1 & 1 \\\\ 1 & 3 & 1 \\\\ 1 & 1 & 3 \\end{vmatrix}$ vaut :",
+       "choix": [
+        "$20$",
+        "$27$",
+        "$16$",
+        "$8$"
+       ],
+       "bonne": 0,
+       "explication": "$(a + 2b)(a - b)^2$ avec $a = 3$ et $b = 1$ : $5 \\times 4 = 20$."
+      },
+      {
+       "type": "vf",
+       "enonce": "L'opération $C_1 \\leftarrow 2C_1 + C_2$ ne change pas le déterminant.",
+       "reponse": false,
+       "explication": "Elle le multiplie par $2$. Seul l'ajout d'un multiple d'une **autre** colonne à la colonne inchangée conserve le déterminant."
+      },
+      {
+       "type": "qcm",
+       "enonce": "$\\begin{vmatrix} 2 & 5 & 7 \\\\ 0 & 3 & 1 \\\\ 0 & 1 & 1 \\end{vmatrix}$ vaut :",
+       "choix": [
+        "$4$",
+        "$6$",
+        "$8$",
+        "$2$"
+       ],
+       "bonne": 0,
+       "explication": "Triangulaire par blocs : $2 \\times (3 \\times 1 - 1 \\times 1) = 4$. Le leurre $6$ multiplie la diagonale, comme si la matrice était triangulaire."
+      }
+     ]
+    },
+    {
+     "titre": "Le déterminant de Vandermonde",
+     "blocs": [
+      {
+       "k": "thm",
+       "titre": "Vandermonde",
+       "t": "$$\\begin{vmatrix} 1 & x_1 & \\cdots & x_1^{n-1} \\\\ \\vdots & \\vdots & & \\vdots \\\\ 1 & x_n & \\cdots & x_n^{n-1} \\end{vmatrix} = \\prod_{1 \\le i < j \\le n}(x_j - x_i).$$ Il est non nul si et seulement si les $x_i$ sont **deux à deux distincts**."
+      },
+      {
+       "k": "p",
+       "t": "Pourquoi c'est naturel : cette matrice est celle de l'application $P \\mapsto (P(x_1), \\dots, P(x_n))$ sur les polynômes de degré au plus $n - 1$. Si les $x_i$ sont distincts, un polynôme non nul de degré au plus $n - 1$ ne peut pas s'annuler en $n$ points : l'application est injective, donc bijective."
+      },
+      {
+       "k": "met",
+       "titre": "Quand y penser",
+       "t": "Dès que des **puissances** successives de scalaires distincts apparaissent en système : $\\sum_ic_i\\lambda_i^k = 0$ pour $k = 0, \\dots, n - 1$ entraîne $c_i = 0$ pour tout $i$. On s'en sert pour montrer que des suites géométriques ou des exponentielles sont indépendantes."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "$\\begin{vmatrix} 1 & 1 & 1 \\\\ 1 & 2 & 4 \\\\ 1 & 3 & 9 \\end{vmatrix}$ vaut :",
+       "choix": [
+        "$2$",
+        "$6$",
+        "$0$",
+        "$1$"
+       ],
+       "bonne": 0,
+       "explication": "$(2 - 1)(3 - 1)(3 - 2) = 2$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $a + b + c = 0$, $a + 2b + 3c = 0$ et $a + 4b + 9c = 0$, alors $a = b = c = 0$.",
+       "reponse": true,
+       "explication": "C'est un système de Vandermonde pour les nombres distincts $1$, $2$, $3$ : son déterminant est non nul."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si deux des $x_i$ sont égaux, le déterminant de Vandermonde est nul.",
+       "reponse": true,
+       "explication": "Deux lignes sont alors égales, et un facteur $x_j - x_i$ est nul."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "determinants-dualite-n2",
+   "titre": "Formes linéaires et hyperplans",
+   "objectif": "Voir un hyperplan comme une équation, compter les dimensions, et comprendre la base duale.",
+   "etapes": [
+    {
+     "titre": "Une forme linéaire est une équation",
+     "blocs": [
+      {
+       "k": "def",
+       "titre": "Forme linéaire, espace dual",
+       "t": "Une **forme linéaire** sur $E$ est une application linéaire $\\varphi : E \\to K$. Leur ensemble est l'espace **dual** $E^*$. Si $\\dim E = n$, alors $\\dim E^* = n$."
+      },
+      {
+       "k": "ex",
+       "t": "- Sur $\\mathbb R^3$ : $\\varphi(x, y, z) = 2x - y + 5z$. Toutes les formes linéaires sont de ce type.\n- Sur $\\mathbb R[X]$ : $P \\mapsto P(1)$, $P \\mapsto P'(0)$, $P \\mapsto \\int_0^1P$.\n- Sur $M_n(K)$ : la trace."
+      },
+      {
+       "k": "def",
+       "titre": "Hyperplan",
+       "t": "Un **hyperplan** est le noyau d'une forme linéaire **non nulle**. En dimension $n$, ce sont exactement les sous-espaces de dimension $n - 1$. Il n'y a donc qu'**une** équation."
+      },
+      {
+       "k": "thm",
+       "titre": "Une seule équation, à un facteur près",
+       "t": "Deux formes linéaires non nulles ont le même noyau si et seulement si elles sont proportionnelles."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Une forme linéaire non nulle est toujours surjective.",
+       "reponse": true,
+       "explication": "Son image est un sous-espace non nul de $K$, qui est de dimension $1$ : c'est $K$ tout entier."
+      },
+      {
+       "type": "qcm",
+       "enonce": "La dimension de $\\{M \\in M_3(\\mathbb R) \\mid \\mathrm{tr}\\,M = 0\\}$ est :",
+       "choix": [
+        "$8$",
+        "$6$",
+        "$9$",
+        "$2$"
+       ],
+       "bonne": 0,
+       "explication": "C'est le noyau d'une forme linéaire non nulle sur un espace de dimension $9$ : un hyperplan."
+      },
+      {
+       "type": "vf",
+       "enonce": "$\\{P \\in \\mathbb R_4[X] \\mid P(2) = 0\\}$ est de dimension $4$.",
+       "reponse": true,
+       "explication": "$P \\mapsto P(2)$ est une forme linéaire non nulle sur un espace de dimension $5$."
+      }
+     ]
+    },
+    {
+     "titre": "Intersections d'hyperplans",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Un système de $p$ équations linéaires décrit une intersection de $p$ hyperplans. Chaque nouvelle équation fait perdre **au plus** une dimension : exactement une si elle est indépendante des précédentes."
+      },
+      {
+       "k": "thm",
+       "titre": "Compter les dimensions",
+       "t": "En dimension $n$, soient $\\varphi_1, \\dots, \\varphi_p \\in E^*$ de rang $r$. Alors $\\displaystyle\\dim\\bigcap_{i=1}^p\\ker\\varphi_i = n - r$. Réciproquement, tout sous-espace de dimension $n - r$ est l'intersection de $r$ hyperplans bien choisis."
+      },
+      {
+       "k": "thm",
+       "titre": "Dépendance",
+       "t": "$\\varphi$ est combinaison linéaire de $\\varphi_1, \\dots, \\varphi_p$ si et seulement si $\\displaystyle\\bigcap_{i=1}^p\\ker\\varphi_i \\subset \\ker\\varphi$."
+      },
+      {
+       "k": "met",
+       "titre": "Trouver les équations d'un sous-espace",
+       "t": "Pour $F = \\mathrm{Vect}(v_1, \\dots, v_k)$ dans $\\mathbb R^n$, cherche les $(a_1, \\dots, a_n)$ tels que $a_1x_1 + \\dots + a_nx_n = 0$ sur chaque $v_i$. Tu dois trouver $n - \\dim F$ équations indépendantes."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "Dans $\\mathbb R^5$, l'intersection de deux hyperplans distincts est de dimension :",
+       "choix": [
+        "$3$",
+        "$4$",
+        "$2$",
+        "$3$ ou $4$ selon le cas"
+       ],
+       "bonne": 0,
+       "explication": "Distincts veut dire que les deux formes ne sont pas proportionnelles : elles sont de rang $2$, donc $5 - 2 = 3$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Trois hyperplans de $\\mathbb R^3$ se coupent toujours seulement en $\\{0\\}$.",
+       "reponse": false,
+       "explication": "Seulement si les trois formes sont indépendantes. Les plans $x = 0$, $y = 0$ et $x + y = 0$ contiennent tous l'axe des $z$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Combien faut-il d'équations indépendantes pour décrire une droite de $\\mathbb R^4$ ?",
+       "choix": [
+        "$3$",
+        "$1$",
+        "$2$",
+        "$4$"
+       ],
+       "bonne": 0,
+       "explication": "$n - \\dim F = 4 - 1 = 3$."
+      }
+     ]
+    },
+    {
+     "titre": "La base duale",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Quand tu lis la deuxième coordonnée d'un vecteur, tu appliques une forme linéaire. Les formes « $i$-ième coordonnée » constituent la base duale."
+      },
+      {
+       "k": "def",
+       "titre": "Base duale",
+       "t": "Soit $(e_1, \\dots, e_n)$ une base de $E$. La base duale $(e_1^*, \\dots, e_n^*)$ est définie par $e_i^*(e_j) = 1$ si $i = j$ et $0$ sinon. Pour tout $x \\in E$ et tout $\\varphi \\in E^*$ :\n$$x = \\sum_ie_i^*(x)\\,e_i, \\qquad \\varphi = \\sum_i\\varphi(e_i)\\,e_i^*.$$"
+      },
+      {
+       "k": "ex",
+       "t": "Sur $\\mathbb R_n[X]$, avec $x_0, \\dots, x_n$ distincts, les évaluations $\\varphi_i : P \\mapsto P(x_i)$ forment une base du dual. Elle est duale de la base de **Lagrange** $(L_0, \\dots, L_n)$, car $L_j(x_i) = 1$ si $i = j$ et $0$ sinon.",
+       "titre": "L'exemple qui tombe"
+      },
+      {
+       "k": "ex",
+       "t": "Toujours sur $\\mathbb R_n[X]$, la base duale de $\\big(1, (X - a), \\dots, (X - a)^n\\big)$ est formée des $P \\mapsto \\dfrac{P^{(k)}(a)}{k!}$ : c'est la formule de Taylor."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "Dans $\\mathbb R^2$ avec la base $e_1 = (1, 0)$, $e_2 = (1, 1)$, que vaut $e_1^*(x, y)$ ?",
+       "choix": [
+        "$x - y$",
+        "$x$",
+        "$x + y$",
+        "$y$"
+       ],
+       "bonne": 0,
+       "explication": "$(x, y) = (x - y)e_1 + y\\,e_2$. Le leurre $x$ oublie que $e_1^*$ dépend de **toute** la base, pas seulement de $e_1$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Il existe des réels $a_0, a_1, a_2$ tels que $\\displaystyle\\int_0^1P = a_0P(0) + a_1P\\!\\left(\\tfrac12\\right) + a_2P(1)$ pour tout $P \\in \\mathbb R_2[X]$.",
+       "reponse": true,
+       "explication": "Les trois évaluations en des points distincts forment une base du dual, et l'intégrale est une forme linéaire : elle s'écrit dans cette base. On obtient la formule de Simpson $\\left(\\frac16, \\frac46, \\frac16\\right)$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Dans l'écriture précédente, $a_0 = \\displaystyle\\int_0^1L_0$.",
+       "reponse": true,
+       "explication": "On applique la formule à $P = L_0$, qui vaut $1$ en $0$ et $0$ aux deux autres points."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
