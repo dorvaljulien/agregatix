@@ -16,7 +16,9 @@ const chapitres = new Map(programme.domaines.flatMap(d => d.chapitres).map(c => 
 const sortie = join(racine, 'data', 'parcours');
 mkdirSync(sortie, { recursive: true });
 
-const BLOCS = ['p', 'def', 'thm', 'ex', 'att', 'met', 'fig'];
+const BLOCS = ['p', 'def', 'thm', 'ex', 'att', 'met', 'fig', 'labo'];
+const LABOS = new Set([...readFileSync(join(racine, 'labos.js'), 'utf8').matchAll(/\blabo\('([a-z-]+)'/g)].map(m => m[1]));
+const titres = {};
 const erreurs = [];
 function texte(ou, s) {
   if (typeof s !== 'string' || !s.trim()) return erreurs.push(`${ou} : texte vide`);
@@ -46,7 +48,8 @@ for (const f of fichiers) {
       if (!e.blocs.length) erreurs.push(`${ou} : aucun bloc`);
       e.blocs.forEach((b, k) => {
         if (!BLOCS.includes(b.k)) erreurs.push(`${ou} bloc ${k + 1} : type inconnu ${b.k}`);
-        if (b.k !== 'fig') texte(`${ou} bloc ${k + 1}`, b.t);
+        if (b.k === 'labo') { if (!LABOS.has(b.id)) erreurs.push(`${ou} bloc ${k + 1} : labo inconnu ${b.id}`); }
+        else if (b.k !== 'fig') texte(`${ou} bloc ${k + 1}`, b.t);
         else if (!b.figure || !b.figure.el) erreurs.push(`${ou} bloc ${k + 1} : figure vide`);
         else if (b.figure.legende) texte(`${ou} bloc ${k + 1} légende`, b.figure.legende);
         if (b.titre !== undefined) texte(`${ou} bloc ${k + 1} titre`, b.titre);
@@ -64,7 +67,7 @@ for (const f of fichiers) {
         total.questions++;
       });
     });
-    total.niveaux++;
+    total.niveaux++; titres[id] = n.titre;
     return { id, ...n };
   });
   writeFileSync(join(sortie, ch + '.json'), JSON.stringify({ ch, intro: p.intro, niveaux }, null, 1) + '\n');
@@ -80,4 +83,5 @@ for (const [id, c] of chapitres) {
 }
 JSON.parse(index);
 writeFileSync(fichierIndex, index);
+writeFileSync(join(racine, 'data', 'niveaux.json'), JSON.stringify(titres, null, 1) + '\n');   // titres seuls, pour l'écran d'accueil
 console.log(`${fichiers.length} chapitre(s), ${total.niveaux} niveaux, ${total.questions} questions écrites dans data/parcours/.`);

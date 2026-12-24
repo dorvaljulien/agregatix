@@ -1,0 +1,287 @@
+import { r, probleme, q, C } from './_outils.mjs';
+
+export default [
+probleme('sinus-itere', 2, 45, ['reels-suites', 'fonctions', 'series'], r`Itérer le sinus`, r`Suites récurrentes, développements limités, Cesàro`,
+  r`Soit $u_0 \in \left]0, \frac\pi2\right]$ et, pour tout $n \in \mathbb N$, $u_{n+1} = \sin(u_n)$. On cherche à quelle vitesse $(u_n)$ tend vers $0$.`, [
+  q(3, r`Montrer que $(u_n)$ est bien définie, à valeurs dans $\left]0, \frac\pi2\right]$, décroissante, et qu'elle converge vers $0$.`,
+    [r`Montre que l'intervalle $I = \left]0, \frac\pi2\right]$ est stable par $\sin$.`, r`$\sin x < x$ pour $x > 0$. La limite est un point fixe de $\sin$.`],
+    r`Si $x \in \left]0, \frac\pi2\right]$, alors $\sin x \in \,]0, 1] \subset \left]0, \frac\pi2\right]$. Par récurrence, $u_n \in \left]0, \frac\pi2\right]$ pour tout $n$.
+
+Pour $x > 0$, on a $\sin x < x$. Donc $u_{n+1} < u_n$ : la suite est strictement décroissante. Elle est minorée par $0$, donc elle converge vers un réel $\ell \in \left[0, \frac\pi2\right]$. Comme $\sin$ est **continue**, $\ell = \sin\ell$. Or $\sin x < x$ si $x > 0$, donc $\ell = 0$.`,
+    [r`La stabilité de l'intervalle est prouvée en premier`, r`La continuité est invoquée pour passer à la limite`]),
+  q(2, r`Montrer que $u_{n+1} \sim u_n$.`,
+    [r`$\sin x \sim x$ en $0$.`],
+    r`Comme $u_n \to 0$ avec $u_n \neq 0$, et $\dfrac{\sin x}x \to 1$ quand $x \to 0$, on obtient $\dfrac{u_{n+1}}{u_n} = \dfrac{\sin u_n}{u_n} \to 1$.`,
+    [r`On utilise $u_n \to 0$`, r`On précise que $u_n \neq 0$`]),
+  q(4, r`Montrer que $\dfrac1{\sin^2x} - \dfrac1{x^2} \to \dfrac13$ quand $x \to 0$.`,
+    [r`$\sin x = x - \frac{x^3}6 + o(x^3)$. Élève au carré.`, r`$\frac1{1 - h} = 1 + h + o(h)$.`],
+    r`Au voisinage de $0$, $\sin x = x - \dfrac{x^3}6 + o(x^3)$, donc $\sin^2x = x^2\left(1 - \dfrac{x^2}6 + o(x^2)\right)^2 = x^2\left(1 - \dfrac{x^2}3 + o(x^2)\right)$. Ainsi
+$$\frac1{\sin^2x} = \frac1{x^2}\left(1 + \frac{x^2}3 + o(x^2)\right) = \frac1{x^2} + \frac13 + o(1).$$
+D'où la limite annoncée.`,
+    [r`L'ordre du développement est suffisant dès le départ`, r`Les $o(\cdot)$ sont écrits à chaque ligne`]),
+  q(4, r`Démontrer le lemme de Cesàro : si $v_n \to \ell \in \mathbb R$, alors $\dfrac1n\displaystyle\sum_{k=0}^{n-1}v_k \to \ell$.`,
+    [r`Ramène-toi à $\ell = 0$. Fixe $\varepsilon > 0$ et coupe la somme en deux.`, r`Le début de la somme est une constante, divisée par $n$.`],
+    r`Quitte à remplacer $v_n$ par $v_n - \ell$, on suppose $\ell = 0$. Soit $\varepsilon > 0$. Il existe $N$ tel que $|v_k| \le \varepsilon$ pour tout $k \ge N$. Pour $n > N$ :
+$$\left|\frac1n\sum_{k=0}^{n-1}v_k\right| \le \frac1n\sum_{k=0}^{N-1}|v_k| + \frac1n\sum_{k=N}^{n-1}|v_k| \le \frac Cn + \varepsilon, \qquad C = \sum_{k=0}^{N-1}|v_k|.$$
+$N$ est fixé, donc $C$ ne dépend pas de $n$, et $\frac Cn \le \varepsilon$ pour $n$ assez grand. La moyenne est alors majorée par $2\varepsilon$ en valeur absolue. D'où le résultat.`,
+    [r`« Soit $\varepsilon > 0$ » est écrit, puis $N$ est choisi **en fonction de** $\varepsilon$`, r`On dit que $C$ ne dépend pas de $n$`]),
+  q(4, r`En déduire que $u_n \sim \sqrt{\dfrac3n}$.`,
+    [r`Applique la question 3 à $x = u_k$, puis Cesàro à $v_k = \frac1{u_{k+1}^2} - \frac1{u_k^2}$.`, r`La somme est télescopique.`],
+    r`Comme $u_k \to 0$, la question 3 donne $v_k = \dfrac1{u_{k+1}^2} - \dfrac1{u_k^2} \to \dfrac13$. D'après le lemme de Cesàro, $\displaystyle\frac1n\sum_{k=0}^{n-1}v_k \to \frac13$. Or cette somme est télescopique :
+$$\frac1n\left(\frac1{u_n^2} - \frac1{u_0^2}\right) \to \frac13.$$
+Comme $\dfrac1{nu_0^2} \to 0$, on obtient $\dfrac1{nu_n^2} \to \dfrac13$, donc $nu_n^2 \to 3$. La suite étant positive, $\sqrt n\,u_n \to \sqrt3$, soit $u_n \sim \sqrt{\dfrac3n}$.`,
+    [r`La somme télescopique est écrite`, r`La positivité de $u_n$ est utilisée pour prendre la racine`]),
+  q(3, r`Pour quels réels $\alpha$ la série $\sum u_n^\alpha$ converge-t-elle ?`,
+    [r`Équivalent, puis séries de Riemann.`],
+    r`On a $u_n^\alpha \sim \dfrac{3^{\alpha/2}}{n^{\alpha/2}}$, et ces termes sont positifs. Par comparaison avec une série de Riemann, $\sum u_n^\alpha$ converge si et seulement si $\dfrac\alpha2 > 1$, c'est-à-dire $\alpha > 2$.`,
+    [r`La positivité est mentionnée avant d'utiliser l'équivalent`, C.concl])],
+  r`Méthode générale pour la vitesse de convergence quand $f'(\ell) = 1$ : chercher un exposant $\beta$ tel que $u_{n+1}^\beta - u_n^\beta$ ait une limite finie non nulle, puis Cesàro. Ici, $\beta = -2$.`),
+
+probleme('wallis', 2, 50, ['integration'], r`De Wallis à Gauss`, r`Intégration par parties, équivalents, convergence dominée`,
+  r`Pour $n \in \mathbb N$, on pose $W_n = \displaystyle\int_0^{\pi/2}\sin^n t\,\mathrm dt$. On veut calculer $\displaystyle\int_0^{+\infty}e^{-x^2}\,\mathrm dx$.`, [
+  q(3, r`Montrer que $W_n > 0$ pour tout $n$ et que la suite $(W_n)$ est décroissante.`,
+    [r`$0 \le \sin t \le 1$ sur $\left[0, \frac\pi2\right]$. Pour l'inégalité stricte, pense à la continuité.`],
+    r`Sur $\left[0, \frac\pi2\right]$, $0 \le \sin t \le 1$, donc $\sin^{n+1}t \le \sin^n t$. En intégrant, $W_{n+1} \le W_n$.
+
+La fonction $t \mapsto \sin^nt$ est continue, positive et non identiquement nulle sur ce segment : son intégrale est strictement positive.`,
+    [r`La stricte positivité est justifiée par la continuité`, r`L'inégalité est écrite sur l'intervalle avant d'intégrer`]),
+  q(3, r`Montrer que $W_{n+2} = \dfrac{n + 1}{n + 2}W_n$ pour tout $n \in \mathbb N$.`,
+    [r`Écris $\sin^{n+2}t = \sin^{n+1}t \times \sin t$ et intègre par parties.`],
+    r`Les fonctions $t \mapsto \sin^{n+1}t$ et $t \mapsto -\cos t$ sont de classe $\mathcal C^1$ sur $\left[0, \frac\pi2\right]$. Par intégration par parties :
+$$W_{n+2} = \Big[-\cos t\,\sin^{n+1}t\Big]_0^{\pi/2} + (n + 1)\int_0^{\pi/2}\cos^2t\,\sin^nt\,\mathrm dt.$$
+Le crochet est nul, et $\cos^2t = 1 - \sin^2t$ donne $W_{n+2} = (n + 1)(W_n - W_{n+2})$, d'où $(n + 2)W_{n+2} = (n + 1)W_n$.`,
+    [r`« De classe $\mathcal C^1$ » est écrit avant l'intégration par parties`, r`Le crochet est évalué`]),
+  q(3, r`Montrer que $(n + 1)W_{n+1}W_n = \dfrac\pi2$ pour tout $n$.`,
+    [r`Montre que cette quantité ne dépend pas de $n$.`],
+    r`Posons $p_n = (n + 1)W_{n+1}W_n$. D'après la question 2, $p_{n+1} = (n + 2)W_{n+2}W_{n+1} = (n + 1)W_nW_{n+1} = p_n$. La suite $(p_n)$ est constante, égale à $p_0 = W_1W_0 = 1 \times \dfrac\pi2$.`,
+    [r`$W_0$ et $W_1$ sont calculés`, C.concl]),
+  q(3, r`En déduire que $W_{n+1} \sim W_n$, puis que $W_n \sim \sqrt{\dfrac\pi{2n}}$.`,
+    [r`Encadre $\dfrac{W_{n+1}}{W_n}$ entre $\dfrac{W_{n+2}}{W_n}$ et $1$.`],
+    r`Par décroissance, $W_{n+2} \le W_{n+1} \le W_n$. En divisant par $W_n > 0$ : $\dfrac{n + 1}{n + 2} \le \dfrac{W_{n+1}}{W_n} \le 1$. Par encadrement, $W_{n+1} \sim W_n$.
+
+Donc $\dfrac\pi2 = (n + 1)W_{n+1}W_n \sim nW_n^2$, soit $W_n^2 \sim \dfrac\pi{2n}$. Comme $W_n > 0$, $W_n \sim \sqrt{\dfrac\pi{2n}}$.`,
+    [r`On divise par $W_n$ en rappelant qu'il est strictement positif`, r`L'encadrement est explicite`]),
+  q(3, r`Pour $n \ge 1$, montrer que $\displaystyle\int_0^{\sqrt n}\left(1 - \frac{x^2}n\right)^n\mathrm dx = \sqrt n\,W_{2n+1}$.`,
+    [r`Changement de variable $x = \sqrt n\cos t$.`],
+    r`On pose $x = \sqrt n\cos t$. L'application $t \mapsto \sqrt n\cos t$ est de classe $\mathcal C^1$ sur $\left[0, \frac\pi2\right]$, avec $\mathrm dx = -\sqrt n\sin t\,\mathrm dt$ ; $t = \frac\pi2$ donne $x = 0$ et $t = 0$ donne $x = \sqrt n$. Donc
+$$\int_0^{\sqrt n}\left(1 - \frac{x^2}n\right)^n\mathrm dx = \int_0^{\pi/2}(1 - \cos^2t)^n\sqrt n\sin t\,\mathrm dt = \sqrt n\int_0^{\pi/2}\sin^{2n+1}t\,\mathrm dt.$$`,
+    [r`Les bornes et le signe sont traités`, r`La fonction du changement de variable est de classe $\mathcal C^1$`]),
+  q(5, r`En déduire que $\displaystyle\int_0^{+\infty}e^{-x^2}\,\mathrm dx = \frac{\sqrt\pi}2$.`,
+    [r`Applique la convergence dominée à $f_n(x) = \left(1 - \frac{x^2}n\right)^n$ si $x \le \sqrt n$, et $f_n(x) = 0$ sinon.`, r`Domination : $\ln(1 - u) \le -u$ pour $u \in [0, 1[$.`],
+    r`Pour $n \ge 1$, soit $f_n$ la fonction définie sur $[0, +\infty[$ par $f_n(x) = \left(1 - \frac{x^2}n\right)^n$ si $x \le \sqrt n$ et $f_n(x) = 0$ sinon. Elle est continue.
+- **Convergence simple.** Soit $x \ge 0$. Pour $n > x^2$, $f_n(x) = \exp\left(n\ln\left(1 - \frac{x^2}n\right)\right)$. Comme $n\ln\left(1 - \frac{x^2}n\right) \to -x^2$, on a $f_n(x) \to e^{-x^2}$, qui est continue.
+- **Domination.** Pour $u \in [0, 1[$, $\ln(1 - u) \le -u$, donc $0 \le f_n(x) \le e^{-x^2}$ pour tous $n$ et $x$. La fonction $\varphi : x \mapsto e^{-x^2}$ ne dépend pas de $n$. Elle est intégrable sur $[0, +\infty[$ : elle est continue et $x^2e^{-x^2} \to 0$ en $+\infty$.
+
+Par le théorème de convergence dominée, $\displaystyle\int_0^{+\infty}e^{-x^2}\,\mathrm dx = \lim_{n \to \infty}\sqrt n\,W_{2n+1}$. Or $\sqrt n\,W_{2n+1} \sim \sqrt n\sqrt{\dfrac\pi{2(2n + 1)}} \to \sqrt{\dfrac\pi4} = \dfrac{\sqrt\pi}2$.`,
+    [C.nom, C.dom, r`La convergence simple est prouvée à $x$ fixé, pour $n$ assez grand`])],
+  r`Une suite d'intégrales s'étudie presque toujours ainsi : **monotonie**, **relation de récurrence** par parties, **quantité constante**, **équivalent**. Et pour intégrer une limite sur un intervalle qui dépend de $n$, prolonge par $0$ puis domine.`),
+
+probleme('fourier-wirtinger', 2, 45, ['fourier', 'series'], r`Fourier : deux sommes et une inégalité`, r`Coefficients, convergence normale, Parseval`,
+  r`Soit $f : \mathbb R \to \mathbb R$ la fonction $2\pi$-périodique telle que $f(x) = x^2$ pour $x \in [-\pi, \pi]$. On note $a_n = \displaystyle\frac1\pi\int_{-\pi}^\pi f(x)\cos(nx)\,\mathrm dx$ pour $n \in \mathbb N$ et $b_n = \displaystyle\frac1\pi\int_{-\pi}^\pi f(x)\sin(nx)\,\mathrm dx$ pour $n \ge 1$.`, [
+  q(3, r`Calculer les coefficients de Fourier de $f$.`,
+    [r`$f$ est paire : que valent les $b_n$ ?`, r`Deux intégrations par parties pour $a_n$, $n \ge 1$.`],
+    r`$f$ est paire, donc $b_n = 0$ pour tout $n \ge 1$. Ensuite $a_0 = \dfrac2\pi\displaystyle\int_0^\pi x^2\,\mathrm dx = \dfrac{2\pi^2}3$. Pour $n \ge 1$, deux intégrations par parties donnent
+$$a_n = \frac2\pi\int_0^\pi x^2\cos(nx)\,\mathrm dx = -\frac4{\pi n}\int_0^\pi x\sin(nx)\,\mathrm dx = \frac4{\pi n^2}\Big[x\cos(nx)\Big]_0^\pi = \frac{4(-1)^n}{n^2}.$$
+(Dans la dernière étape, l'intégrale restante $\int_0^\pi\cos(nx)\,\mathrm dx$ est nulle.)`,
+    [r`La parité est utilisée`, r`Le cas $n = 0$ est traité à part`]),
+  q(3, r`Montrer que pour tout $x \in [-\pi, \pi]$ : $x^2 = \dfrac{\pi^2}3 + 4\displaystyle\sum_{n=1}^{+\infty}\frac{(-1)^n}{n^2}\cos(nx)$. La convergence est-elle normale ?`,
+    [r`$f$ est-elle continue sur $\mathbb R$ ? De classe $\mathcal C^1$ par morceaux ?`],
+    r`$f$ est continue sur $\mathbb R$ : elle l'est sur $[-\pi, \pi]$ et $f(-\pi) = f(\pi)$, donc le raccord est continu. Elle est aussi de classe $\mathcal C^1$ par morceaux. Sa série de Fourier converge donc **normalement** sur $\mathbb R$, et sa somme est $f$. On retrouve la convergence normale directement : $\left|\dfrac{(-1)^n}{n^2}\cos(nx)\right| \le \dfrac1{n^2}$.
+
+Comme le terme constant de la série est $\dfrac{a_0}2 = \dfrac{\pi^2}3$, on obtient la formule.`,
+    [r`La continuité est vérifiée au raccord $\pm\pi$`, C.hyp, r`Le terme constant est $\frac{a_0}2$`]),
+  q(3, r`En déduire $\displaystyle\sum_{n=1}^{+\infty}\frac1{n^2}$ et $\displaystyle\sum_{n=1}^{+\infty}\frac{(-1)^{n+1}}{n^2}$.`,
+    [r`Évalue en $x = \pi$ et en $x = 0$.`],
+    r`En $x = \pi$ : $\cos(n\pi) = (-1)^n$, donc $\pi^2 = \dfrac{\pi^2}3 + 4\displaystyle\sum_{n \ge 1}\frac1{n^2}$, soit $\displaystyle\sum_{n=1}^{+\infty}\frac1{n^2} = \frac{\pi^2}6$.
+
+En $x = 0$ : $0 = \dfrac{\pi^2}3 + 4\displaystyle\sum_{n \ge 1}\frac{(-1)^n}{n^2}$, soit $\displaystyle\sum_{n=1}^{+\infty}\frac{(-1)^{n+1}}{n^2} = \frac{\pi^2}{12}$.`,
+    [r`Le point choisi est annoncé`, C.concl]),
+  q(3, r`Calculer $\displaystyle\sum_{n=1}^{+\infty}\frac1{n^4}$.`,
+    [r`Parseval : $\displaystyle\frac1{2\pi}\int_{-\pi}^\pi f^2 = \frac{a_0^2}4 + \frac12\sum_{n \ge 1}(a_n^2 + b_n^2)$.`],
+    r`$f$ est continue et $2\pi$-périodique : la formule de Parseval s'applique. D'une part $\dfrac1{2\pi}\displaystyle\int_{-\pi}^\pi x^4\,\mathrm dx = \dfrac{\pi^4}5$. D'autre part $\dfrac{a_0^2}4 = \dfrac{\pi^4}9$ et $\dfrac12a_n^2 = \dfrac8{n^4}$. Donc
+$$\frac{\pi^4}5 = \frac{\pi^4}9 + 8\sum_{n=1}^{+\infty}\frac1{n^4}, \qquad \text{soit} \qquad \sum_{n=1}^{+\infty}\frac1{n^4} = \frac18 \times \frac{4\pi^4}{45} = \frac{\pi^4}{90}.$$`,
+    [r`La formule de Parseval est écrite avec les bons coefficients`, C.nom]),
+  q(5, r`Inégalité de Wirtinger. Soit $g : \mathbb R \to \mathbb R$ de classe $\mathcal C^1$, $2\pi$-périodique, telle que $\displaystyle\int_{-\pi}^\pi g = 0$. Montrer que $\displaystyle\int_{-\pi}^\pi g^2 \le \int_{-\pi}^\pi g'^2$.`,
+    [r`Exprime les coefficients $c_n(g')$ à l'aide de $c_n(g)$.`, r`Applique Parseval à $g$ **et** à $g'$. Que vaut $c_0(g)$ ?`],
+    r`Notons $c_n(h) = \displaystyle\frac1{2\pi}\int_{-\pi}^\pi h(x)e^{-inx}\,\mathrm dx$. Comme $g$ est de classe $\mathcal C^1$, une intégration par parties donne $c_n(g') = in\,c_n(g)$ pour tout $n \in \mathbb Z$ : le crochet est nul par périodicité. De plus $c_0(g) = 0$ par hypothèse.
+
+$g$ et $g'$ sont continues et $2\pi$-périodiques. Par Parseval :
+$$\frac1{2\pi}\int_{-\pi}^\pi g'^2 = \sum_{n \in \mathbb Z}n^2|c_n(g)|^2 \ge \sum_{n \neq 0}|c_n(g)|^2 = \frac1{2\pi}\int_{-\pi}^\pi g^2,$$
+car $n^2 \ge 1$ pour $n \neq 0$ et $c_0(g) = 0$.`,
+    [r`La relation $c_n(g') = in\,c_n(g)$ est démontrée`, r`L'hypothèse d'intégrale nulle est utilisée explicitement`, C.nom]),
+  q(3, r`Dans quels cas y a-t-il égalité ?`,
+    [r`Il faut $(n^2 - 1)|c_n(g)|^2 = 0$ pour tout $n \neq 0$.`],
+    r`La différence des deux membres est, à un facteur $2\pi$ près, $\displaystyle\sum_{n \neq 0}(n^2 - 1)|c_n(g)|^2$, somme de termes positifs. Elle est nulle si et seulement si $c_n(g) = 0$ pour tout $|n| \ge 2$. Comme $g$ est de classe $\mathcal C^1$, elle est somme de sa série de Fourier : $g(x) = c_1e^{ix} + c_{-1}e^{-ix}$, c'est-à-dire $g(x) = \alpha\cos x + \beta\sin x$ avec $\alpha, \beta \in \mathbb R$.
+
+Réciproquement, ces fonctions vérifient les hypothèses et donnent l'égalité, car $\displaystyle\int_{-\pi}^\pi g^2 = \int_{-\pi}^\pi g'^2 = \pi(\alpha^2 + \beta^2)$.`,
+    [r`On utilise que $g$ est égale à la somme de sa série de Fourier`, C.recip])],
+  r`Trois usages à distinguer : **valeur en un point** (convergence ponctuelle ou normale) pour $\sum\frac1{n^2}$, **Parseval** pour $\sum\frac1{n^4}$, et **comparaison de coefficients** pour une inégalité entre $g$ et $g'$.`),
+
+probleme('collectionneur', 2, 45, ['probabilites', 'series'], r`Le collectionneur de vignettes`, r`Loi géométrique, espérance, variance, Tchebychev`,
+  r`Une collection compte $n \ge 1$ vignettes. À chaque achat, on obtient une vignette au hasard, uniformément parmi les $n$, indépendamment des achats précédents. On note $T_n$ le nombre d'achats nécessaires pour avoir la collection complète. On note $H_n = \displaystyle\sum_{k=1}^n\frac1k$.
+
+Pour $1 \le k \le n$, soit $X_k$ le nombre d'achats effectués entre l'obtention de la $(k-1)$-ième vignette différente (non compris) et celle de la $k$-ième (compris). On admet que les $X_k$ sont indépendantes.`, [
+  q(3, r`Justifier que $T_n = X_1 + \dots + X_n$ et que $X_k$ suit une loi géométrique de paramètre $p_k = \dfrac{n - k + 1}n$.`,
+    [r`Quand on possède $k - 1$ vignettes différentes, quelle est la probabilité d'en obtenir une nouvelle ?`],
+    r`On découpe les achats selon les moments où une vignette **nouvelle** apparaît : $T_n$ est la somme des durées de ces $n$ phases.
+
+Pendant la phase $k$, on possède déjà $k - 1$ vignettes différentes. Chaque achat est un succès (vignette nouvelle) avec probabilité $\dfrac{n - (k - 1)}n = p_k$, indépendamment des autres. $X_k$ est le rang du premier succès dans une suite d'épreuves de Bernoulli indépendantes de même paramètre $p_k$ : elle suit la loi géométrique de paramètre $p_k$. (Pour $k = 1$, $p_1 = 1$ et $X_1 = 1$.)`,
+    [r`« Rang du premier succès dans des épreuves **indépendantes** de même paramètre »`, r`La valeur de $p_k$ est justifiée`]),
+  q(4, r`Soit $X$ de loi géométrique de paramètre $p \in \,]0, 1]$. Redémontrer que $\mathbb E(X) = \dfrac1p$. On admet que $\mathbb V(X) = \dfrac{1 - p}{p^2}$.`,
+    [r`Dérive $\displaystyle\sum_{k \ge 0}x^k = \frac1{1 - x}$ sur $]-1, 1[$.`],
+    r`Si $p = 1$, $X = 1$ presque sûrement et le résultat est clair. Sinon, posons $x = 1 - p \in \,]0, 1[$. On a $\mathbb P(X = k) = px^{k-1}$ pour $k \ge 1$.
+
+La série entière $\displaystyle\sum_{k \ge 0}x^k = \frac1{1 - x}$ a pour rayon de convergence $1$, et se dérive terme à terme sur $]-1, 1[$ : $\displaystyle\sum_{k \ge 1}kx^{k-1} = \frac1{(1 - x)^2}$, série à termes positifs convergente. Donc $X$ admet une espérance et
+$$\mathbb E(X) = p\sum_{k=1}^{+\infty}kx^{k-1} = \frac p{(1 - x)^2} = \frac1p.$$`,
+    [r`La dérivation terme à terme est justifiée par le rayon de convergence`, r`L'existence de l'espérance est mentionnée`]),
+  q(3, r`Montrer que $\mathbb E(T_n) = nH_n$ et que $\mathbb E(T_n) \sim n\ln n$. Combien de lancers d'un dé équilibré faut-il en moyenne pour voir les six faces ?`,
+    [r`Linéarité de l'espérance, puis changement d'indice $j = n - k + 1$.`],
+    r`Par **linéarité** de l'espérance, $\mathbb E(T_n) = \displaystyle\sum_{k=1}^n\frac1{p_k} = \sum_{k=1}^n\frac n{n - k + 1} = n\sum_{j=1}^n\frac1j = nH_n$, avec $j = n - k + 1$.
+
+Comme $H_n \sim \ln n$ (comparaison avec $\int\frac{\mathrm dt}t$), $\mathbb E(T_n) \sim n\ln n$.
+
+Pour le dé, $n = 6$ : $6\left(1 + \frac12 + \frac13 + \frac14 + \frac15 + \frac16\right) = 14{,}7$ lancers en moyenne.`,
+    [r`La linéarité est citée, et l'indépendance n'est pas invoquée à tort`, r`L'équivalent de $H_n$ est justifié`]),
+  q(3, r`Montrer que $\mathbb V(T_n) \le \dfrac{\pi^2}6n^2$.`,
+    [r`Les variances s'ajoutent : pourquoi ?`, r`$\dfrac{1 - p}{p^2} \le \dfrac1{p^2}$.`],
+    r`Les $X_k$ sont **indépendantes**, donc $\mathbb V(T_n) = \displaystyle\sum_{k=1}^n\mathbb V(X_k) = \sum_{k=1}^n\frac{1 - p_k}{p_k^2} \le \sum_{k=1}^n\frac1{p_k^2}$. Avec $j = n - k + 1$ :
+$$\mathbb V(T_n) \le \sum_{j=1}^n\frac{n^2}{j^2} \le n^2\sum_{j=1}^{+\infty}\frac1{j^2} = \frac{\pi^2}6n^2.$$`,
+    [r`L'indépendance est invoquée pour sommer les variances`, C.concl]),
+  q(4, r`Montrer que pour tout $\varepsilon > 0$, $\mathbb P\left(\left|\dfrac{T_n}{nH_n} - 1\right| \ge \varepsilon\right) \to 0$ quand $n \to +\infty$. Interpréter.`,
+    [r`Tchebychev : $\mathbb P(|T_n - \mathbb E(T_n)| \ge a) \le \frac{\mathbb V(T_n)}{a^2}$. Quel $a$ choisir ?`],
+    r`Soit $\varepsilon > 0$. L'événement s'écrit $|T_n - \mathbb E(T_n)| \ge \varepsilon nH_n$. $T_n$ admet une variance, donc l'inégalité de Bienaymé-Tchebychev donne
+$$\mathbb P\left(\left|\frac{T_n}{nH_n} - 1\right| \ge \varepsilon\right) \le \frac{\mathbb V(T_n)}{\varepsilon^2n^2H_n^2} \le \frac{\pi^2}{6\varepsilon^2H_n^2}.$$
+Comme $H_n \to +\infty$, le majorant tend vers $0$. Donc $\dfrac{T_n}{nH_n}$ converge en probabilité vers $1$ : pour une grande collection, le nombre d'achats est très probablement proche de $n\ln n$.`,
+    [C.nom, r`L'événement est réécrit avant d'appliquer l'inégalité`, C.concl]),
+  q(3, r`Montrer que pour tout $m \in \mathbb N$, $\mathbb P(T_n > m) \le n\left(1 - \dfrac1n\right)^m \le ne^{-m/n}$.`,
+    [r`$T_n > m$ signifie qu'au moins une vignette manque après $m$ achats.`],
+    r`Notons $A_i$ l'événement « la vignette $i$ n'est pas sortie lors des $m$ premiers achats ». Par indépendance des achats, $\mathbb P(A_i) = \left(1 - \frac1n\right)^m$. Or $\{T_n > m\} = \displaystyle\bigcup_{i=1}^nA_i$, donc par sous-additivité
+$$\mathbb P(T_n > m) \le \sum_{i=1}^n\mathbb P(A_i) = n\left(1 - \frac1n\right)^m.$$
+Enfin $1 - u \le e^{-u}$ pour tout réel $u$, d'où $\left(1 - \frac1n\right)^m \le e^{-m/n}$.`,
+    [r`Les événements $A_i$ sont définis`, r`On écrit $\le$ et non $=$ : les $A_i$ ne sont pas incompatibles`])],
+  r`Découper un temps d'attente en phases **géométriques indépendantes** est un grand classique. L'espérance d'une somme n'a pas besoin d'indépendance, la variance si. Tchebychev transforme ensuite « variance petite devant le carré de l'espérance » en concentration.`),
+
+probleme('point-fixe', 2, 45, ['topologie', 'reels-suites'], r`Le théorème du point fixe`, r`Complétude, suites de Cauchy, compacité`,
+  r`Soit $E$ un espace vectoriel normé **complet**, $F$ une partie fermée non vide de $E$, et $f : F \to F$ une application pour laquelle il existe $k \in [0, 1[$ tel que $\|f(x) - f(y)\| \le k\|x - y\|$ pour tous $x, y \in F$.`, [
+  q(2, r`Montrer que $f$ a au plus un point fixe.`,
+    [r`Prends deux points fixes $x$ et $y$, et majore $\|x - y\|$.`],
+    r`Soient $x, y \in F$ deux points fixes. Alors $\|x - y\| = \|f(x) - f(y)\| \le k\|x - y\|$, donc $(1 - k)\|x - y\| \le 0$. Comme $1 - k > 0$, $\|x - y\| = 0$, soit $x = y$.`,
+    [r`$k < 1$ est utilisé explicitement`, C.intro]),
+  q(4, r`Soit $x_0 \in F$ et $x_{n+1} = f(x_n)$. Montrer que $(x_n)$ est une suite de Cauchy.`,
+    [r`Montre d'abord que $\|x_{n+1} - x_n\| \le k^n\|x_1 - x_0\|$.`, r`Inégalité triangulaire entre $x_n$ et $x_{n+p}$, puis série géométrique.`],
+    r`Comme $f(F) \subset F$, la suite est bien définie. Par récurrence, $\|x_{n+1} - x_n\| \le k^n\|x_1 - x_0\|$ pour tout $n$. Pour $n, p \in \mathbb N$ :
+$$\|x_{n+p} - x_n\| \le \sum_{j=n}^{n+p-1}\|x_{j+1} - x_j\| \le \|x_1 - x_0\|\sum_{j=n}^{+\infty}k^j = \frac{k^n}{1 - k}\|x_1 - x_0\|.$$
+Ce majorant ne dépend pas de $p$ et tend vers $0$ quand $n \to +\infty$ : la suite est de Cauchy.`,
+    [r`Le majorant est **indépendant de $p$**, et c'est dit`, r`On ne se contente pas de $\|x_{n+1} - x_n\| \to 0$`]),
+  q(3, r`En déduire que $f$ a un unique point fixe $\ell$, que $x_n \to \ell$, et majorer $\|x_n - \ell\|$.`,
+    [r`Où sert la complétude de $E$ ? Et le fait que $F$ est fermé ?`],
+    r`$E$ est complet, donc $(x_n)$ converge vers un certain $\ell \in E$. $F$ est fermé et $x_n \in F$ pour tout $n$, donc $\ell \in F$. L'application $f$ est lipschitzienne donc continue : en passant à la limite dans $x_{n+1} = f(x_n)$, on obtient $\ell = f(\ell)$. L'unicité vient de la question 1.
+
+En faisant tendre $p$ vers $+\infty$ dans la majoration précédente : $\|x_n - \ell\| \le \dfrac{k^n}{1 - k}\|x_1 - x_0\|$.`,
+    [r`« $E$ complet » donne la limite, « $F$ fermé » la place dans $F$`, r`La continuité de $f$ est mentionnée`]),
+  q(4, r`On remplace l'hypothèse par : $\|f(x) - f(y)\| < \|x - y\|$ pour tous $x \neq y$. Donner un exemple sur $F = \mathbb R$ sans point fixe. Montrer en revanche que si $F$ est **compact**, $f$ a un unique point fixe.`,
+    [r`Exemple : $f(x) = \sqrt{x^2 + 1}$.`, r`Sur un compact, considère le minimum de $x \mapsto \|x - f(x)\|$.`],
+    r`**Exemple.** Soit $f(x) = \sqrt{x^2 + 1}$ sur $\mathbb R$. $|f'(x)| = \dfrac{|x|}{\sqrt{x^2 + 1}} < 1$, donc par le théorème des accroissements finis, $|f(x) - f(y)| < |x - y|$ pour $x \neq y$. Mais $f(x) > |x| \ge x$ : il n'y a pas de point fixe.
+
+**Cas compact.** L'application $g : x \mapsto \|x - f(x)\|$ est continue sur le compact non vide $F$ : elle atteint son minimum en un point $a$. Si $f(a) \neq a$, alors $g(f(a)) = \|f(a) - f(f(a))\| < \|a - f(a)\| = g(a)$, ce qui contredit la minimalité. Donc $f(a) = a$. S'il y avait deux points fixes distincts $x$ et $y$, on aurait $\|x - y\| < \|x - y\|$ : absurde.`,
+    [r`Le contre-exemple est vérifié (inégalité stricte et absence de point fixe)`, r`« Continue sur un compact non vide, donc atteint son minimum »`]),
+  q(4, r`Soit $A = (a_{ij}) \in M_p(\mathbb R)$ telle que $\displaystyle\max_i\sum_{j=1}^p|a_{ij}| < 1$, et $b \in \mathbb R^p$. Montrer que le système $x = Ax + b$ a une unique solution.`,
+    [r`Quelle norme choisir sur $\mathbb R^p$ pour que $x \mapsto Ax + b$ soit contractante ?`],
+    r`Munissons $\mathbb R^p$ de $\|x\|_\infty = \max|x_i|$ : c'est un espace de dimension finie, donc complet. Soit $k = \max_i\sum_j|a_{ij}| < 1$ et $f(x) = Ax + b$. Pour $x, y \in \mathbb R^p$ et tout $i$ :
+$$\left|\sum_ja_{ij}(x_j - y_j)\right| \le \sum_j|a_{ij}|\,\|x - y\|_\infty \le k\|x - y\|_\infty.$$
+Donc $\|f(x) - f(y)\|_\infty \le k\|x - y\|_\infty$. Le théorème s'applique avec $F = E = \mathbb R^p$ : il y a une unique solution.`,
+    [r`La norme est choisie et annoncée`, C.hyp]),
+  q(3, r`Montrer qu'il existe une unique fonction continue $y : [0, 1] \to \mathbb R$ telle que $y(x) = 1 + \dfrac12\displaystyle\int_0^x y(t)\,\mathrm dt$ pour tout $x \in [0, 1]$. La déterminer.`,
+    [r`Travaille dans $\mathcal C^0([0, 1])$ muni de $\|\cdot\|_\infty$.`, r`Pour la déterminer, dérive l'égalité.`],
+    r`$E = \mathcal C^0([0, 1], \mathbb R)$ muni de $\|\cdot\|_\infty$ est complet. Pour $y \in E$, posons $\Phi(y)(x) = 1 + \frac12\displaystyle\int_0^x y(t)\,\mathrm dt$ ; $\Phi(y)$ est continue. Pour $y, z \in E$ et $x \in [0, 1]$ :
+$$|\Phi(y)(x) - \Phi(z)(x)| \le \frac12\int_0^x|y - z| \le \frac12\|y - z\|_\infty.$$
+$\Phi$ est donc contractante de rapport $\frac12$, et a un unique point fixe.
+
+Ce point fixe $y$ est de classe $\mathcal C^1$ (primitive d'une fonction continue), $y' = \frac12y$ et $y(0) = 1$. Donc $y(x) = e^{x/2}$.`,
+    [r`La complétude de $(\mathcal C^0([0, 1]), \|\cdot\|_\infty)$ est mentionnée`, r`$\Phi$ envoie bien $E$ dans $E$`])],
+  r`Quatre hypothèses, quatre rôles : **stable** (la suite existe), **contractante** (elle est de Cauchy), **complet** (elle converge), **fermé** (la limite est au bon endroit). Oublier l'une d'elles, c'est perdre le théorème.`),
+
+probleme('dirichlet', 2, 90, ['integration'], r`L'intégrale de Dirichlet`, r`Intégrales à paramètre, domination, intégrale semi-convergente`,
+  r`On veut calculer $I = \displaystyle\int_0^{+\infty}\frac{\sin t}t\,\mathrm dt$. Pour $x \ge 0$, on pose, quand cela a un sens, $F(x) = \displaystyle\int_0^{+\infty}e^{-xt}\,\frac{\sin t}t\,\mathrm dt$. On prolonge $t \mapsto \dfrac{\sin t}t$ par $1$ en $0$.`, [
+  q(3, r`Montrer que l'intégrale $I$ est convergente.`,
+    [r`Pas de problème en $0$. En $+\infty$, intègre par parties sur $[1, A]$.`],
+    r`La fonction $t \mapsto \dfrac{\sin t}t$, prolongée par $1$ en $0$, est continue sur $[0, +\infty[$ : le seul problème est en $+\infty$. Pour $A \ge 1$, une intégration par parties donne
+$$\int_1^A\frac{\sin t}t\,\mathrm dt = \left[-\frac{\cos t}t\right]_1^A - \int_1^A\frac{\cos t}{t^2}\,\mathrm dt.$$
+Le crochet tend vers $\cos1$. Et $\left|\dfrac{\cos t}{t^2}\right| \le \dfrac1{t^2}$, intégrable sur $[1, +\infty[$, donc la dernière intégrale a une limite. L'intégrale $I$ converge.`,
+    [r`La continuité en $0$ est mentionnée`, r`On travaille sur $[1, A]$ avant de passer à la limite`]),
+  q(3, r`Montrer que $F$ est définie sur $[0, +\infty[$ et que $F(x) \to 0$ quand $x \to +\infty$.`,
+    [r`$|\sin t| \le t$ pour $t \ge 0$.`],
+    r`$F(0) = I$ existe d'après la question 1. Pour $x > 0$ et $t > 0$, $|\sin t| \le t$ donne $\left|e^{-xt}\dfrac{\sin t}t\right| \le e^{-xt}$, intégrable sur $[0, +\infty[$. Donc $F(x)$ existe et
+$$|F(x)| \le \int_0^{+\infty}e^{-xt}\,\mathrm dt = \frac1x \underset{x \to +\infty}\longrightarrow 0.$$`,
+    [r`Le cas $x = 0$ est traité à part`, r`La majoration est explicite`]),
+  q(4, r`Montrer que $F$ est de classe $\mathcal C^1$ sur $]0, +\infty[$ et exprimer $F'(x)$ sous forme d'une intégrale.`,
+    [r`Théorème de dérivation sous l'intégrale. La domination ne marche pas sur $]0, +\infty[$ tout entier.`, r`Fixe $a > 0$ et travaille sur $[a, +\infty[$.`],
+    r`Posons $h(x, t) = e^{-xt}\dfrac{\sin t}t$. Soit $a > 0$. On se place sur $[a, +\infty[$.
+- Pour tout $x \ge a$, $t \mapsto h(x, t)$ est continue et intégrable sur $[0, +\infty[$ (question 2).
+- $h$ admet une dérivée partielle $\dfrac{\partial h}{\partial x}(x, t) = -e^{-xt}\sin t$, continue par rapport à chacune des deux variables.
+- **Domination.** Pour $x \ge a$ et $t \ge 0$, $\left|\dfrac{\partial h}{\partial x}(x, t)\right| \le e^{-at}$, qui ne dépend pas de $x$ et est intégrable sur $[0, +\infty[$ car $a > 0$.
+
+Donc $F$ est de classe $\mathcal C^1$ sur $[a, +\infty[$ pour tout $a > 0$, donc sur $]0, +\infty[$, et $F'(x) = -\displaystyle\int_0^{+\infty}e^{-xt}\sin t\,\mathrm dt$.`,
+    [r`On se place sur $[a, +\infty[$ avec $a > 0$`, C.dom, C.nom]),
+  q(3, r`Calculer $F'(x)$ pour $x > 0$, et en déduire que $F(x) = \dfrac\pi2 - \arctan x$ pour $x > 0$.`,
+    [r`$\sin t = \mathrm{Im}(e^{it})$.`, r`La constante d'intégration se trouve avec la limite en $+\infty$.`],
+    r`Pour $x > 0$, $F'(x) = -\mathrm{Im}\displaystyle\int_0^{+\infty}e^{-(x - i)t}\,\mathrm dt = -\mathrm{Im}\,\frac1{x - i} = -\mathrm{Im}\,\frac{x + i}{x^2 + 1} = -\frac1{1 + x^2}$.
+
+Il existe donc une constante $C$ telle que $F(x) = C - \arctan x$ sur l'**intervalle** $]0, +\infty[$. Quand $x \to +\infty$, $F(x) \to 0$ et $\arctan x \to \frac\pi2$, donc $C = \frac\pi2$.`,
+    [r`La constante est déterminée par la limite en $+\infty$`, r`Le calcul de l'intégrale complexe est justifié ($x > 0$)`]),
+  q(4, r`On veut montrer que $F$ est continue en $0$. Pour $t \ge 0$, soit $S(t) = \displaystyle\int_t^{+\infty}\frac{\sin u}u\,\mathrm du$. Montrer que pour $x > 0$ : $F(x) = I - x\displaystyle\int_0^{+\infty}e^{-xt}S(t)\,\mathrm dt$, puis conclure.`,
+    [r`$S$ est de classe $\mathcal C^1$, $S'(t) = -\frac{\sin t}t$, et $S$ est bornée. Intègre par parties.`, r`Change de variable $v = xt$, puis applique la convergence dominée.`],
+    r`$S(t) = I - \displaystyle\int_0^t\frac{\sin u}u\,\mathrm du$ : $S$ est de classe $\mathcal C^1$, $S'(t) = -\dfrac{\sin t}t$, $S(0) = I$ et $S(t) \to 0$ en $+\infty$. Étant continue avec une limite finie en $+\infty$, elle est bornée : $|S| \le M$. Pour $x > 0$, par intégration par parties :
+$$F(x) = \Big[-e^{-xt}S(t)\Big]_0^{+\infty} - x\int_0^{+\infty}e^{-xt}S(t)\,\mathrm dt = I - x\int_0^{+\infty}e^{-xt}S(t)\,\mathrm dt.$$
+Avec $v = xt$, le dernier terme vaut $\displaystyle\int_0^{+\infty}e^{-v}S\left(\frac vx\right)\mathrm dv$. Quand $x \to 0^+$, pour chaque $v > 0$ fixé, $S\left(\frac vx\right) \to 0$. De plus $\left|e^{-v}S\left(\frac vx\right)\right| \le Me^{-v}$, intégrable et indépendante de $x$. Par convergence dominée, ce terme tend vers $0$. Donc $F(x) \to I = F(0)$.`,
+    [r`On justifie que $S$ est bornée`, C.dom]),
+  q(3, r`En déduire la valeur de $I$, puis celle de $\displaystyle\int_0^{+\infty}\left(\frac{\sin t}t\right)^2\mathrm dt$.`,
+    [r`Fais tendre $x$ vers $0$ dans la question 4.`, r`Pour la seconde, intègre par parties en dérivant $\sin^2t$.`],
+    r`Par continuité en $0$ : $I = \displaystyle\lim_{x \to 0^+}\left(\frac\pi2 - \arctan x\right) = \frac\pi2$.
+
+La seconde intégrale converge : la fonction est continue, prolongée en $0$, et majorée par $\frac1{t^2}$ au voisinage de $+\infty$. Par intégration par parties sur $[\varepsilon, A]$, puis passage à la limite (le crochet $\left[-\frac{\sin^2t}t\right]$ tend vers $0$ aux deux bornes) :
+$$\int_0^{+\infty}\frac{\sin^2t}{t^2}\,\mathrm dt = \int_0^{+\infty}\frac{2\sin t\cos t}t\,\mathrm dt = \int_0^{+\infty}\frac{\sin 2t}t\,\mathrm dt = \int_0^{+\infty}\frac{\sin u}u\,\mathrm du = \frac\pi2,$$
+avec $u = 2t$.`,
+    [r`Le crochet est étudié aux deux bornes`, C.concl])],
+  r`Le schéma « intégrale à paramètre » : définir, dériver sous l'intégrale **sur tout $[a, +\infty[$**, reconnaître une primitive, fixer la constante par une limite. Le passage en $0$ demande un travail à part, car la domination y échoue : $\frac{\sin t}t$ n'est pas intégrable sur $[0, +\infty[$.`),
+
+probleme('zeta', 2, 90, ['suites-series-fonctions', 'series'], r`La fonction zêta sur $]1, +\infty[$`, r`Convergence normale, dérivation terme à terme, équivalent`,
+  r`Pour $x$ réel, on pose, quand la série converge, $\zeta(x) = \displaystyle\sum_{n=1}^{+\infty}\frac1{n^x}$.`, [
+  q(2, r`Déterminer l'ensemble de définition de $\zeta$.`,
+    [r`Séries de Riemann.`],
+    r`Pour $x$ fixé, $\sum\dfrac1{n^x}$ est une série de Riemann : elle converge si et seulement si $x > 1$. L'ensemble de définition est $]1, +\infty[$.`,
+    [r`Le nom « série de Riemann » est écrit`, r`La borne $1$ est exclue`]),
+  q(4, r`Montrer que $\zeta$ est continue sur $]1, +\infty[$. La convergence de la série est-elle uniforme sur $]1, +\infty[$ ?`,
+    [r`Convergence normale sur $[a, +\infty[$ avec $a > 1$.`, r`Pour la question d'uniformité : que se passerait-il en $1^+$ avec le théorème de la double limite ?`],
+    r`Soit $a > 1$. Pour tout $x \ge a$ et $n \ge 1$, $0 \le \dfrac1{n^x} \le \dfrac1{n^a}$, terme général indépendant de $x$ d'une série convergente. La série converge donc normalement, donc uniformément, sur $[a, +\infty[$. Chaque fonction $x \mapsto n^{-x}$ est continue, donc $\zeta$ est continue sur $[a, +\infty[$. Ceci pour tout $a > 1$ : $\zeta$ est continue sur $]1, +\infty[$.
+
+**Non**, la convergence n'est pas uniforme sur $]1, +\infty[$. Sinon, comme chaque terme $\frac1{n^x}$ a pour limite $\frac1n$ quand $x \to 1^+$, le théorème de la double limite entraînerait la convergence de $\sum\frac1n$, ce qui est faux.`,
+    [r`La convergence normale est établie sur $[a, +\infty[$, pas sur $]1, +\infty[$`, r`La continuité de chaque terme est mentionnée`, r`La non-uniformité est prouvée`]),
+  q(4, r`Montrer que $\zeta$ est de classe $\mathcal C^1$ sur $]1, +\infty[$, exprimer $\zeta'$ et donner le sens de variation de $\zeta$.`,
+    [r`$\dfrac{\mathrm d}{\mathrm dx}n^{-x} = -\ln(n)\,n^{-x}$.`, r`Pour la convergence de $\sum\frac{\ln n}{n^a}$, compare à $\frac1{n^b}$ avec $1 < b < a$.`],
+    r`Soit $a > 1$. Posons $f_n(x) = n^{-x}$ : elle est de classe $\mathcal C^1$, et $f_n'(x) = -\ln(n)\,n^{-x}$.
+- $\sum f_n$ converge simplement sur $[a, +\infty[$.
+- Pour $x \ge a$, $|f_n'(x)| \le \dfrac{\ln n}{n^a}$. Soit $b$ tel que $1 < b < a$ : $\dfrac{\ln n}{n^a} = o\left(\dfrac1{n^b}\right)$, donc $\sum\dfrac{\ln n}{n^a}$ converge. La série $\sum f_n'$ converge normalement sur $[a, +\infty[$.
+
+Par le théorème de dérivation terme à terme, $\zeta$ est de classe $\mathcal C^1$ sur $[a, +\infty[$ pour tout $a > 1$, donc sur $]1, +\infty[$, et $\zeta'(x) = -\displaystyle\sum_{n=2}^{+\infty}\frac{\ln n}{n^x} < 0$. La fonction $\zeta$ est strictement décroissante.`,
+    [r`C'est la série des **dérivées** dont on montre la convergence normale`, C.hyp, C.concl]),
+  q(3, r`Déterminer $\displaystyle\lim_{x \to +\infty}\zeta(x)$.`,
+    [r`Chaque terme a une limite. Pour intervertir, il faut une convergence uniforme au voisinage de $+\infty$.`],
+    r`La série converge normalement sur $[2, +\infty[$ (question 2). Quand $x \to +\infty$, le terme $\dfrac1{n^x}$ tend vers $1$ si $n = 1$ et vers $0$ si $n \ge 2$. Par le théorème de la double limite, $\zeta(x) \to 1$.`,
+    [C.nom, r`Le terme $n = 1$ est traité à part`]),
+  q(3, r`Montrer que $\dfrac1{x - 1} \le \zeta(x) \le 1 + \dfrac1{x - 1}$ pour tout $x > 1$. En déduire un équivalent de $\zeta$ en $1^+$.`,
+    [r`Compare la série à $\displaystyle\int_1^{+\infty}\frac{\mathrm dt}{t^x}$.`],
+    r`Soit $x > 1$. La fonction $t \mapsto t^{-x}$ est continue, positive et **décroissante** sur $[1, +\infty[$. Donc $\displaystyle\int_n^{n+1}\frac{\mathrm dt}{t^x} \le \frac1{n^x}$ pour $n \ge 1$, et $\dfrac1{n^x} \le \displaystyle\int_{n-1}^n\frac{\mathrm dt}{t^x}$ pour $n \ge 2$. En sommant :
+$$\int_1^{+\infty}\frac{\mathrm dt}{t^x} \le \zeta(x) \le 1 + \int_1^{+\infty}\frac{\mathrm dt}{t^x}, \qquad \int_1^{+\infty}\frac{\mathrm dt}{t^x} = \frac1{x - 1}.$$
+En multipliant par $x - 1 > 0$ : $1 \le (x - 1)\zeta(x) \le x$. Donc $(x - 1)\zeta(x) \to 1$ quand $x \to 1^+$, soit $\zeta(x) \sim \dfrac1{x - 1}$.`,
+    [r`La décroissance est invoquée`, r`Le terme $n = 1$ est isolé dans la majoration`]),
+  q(4, r`Pour $x > 0$, soit $\eta(x) = \displaystyle\sum_{n=1}^{+\infty}\frac{(-1)^{n-1}}{n^x}$. Montrer que $\eta$ est définie et continue sur $]0, +\infty[$, que $\eta(x) = (1 - 2^{1-x})\zeta(x)$ pour $x > 1$, et en déduire $\displaystyle\sum_{n=1}^{+\infty}\frac{(-1)^{n-1}}n$.`,
+    [r`Critère des séries alternées : le reste est majoré par le premier terme négligé.`, r`$\zeta(x) - \eta(x)$ ne garde que les termes pairs.`],
+    r`Soit $x > 0$. La suite $\left(\frac1{n^x}\right)$ décroît vers $0$ : la série alternée converge, et son reste vérifie $|R_N(x)| \le \dfrac1{(N + 1)^x}$. Soit $a > 0$. Pour $x \ge a$, $|R_N(x)| \le \dfrac1{(N + 1)^a}$, indépendant de $x$ et de limite nulle. La convergence est donc uniforme sur $[a, +\infty[$, et $\eta$ est continue sur $]0, +\infty[$.
+
+Pour $x > 1$, les séries convergent absolument et $\zeta(x) - \eta(x) = 2\displaystyle\sum_{k=1}^{+\infty}\frac1{(2k)^x} = 2^{1-x}\zeta(x)$, d'où la formule.
+
+Quand $x \to 1^+$ : $1 - 2^{1-x} = 1 - e^{-(x-1)\ln2} \sim (x - 1)\ln2$ et $\zeta(x) \sim \dfrac1{x - 1}$, donc $\eta(x) \to \ln2$. Comme $\eta$ est continue en $1$, $\displaystyle\sum_{n=1}^{+\infty}\frac{(-1)^{n-1}}n = \eta(1) = \ln2$.`,
+    [r`L'uniformité vient de la majoration du reste, pas d'une convergence normale`, r`La continuité de $\eta$ en $1$ est utilisée`, C.hyp])],
+  r`Pour une fonction définie par une série : convergence normale **sur tout segment ou demi-droite fermée**, pas sur l'ouvert ; pour dériver, regarder la série des **dérivées** ; pour un équivalent, comparer à une **intégrale** ; pour une série alternée, majorer le **reste**.`),
+];

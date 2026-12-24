@@ -1,8 +1,8 @@
 /* Hors ligne : on sert le cache tout de suite et on le rafraîchit en arrière-plan.
    Une mise à jour publiée apparaît donc au deuxième lancement de l'appli. */
-const CACHE = 'agregatix-v3';
-const SOCLE = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
-  'vendor/katex/katex.min.js', 'vendor/katex/katex.min.css', 'data/index.json', 'icons/icon-192.png'];
+const CACHE = 'agregatix-v4';
+const SOCLE = ['./', 'index.html', 'style.css', 'app.js', 'labo.js', 'labos.js', 'accueil.js', 'ecrit.js', 'manifest.webmanifest',
+  'vendor/katex/katex.min.js', 'vendor/katex/katex.min.css', 'data/index.json', 'data/problemes.json', 'data/kit.json', 'data/niveaux.json', 'icons/icon-192.png'];
 
 const POLICES = ['AMS-Regular', 'Caligraphic-Regular', 'Main-Bold', 'Main-Italic', 'Main-Regular', 'Math-Italic',
   'Size1-Regular', 'Size2-Regular', 'Size3-Regular', 'Size4-Regular'].map(n => `vendor/katex/fonts/KaTeX_${n}.woff2`);
