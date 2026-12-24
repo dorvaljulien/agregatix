@@ -179,7 +179,7 @@
       {
        "k": "thm",
        "titre": "Comparaison des trois normes",
-       "t": "Pour tout $x \\in \\mathbb R^n$ : $$\\|x\\|_\\infty \\le \\|x\\|_2 \\le \\|x\\|_1 \\le n\\,\\|x\\|_\\infty.$$"
+       "t": "Pour tout $x \\in \\mathbb R^n$ : $$\\|x\\|_\\infty \\le \\|x\\|_2 \\le \\|x\\|_1 \\le n\\,\\|x\\|_\\infty.$$ La première inégalité vient de ce que $\\|x\\|_\\infty^2$ est l'un des termes de $\\sum x_i^2$. La deuxième vient de $\\sum x_i^2 \\le \\left(\\sum|x_i|\\right)^2$, et la dernière de $|x_i| \\le \\|x\\|_\\infty$."
       },
       {
        "k": "att",
@@ -213,7 +213,7 @@
         "d'aucune des trois normes"
        ],
        "bonne": 0,
-       "explication": "$\\|\\cdot\\|_\\infty = 0{,}6$ ; $\\|\\cdot\\|_2 = 0{,}6\\sqrt2 \\approx 0{,}85$ ; $\\|\\cdot\\|_1 = 1{,}2 > 1$."
+       "explication": "On calcule $\\|x\\|_\\infty = 0{,}6$, $\\|x\\|_2 = 0{,}6\\sqrt2 \\approx 0{,}85$ et $\\|x\\|_1 = 1{,}2$. Seule la dernière dépasse $1$."
       },
       {
        "type": "vf",
@@ -266,13 +266,13 @@
        "type": "vf",
        "enonce": "Sur $\\mathcal C([0, 1])$, si $\\|f_n\\|_\\infty \\to 0$, alors $\\|f_n\\|_1 \\to 0$.",
        "reponse": true,
-       "explication": "$\\|f_n\\|_1 \\le \\|f_n\\|_\\infty$ sur un intervalle de longueur $1$."
+       "explication": "L'intervalle est de longueur $1$, donc $\\|f_n\\|_1 \\le \\|f_n\\|_\\infty$, qui tend vers $0$."
       },
       {
        "type": "vf",
        "enonce": "Sur $\\mathcal C([0, 1])$, si $\\|f_n\\|_1 \\to 0$, alors $\\|f_n\\|_\\infty \\to 0$.",
        "reponse": false,
-       "explication": "$f_n(x) = x^n$ : l'aire sous la courbe tend vers $0$, mais le maximum reste égal à $1$."
+       "explication": "Pour $f_n(x) = x^n$, l'aire sous la courbe tend vers $0$, mais le maximum reste égal à $1$."
       }
      ]
     }
@@ -316,7 +316,7 @@
         "converge vers $(0, 0)$"
        ],
        "bonne": 0,
-       "explication": "On regarde chaque coordonnée : $\\frac{(-1)^n}{n} \\to 0$ (bornée fois tend vers $0$) et $1 - \\frac1n \\to 1$."
+       "explication": "On regarde chaque coordonnée : $\\frac{(-1)^n}{n} \\to 0$, car sa valeur absolue vaut $\\frac1n$, et $1 - \\frac1n \\to 1$."
       },
       {
        "type": "vf",
@@ -328,7 +328,7 @@
        "type": "vf",
        "enonce": "Une suite convergente d'un espace normé est bornée.",
        "reponse": true,
-       "explication": "À partir d'un rang $N$, $\\|x_n\\| \\le \\|\\ell\\| + 1$ ; les premiers termes sont en nombre fini."
+       "explication": "À partir d'un rang $N$, $\\|x_n\\| \\le \\|\\ell\\| + 1$. Les termes précédents sont en nombre fini, donc bornés eux aussi."
       }
      ]
     },
@@ -546,7 +546,7 @@
        "type": "vf",
        "enonce": "L'image d'un fermé par une application continue est fermée.",
        "reponse": false,
-       "explication": "$\\exp(\\mathbb R) = ]0, +\\infty[$. Seules les images **réciproques** se comportent bien."
+       "explication": "$\\mathbb R$ est fermé, mais $\\exp(\\mathbb R) = ]0, +\\infty[$ ne l'est pas. Seules les images **réciproques** se comportent bien."
       }
      ]
     },
@@ -587,13 +587,13 @@
         "$u$ n'est pas linéaire"
        ],
        "bonne": 0,
-       "explication": "$|f(0)| \\le \\|f\\|_\\infty$, avec égalité pour $f = 1$."
+       "explication": "On a $|f(0)| \\le \\|f\\|_\\infty$ pour tout $f$, donc $u$ est continue et $|||u||| \\le 1$. Il y a égalité pour $f = 1$, donc $|||u||| = 1$."
       },
       {
        "type": "vf",
        "enonce": "Si $u$ est linéaire et vérifie $\\|u(x)\\| \\le 3\\|x\\|$ pour tout $x$, alors $u$ est $3$-lipschitzienne.",
        "reponse": true,
-       "explication": "$\\|u(x) - u(y)\\| = \\|u(x - y)\\| \\le 3\\|x - y\\|$."
+       "explication": "Par linéarité, $\\|u(x) - u(y)\\| = \\|u(x - y)\\| \\le 3\\|x - y\\|$."
       },
       {
        "type": "vf",
@@ -639,7 +639,7 @@
         "$\\mathbb Q \\cap [0, 1]$"
        ],
        "bonne": 0,
-       "explication": "C'est un fermé borné de $\\mathbb R^2$. $\\mathbb Q \\cap [0, 1]$ n'est pas fermé : des rationnels peuvent tendre vers $\\frac{\\sqrt2}{2}$."
+       "explication": "C'est un fermé borné de $\\mathbb R^2$. Au contraire, $[0, +\\infty[$ n'est pas borné et $]0, 1]$ n'est pas fermé. $\\mathbb Q \\cap [0, 1]$ n'est pas fermé non plus : des rationnels peuvent tendre vers $\\frac{\\sqrt2}{2}$."
       },
       {
        "type": "vf",
@@ -699,7 +699,7 @@
         "Parce que $f$ n'est pas injective"
        ],
        "bonne": 0,
-       "explication": "La borne supérieure $1$ serait atteinte en $\\pm 1$, points exclus de l'intervalle."
+       "explication": "La borne supérieure est $1$. Il faudrait $x = \\pm 1$ pour l'atteindre, et ces points sont exclus de l'intervalle."
       }
      ]
     },
@@ -753,7 +753,7 @@
         "est constante à partir d'un certain rang"
        ],
        "bonne": 0,
-       "explication": "Toutes les normes sont équivalentes en dimension finie : $\\|x_n - \\ell\\|' \\le b\\,\\|x_n - \\ell\\|_1 \\to 0$."
+       "explication": "Toutes les normes sont équivalentes en dimension finie. Pour toute norme $N$, il existe donc $b > 0$ tel que $N(x_n - \\ell) \\le b\\,\\|x_n - \\ell\\|_1$, et ce majorant tend vers $0$."
       }
      ]
     }

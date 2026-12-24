@@ -29,7 +29,7 @@
         { "id": "topologie", "nom": "Topologie et espaces normés", "ref": "10.1 – 10.6, 10.8", "sujets": 13, "poids": 3, "cartes": true, "parcours": 4 },
         { "id": "suites-series-fonctions", "nom": "Suites et séries de fonctions", "ref": "10.7", "sujets": 5, "poids": 2, "cartes": true, "parcours": 3 },
         { "id": "fourier", "nom": "Séries de Fourier", "ref": "10.9", "sujets": 6, "poids": 2, "cartes": true, "parcours": 2 },
-        { "id": "calcul-differentiel", "nom": "Calcul différentiel", "ref": "12.1", "sujets": 1, "poids": 1, "cartes": true },
+        { "id": "calcul-differentiel", "nom": "Calcul différentiel", "ref": "12.1", "sujets": 1, "poids": 1, "cartes": true, "parcours": 1 },
         { "id": "equations-differentielles", "nom": "Équations différentielles", "ref": "12.2", "sujets": 3, "poids": 1, "cartes": true, "parcours": 2 }
       ]
     },
@@ -38,7 +38,7 @@
       "nom": "Géométrie",
       "couleur": "#5fd3a6",
       "chapitres": [
-        { "id": "geometrie-affine-euclidienne", "nom": "Géométrie affine et euclidienne", "ref": "7, 8.1 – 8.3", "sujets": 2, "poids": 1, "cartes": true },
+        { "id": "geometrie-affine-euclidienne", "nom": "Géométrie affine et euclidienne", "ref": "7, 8.1 – 8.3", "sujets": 2, "poids": 1, "cartes": true, "parcours": 1 },
         { "id": "coniques", "nom": "Coniques", "ref": "8.4", "sujets": 1, "poids": 1, "cartes": true },
         { "id": "courbes", "nom": "Courbes et géométrie différentielle", "ref": "11", "sujets": 1, "poids": 1, "cartes": true }
       ]

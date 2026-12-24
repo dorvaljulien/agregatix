@@ -49,7 +49,7 @@ Pour $x = (3, -4)$ : $\|x\|_1 = 7$, $\|x\|_2 = 5$, $\|x\|_\infty = 4$.`, r`Les t
       def(r`Boules`, r`La **boule ouverte** de centre $a$ et de rayon $r > 0$ est $B(a, r) = \{x : \|x - a\| < r\}$ ; la **boule fermée** est $B_f(a, r) = \{x : \|x - a\| \le r\}$. Leur forme dépend de la norme.`),
       fig(BOULES),
       p(r`Pour $\|\cdot\|_2$, la boule unité est le disque habituel. Pour $\|\cdot\|_\infty$, la condition $\max(|x|, |y|) \le 1$ donne le carré $[-1, 1]^2$. Pour $\|\cdot\|_1$, la condition $|x| + |y| \le 1$ donne un losange.`),
-      thm(r`Comparaison des trois normes`, r`Pour tout $x \in \mathbb R^n$ : $$\|x\|_\infty \le \|x\|_2 \le \|x\|_1 \le n\,\|x\|_\infty.$$`),
+      thm(r`Comparaison des trois normes`, r`Pour tout $x \in \mathbb R^n$ : $$\|x\|_\infty \le \|x\|_2 \le \|x\|_1 \le n\,\|x\|_\infty.$$ La première inégalité vient de ce que $\|x\|_\infty^2$ est l'un des termes de $\sum x_i^2$. La deuxième vient de $\sum x_i^2 \le \left(\sum|x_i|\right)^2$, et la dernière de $|x_i| \le \|x\|_\infty$.`),
       att(r`Une norme plus **petite** donne une boule plus **grande** : comme $\|x\|_\infty \le \|x\|_1$, être de norme $\le 1$ pour $\|\cdot\|_1$ est plus exigeant. C'est pourquoi le losange ($\|\cdot\|_1$) est à l'intérieur du carré ($\|\cdot\|_\infty$).`),
       labo('normes'),
     ], [
@@ -58,7 +58,7 @@ Pour $x = (3, -4)$ : $\|x\|_1 = 7$, $\|x\|_2 = 5$, $\|x\|_\infty = 4$.`, r`Les t
         r`$\max(|x|, |y|) \le 1$ signifie $-1 \le x \le 1$ et $-1 \le y \le 1$.`),
       qcm(r`Le point $(0{,}6 ;\ 0{,}6)$ appartient à la boule unité fermée :`,
         [r`de $\|\cdot\|_\infty$ et de $\|\cdot\|_2$, mais pas de $\|\cdot\|_1$`, r`des trois normes`, r`de $\|\cdot\|_\infty$ seulement`, r`d'aucune des trois normes`],
-        r`$\|\cdot\|_\infty = 0{,}6$ ; $\|\cdot\|_2 = 0{,}6\sqrt2 \approx 0{,}85$ ; $\|\cdot\|_1 = 1{,}2 > 1$.`),
+        r`On calcule $\|x\|_\infty = 0{,}6$, $\|x\|_2 = 0{,}6\sqrt2 \approx 0{,}85$ et $\|x\|_1 = 1{,}2$. Seule la dernière dépasse $1$.`),
       vf(r`Pour tout $x \in \mathbb R^3$, $\|x\|_1 \le 3\|x\|_\infty$.`, true,
         r`Chacun des trois termes $|x_i|$ est au plus $\|x\|_\infty$.`),
     ]),
@@ -74,9 +74,9 @@ Pour $x = (3, -4)$ : $\|x\|_1 = 7$, $\|x\|_2 = 5$, $\|x\|_\infty = 4$.`, r`Les t
         [r`$\frac13$`, r`$1$`, r`$\frac12$`, r`$\frac15$`],
         r`$\int_0^1 x^2\,\mathrm dx = \frac13$. Le leurre $1$ est $\|f\|_\infty$.`),
       vf(r`Sur $\mathcal C([0, 1])$, si $\|f_n\|_\infty \to 0$, alors $\|f_n\|_1 \to 0$.`, true,
-        r`$\|f_n\|_1 \le \|f_n\|_\infty$ sur un intervalle de longueur $1$.`),
+        r`L'intervalle est de longueur $1$, donc $\|f_n\|_1 \le \|f_n\|_\infty$, qui tend vers $0$.`),
       vf(r`Sur $\mathcal C([0, 1])$, si $\|f_n\|_1 \to 0$, alors $\|f_n\|_\infty \to 0$.`, false,
-        r`$f_n(x) = x^n$ : l'aire sous la courbe tend vers $0$, mais le maximum reste égal à $1$.`),
+        r`Pour $f_n(x) = x^n$, l'aire sous la courbe tend vers $0$, mais le maximum reste égal à $1$.`),
     ]),
   ),
 
@@ -91,11 +91,11 @@ Pour $x = (3, -4)$ : $\|x\|_1 = 7$, $\|x\|_2 = 5$, $\|x\|_\infty = 4$.`, r`Les t
     ], [
       qcm(r`Dans $\mathbb R^2$, la suite $x_n = \left(\frac{(-1)^n}{n},\ 1 - \frac1n\right)$ :`,
         [r`converge vers $(0, 1)$`, r`diverge, car $(-1)^n$ n'a pas de limite`, r`converge vers $(1, 1)$`, r`converge vers $(0, 0)$`],
-        r`On regarde chaque coordonnée : $\frac{(-1)^n}{n} \to 0$ (bornée fois tend vers $0$) et $1 - \frac1n \to 1$.`),
+        r`On regarde chaque coordonnée : $\frac{(-1)^n}{n} \to 0$, car sa valeur absolue vaut $\frac1n$, et $1 - \frac1n \to 1$.`),
       vf(r`Sur $\mathcal C([0, 1])$, la suite $f_n(x) = x^n$ converge vers $0$ pour la norme $\|\cdot\|_\infty$.`, false,
         r`$\|f_n - 0\|_\infty = \sup_{[0,1]} x^n = 1$ ne tend pas vers $0$.`),
       vf(r`Une suite convergente d'un espace normé est bornée.`, true,
-        r`À partir d'un rang $N$, $\|x_n\| \le \|\ell\| + 1$ ; les premiers termes sont en nombre fini.`),
+        r`À partir d'un rang $N$, $\|x_n\| \le \|\ell\| + 1$. Les termes précédents sont en nombre fini, donc bornés eux aussi.`),
     ]),
 
     etape(r`Les ouverts`, [
@@ -165,7 +165,7 @@ Pour $x = (3, -4)$ : $\|x\|_1 = 7$, $\|x\|_2 = 5$, $\|x\|_\infty = 4$.`, r`Les t
         [r`ouvert`, r`fermé`, r`ni ouvert ni fermé`, r`à la fois ouvert et fermé`],
         r`C'est l'intersection de deux ouverts, chacun défini par une inégalité stricte sur une fonction continue.`),
       vf(r`L'image d'un fermé par une application continue est fermée.`, false,
-        r`$\exp(\mathbb R) = ]0, +\infty[$. Seules les images **réciproques** se comportent bien.`),
+        r`$\mathbb R$ est fermé, mais $\exp(\mathbb R) = ]0, +\infty[$ ne l'est pas. Seules les images **réciproques** se comportent bien.`),
     ]),
 
     etape(r`Applications linéaires continues`, [
@@ -177,9 +177,9 @@ Pour $x = (3, -4)$ : $\|x\|_1 = 7$, $\|x\|_2 = 5$, $\|x\|_\infty = 4$.`, r`Les t
     ], [
       qcm(r`Sur $\mathcal C([0, 1])$ muni de $\|\cdot\|_\infty$, on pose $u(f) = f(0)$. Alors :`,
         [r`$u$ est continue et $|||u||| = 1$`, r`$u$ n'est pas continue`, r`$u$ est continue et $|||u||| = 0$`, r`$u$ n'est pas linéaire`],
-        r`$|f(0)| \le \|f\|_\infty$, avec égalité pour $f = 1$.`),
+        r`On a $|f(0)| \le \|f\|_\infty$ pour tout $f$, donc $u$ est continue et $|||u||| \le 1$. Il y a égalité pour $f = 1$, donc $|||u||| = 1$.`),
       vf(r`Si $u$ est linéaire et vérifie $\|u(x)\| \le 3\|x\|$ pour tout $x$, alors $u$ est $3$-lipschitzienne.`, true,
-        r`$\|u(x) - u(y)\| = \|u(x - y)\| \le 3\|x - y\|$.`),
+        r`Par linéarité, $\|u(x) - u(y)\| = \|u(x - y)\| \le 3\|x - y\|$.`),
       vf(r`Sur $\mathbb R[X]$ muni de $\|P\| = \sup_{[0, 1]} |P|$, la dérivation est continue.`, false,
         r`$\|X^n\| = 1$ mais $\|(X^n)'\| = n$ : le rapport n'est pas borné.`),
     ]),
@@ -195,7 +195,7 @@ Pour $x = (3, -4)$ : $\|x\|_1 = 7$, $\|x\|_2 = 5$, $\|x\|_\infty = 4$.`, r`Les t
     ], [
       qcm(r`Lequel de ces ensembles est compact ?`,
         [r`$[0, 1] \times [-2, 2]$ dans $\mathbb R^2$`, r`$[0, +\infty[$`, r`$]0, 1]$`, r`$\mathbb Q \cap [0, 1]$`],
-        r`C'est un fermé borné de $\mathbb R^2$. $\mathbb Q \cap [0, 1]$ n'est pas fermé : des rationnels peuvent tendre vers $\frac{\sqrt2}{2}$.`),
+        r`C'est un fermé borné de $\mathbb R^2$. Au contraire, $[0, +\infty[$ n'est pas borné et $]0, 1]$ n'est pas fermé. $\mathbb Q \cap [0, 1]$ n'est pas fermé non plus : des rationnels peuvent tendre vers $\frac{\sqrt2}{2}$.`),
       vf(r`Le cercle unité $\{(x, y) : x^2 + y^2 = 1\}$ est compact.`, true,
         r`Cet ensemble est fermé, car il est défini par une égalité sur une fonction continue. Il est borné, et l'espace est de dimension finie : il est donc compact.`),
       vf(r`Toute partie bornée de $\mathbb R^2$ est compacte.`, false,
@@ -217,7 +217,7 @@ Pour $x = (3, -4)$ : $\|x\|_1 = 7$, $\|x\|_2 = 5$, $\|x\|_\infty = 4$.`, r`Les t
         r`$[0, 1]^2$ est un fermé borné de $\mathbb R^2$, donc compact.`),
       qcm(r`Pourquoi $f(x) = x^2$ n'a-t-elle pas de maximum sur $]-1, 1[$ ?`,
         [r`Parce que $]-1, 1[$ n'est pas fermé, donc pas compact`, r`Parce que $f$ n'est pas continue`, r`Parce que $]-1, 1[$ n'est pas borné`, r`Parce que $f$ n'est pas injective`],
-        r`La borne supérieure $1$ serait atteinte en $\pm 1$, points exclus de l'intervalle.`),
+        r`La borne supérieure est $1$. Il faudrait $x = \pm 1$ pour l'atteindre, et ces points sont exclus de l'intervalle.`),
     ]),
 
     etape(r`En dimension finie, tout est plus simple`, [
@@ -233,7 +233,7 @@ Pour $x = (3, -4)$ : $\|x\|_1 = 7$, $\|x\|_2 = 5$, $\|x\|_\infty = 4$.`, r`Les t
         r`Pour $f_n(x) = x^n$, $\frac{\|f_n\|_\infty}{\|f_n\|_1} = n + 1$ n'est pas borné.`),
       qcm(r`Dans $\mathbb R^n$, une suite qui converge pour la norme $\|\cdot\|_1$ :`,
         [r`converge pour toute norme, vers la même limite`, r`peut diverger pour $\|\cdot\|_\infty$`, r`converge pour $\|\cdot\|_2$ vers une autre limite`, r`est constante à partir d'un certain rang`],
-        r`Toutes les normes sont équivalentes en dimension finie : $\|x_n - \ell\|' \le b\,\|x_n - \ell\|_1 \to 0$.`),
+        r`Toutes les normes sont équivalentes en dimension finie. Pour toute norme $N$, il existe donc $b > 0$ tel que $N(x_n - \ell) \le b\,\|x_n - \ell\|_1$, et ce majorant tend vers $0$.`),
     ]),
   ),
 );

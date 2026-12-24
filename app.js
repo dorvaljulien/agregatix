@@ -307,6 +307,22 @@ function fmtLecon(t) {
   fermerPara(); fermerListe();
   return out.join('');
 }
+/* Chapitres volontairement sans cours : dire pourquoi, et ce qu'il faut faire à la place. */
+const A_LA_PLACE = {
+  'theoremes-limites': 'La loi des grands nombres et le théorème central limite, qui en sont le cœur, sont expliqués dans le niveau 3 du chapitre « Probabilités et variables aléatoires ».',
+  'algorithmique': 'Le programme n\'exige aucun développement théorique. Il suffit de savoir écrire une boucle, une condition et une fonction récursive.',
+  'coniques': 'Retiens surtout qu\'une conique se reconnaît en réduisant une forme quadratique, ce qui se travaille dans le chapitre « Formes quadratiques, espaces euclidiens ».',
+  'courbes': 'Retiens surtout comment étudier et tracer une courbe paramétrée.',
+  'integrales-multiples': 'Retiens le théorème de Fubini et le passage en coordonnées polaires, résumés dans les rappels express.',
+  'analyse-numerique': 'Les suites récurrentes se travaillent dans le chapitre « Réels et suites », et la méthode de Newton dans l\'animation ci-dessous.'
+};
+function sansCours(ch) {
+  const n = ch.sujets || 0, total = programme.ecrits.sujetsLus;
+  return `<div class="bloc b-met"><span class="etq">À laisser de côté pour l'instant</span>
+    <p>Ce chapitre n'a pas de cours dans l'appli, et c'est un choix. D'après une estimation par mots-clés, ${n ? `il ne compte vraiment que dans ${n === 1 ? 'un seul' : n} des ${total} sujets étudiés` : `il ne compte vraiment dans aucun des ${total} sujets étudiés`} : d'ici aux écrits, ton temps te rapportera davantage ailleurs.</p>
+    <p>${A_LA_PLACE[ch.id] || ''} S'il te reste une demi-heure, lis les rappels express de la partie 2.</p></div>`.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»');
+}
+
 function bloc(b) {
   if (b.k === 'fig') return figure(b.figure);
   if (b.k === 'labo') return htmlLabo(b.id, true);
@@ -337,7 +353,7 @@ async function ecranChapitre(id) {
           <span class="rond">${s && s.e ? '✓' : k + 1}</span>
           <span class="txt"><b>${fmt(n.titre)}</b><small>${fmt(n.objectif)}</small></span>${etat_}</button></li>`;
       }).join('')}</ol>`;
-  } else h += `<p class="intro">Le cours progressif de ce chapitre n'est pas encore écrit. En attendant, les rappels express de la partie 2 résument l'essentiel.</p>`;
+  } else h += sansCours(ch);
   h += `</section><section class="partie"><h2><span>Partie 2</span> S'entraîner sur les questions d'écrit</h2>
     <p class="intro">Vrai ou faux, bon énoncé, traque à l'erreur et « par où partir ? », avec répétition espacée.${enDifficulte(id) && p ? ' <b>Plusieurs erreurs récentes ici : un détour par la partie 1 peut aider.</b>' : ''}</p>
     <div class="ligne-pc"><span>Maîtrise ${m} %</span><span>${dues} à revoir · ${neuves} nouvelles</span></div>

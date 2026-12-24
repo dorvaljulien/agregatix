@@ -17,7 +17,7 @@
       {
        "k": "def",
        "titre": "Limite finie en un point",
-       "t": "Soit $f$ définie sur un intervalle $I$, et $a$ un point de $I$ ou une extrémité de $I$. $$f(x) \\xrightarrow[x \\to a]{} \\ell \\iff \\forall \\varepsilon > 0,\\ \\exists \\delta > 0,\\ \\forall x \\in I,\\ |x - a| \\le \\delta \\Rightarrow |f(x) - \\ell| \\le \\varepsilon.$$ En $+\\infty$, on remplace « $|x - a| \\le \\delta$ » par « $x \\ge A$ »."
+       "t": "Soit $a$ un point ou une extrémité d'un intervalle, et $f$ définie sur $I$, qui est cet intervalle, éventuellement privé de $a$. $$f(x) \\xrightarrow[x \\to a]{} \\ell \\iff \\forall \\varepsilon > 0,\\ \\exists \\delta > 0,\\ \\forall x \\in I,\\ |x - a| \\le \\delta \\Rightarrow |f(x) - \\ell| \\le \\varepsilon.$$ En $+\\infty$, on remplace « $|x - a| \\le \\delta$ » par « $x \\ge A$ »."
       },
       {
        "k": "def",
@@ -26,7 +26,7 @@
       },
       {
        "k": "ex",
-       "t": "$f(x) = \\frac{x}{|x|}$ vaut $1$ pour $x > 0$ et $-1$ pour $x < 0$. Sa limite à droite en $0$ est $1$, sa limite à gauche est $-1$ : elle n'a pas de limite en $0$."
+       "t": "La fonction $f(x) = \\frac{x}{|x|}$ vaut $1$ pour $x > 0$ et $-1$ pour $x < 0$. Sa limite à droite en $0$ est $1$ et sa limite à gauche est $-1$, donc elle n'a pas de limite en $0$."
       },
       {
        "k": "thm",
@@ -45,7 +45,7 @@
         "elle n'existe pas"
        ],
        "bonne": 0,
-       "explication": "Croissances comparées : la puissance $x$ l'emporte sur le logarithme. Le leurre $-\\infty$ vient de $\\ln x \\to -\\infty$ ; mais il est multiplié par $x \\to 0$."
+       "explication": "Par croissances comparées, la puissance $x$ l'emporte sur le logarithme. Le leurre $-\\infty$ vient de $\\ln x \\to -\\infty$, mais ce logarithme est multiplié par $x$, qui tend vers $0$."
       },
       {
        "type": "vf",
@@ -100,7 +100,7 @@
         "se prolonge avec n'importe quelle valeur en $0$"
        ],
        "bonne": 0,
-       "explication": "$\\left|x\\sin\\frac1x\\right| \\le |x| \\to 0$ : la limite est $0$. Le leurre $1$ confond avec $\\frac{\\sin x}{x}$."
+       "explication": "Comme $\\left|\\sin\\frac1x\\right| \\le 1$, on a $\\left|x\\sin\\frac1x\\right| \\le |x| \\to 0$ : la limite est $0$. Le leurre $1$ vient d'une confusion avec $\\frac{\\sin x}{x}$."
       },
       {
        "type": "vf",
@@ -143,7 +143,7 @@
         "utiliser une seule suite $x_n = n$"
        ],
        "bonne": 0,
-       "explication": "Deux suites qui tendent vers $+\\infty$ avec des images de limites différentes : c'est la méthode standard. Ne pas être monotone ne suffit pas ($\\frac{\\sin x}{x}$ n'est pas monotone et tend vers $0$)."
+       "explication": "Ces deux suites tendent vers $+\\infty$ et leurs images ont des limites différentes : c'est la méthode standard. Ne pas être monotone ne suffit pas ($\\frac{\\sin x}{x}$ n'est pas monotone et tend vers $0$)."
       },
       {
        "type": "vf",
@@ -345,7 +345,7 @@
        "type": "vf",
        "enonce": "Si $f$ est continue sur $[a, b]$, alors $f([a, b])$ est un segment.",
        "reponse": true,
-       "explication": "Bornes atteintes et valeurs intermédiaires réunies : $f([a, b]) = [\\min f, \\max f]$."
+       "explication": "En réunissant le théorème des bornes atteintes et celui des valeurs intermédiaires, on obtient $f([a, b]) = [\\min f, \\max f]$."
       },
       {
        "type": "qcm",
@@ -357,7 +357,7 @@
         "est monotone"
        ],
        "bonne": 0,
-       "explication": "On se ramène à un segment en dehors duquel $f$ est grande. Elle n'est évidemment pas majorée, donc ni maximum ni bornée."
+       "explication": "On se ramène à un segment en dehors duquel $f$ dépasse $f(0)$. Comme $f$ tend vers $+\\infty$, elle n'est pas majorée : elle n'a donc pas de maximum et n'est pas bornée. Elle n'est pas monotone non plus, puisqu'elle tend vers $+\\infty$ des deux côtés."
       }
      ]
     },
@@ -438,7 +438,7 @@
       },
       {
        "k": "att",
-       "t": "Weierstrass ne vaut que sur un segment. Sur $\\mathbb R$, une limite uniforme de polynômes est un polynôme, car un polynôme borné sur $\\mathbb R$ est constant. Ainsi $e^x$ n'est pas limite uniforme de polynômes sur $\\mathbb R$."
+       "t": "Weierstrass ne vaut que sur un segment. Sur $\\mathbb R$, une limite uniforme de polynômes est un polynôme : à partir d'un certain rang, la différence de deux d'entre eux est un polynôme borné sur $\\mathbb R$, donc constant. La limite est alors égale à l'un d'eux plus une constante. Ainsi $e^x$ n'est pas limite uniforme de polynômes sur $\\mathbb R$."
       }
      ],
      "quiz": [
@@ -446,7 +446,7 @@
        "type": "vf",
        "enonce": "Toute fonction continue sur $]0, 1]$ est uniformément continue sur $]0, 1]$.",
        "reponse": false,
-       "explication": "$\\frac1x$ est un contre-exemple. Heine demande un segment, et $]0, 1]$ n'en est pas un."
+       "explication": "La fonction $\\frac1x$ est un contre-exemple. Le théorème de Heine demande un segment, et $]0, 1]$ n'en est pas un."
       },
       {
        "type": "vf",
@@ -458,7 +458,7 @@
        "type": "vf",
        "enonce": "La fonction exponentielle est limite uniforme sur $\\mathbb R$ d'une suite de polynômes.",
        "reponse": false,
-       "explication": "Sur tout **segment**, oui (Weierstrass, ou les sommes partielles de la série). Sur $\\mathbb R$ entier, la limite serait un polynôme."
+       "explication": "C'est vrai sur tout **segment**, par Weierstrass ou avec les sommes partielles de la série. Mais sur $\\mathbb R$ entier, une limite uniforme de polynômes est un polynôme, et $\\exp$ n'en est pas un."
       }
      ]
     }
@@ -479,7 +479,7 @@
       {
        "k": "def",
        "titre": "Dérivabilité",
-       "t": "$f$ est dérivable en $a$ si $\\frac{f(x) - f(a)}{x - a}$ a une limite **finie** quand $x \\to a$, notée $f'(a)$. De façon équivalente : $$f(a + h) = f(a) + f'(a)\\,h + o(h) \\quad (h \\to 0).$$ Dérivée à droite, à gauche : même chose avec $x \\to a^+$ ou $x \\to a^-$."
+       "t": "$f$ est dérivable en $a$ si $\\frac{f(x) - f(a)}{x - a}$ a une limite **finie** quand $x \\to a$, notée $f'(a)$. De façon équivalente : $$f(a + h) = f(a) + f'(a)\\,h + o(h) \\quad (h \\to 0).$$ On définit de même la dérivée à droite, avec $x \\to a^+$, et la dérivée à gauche, avec $x \\to a^-$."
       },
       {
        "k": "thm",
@@ -501,7 +501,7 @@
        "type": "vf",
        "enonce": "Une fonction continue en $a$ est dérivable en $a$.",
        "reponse": false,
-       "explication": "$|x|$ en $0$ est le contre-exemple de référence : un point anguleux."
+       "explication": "Le contre-exemple de référence est $|x|$ en $0$ : la courbe y a un point anguleux."
       },
       {
        "type": "qcm",
@@ -513,7 +513,7 @@
         "$\\frac{1}{\\sqrt{1 - x^2}}$"
        ],
        "bonne": 0,
-       "explication": "$\\tan' = 1 + \\tan^2$, donc $\\arctan'(x) = \\frac{1}{1 + \\tan^2(\\arctan x)} = \\frac{1}{1 + x^2}$. Le leurre $\\frac{1}{\\cos^2 x}$ est la dérivée de $\\tan$ en $x$, pas celle de $\\arctan$."
+       "explication": "On sait que $\\tan' = 1 + \\tan^2$, donc $\\arctan'(x) = \\frac{1}{1 + \\tan^2(\\arctan x)} = \\frac{1}{1 + x^2}$. Le leurre $\\frac{1}{\\cos^2 x}$ est la dérivée de $\\tan$ en $x$, pas celle de $\\arctan$."
       },
       {
        "type": "vf",
@@ -652,7 +652,7 @@
         "$\\sin x = c\\cos x$"
        ],
        "bonne": 0,
-       "explication": "$\\sin x - \\sin 0 = \\sin'(c)\\,(x - 0) = x\\cos c$. On en tire par exemple $\\sin x \\le x$."
+       "explication": "L'égalité s'écrit $\\sin x - \\sin 0 = \\sin'(c)\\,(x - 0) = x\\cos c$. Comme $\\cos c \\le 1$, on en tire par exemple $\\sin x \\le x$."
       }
      ]
     },
@@ -694,7 +694,7 @@
        "type": "vf",
        "enonce": "Si $f' = 0$ sur $\\mathbb R^*$, alors $f$ est constante sur $\\mathbb R^*$.",
        "reponse": false,
-       "explication": "$\\mathbb R^*$ n'est pas un intervalle : $f$ peut prendre une constante sur $]-\\infty, 0[$ et une autre sur $]0, +\\infty[$."
+       "explication": "$\\mathbb R^*$ n'est pas un intervalle : $f$ peut être égale à une constante sur $]-\\infty, 0[$ et à une autre sur $]0, +\\infty[$."
       },
       {
        "type": "qcm",
@@ -749,7 +749,7 @@
         "$(x + 1)^n e^x$"
        ],
        "bonne": 0,
-       "explication": "Leibniz : seuls deux termes restent, $x\\,e^x$ et $\\binom n1 \\times 1 \\times e^x$."
+       "explication": "Dans la formule de Leibniz, seuls deux termes restent, car $x$ a une dérivée seconde nulle : ce sont $x\\,e^x$ et $\\binom n1 \\times 1 \\times e^x = ne^x$."
       },
       {
        "type": "vf",
@@ -777,7 +777,7 @@
       {
        "k": "thm",
        "titre": "Équivalents usuels en $0$",
-       "t": "$$\\sin x \\sim x, \\quad \\tan x \\sim x, \\quad \\arctan x \\sim x, \\quad \\ln(1 + x) \\sim x, \\quad e^x - 1 \\sim x,$$ $$1 - \\cos x \\sim \\frac{x^2}{2}, \\qquad (1 + x)^\\alpha - 1 \\sim \\alpha x.$$"
+       "t": "$$\\sin x \\sim x, \\quad \\tan x \\sim x, \\quad \\arctan x \\sim x, \\quad \\ln(1 + x) \\sim x, \\quad e^x - 1 \\sim x,$$ $$1 - \\cos x \\sim \\frac{x^2}{2}, \\qquad (1 + x)^\\alpha - 1 \\sim \\alpha x \\quad (\\alpha \\ne 0).$$"
       },
       {
        "k": "met",
@@ -806,13 +806,13 @@
        "type": "vf",
        "enonce": "$x + x^2 \\sim x$ quand $x \\to 0$.",
        "reponse": true,
-       "explication": "$\\frac{x + x^2}{x} = 1 + x \\to 1$."
+       "explication": "Le quotient $\\frac{x + x^2}{x} = 1 + x$ tend vers $1$ quand $x \\to 0$."
       },
       {
        "type": "vf",
        "enonce": "$x + x^2 \\sim x^2$ quand $x \\to 0$.",
        "reponse": false,
-       "explication": "C'est vrai en $+\\infty$. En $0$, $\\frac{x + x^2}{x^2} = \\frac1x + 1$ explose."
+       "explication": "C'est vrai en $+\\infty$. En $0$, le quotient $\\frac{x + x^2}{x^2} = \\frac1x + 1$ n'est pas borné, donc il ne tend pas vers $1$."
       }
      ]
     },
@@ -840,7 +840,7 @@
       },
       {
        "k": "ex",
-       "t": "$e^x = \\lim_n \\sum_{k=0}^n \\frac{x^k}{k!}$ pour tout réel $x$. Taylor-Lagrange en $a = 0$, avec $M = e^{|x|}$ : $$\\left|e^x - \\sum_{k=0}^n \\frac{x^k}{k!}\\right| \\le \\frac{e^{|x|}\\,|x|^{n+1}}{(n + 1)!} \\to 0.$$"
+       "t": "$e^x = \\lim_n \\sum_{k=0}^n \\frac{x^k}{k!}$ pour tout réel $x$. On applique Taylor-Lagrange en $a = 0$, avec $M = e^{|x|}$, car toutes les dérivées de $\\exp$ valent $\\exp$ : $$\\left|e^x - \\sum_{k=0}^n \\frac{x^k}{k!}\\right| \\le \\frac{e^{|x|}\\,|x|^{n+1}}{(n + 1)!} \\to 0.$$"
       }
      ],
      "quiz": [
@@ -860,13 +860,13 @@
        "type": "vf",
        "enonce": "Taylor-Young donne une majoration de l'erreur $|f(x) - T_n(x)|$ sur tout un intervalle.",
        "reponse": false,
-       "explication": "Il ne dit que : l'erreur est négligeable devant $(x - a)^n$ quand $x \\to a$. Pour une majoration chiffrée, c'est Taylor-Lagrange."
+       "explication": "Cette formule dit seulement que l'erreur est négligeable devant $(x - a)^n$ quand $x \\to a$. Pour une majoration chiffrée, c'est Taylor-Lagrange."
       },
       {
        "type": "vf",
        "enonce": "Pour tout réel $x$, $|\\sin x - x| \\le \\frac{|x|^3}{6}$.",
        "reponse": true,
-       "explication": "Taylor-Lagrange à l'ordre $2$ en $0$ : $T_2(x) = x$ (car $\\sin''(0) = 0$), et $|\\sin'''| \\le 1$, d'où l'erreur au plus $\\frac{|x|^3}{3!}$."
+       "explication": "On applique Taylor-Lagrange à l'ordre $2$ en $0$. On a $T_2(x) = x$, car $\\sin''(0) = 0$, et $|\\sin'''| \\le 1$, donc l'erreur est au plus $\\frac{|x|^3}{3!}$."
       }
      ]
     },
@@ -907,7 +907,7 @@
         "$+\\infty$"
        ],
        "bonne": 0,
-       "explication": "$e^x - 1 - x = \\frac{x^2}{2} + o(x^2)$."
+       "explication": "Le développement limité de $e^x$ donne $e^x - 1 - x = \\frac{x^2}{2} + o(x^2)$, et on divise par $x^2$."
       },
       {
        "type": "qcm",
@@ -919,13 +919,13 @@
         "$-\\frac13$"
        ],
        "bonne": 0,
-       "explication": "$\\sin x - x = -\\frac{x^3}{6} + o(x^3)$. Le leurre $-\\frac13$ vient du développement de $\\arctan$ ou de $\\tan$."
+       "explication": "$\\sin x - x = -\\frac{x^3}{6} + o(x^3)$. Le leurre $-\\frac13$ vient du développement de $\\arctan$."
       },
       {
        "type": "vf",
        "enonce": "Si $f$ admet un développement limité à l'ordre $2$ en $0$, alors $f$ est deux fois dérivable en $0$.",
        "reponse": false,
-       "explication": "$x^3\\sin\\frac1x$ est le contre-exemple : $o(x^2)$ en $0$, mais $f'$ n'est pas dérivable en $0$."
+       "explication": "Le contre-exemple est $f(x) = x^3\\sin\\frac1x$, prolongée par $f(0) = 0$ : on a $f(x) = o(x^2)$ en $0$, mais $f'$ n'est pas dérivable en $0$."
       }
      ]
     },
@@ -948,7 +948,7 @@
       },
       {
        "k": "ex",
-       "t": "$f(x) = \\sin x - x = -\\frac{x^3}{6} + o(x^3)$ : $f'(0) = 0$ mais l'exposant $3$ est impair, donc pas d'extremum en $0$. Et $\\cos x - 1 + \\frac{x^2}{2} = \\frac{x^4}{24} + o(x^4)$ : minimum local strict en $0$."
+       "t": "Pour $f(x) = \\sin x - x = -\\frac{x^3}{6} + o(x^3)$, on a $f'(0) = 0$, mais l'exposant $3$ est impair : il n'y a pas d'extremum en $0$. Au contraire, $\\cos x - 1 + \\frac{x^2}{2} = \\frac{x^4}{24} + o(x^4)$ a un minimum local strict en $0$, car l'exposant $4$ est pair et le coefficient positif."
       }
      ],
      "quiz": [
@@ -956,7 +956,7 @@
        "type": "vf",
        "enonce": "Si $f'(a) = 0$, alors $f$ a un extremum local en $a$.",
        "reponse": false,
-       "explication": "$x^3$ en $0$ : dérivée nulle, mais la fonction change de signe."
+       "explication": "La fonction $x^3$ a une dérivée nulle en $0$, mais elle change de signe en $0$ : elle n'y a pas d'extremum."
       },
       {
        "type": "qcm",
@@ -974,7 +974,7 @@
        "type": "vf",
        "enonce": "Si $f$ est dérivable sur $[0, 1]$ et atteint son minimum en $0$, alors $f'(0) = 0$.",
        "reponse": false,
-       "explication": "$0$ est une extrémité, pas un point intérieur. On a seulement $f'(0) \\ge 0$."
+       "explication": "Le point $0$ est une extrémité, pas un point intérieur. On a seulement $f'(0) \\ge 0$. Par exemple, $f(x) = x$ atteint son minimum en $0$ et $f'(0) = 1$."
       }
      ]
     }
@@ -1095,7 +1095,7 @@
        "type": "vf",
        "enonce": "Le produit de deux fonctions convexes sur $\\mathbb R$ est convexe.",
        "reponse": false,
-       "explication": "$x$ (affine, donc convexe) et $x^2$ sont convexes, mais leur produit $x^3$ ne l'est pas sur $]-\\infty, 0]$. La **somme** de fonctions convexes, elle, est convexe."
+       "explication": "Les fonctions $x$ (affine, donc convexe) et $x^2$ sont convexes, mais leur produit $x^3$ ne l'est pas sur $]-\\infty, 0]$. La **somme** de fonctions convexes, elle, est convexe."
       },
       {
        "type": "qcm",
@@ -1121,11 +1121,11 @@
       },
       {
        "k": "ex",
-       "t": "$\\exp'' = \\exp > 0$ : convexe. $\\ln''(x) = -\\frac1{x^2} < 0$ : concave. $\\sin'' = -\\sin \\le 0$ sur $[0, \\pi]$ : $\\sin$ est concave sur $[0, \\pi]$."
+       "t": "- $\\exp'' = \\exp > 0$, donc $\\exp$ est convexe.\n- $\\ln''(x) = -\\frac1{x^2} < 0$, donc $\\ln$ est concave.\n- $\\sin'' = -\\sin \\le 0$ sur $[0, \\pi]$, donc $\\sin$ est concave sur $[0, \\pi]$."
       },
       {
        "k": "ex",
-       "t": "Une fonction convexe de classe $\\mathcal C^1$ et majorée sur $\\mathbb R$ est constante. Sinon, il y a un point $a$ où $f'(a) \\ne 0$ ; la tangente en $a$ tend vers $+\\infty$ d'un côté, et la courbe, au-dessus, aussi.",
+       "t": "Une fonction convexe de classe $\\mathcal C^1$ et majorée sur $\\mathbb R$ est constante. Sinon, il y a un point $a$ où $f'(a) \\ne 0$ ; la tangente en $a$ tend vers $+\\infty$ d'un côté, et la courbe, qui est au-dessus, aussi. C'est impossible, puisque la fonction est majorée.",
        "titre": "Un argument type"
       }
      ],
@@ -1134,13 +1134,13 @@
        "type": "vf",
        "enonce": "Si $f$ est convexe et dérivable, alors $f(x) \\ge f(a) + f'(a)(x - a)$ pour tous $a, x$.",
        "reponse": true,
-       "explication": "C'est la position au-dessus des tangentes."
+       "explication": "La fonction $x \\mapsto f(a) + f'(a)(x - a)$ a pour courbe la tangente en $a$, et une fonction convexe est au-dessus de ses tangentes."
       },
       {
        "type": "vf",
        "enonce": "Une fonction convexe de classe $\\mathcal C^1$ et majorée sur $\\mathbb R$ est constante.",
        "reponse": true,
-       "explication": "Une tangente non horizontale part vers $+\\infty$ d'un côté, et la courbe reste au-dessus d'elle."
+       "explication": "Une tangente non horizontale part vers $+\\infty$ d'un côté, et la courbe reste au-dessus d'elle : la fonction ne serait pas majorée. Donc $f' = 0$ partout."
       },
       {
        "type": "qcm",
@@ -1162,7 +1162,7 @@
       {
        "k": "met",
        "titre": "Inégalités de tangente",
-       "t": "Une fonction convexe est au-dessus de ses tangentes, une fonction concave en dessous. On obtient ainsi, en $0$ :\n- $e^x \\ge 1 + x$ pour tout réel $x$ ;\n- $\\ln(1 + x) \\le x$ pour tout $x > -1$ ;\n- $\\sin x \\le x$ pour tout $x \\ge 0$."
+       "t": "Une fonction convexe est au-dessus de ses tangentes, une fonction concave en dessous. On obtient ainsi, en $0$ :\n- $e^x \\ge 1 + x$ pour tout réel $x$ ;\n- $\\ln(1 + x) \\le x$ pour tout $x > -1$ ;\n- $\\sin x \\le x$ pour $x \\in [0, \\pi]$, où $\\sin$ est concave. L'inégalité reste vraie pour $x > \\pi$, car alors $\\sin x \\le 1 < x$."
       },
       {
        "k": "met",
@@ -1184,7 +1184,7 @@
        "type": "vf",
        "enonce": "$e^x \\ge 1 + x$ pour tout réel $x$.",
        "reponse": true,
-       "explication": "$1 + x$ est la tangente en $0$ de la fonction convexe $\\exp$."
+       "explication": "La droite $y = 1 + x$ est la tangente en $0$ à la courbe de $\\exp$, qui est convexe, donc au-dessus de ses tangentes."
       },
       {
        "type": "qcm",
@@ -1202,7 +1202,7 @@
        "type": "vf",
        "enonce": "L'inégalité arithmético-géométrique se déduit de la concavité de $\\ln$.",
        "reponse": true,
-       "explication": "Jensen pour la fonction concave $\\ln$, avec des poids égaux à $\\frac1n$, puis on passe à l'exponentielle, qui est croissante."
+       "explication": "On applique Jensen à la fonction concave $\\ln$, avec des poids égaux à $\\frac1n$, puis on passe à l'exponentielle, qui est croissante."
       }
      ]
     }
@@ -1270,7 +1270,7 @@
         "les fonctions constantes"
        ],
        "bonne": 0,
-       "explication": "Si $f$ ne s'annule pas, $f = f\\left(\\frac x2\\right)^2 > 0$ et $\\ln f$ vérifie l'équation additive. Et la fonction nulle convient aussi."
+       "explication": "Si $f$ s'annule en un point $x_0$, alors $f(x) = f(x_0)f(x - x_0) = 0$ pour tout $x$. Sinon, $f(x) = f\\left(\\frac x2\\right)^2 > 0$, et $\\ln f$ est continue et vérifie l'équation additive, donc $\\ln f(x) = ax$."
       }
      ]
     },

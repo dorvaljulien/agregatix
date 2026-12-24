@@ -9,43 +9,43 @@
     "id": "integrales-multiples-vf-02", "ch": "integrales-multiples", "type": "vf",
     "enonce": "Soit $f$ continue à valeurs réelles sur $]0, 1] \\times ]0, 1]$, telle que les deux intégrales itérées $\\int_0^1 \\!\\left(\\int_0^1 f\\,\\mathrm dy\\right) \\mathrm dx$ et $\\int_0^1 \\!\\left(\\int_0^1 f\\,\\mathrm dx\\right) \\mathrm dy$ existent. Alors elles sont égales.",
     "reponse": false,
-    "explication": "Contre-exemple : $f(x, y) = \\frac{x^2 - y^2}{(x^2 + y^2)^2}$. Comme $\\frac{\\partial}{\\partial y} \\frac{y}{x^2 + y^2} = f(x, y)$, on trouve $\\int_0^1 f\\,\\mathrm dy = \\frac1{1+x^2}$, d'où $\\frac\\pi4$ dans un ordre, et $-\\frac\\pi4$ dans l'autre (par antisymétrie). Le rectangle n'est pas fermé, $f$ n'y est pas bornée : il faut $f$ positive, ou $|f|$ intégrable."
+    "explication": "Prends $f(x, y) = \\frac{x^2 - y^2}{(x^2 + y^2)^2}$. Comme $\\frac{\\partial}{\\partial y} \\frac{y}{x^2 + y^2} = f(x, y)$, on trouve $\\int_0^1 f\\,\\mathrm dy = \\frac1{1+x^2}$, d'où $\\frac\\pi4$ dans le premier ordre. Comme $f(y, x) = -f(x, y)$, on trouve $-\\frac\\pi4$ dans l'autre. Le rectangle n'est pas fermé et $f$ n'y est pas bornée : pour intervertir, il faudrait que $f$ soit positive ou que $|f|$ soit intégrable."
   },
   {
     "id": "integrales-multiples-vf-03", "ch": "integrales-multiples", "type": "vf",
     "enonce": "Soit $f$ continue et positive sur $[0, +\\infty[^2$. Si $\\displaystyle\\int_0^{+\\infty} \\!\\left(\\int_0^{+\\infty} f(x, y)\\,\\mathrm dy\\right) \\mathrm dx$ est finie, alors l'intégrale itérée dans l'autre ordre est finie et lui est égale.",
     "reponse": true,
-    "explication": "C'est le théorème de Fubini-Tonelli : pour $f$ continue positive sur un rectangle borné ou non, les deux intégrales itérées sont égales dans $[0, +\\infty]$. Si l'une est finie, l'autre aussi, et $f$ est intégrable."
+    "explication": "C'est le théorème de Fubini-Tonelli : pour $f$ continue et positive sur un rectangle borné ou non, les deux intégrales itérées sont égales dans $[0, +\\infty]$. Si l'une est finie, l'autre aussi, et $f$ est intégrable."
   },
   {
     "id": "integrales-multiples-vf-04", "ch": "integrales-multiples", "type": "vf",
     "enonce": "Soit $f$ continue à valeurs réelles sur $[1, +\\infty[^2$ telle que $\\int_1^{+\\infty} \\!\\left(\\int_1^{+\\infty} f(x, y)\\,\\mathrm dy\\right) \\mathrm dx$ converge. Alors l'intégrale itérée dans l'autre ordre converge et a la même valeur.",
     "reponse": false,
-    "explication": "Contre-exemple : $f(x, y) = \\frac{x^2 - y^2}{(x^2 + y^2)^2}$. On a $\\int_1^{+\\infty} f\\,\\mathrm dy = \\left[\\frac{y}{x^2+y^2}\\right]_1^{+\\infty} = -\\frac1{1+x^2}$, d'où la valeur $-\\frac\\pi4$, et $+\\frac\\pi4$ dans l'autre ordre. Il faut supposer $f$ positive (Fubini-Tonelli) ou $|f|$ intégrable."
+    "explication": "Prends $f(x, y) = \\frac{x^2 - y^2}{(x^2 + y^2)^2}$. On a $\\int_1^{+\\infty} f\\,\\mathrm dy = \\left[\\frac{y}{x^2+y^2}\\right]_1^{+\\infty} = -\\frac1{1+x^2}$, d'où la valeur $-\\left(\\frac\\pi2 - \\frac\\pi4\\right) = -\\frac\\pi4$. Comme $f(y, x) = -f(x, y)$, on trouve $+\\frac\\pi4$ dans l'autre ordre. Il faut supposer $f$ positive (Fubini-Tonelli) ou $|f|$ intégrable."
   },
   {
     "id": "integrales-multiples-vf-05", "ch": "integrales-multiples", "type": "vf",
     "enonce": "Soit $f$ continue et positive sur $\\mathbb R^2$. Alors, dans $[0, +\\infty]$, $\\displaystyle\\iint_{\\mathbb R^2} f = \\int_0^{2\\pi} \\!\\left(\\int_0^{+\\infty} f(r\\cos\\theta, r\\sin\\theta)\\, r\\,\\mathrm dr\\right) \\mathrm d\\theta$.",
     "reponse": true,
-    "explication": "Passage en coordonnées polaires : la valeur absolue du jacobien de $(r, \\theta) \\mapsto (r\\cos\\theta, r\\sin\\theta)$ vaut $r$. Pour une fonction positive, l'égalité a lieu dans $[0, +\\infty]$, et les deux membres sont finis en même temps."
+    "explication": "C'est le passage en coordonnées polaires : la valeur absolue du jacobien de $(r, \\theta) \\mapsto (r\\cos\\theta, r\\sin\\theta)$ vaut $r$. Pour une fonction positive, l'égalité a lieu dans $[0, +\\infty]$, et les deux membres sont finis en même temps."
   },
   {
     "id": "integrales-multiples-vf-06", "ch": "integrales-multiples", "type": "vf",
     "enonce": "Avec les coordonnées sphériques $x = r\\sin\\varphi\\cos\\theta$, $y = r\\sin\\varphi\\sin\\theta$, $z = r\\cos\\varphi$, le volume de la boule unité de $\\mathbb R^3$ vaut $\\displaystyle\\int_0^{2\\pi}\\!\\!\\int_0^{\\pi}\\!\\!\\int_0^1 r\\sin\\varphi\\,\\mathrm dr\\,\\mathrm d\\varphi\\,\\mathrm d\\theta$.",
     "reponse": false,
-    "explication": "La valeur absolue du jacobien est $r^2 \\sin\\varphi$, pas $r\\sin\\varphi$. L'intégrale proposée vaut $2\\pi \\cdot 2 \\cdot \\frac12 = 2\\pi$, alors que $\\int_0^{2\\pi}\\!\\int_0^\\pi\\!\\int_0^1 r^2\\sin\\varphi = 2\\pi \\cdot 2 \\cdot \\frac13 = \\frac{4\\pi}3$."
+    "explication": "La valeur absolue du jacobien est $r^2 \\sin\\varphi$, pas $r\\sin\\varphi$. L'intégrale proposée vaut $2\\pi \\cdot 2 \\cdot \\frac12 = 2\\pi$, alors que $\\int_0^{2\\pi}\\!\\int_0^\\pi\\!\\int_0^1 r^2\\sin\\varphi\\,\\mathrm dr\\,\\mathrm d\\varphi\\,\\mathrm d\\theta = 2\\pi \\cdot 2 \\cdot \\frac13 = \\frac{4\\pi}3$."
   },
   {
     "id": "integrales-multiples-vf-07", "ch": "integrales-multiples", "type": "vf",
     "enonce": "La longueur de l'arc paramétré $\\gamma(t) = (t, \\mathrm{ch}\\, t)$, $t \\in [0, 1]$, vaut $\\mathrm{sh}\\, 1$.",
     "reponse": true,
-    "explication": "$\\|\\gamma'(t)\\| = \\sqrt{1 + \\mathrm{sh}^2 t} = \\mathrm{ch}\\, t$, donc $L = \\int_0^1 \\mathrm{ch}\\, t\\,\\mathrm dt = \\mathrm{sh}\\, 1$."
+    "explication": "On a $\\gamma'(t) = (1, \\mathrm{sh}\\, t)$, donc $\\|\\gamma'(t)\\| = \\sqrt{1 + \\mathrm{sh}^2 t} = \\mathrm{ch}\\, t$, car $\\mathrm{ch}^2 t - \\mathrm{sh}^2 t = 1$ et $\\mathrm{ch}\\, t > 0$. On en tire $L = \\int_0^1 \\mathrm{ch}\\, t\\,\\mathrm dt = \\mathrm{sh}\\, 1$."
   },
   {
     "id": "integrales-multiples-vf-08", "ch": "integrales-multiples", "type": "vf",
     "enonce": "Le travail du champ $F(x, y) = (-y, x)$ le long du cercle unité parcouru une fois dans le sens direct est nul.",
     "reponse": false,
-    "explication": "Avec $\\gamma(t) = (\\cos t, \\sin t)$, $t \\in [0, 2\\pi]$ : $\\int_0^{2\\pi} \\langle F(\\gamma(t)), \\gamma'(t)\\rangle\\,\\mathrm dt = \\int_0^{2\\pi} (\\sin^2 t + \\cos^2 t)\\,\\mathrm dt = 2\\pi$. Le travail le long d'un arc fermé est nul quand $F$ est le gradient d'une fonction de classe $\\mathcal C^1$, ce qui n'est pas le cas ici."
+    "explication": "Avec $\\gamma(t) = (\\cos t, \\sin t)$, $t \\in [0, 2\\pi]$, le travail vaut $\\int_0^{2\\pi} \\langle F(\\gamma(t)), \\gamma'(t)\\rangle\\,\\mathrm dt = \\int_0^{2\\pi} (\\sin^2 t + \\cos^2 t)\\,\\mathrm dt = 2\\pi$. Le travail le long d'un arc fermé est nul quand $F$ est le gradient d'une fonction de classe $\\mathcal C^1$, ce qui n'est pas le cas ici."
   },
   {
     "id": "integrales-multiples-vf-09", "ch": "integrales-multiples", "type": "vf",
@@ -57,13 +57,13 @@
     "id": "integrales-multiples-vf-10", "figure": {"quand":"apres","x":[-0.2,1.4],"y":[-0.2,1.4],"legende":"À gauche on intègre sur le triangle $y \\le x$ (bleu), à droite sur le triangle $x \\le y$ (orange).","el":[{"t":"poly","pts":[[0,0],[1,0],[1,1]],"plein":true},{"t":"poly","pts":[[0,0],[0,1],[1,1]],"plein":true,"c":"m"}]}, "ch": "integrales-multiples", "type": "vf",
     "enonce": "Pour toute fonction $f$ continue sur $[0, 1]^2$ : $\\displaystyle\\int_0^1 \\!\\left(\\int_0^x f(x, y)\\,\\mathrm dy\\right) \\mathrm dx = \\int_0^1 \\!\\left(\\int_0^y f(x, y)\\,\\mathrm dx\\right) \\mathrm dy$.",
     "reponse": false,
-    "explication": "Le domaine $\\{0 \\le y \\le x \\le 1\\}$ se décrit aussi par $0 \\le y \\le 1$, $y \\le x \\le 1$ : la borne intérieure correcte est $\\int_y^1$. Contre-exemple : $f(x, y) = x$ donne $\\int_0^1 x^2\\,\\mathrm dx = \\frac13$ à gauche et $\\int_0^1 \\frac{y^2}2\\,\\mathrm dy = \\frac16$ à droite."
+    "explication": "Le domaine $\\{0 \\le y \\le x \\le 1\\}$ se décrit aussi par $0 \\le y \\le 1$, $y \\le x \\le 1$ : à droite, l'intégrale intérieure devrait donc être $\\int_y^1$. Par exemple, $f(x, y) = x$ donne $\\int_0^1 x^2\\,\\mathrm dx = \\frac13$ à gauche et $\\int_0^1 \\frac{y^2}2\\,\\mathrm dy = \\frac16$ à droite."
   },
   {
     "id": "integrales-multiples-vf-11", "ch": "integrales-multiples", "type": "vf",
     "enonce": "Soient $A$ et $B$ deux parties géométriquement simples du plan et $f$ continue positive sur $A \\cup B$. Alors $\\iint_{A \\cup B} f = \\iint_A f + \\iint_B f$.",
     "reponse": false,
-    "explication": "Faux en général : avec $A = B = [0, 1]^2$ et $f = 1$, on obtient $1$ à gauche et $2$ à droite. L'additivité relativement aux ensembles demande que $A \\cap B$ soit d'aire nulle (par exemple une arête commune)."
+    "explication": "Les points de $A \\cap B$ sont comptés deux fois à droite. Avec $A = B = [0, 1]^2$ et $f = 1$, on obtient $1$ à gauche et $2$ à droite. Pour que l'égalité soit vraie quelle que soit $f$, il faut que $A \\cap B$ soit d'aire nulle, comme une arête commune."
   },
   {
     "id": "integrales-multiples-qcm-01", "ch": "integrales-multiples", "type": "qcm",
@@ -99,7 +99,7 @@
       "$abr^2$"
     ],
     "bonne": 0,
-    "explication": "$\\det \\begin{pmatrix} a\\cos\\theta & -ar\\sin\\theta \\\\ b\\sin\\theta & br\\cos\\theta \\end{pmatrix} = abr$. L'aire vaut donc $\\int_0^{2\\pi}\\!\\int_0^1 abr\\,\\mathrm dr\\,\\mathrm d\\theta = \\pi ab$."
+    "explication": "La matrice jacobienne a pour déterminant $\\det \\begin{pmatrix} a\\cos\\theta & -ar\\sin\\theta \\\\ b\\sin\\theta & br\\cos\\theta \\end{pmatrix} = abr$, qui est positif. L'aire vaut donc $\\int_0^{2\\pi}\\!\\int_0^1 abr\\,\\mathrm dr\\,\\mathrm d\\theta = \\pi ab$."
   },
   {
     "id": "integrales-multiples-qcm-04", "ch": "integrales-multiples", "type": "qcm",
@@ -123,7 +123,7 @@
       "$\\{(x, y) : 0 \\le y \\le 1,\\ 0 \\le x \\le \\sqrt y\\}$"
     ],
     "bonne": 0,
-    "explication": "Pour $x \\ge 0$, $x^2 \\le y$ équivaut à $x \\le \\sqrt y$, et $y \\le x$ donne la borne inférieure. Le deuxième choix est le symétrique de $D$ par rapport à la première bissectrice (il contient $(0{,}5\\,; 0{,}6)$, absent de $D$). Le troisième est réduit à deux points, le quatrième contient $(0, \\frac12)$, absent de $D$."
+    "explication": "Pour $x \\ge 0$, $x^2 \\le y$ équivaut à $x \\le \\sqrt y$, et $y \\le x$ donne la borne inférieure de $x$. L'ensemble défini par $y^2 \\le x \\le y$ est le symétrique de $D$ par rapport à la première bissectrice (il contient $(0{,}5\\,; 0{,}6)$, absent de $D$). Celui défini par $\\sqrt y \\le x \\le y$ est réduit aux deux points $(0, 0)$ et $(1, 1)$, car $\\sqrt y \\ge y$ sur $[0, 1]$. Celui défini par $0 \\le x \\le \\sqrt y$ contient $(0, \\frac12)$, absent de $D$."
   },
   {
     "id": "integrales-multiples-qcm-06", "ch": "integrales-multiples", "type": "qcm",
@@ -135,7 +135,7 @@
       "continue et surjective"
     ],
     "bonne": 0,
-    "explication": "Il faut une bijection $\\mathcal C^1$ d'inverse $\\mathcal C^1$. Sans injectivité, des points sont comptés plusieurs fois : $\\varphi(r, \\theta) = (r\\cos\\theta, r\\sin\\theta)$ envoie $]0, 1[ \\times ]0, 4\\pi[$ sur le disque unité épointé, avec un jacobien $r$ jamais nul, et $\\iint_U r = 2\\pi \\ne \\pi$. Une application seulement continue n'a pas de jacobien."
+    "explication": "Il faut une bijection de classe $\\mathcal C^1$ dont la réciproque est aussi de classe $\\mathcal C^1$. Sans injectivité, des points sont comptés plusieurs fois : $\\varphi(r, \\theta) = (r\\cos\\theta, r\\sin\\theta)$ envoie $]0, 1[ \\times ]0, 4\\pi[$ sur le disque unité épointé, avec un jacobien $r$ jamais nul. Chaque point est atteint deux fois, sauf ceux d'une demi-droite, et $\\iint_U r\\,\\mathrm dr\\,\\mathrm d\\theta = 2\\pi$ alors que l'aire du disque est $\\pi$. Enfin, une application seulement continue n'a pas de jacobien en général."
   },
   {
     "id": "integrales-multiples-err-01", "ch": "integrales-multiples", "type": "erreur",
@@ -146,7 +146,7 @@
       "Comme $f$ est continue sur $]0, 1]^2$, le théorème de Fubini permet d'intervertir : $\\int_0^1 \\!\\left(\\int_0^1 f(x, y)\\,\\mathrm dx\\right) \\mathrm dy = \\frac\\pi4$."
     ],
     "fausse": 2,
-    "explication": "La formule de Fubini pour une fonction seulement continue vaut sur un rectangle **fermé borné**. Ici $f$ n'est pas bornée près de $(0, 0)$, n'est pas positive et $|f|$ n'est pas intégrable. Le calcul direct donne $-\\frac\\pi4$ dans l'autre ordre, car $f(y, x) = -f(x, y)$."
+    "explication": "La formule de Fubini pour une fonction seulement continue vaut sur un rectangle **fermé borné**. Ici $]0, 1]^2$ n'est pas fermé, et $f$ n'est ni bornée près de $(0, 0)$, ni positive, ni intégrable. Le calcul direct donne $-\\frac\\pi4$ dans l'autre ordre, car $f(y, x) = -f(x, y)$."
   },
   {
     "id": "integrales-multiples-err-02", "ch": "integrales-multiples", "type": "erreur",
@@ -158,7 +158,7 @@
       "Donc $\\iint_D f = 2\\pi$."
     ],
     "fausse": 1,
-    "explication": "Continuité sur un borné non fermé ne donne pas l'intégrabilité : $\\frac{1}{x^2 + y^2}$ est continue sur $D$, mais $\\int_0^1 \\frac{1}{r^2}\\, r\\,\\mathrm dr$ diverge. Il fallait dire : $f$ est positive, donc le calcul en polaires est légitime dans $[0, +\\infty]$, et le résultat fini prouve l'intégrabilité. Les lignes suivantes restent justes."
+    "explication": "La continuité sur un ensemble borné mais non fermé ne donne pas l'intégrabilité. Par exemple, $\\frac{1}{x^2 + y^2}$ est continue sur $D$, mais $\\int_0^1 \\frac{1}{r^2}\\, r\\,\\mathrm dr$ diverge. Il fallait dire : $f$ est positive, donc le calcul en polaires est légitime dans $[0, +\\infty]$, et le résultat fini prouve l'intégrabilité. Les lignes suivantes restent justes."
   },
   {
     "id": "integrales-multiples-err-03", "ch": "integrales-multiples", "type": "erreur",
@@ -169,7 +169,7 @@
       "Donc $I = \\displaystyle\\int_0^1 \\!\\left(\\int_y^1 e^{y^2}\\,\\mathrm dx\\right) \\mathrm dy = \\int_0^1 (1 - y)\\, e^{y^2}\\,\\mathrm dy$."
     ],
     "fausse": 2,
-    "explication": "Erreur de description du domaine : $T = \\{0 \\le y \\le 1,\\ 0 \\le x \\le y\\}$. La bonne interversion donne $I = \\int_0^1 y\\, e^{y^2}\\,\\mathrm dy = \\frac{e - 1}2$. Un dessin du triangle évite ce piège."
+    "explication": "Le domaine est mal décrit : à $y$ fixé dans $[0, 1]$, $x$ varie de $0$ à $y$, donc $T = \\{0 \\le y \\le 1,\\ 0 \\le x \\le y\\}$. La bonne interversion donne $I = \\int_0^1 y\\, e^{y^2}\\,\\mathrm dy = \\frac{e - 1}2$. Un dessin du triangle évite ce piège."
   },
   {
     "id": "integrales-multiples-err-04", "ch": "integrales-multiples", "type": "erreur",
@@ -181,7 +181,7 @@
       "Donc $I = \\frac{\\sqrt\\pi}2$."
     ],
     "fausse": 0,
-    "explication": "Erreur relevée chaque année par le jury : sur un intervalle non borné, la continuité n'entraîne pas l'intégrabilité ($x \\mapsto 1$ est continue sur $[0, +\\infty[$). Il faut une comparaison, par exemple $e^{-x^2} \\le e^{-x}$ pour $x \\ge 1$. Le reste de la copie est correct."
+    "explication": "Le jury relève cette erreur chaque année : sur un intervalle non borné, la continuité n'entraîne pas l'intégrabilité (la fonction constante $1$ est continue sur $[0, +\\infty[$ sans y être intégrable). Il faut une comparaison, par exemple $e^{-x^2} \\le e^{-x}$ pour $x \\ge 1$. Le reste de la copie est correct."
   },
   {
     "id": "integrales-multiples-err-05", "ch": "integrales-multiples", "type": "erreur",
@@ -209,7 +209,7 @@
         "titre": "Intégrale à paramètre",
         "info": "On étudie $g(x) = \\int_0^1 \\frac{e^{-x^2(1+t^2)}}{1+t^2}\\,\\mathrm dt$ : par dérivation sous le signe intégrale, $g(x) + \\left(\\int_0^x e^{-t^2}\\,\\mathrm dt\\right)^2$ est constante.",
         "verdict": "possible",
-        "retour": "Ça aboutit, mais il faut justifier la dérivation, trouver la constante $\\frac\\pi4$, puis faire tendre $x$ vers $+\\infty$ : plus long."
+        "retour": "Ça aboutit, mais il faut justifier la dérivation, trouver la constante $\\frac\\pi4$, puis faire tendre $x$ vers $+\\infty$ : c'est plus long."
       },
       {
         "titre": "Chercher une primitive de $e^{-x^2}$",
@@ -224,7 +224,7 @@
         "retour": "En écrivant $e^{-x^2} = 1 \\cdot e^{-x^2}$, on obtient $\\int 2x^2 e^{-x^2}$, qui n'est pas plus simple."
       }
     ],
-    "direction": "Intégrabilité : $e^{-x^2} \\le e^{-|x|}$ pour $|x| \\ge 1$. Par Fubini-Tonelli, $I^2 = \\iint_{\\mathbb R^2} e^{-(x^2+y^2)}$, puis en polaires $I^2 = 2\\pi \\int_0^{+\\infty} r e^{-r^2}\\,\\mathrm dr = \\pi$. Donc $I = \\sqrt\\pi$."
+    "direction": "La fonction est continue et vérifie $e^{-x^2} \\le e^{-|x|}$ pour $|x| \\ge 1$, donc elle est intégrable sur $\\mathbb R$. Par Fubini-Tonelli, $I^2 = \\iint_{\\mathbb R^2} e^{-(x^2+y^2)}$, puis en polaires $I^2 = 2\\pi \\int_0^{+\\infty} r e^{-r^2}\\,\\mathrm dr = \\pi$. Comme $I > 0$, on conclut $I = \\sqrt\\pi$."
   },
   {
     "id": "integrales-multiples-piste-02", "ch": "integrales-multiples", "type": "piste",
@@ -240,7 +240,7 @@
         "titre": "Découpage en tranches $z = $ constante",
         "info": "Fubini pour un domaine géométriquement simple : $\\iiint_B 1 = \\int_{-R}^{R} A(z)\\,\\mathrm dz$, où $A(z)$ est l'aire de la section de $B$ à la hauteur $z$.",
         "verdict": "bon",
-        "retour": "La section est un disque de rayon $\\sqrt{R^2 - z^2}$, d'aire $\\pi(R^2 - z^2)$ : une intégrale polynomiale."
+        "retour": "La section est un disque de rayon $\\sqrt{R^2 - z^2}$, d'aire $\\pi(R^2 - z^2)$ : il reste à intégrer un polynôme en $z$."
       },
       {
         "titre": "Homothétie $(x, y, z) = R(u, v, w)$",
@@ -255,7 +255,7 @@
         "retour": "La boule n'est pas un pavé dans les coordonnées cartésiennes : les bornes en $y$ dépendent de $x$, celles en $z$ de $x$ et $y$."
       }
     ],
-    "direction": "En sphériques : $V = \\int_0^{2\\pi}\\mathrm d\\theta \\int_0^\\pi \\sin\\varphi\\,\\mathrm d\\varphi \\int_0^R r^2\\,\\mathrm dr = 2\\pi \\cdot 2 \\cdot \\frac{R^3}3$. Par tranches : $\\int_{-R}^R \\pi(R^2 - z^2)\\,\\mathrm dz = \\pi\\left(2R^3 - \\frac{2R^3}3\\right)$. Même résultat $\\frac43\\pi R^3$."
+    "direction": "En coordonnées sphériques, $V = \\int_0^{2\\pi}\\mathrm d\\theta \\int_0^\\pi \\sin\\varphi\\,\\mathrm d\\varphi \\int_0^R r^2\\,\\mathrm dr = 2\\pi \\cdot 2 \\cdot \\frac{R^3}3$. Par tranches, $V = \\int_{-R}^R \\pi(R^2 - z^2)\\,\\mathrm dz = \\pi\\left(2R^3 - \\frac{2R^3}3\\right)$. Les deux calculs donnent $\\frac43\\pi R^3$."
   },
   {
     "id": "integrales-multiples-piste-03", "ch": "integrales-multiples", "type": "piste",
@@ -277,16 +277,16 @@
         "titre": "Séparer en deux intégrales",
         "info": "Linéarité : si $\\int f$ et $\\int g$ convergent, alors $\\int (f - g) = \\int f - \\int g$.",
         "verdict": "impasse",
-        "retour": "$\\int_0^{+\\infty} \\frac{e^{-at}}{t}\\,\\mathrm dt$ diverge en $0$ (intégrande équivalente à $\\frac1t$) : on ne peut pas séparer."
+        "retour": "$\\int_0^{+\\infty} \\frac{e^{-at}}{t}\\,\\mathrm dt$ diverge en $0$ (la fonction intégrée y est équivalente à $\\frac1t$) : on ne peut pas séparer."
       },
       {
         "titre": "Développer les exponentielles en série et intégrer terme à terme",
         "info": "$e^{-at} - e^{-bt} = \\sum_{n \\ge 1} \\frac{(b^n - a^n)(-1)^{n+1}}{n!}\\, t^n$ pour tout réel $t$. L'intégration terme à terme demande une convergence de $\\sum \\int |u_n|$.",
         "verdict": "impasse",
-        "retour": "Chaque terme $t^{n-1}$ a une intégrale divergente sur $[0, +\\infty[$ : rien ne passe."
+        "retour": "Chaque terme $t^{n-1}$ a une intégrale divergente sur $[0, +\\infty[$ : le théorème d'intégration terme à terme ne s'applique pas."
       }
     ],
-    "direction": "$\\int_0^{+\\infty} \\frac{e^{-at} - e^{-bt}}{t}\\,\\mathrm dt = \\int_0^{+\\infty}\\!\\!\\int_a^b e^{-xt}\\,\\mathrm dx\\,\\mathrm dt = \\int_a^b\\!\\int_0^{+\\infty} e^{-xt}\\,\\mathrm dt\\,\\mathrm dx$ par Fubini-Tonelli, puis $= \\int_a^b \\frac{\\mathrm dx}{x} = \\ln\\frac ba$."
+    "direction": "$\\int_0^{+\\infty} \\frac{e^{-at} - e^{-bt}}{t}\\,\\mathrm dt = \\int_0^{+\\infty}\\!\\!\\int_a^b e^{-xt}\\,\\mathrm dx\\,\\mathrm dt = \\int_a^b\\!\\int_0^{+\\infty} e^{-xt}\\,\\mathrm dt\\,\\mathrm dx$ par Fubini-Tonelli, car $(x, t) \\mapsto e^{-xt}$ est continue et positive. L'intégrale intérieure vaut $\\frac1x$, et il reste $\\int_a^b \\frac{\\mathrm dx}{x} = \\ln\\frac ba$."
   },
   {
     "id": "integrales-multiples-piste-04", "ch": "integrales-multiples", "type": "piste",
@@ -308,7 +308,7 @@
         "titre": "Coordonnées polaires usuelles",
         "info": "En polaires, $E$ est décrit par $0 \\le r \\le \\rho(\\theta)$ avec $\\rho(\\theta)^{-2} = \\frac{\\cos^2\\theta}{a^2} + \\frac{\\sin^2\\theta}{b^2}$, et l'aire vaut $\\int_0^{2\\pi} \\frac{\\rho(\\theta)^2}2\\,\\mathrm d\\theta$.",
         "verdict": "possible",
-        "retour": "Juste, mais l'intégrale de $\\rho^2$ demande un changement de variable $u = \\tan\\theta$ et un découpage soigneux de $[0, 2\\pi]$."
+        "retour": "La formule est juste, mais l'intégrale de $\\rho^2$ demande un changement de variable $u = \\tan\\theta$ et un découpage soigneux de $[0, 2\\pi]$."
       },
       {
         "titre": "Longueur d'un arc",
@@ -317,7 +317,7 @@
         "retour": "Elle donne le périmètre de l'ellipse, pas son aire, et ce périmètre ne se calcule d'ailleurs pas avec les fonctions usuelles."
       }
     ],
-    "direction": "Avec $\\varphi(r, \\theta) = (ar\\cos\\theta, br\\sin\\theta)$, $|J_\\varphi| = abr$ et $\\mathrm{aire}(E) = \\int_0^{2\\pi}\\!\\int_0^1 abr\\,\\mathrm dr\\,\\mathrm d\\theta = \\pi ab$. On retrouve $\\pi R^2$ pour $a = b = R$."
+    "direction": "L'application $\\varphi(r, \\theta) = (ar\\cos\\theta, br\\sin\\theta)$ est un $\\mathcal C^1$-difféomorphisme de $]0, 1[ \\times ]0, 2\\pi[$ sur $E$ privé d'un ensemble d'aire nulle (le bord et un demi-axe), et $|J_\\varphi| = abr$. Donc $\\mathrm{aire}(E) = \\int_0^{2\\pi}\\!\\int_0^1 abr\\,\\mathrm dr\\,\\mathrm d\\theta = \\pi ab$. On retrouve $\\pi R^2$ pour $a = b = R$."
   },
   {
     "id": "integrales-multiples-piste-05", "ch": "integrales-multiples", "type": "piste",
@@ -325,7 +325,7 @@
     "choix": [
       {
         "titre": "Formule $L = \\int \\|\\gamma'(t)\\|\\,\\mathrm dt$ et trigonométrie",
-        "info": "La longueur d'un arc $\\gamma : [\\alpha, \\beta] \\to \\mathbb R^2$ de classe $\\mathcal C^1$ vaut $\\int_\\alpha^\\beta \\|\\gamma'(t)\\|\\,\\mathrm dt$. Utile ici : $1 - \\cos t = 2\\sin^2\\frac t2$.",
+        "info": "La longueur d'un arc $\\gamma : [\\alpha, \\beta] \\to \\mathbb R^2$ de classe $\\mathcal C^1$ vaut $\\int_\\alpha^\\beta \\|\\gamma'(t)\\|\\,\\mathrm dt$. La formule $1 - \\cos t = 2\\sin^2\\frac t2$ est utile ici.",
         "verdict": "bon",
         "retour": "La racine carrée se simplifie grâce à la formule de l'angle moitié."
       },
@@ -345,10 +345,10 @@
         "titre": "Majorer la vitesse",
         "info": "Si $\\|\\gamma'(t)\\| \\le M$ sur $[\\alpha, \\beta]$, la longueur de l'arc est au plus $M(\\beta - \\alpha)$.",
         "verdict": "impasse",
-        "retour": "Avec $M = 2$ on obtient seulement $L \\le 4\\pi$ : une majoration, pas la valeur."
+        "retour": "Avec $M = 2$ on obtient seulement $L \\le 4\\pi$ : c'est une majoration, pas la valeur."
       }
     ],
-    "direction": "$\\|\\gamma'(t)\\|^2 = (1 - \\cos t)^2 + \\sin^2 t = 2 - 2\\cos t = 4\\sin^2\\frac t2$, et $\\sin\\frac t2 \\ge 0$ sur $[0, 2\\pi]$. Donc $L = \\int_0^{2\\pi} 2\\sin\\frac t2\\,\\mathrm dt = 8$."
+    "direction": "On a $\\|\\gamma'(t)\\|^2 = (1 - \\cos t)^2 + \\sin^2 t = 2 - 2\\cos t = 4\\sin^2\\frac t2$, et $\\sin\\frac t2 \\ge 0$ sur $[0, 2\\pi]$. Donc $L = \\int_0^{2\\pi} 2\\sin\\frac t2\\,\\mathrm dt = \\left[-4\\cos\\frac t2\\right]_0^{2\\pi} = 8$."
   },
   {
     "id": "integrales-multiples-piste-06", "ch": "integrales-multiples", "type": "piste",
@@ -379,7 +379,7 @@
         "retour": "Une majoration ne donne pas la valeur exacte demandée."
       }
     ],
-    "direction": "$F = \\nabla U$ avec $U(x, y) = x^2 y$. L'arc va de $\\gamma(0) = (0, 0)$ à $\\gamma(1) = (1, 1)$, donc le travail vaut $U(1, 1) - U(0, 0) = 1$."
+    "direction": "On a $F = \\nabla U$ avec $U(x, y) = x^2 y$. L'arc va de $\\gamma(0) = (0, 0)$ à $\\gamma(1) = (1, 1)$, donc le travail vaut $U(1, 1) - U(0, 0) = 1$."
   },
   {
     "id": "integrales-multiples-piste-07", "ch": "integrales-multiples", "type": "piste",
@@ -410,7 +410,7 @@
         "retour": "Le résultat suppose l'intégrabilité, qui est justement en question. C'est le piège de cet exemple."
       }
     ],
-    "direction": "$\\int_1^{+\\infty} f\\,\\mathrm dy = \\left[\\frac{y}{x^2+y^2}\\right]_1^{+\\infty} = -\\frac{1}{1+x^2}$, d'où $\\int_1^{+\\infty}\\!\\left(\\int_1^{+\\infty} f\\,\\mathrm dy\\right)\\mathrm dx = -\\frac\\pi4$ ; par antisymétrie l'autre vaut $\\frac\\pi4$. Si $|f|$ était intégrable, elles seraient égales : $f$ n'est pas intégrable."
+    "direction": "On calcule $\\int_1^{+\\infty} f\\,\\mathrm dy = \\left[\\frac{y}{x^2+y^2}\\right]_1^{+\\infty} = -\\frac{1}{1+x^2}$, d'où $\\int_1^{+\\infty}\\!\\left(\\int_1^{+\\infty} f\\,\\mathrm dy\\right)\\mathrm dx = -\\frac\\pi4$. Comme $f(y, x) = -f(x, y)$, l'autre intégrale itérée vaut $\\frac\\pi4$. Si $|f|$ était intégrable, le théorème de Fubini rendrait ces deux valeurs égales : $f$ n'est donc pas intégrable."
   },
   {
     "id": "integrales-multiples-piste-08", "figure": {"x":[-0.2,1.4],"y":[-0.2,1.4],"el":[{"t":"poly","pts":[[0,0],[1,0],[0,1]],"plein":true},{"t":"txt","p":[0.5,0.5],"s":"x + y = 1","pos":"ne"},{"t":"txt","p":[0.3,0.25],"s":"T","pos":"n"}]}, "ch": "integrales-multiples", "type": "piste",
@@ -420,13 +420,13 @@
         "titre": "Fubini sur un domaine géométriquement simple",
         "info": "Si $T = \\{a \\le x \\le b,\\ \\alpha(x) \\le y \\le \\beta(x)\\}$ avec $\\alpha \\le \\beta$ continues, et $f$ continue sur $T$, alors $\\iint_T f = \\int_a^b \\!\\left(\\int_{\\alpha(x)}^{\\beta(x)} f(x, y)\\,\\mathrm dy\\right)\\mathrm dx$.",
         "verdict": "bon",
-        "retour": "Ici $0 \\le x \\le 1$ et $0 \\le y \\le 1 - x$ : deux intégrales polynomiales."
+        "retour": "Ici $0 \\le x \\le 1$ et $0 \\le y \\le 1 - x$ : il reste deux intégrales de polynômes à calculer."
       },
       {
         "titre": "Coordonnées polaires",
         "info": "En polaires, $T$ est décrit par $\\theta \\in [0, \\frac\\pi2]$ et $0 \\le r \\le \\frac{1}{\\cos\\theta + \\sin\\theta}$, et $\\mathrm dx\\,\\mathrm dy$ devient $r\\,\\mathrm dr\\,\\mathrm d\\theta$.",
         "verdict": "possible",
-        "retour": "Juste, mais on doit ensuite intégrer $\\frac{\\cos\\theta\\sin\\theta}{4(\\cos\\theta + \\sin\\theta)^4}$ : bien plus pénible."
+        "retour": "La description est juste, mais on doit ensuite intégrer $\\frac{\\cos\\theta\\sin\\theta}{4(\\cos\\theta + \\sin\\theta)^4}$, ce qui est bien plus pénible."
       },
       {
         "titre": "Séparer les variables : $\\int x\\,\\mathrm dx \\cdot \\int y\\,\\mathrm dy$",
@@ -441,7 +441,7 @@
         "retour": "La symétrie est réelle mais ne fournit aucune équation sur l'intégrale cherchée."
       }
     ],
-    "direction": "$\\iint_T xy = \\int_0^1 x \\frac{(1-x)^2}2\\,\\mathrm dx = \\frac12\\left(\\frac12 - \\frac23 + \\frac14\\right) = \\frac1{24}$."
+    "direction": "À $x$ fixé, $\\int_0^{1-x} y\\,\\mathrm dy = \\frac{(1-x)^2}2$. Donc $\\iint_T xy = \\int_0^1 x \\frac{(1-x)^2}2\\,\\mathrm dx = \\frac12\\int_0^1 (x - 2x^2 + x^3)\\,\\mathrm dx = \\frac12\\left(\\frac12 - \\frac23 + \\frac14\\right) = \\frac1{24}$."
   },
   {
     "id": "integrales-multiples-piste-09", "ch": "integrales-multiples", "type": "piste",
@@ -461,7 +461,7 @@
       },
       {
         "titre": "Coordonnées cylindriques",
-        "info": "$x = r\\cos\\theta$, $y = r\\sin\\theta$, $z = z$, jacobien $r$. La boule est décrite par $0 \\le r \\le 1$ et $|z| \\le \\sqrt{1 - r^2}$.",
+        "info": "$x = r\\cos\\theta$, $y = r\\sin\\theta$, $z = z$, et la valeur absolue du jacobien vaut $r$. La boule est décrite par $0 \\le r \\le 1$ et $|z| \\le \\sqrt{1 - r^2}$.",
         "verdict": "possible",
         "retour": "Ça aboutit, mais l'intégrale de $(r^2 + z^2)\\, r$ avec une borne en $\\sqrt{1 - r^2}$ est plus lourde."
       },
@@ -469,10 +469,10 @@
         "titre": "Majorer l'intégrande",
         "info": "Si $0 \\le f \\le M$ sur $B$, alors $0 \\le \\iiint_B f \\le M \\cdot \\mathrm{vol}(B)$.",
         "verdict": "impasse",
-        "retour": "On obtient seulement que l'intégrale est au plus $\\frac{4\\pi}3$ : une majoration, pas la valeur."
+        "retour": "On obtient seulement que l'intégrale est au plus $\\frac{4\\pi}3$ : c'est une majoration, pas la valeur."
       }
     ],
-    "direction": "En sphériques : $\\int_0^{2\\pi}\\mathrm d\\theta \\int_0^\\pi \\sin\\varphi\\,\\mathrm d\\varphi \\int_0^1 r^4\\,\\mathrm dr = 2\\pi \\cdot 2 \\cdot \\frac15 = \\frac{4\\pi}5$. Par symétrie : $3\\pi\\left(\\frac23 - \\frac25\\right) = \\frac{4\\pi}5$."
+    "direction": "En coordonnées sphériques, l'intégrale vaut $\\int_0^{2\\pi}\\mathrm d\\theta \\int_0^\\pi \\sin\\varphi\\,\\mathrm d\\varphi \\int_0^1 r^4\\,\\mathrm dr = 2\\pi \\cdot 2 \\cdot \\frac15 = \\frac{4\\pi}5$. Par symétrie et tranches, on retrouve $3\\int_{-1}^1 z^2\\,\\pi(1 - z^2)\\,\\mathrm dz = 3\\pi\\left(\\frac23 - \\frac25\\right) = \\frac{4\\pi}5$."
   },
   {
     "id": "integrales-multiples-piste-10", "ch": "integrales-multiples", "type": "piste",
@@ -486,7 +486,7 @@
       },
       {
         "titre": "Poser $t = u^2$, puis coordonnées polaires",
-        "info": "$\\Gamma(x) = 2\\int_0^{+\\infty} u^{2x-1}e^{-u^2}\\,\\mathrm du$. En polaires sur le quart de plan, $(u, v) = (\\rho\\cos\\theta, \\rho\\sin\\theta)$ avec $\\theta \\in ]0, \\frac\\pi2[$, jacobien $\\rho$.",
+        "info": "$\\Gamma(x) = 2\\int_0^{+\\infty} u^{2x-1}e^{-u^2}\\,\\mathrm du$. En polaires sur le quart de plan, $(u, v) = (\\rho\\cos\\theta, \\rho\\sin\\theta)$ avec $\\theta \\in ]0, \\frac\\pi2[$, le jacobien vaut $\\rho$.",
         "verdict": "bon",
         "retour": "On obtient $\\Gamma(x+y)$ fois $2\\int_0^{\\pi/2} \\cos^{2x-1}\\theta\\sin^{2y-1}\\theta\\,\\mathrm d\\theta$, qui vaut $B(x, y)$ par $t = \\cos^2\\theta$."
       },
@@ -503,12 +503,12 @@
         "retour": "On obtient des relations entre valeurs de $B$, sans lien avec les intégrales sur $]0, +\\infty[$ qui définissent $\\Gamma$."
       }
     ],
-    "direction": "Avec $u = sw$, $v = s(1-w)$ : $u^{x-1}v^{y-1}e^{-u-v}\\, s = s^{x+y-1}e^{-s}\\, w^{x-1}(1-w)^{y-1}$. Par Fubini-Tonelli, l'intégrale vaut $\\int_0^{+\\infty} s^{x+y-1}e^{-s}\\,\\mathrm ds \\cdot \\int_0^1 w^{x-1}(1-w)^{y-1}\\,\\mathrm dw = \\Gamma(x+y)B(x, y)$."
+    "direction": "Avec $u = sw$ et $v = s(1-w)$, on a $u + v = s$ et la valeur absolue du jacobien vaut $s$. La fonction à intégrer devient $u^{x-1}v^{y-1}e^{-u-v}\\, s = s^{x+y-1}e^{-s}\\, w^{x-1}(1-w)^{y-1}$. Par Fubini-Tonelli, l'intégrale vaut $\\int_0^{+\\infty} s^{x+y-1}e^{-s}\\,\\mathrm ds \\cdot \\int_0^1 w^{x-1}(1-w)^{y-1}\\,\\mathrm dw = \\Gamma(x+y)B(x, y)$."
   },
   {
     "id": "integrales-multiples-cours-01", "ch": "integrales-multiples", "type": "cours",
     "titre": "Fubini sur un domaine simple",
-    "enonce": "Pour $f$ continue sur $D = \\{a \\le x \\le b,\\ \\varphi(x) \\le y \\le \\psi(x)\\}$ : $\\displaystyle\\iint_Df = \\int_a^b\\left(\\int_{\\varphi(x)}^{\\psi(x)}f(x, y)\\,\\mathrm dy\\right)\\mathrm dx$. Pour intervertir l'ordre, **redessiner le domaine** et le décrire par tranches horizontales : les bornes intérieures changent.",
+    "enonce": "Pour $f$ continue sur $D = \\{a \\le x \\le b,\\ \\varphi(x) \\le y \\le \\psi(x)\\}$, avec $\\varphi \\le \\psi$ continues, on a $\\displaystyle\\iint_Df = \\int_a^b\\left(\\int_{\\varphi(x)}^{\\psi(x)}f(x, y)\\,\\mathrm dy\\right)\\mathrm dx$. Pour intervertir l'ordre, il faut **redessiner le domaine** et le décrire par tranches horizontales : les bornes intérieures changent.",
     "figure": {"x":[-0.2,1.4],"y":[-0.2,1.4],"legende":"Tranche verticale : $0 \\le y \\le x$. Tranche horizontale : $y \\le x \\le 1$.","el":[{"t":"poly","pts":[[0,0],[1,0],[1,1]],"plein":true},{"t":"seg","a":[0.7,0],"b":[0.7,0.7],"c":"m"},{"t":"seg","a":[0.35,0.35],"b":[1,0.35],"c":"b"},{"t":"txt","p":[0.55,0.62],"s":"y = x","pos":"no"}]},
     "question": "Pour $f$ continue, $\\displaystyle\\int_0^1\\left(\\int_y^1f(x, y)\\,\\mathrm dx\\right)\\mathrm dy$ est égale à :",
     "choix": ["$\\displaystyle\\int_0^1\\left(\\int_0^xf(x, y)\\,\\mathrm dy\\right)\\mathrm dx$","$\\displaystyle\\int_0^1\\left(\\int_x^1f(x, y)\\,\\mathrm dy\\right)\\mathrm dx$","$\\displaystyle\\int_0^1\\left(\\int_0^1f(x, y)\\,\\mathrm dy\\right)\\mathrm dx$","$\\displaystyle\\int_0^1\\left(\\int_0^yf(x, y)\\,\\mathrm dy\\right)\\mathrm dx$"],
@@ -518,11 +518,11 @@
   {
     "id": "integrales-multiples-cours-02", "ch": "integrales-multiples", "type": "cours",
     "titre": "Changement de variables, coordonnées polaires",
-    "enonce": "Pour $\\varphi$ un $\\mathcal C^1$-difféomorphisme de $U$ sur $V$ : $\\displaystyle\\iint_Vf = \\iint_Uf \\circ \\varphi\\,|J_\\varphi|$. En polaires : $\\mathrm dx\\,\\mathrm dy$ devient $r\\,\\mathrm dr\\,\\mathrm d\\theta$. En sphériques ($\\varphi$ colatitude) : $r^2\\sin\\varphi\\,\\mathrm dr\\,\\mathrm d\\varphi\\,\\mathrm d\\theta$. **L'oubli du jacobien** est l'erreur la plus fréquente.",
+    "enonce": "Si $\\varphi$ est un $\\mathcal C^1$-difféomorphisme de $U$ sur $V$ et $f$ une fonction continue intégrable sur $V$, alors $\\displaystyle\\iint_Vf = \\iint_Uf \\circ \\varphi\\,|J_\\varphi|$. En coordonnées polaires, $\\mathrm dx\\,\\mathrm dy$ devient $r\\,\\mathrm dr\\,\\mathrm d\\theta$. En coordonnées sphériques, où $\\varphi$ désigne la colatitude (l'angle avec l'axe $Oz$), $\\mathrm dx\\,\\mathrm dy\\,\\mathrm dz$ devient $r^2\\sin\\varphi\\,\\mathrm dr\\,\\mathrm d\\varphi\\,\\mathrm d\\theta$. **L'oubli du jacobien** est l'erreur la plus fréquente.",
     "question": "L'intégrale $\\displaystyle\\iint_{x^2 + y^2 \\le 1}(x^2 + y^2)\\,\\mathrm dx\\,\\mathrm dy$ vaut :",
     "choix": ["$\\frac\\pi2$","$\\frac{2\\pi}3$","$\\pi$","$\\frac\\pi4$"],
     "bonne": 0,
-    "explication": "En polaires : $\\int_0^{2\\pi}\\int_0^1r^2 \\cdot r\\,\\mathrm dr\\,\\mathrm d\\theta = 2\\pi \\times \\frac14 = \\frac\\pi2$. Sans le jacobien $r$, on trouverait $\\frac{2\\pi}{3}$."
+    "explication": "En coordonnées polaires, l'intégrale vaut $\\int_0^{2\\pi}\\int_0^1r^2 \\cdot r\\,\\mathrm dr\\,\\mathrm d\\theta = 2\\pi \\times \\frac14 = \\frac\\pi2$. Sans le jacobien $r$, on trouverait $\\frac{2\\pi}{3}$."
   },
   {
     "id": "integrales-multiples-cours-03", "ch": "integrales-multiples", "type": "cours",
@@ -531,6 +531,6 @@
     "question": "Pour intervertir les intégrales de $f(x, y) = \\dfrac{\\sin(xy)}{1 + x^2}e^{-y}$ sur $[0, +\\infty[^2$, il suffit de vérifier que :",
     "choix": ["$\\displaystyle\\int_0^{+\\infty}\\left(\\int_0^{+\\infty}|f(x, y)|\\,\\mathrm dy\\right)\\mathrm dx < +\\infty$","les deux intégrales itérées de $f$ convergent","$f$ est continue et bornée","$f(x, y) \\to 0$ quand $\\|(x, y)\\| \\to +\\infty$"],
     "bonne": 0,
-    "explication": "C'est l'intégrabilité de $f$, obtenue par une intégrale itérée de $|f|$ : ici $|f(x, y)| \\le \\frac{e^{-y}}{1 + x^2}$, d'intégrale $\\frac\\pi2$. L'existence des deux intégrales itérées de $f$ ne garantit pas leur égalité."
+    "explication": "Cette condition dit, d'après Tonelli, que $|f|$ est intégrable, et le théorème de Fubini s'applique alors. Elle est vérifiée ici, car $|f(x, y)| \\le \\frac{e^{-y}}{1 + x^2}$, dont l'intégrale vaut $\\frac\\pi2$. L'existence des deux intégrales itérées de $f$ ne garantit pas leur égalité."
   }
 ]

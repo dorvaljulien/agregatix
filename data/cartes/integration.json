@@ -9,7 +9,7 @@
     "id": "integration-vf-02", "ch": "integration", "type": "vf",
     "enonce": "Soit $f$ continue et positive sur $[a, b]$, avec $a < b$, telle que $\\int_a^b f(t)\\,\\mathrm dt = 0$. Alors $f$ est nulle sur $[a, b]$.",
     "reponse": true,
-    "explication": "Si $f(t_0) > 0$, par continuité $f \\ge \\frac{f(t_0)}2$ sur un segment non trivial $J \\subset [a, b]$ contenant $t_0$. Par positivité, $\\int_a^b f \\ge \\frac{f(t_0)}2 \\times \\text{longueur}(J) > 0$."
+    "explication": "Si $f(t_0) > 0$, par continuité $f \\ge \\frac{f(t_0)}2$ sur un segment non trivial $J \\subset [a, b]$ contenant $t_0$. Par positivité, $\\int_a^b f \\ge \\frac{f(t_0)}2 \\times \\text{longueur}(J) > 0$, ce qui contredit l'hypothèse. Donc $f$ ne prend aucune valeur strictement positive : elle est nulle."
   },
   {
     "id": "integration-vf-03", "ch": "integration", "type": "vf",
@@ -21,13 +21,13 @@
     "id": "integration-vf-04", "ch": "integration", "type": "vf",
     "enonce": "Si une suite $(f_n)$ de fonctions continues par morceaux sur le segment $[a, b]$ converge uniformément vers $f$ continue par morceaux, alors elle converge vers $f$ en moyenne quadratique.",
     "reponse": true,
-    "explication": "$\\int_a^b |f_n - f|^2 \\le (b - a)\\,\\|f_n - f\\|_\\infty^2 \\to 0$. Sur un segment, uniforme $\\Rightarrow$ moyenne quadratique $\\Rightarrow$ moyenne. Sur un intervalle non borné, la première implication tombe."
+    "explication": "On majore : $\\int_a^b |f_n - f|^2 \\le (b - a)\\,\\|f_n - f\\|_\\infty^2 \\to 0$. Sur un segment, la convergence uniforme entraîne donc la convergence en moyenne quadratique, qui entraîne à son tour la convergence en moyenne (Cauchy-Schwarz). Sur un intervalle non borné, la première implication est fausse : la majoration ne dit plus rien, car la longueur $b - a$ devient infinie."
   },
   {
     "id": "integration-vf-05", "ch": "integration", "type": "vf",
     "enonce": "Une suite de fonctions continues sur $[0, 1]$ qui converge vers la fonction nulle en moyenne quadratique converge uniformément vers la fonction nulle.",
     "reponse": false,
-    "explication": "Contre-exemple : $f_n(t) = t^n$. On a $\\int_0^1 t^{2n}\\,\\mathrm dt = \\frac{1}{2n+1} \\to 0$, mais $\\sup_{[0,1]} |f_n| = f_n(1) = 1$ pour tout $n$. La réciproque vraie est l'autre sens : uniforme entraîne moyenne quadratique sur un segment."
+    "explication": "Contre-exemple : $f_n(t) = t^n$. On a $\\int_0^1 t^{2n}\\,\\mathrm dt = \\frac{1}{2n+1} \\to 0$, mais $\\sup_{[0,1]} |f_n| = f_n(1) = 1$ pour tout $n$. C'est l'implication inverse qui est vraie : sur un segment, la convergence uniforme entraîne la convergence en moyenne quadratique."
   },
   {
     "id": "integration-vf-06", "ch": "integration", "type": "vf",
@@ -75,19 +75,19 @@
     "id": "integration-vf-13", "ch": "integration", "type": "vf",
     "enonce": "Soit $f$ continue et bornée sur $[0, +\\infty[$. Alors $x \\mapsto \\int_0^{+\\infty} f(t)\\,e^{-xt}\\,\\mathrm dt$ est continue sur $]0, +\\infty[$.",
     "reponse": true,
-    "explication": "Pour $a > 0$ et $x \\in \\,]a, +\\infty[$, $|f(t)e^{-xt}| \\le \\|f\\|_\\infty e^{-at}$, intégrable : continuité sur chaque $]a, +\\infty[$, donc sur $]0, +\\infty[$. Une domination sur $]0, +\\infty[$ tout entier est impossible en général : pour $f = 1$, $\\sup_{x > 0} e^{-xt} = 1$."
+    "explication": "Pour $a > 0$ et $x \\in \\,]a, +\\infty[$, $|f(t)e^{-xt}| \\le \\|f\\|_\\infty e^{-at}$, qui est intégrable et ne dépend pas de $x$. La fonction est donc continue sur chaque $]a, +\\infty[$, donc sur $]0, +\\infty[$. Une domination sur $]0, +\\infty[$ tout entier est impossible en général : pour $f = 1$, $\\sup_{x > 0} e^{-xt} = 1$, qui n'est pas intégrable sur $[0, +\\infty[$."
   },
   {
     "id": "integration-vf-14", "ch": "integration", "type": "vf",
     "enonce": "Si $f$ est continue par morceaux sur $[a, b]$, alors $F : x \\mapsto \\int_a^x f(t)\\,\\mathrm dt$ est dérivable sur $[a, b]$.",
     "reponse": false,
-    "explication": "Contre-exemple : $f = \\mathbf 1_{[1, 2]}$ sur $[0, 2]$ donne $F(x) = \\max(0, x - 1)$, non dérivable en $1$. $F$ est toujours continue (et même lipschitzienne), et dérivable de dérivée $f(x)$ en tout point $x$ où $f$ est continue."
+    "explication": "Contre-exemple : $f = \\mathbf 1_{[1, 2]}$ sur $[0, 2]$ donne $F(x) = \\max(0, x - 1)$, qui n'est pas dérivable en $1$. En général, $F$ est continue (et même lipschitzienne), et elle est dérivable de dérivée $f(x)$ en tout point $x$ où $f$ est continue."
   },
   {
     "id": "integration-vf-15", "ch": "integration", "type": "vf",
     "enonce": "Si $f$ est continue, positive et décroissante sur $[1, +\\infty[$, alors $\\displaystyle\\sum_{k=1}^n f(k) \\sim \\int_1^n f(t)\\,\\mathrm dt$ quand $n \\to +\\infty$.",
     "reponse": false,
-    "explication": "Contre-exemple : $f(t) = e^{-t}$. La somme tend vers $\\frac{1}{e - 1}$ et l'intégrale vers $\\frac1e$ : limites non nulles distinctes. En fait $0 \\le \\sum_{k=1}^n f(k) - \\int_1^n f \\le f(1)$ : l'équivalence est vraie lorsque $\\int_1^{+\\infty} f$ diverge."
+    "explication": "Contre-exemple : $f(t) = e^{-t}$. La somme tend vers $\\frac{1}{e - 1}$ et l'intégrale vers $\\frac1e$ : les deux limites sont non nulles et distinctes, donc le quotient ne tend pas vers $1$. En fait $0 \\le \\sum_{k=1}^n f(k) - \\int_1^n f \\le f(1)$ : comme l'écart est borné, l'équivalence est vraie lorsque $\\int_1^{+\\infty} f$ diverge."
   },
   {
     "id": "integration-qcm-01", "ch": "integration", "type": "qcm",
@@ -135,7 +135,7 @@
       "$\\|f\\|_2^2 \\le \\|f\\|_1$"
     ],
     "bonne": 0,
-    "explication": "Cauchy-Schwarz avec la fonction $1$ : $\\int_0^1 |f| \\cdot 1 \\le \\|f\\|_2 \\left(\\int_0^1 1\\right)^{1/2}$. Avec $f = \\mathbf 1_{[0, 1/4]}$ : $\\|f\\|_1 = \\frac14$, $\\|f\\|_2 = \\frac12$, $\\|f\\|_\\infty = 1$, ce qui exclut deux leurres ; $f = 2$ exclut le dernier ($4 > 2$)."
+    "explication": "On applique Cauchy-Schwarz à $|f|$ et à la fonction $1$ : $\\int_0^1 |f| \\cdot 1 \\le \\|f\\|_2 \\left(\\int_0^1 1\\right)^{1/2}$. Avec $f = \\mathbf 1_{[0, 1/4]}$ : $\\|f\\|_1 = \\frac14$, $\\|f\\|_2 = \\frac12$, $\\|f\\|_\\infty = 1$, ce qui exclut $\\|f\\|_2 \\le \\|f\\|_1$ et $\\|f\\|_\\infty \\le \\|f\\|_2$. Avec $f = 2$, on a $\\|f\\|_2^2 = 4$ et $\\|f\\|_1 = 2$, ce qui exclut $\\|f\\|_2^2 \\le \\|f\\|_1$."
   },
   {
     "id": "integration-qcm-05", "ch": "integration", "type": "qcm",
@@ -171,7 +171,7 @@
       "$\\widehat f(\\xi) = \\pi e^{-|\\xi|}$"
     ],
     "bonne": 0,
-    "explication": "$\\int_0^{+\\infty} e^{-(1 + i\\xi)t}\\,\\mathrm dt = \\frac{1}{1 + i\\xi}$ et $\\int_{-\\infty}^0 e^{(1 - i\\xi)t}\\,\\mathrm dt = \\frac{1}{1 - i\\xi}$, de somme $\\frac{2}{1 + \\xi^2}$. $\\frac1{1+i\\xi}$ n'est que la contribution de $[0, +\\infty[$, et $\\pi e^{-|\\xi|}$ est la transformée de $t \\mapsto \\frac{1}{1+t^2}$."
+    "explication": "On coupe l'intégrale en $0$ : $\\int_0^{+\\infty} e^{-(1 + i\\xi)t}\\,\\mathrm dt = \\frac{1}{1 + i\\xi}$ et $\\int_{-\\infty}^0 e^{(1 - i\\xi)t}\\,\\mathrm dt = \\frac{1}{1 - i\\xi}$, dont la somme vaut $\\frac{2}{1 + \\xi^2}$. Le choix $\\frac1{1+i\\xi}$ n'est que la contribution de $[0, +\\infty[$, et $\\pi e^{-|\\xi|}$ est la transformée de $t \\mapsto \\frac{1}{1+t^2}$."
   },
   {
     "id": "integration-qcm-08", "ch": "integration", "type": "qcm",
@@ -183,7 +183,7 @@
       "$f$ est continue sur $J \\times [a, b]$ et, pour tout $x \\in J$, $t \\mapsto f(x, t)$ est de classe $\\mathcal C^1$"
     ],
     "bonne": 0,
-    "explication": "Sur un segment, la continuité de $f$ et de $\\frac{\\partial f}{\\partial x}$ suffit : pas besoin de domination. Contre-exemple aux trois leurres : $f(x, t) = |x|$ sur $]-1, 1[ \\times [a, b]$ est continue, bornée, de classe $\\mathcal C^1$ en $t$, et $F(x) = (b - a)|x|$ n'est pas dérivable en $0$. La régularité doit porter sur la variable $x$."
+    "explication": "Sur un segment, la continuité de $f$ et de $\\frac{\\partial f}{\\partial x}$ suffit : aucune domination n'est à vérifier. Contre-exemple aux trois leurres : $f(x, t) = |x|$ sur $]-1, 1[ \\times [a, b]$ est continue, bornée, de classe $\\mathcal C^1$ en $t$, et $F(x) = (b - a)|x|$ n'est pas dérivable en $0$. La régularité doit porter sur la variable $x$."
   },
   {
     "id": "integration-qcm-09", "ch": "integration", "type": "qcm",
@@ -195,7 +195,7 @@
       "uniformément convergente"
     ],
     "bonne": 0,
-    "explication": "Le programme demande une suite croissante, sans hypothèse de signe. Sur $[0, +\\infty[$ : $f_n = -\\mathbf 1_{[0, n]}$ décroît, ses intégrales $-n$ sont majorées, mais $f = -1$ n'est pas intégrable. $f_n = \\mathbf 1_{[n, n+1]}$ (positives) et $f_n = \\frac1n\\mathbf 1_{[0, n]}$ (convergence uniforme) ont des intégrales égales à $1$ et une limite nulle."
+    "explication": "Le programme demande une suite croissante, sans hypothèse de signe. Sur $[0, +\\infty[$ : $f_n = -\\mathbf 1_{[0, n]}$ décroît, ses intégrales $-n$ sont majorées, mais $f = -1$ n'est pas intégrable. Les suites $f_n = \\mathbf 1_{[n, n+1]}$ (positives) et $f_n = \\frac1n\\mathbf 1_{[0, n]}$ (convergence uniforme) tendent vers $0$, mais leurs intégrales valent toutes $1$, et ne tendent donc pas vers l'intégrale de la limite, qui est nulle."
   },
   {
     "id": "integration-err-01", "ch": "integration", "type": "erreur",
@@ -206,7 +206,7 @@
       "Le théorème de dérivation sous le signe intégral donne alors $F'(x) = \\displaystyle\\int_0^x t\\,e^{xt}\\,\\mathrm dt$."
     ],
     "fausse": 2,
-    "explication": "Le théorème suppose un domaine d'intégration fixe ; ici $x$ est aussi dans la borne. Avec $G(x, y) = \\int_0^y e^{xt}\\,\\mathrm dt$ et $F(x) = G(x, x)$, on obtient $F'(x) = \\int_0^x t\\,e^{xt}\\,\\mathrm dt + e^{x^2}$. Contrôle : $F'(0) = 1$, alors que la copie donne $0$. Ici le plus simple est de calculer $F(x) = \\frac{e^{x^2} - 1}{x}$ pour $x \\ne 0$."
+    "explication": "Le théorème suppose un domaine d'intégration fixe ; ici $x$ est aussi dans la borne. Avec $G(x, y) = \\int_0^y e^{xt}\\,\\mathrm dt$, on a $F(x) = G(x, x)$, et la règle de la chaîne donne $F'(x) = \\int_0^x t\\,e^{xt}\\,\\mathrm dt + e^{x^2}$. On peut le contrôler en $0$ : $F'(0) = 1$, alors que la copie donne $0$. Ici le plus simple est de calculer $F(x) = \\frac{e^{x^2} - 1}{x}$ pour $x \\ne 0$."
   },
   {
     "id": "integration-err-02", "ch": "integration", "type": "erreur",
@@ -218,7 +218,7 @@
       "$F$ est de classe $\\mathcal C^1$ sur $]0, +\\infty[$ et $F'(x) = -\\displaystyle\\int_0^{+\\infty} \\frac{t\\,e^{-xt}}{1+t^2}\\,\\mathrm dt$."
     ],
     "fausse": 2,
-    "explication": "La dominante doit être indépendante de $x$, et $t\\,e^{-xt}$ ne l'est pas. Aucune domination n'existe d'ailleurs sur $]0, +\\infty[$ entier : $\\sup_{x > 0} \\frac{t\\,e^{-xt}}{1+t^2} = \\frac{t}{1+t^2}$ n'est pas intégrable. On domine sur $]a, +\\infty[$ par $t\\,e^{-at}$, pour tout $a > 0$ : la conclusion est juste, la justification ne l'est pas."
+    "explication": "La dominante doit être indépendante de $x$, et $t\\,e^{-xt}$ ne l'est pas. Aucune domination n'existe d'ailleurs sur $]0, +\\infty[$ entier : $\\sup_{x > 0} \\frac{t\\,e^{-xt}}{1+t^2} = \\frac{t}{1+t^2}$ n'est pas intégrable. On contourne la difficulté en dominant sur $]a, +\\infty[$ par $t\\,e^{-at}$, pour chaque $a > 0$. La conclusion de la copie est donc juste, mais sa justification ne l'est pas."
   },
   {
     "id": "integration-err-03", "ch": "integration", "type": "erreur",
@@ -230,7 +230,7 @@
       "Quand $\\varepsilon \\to 0$, l'intervalle $[\\varepsilon, 2\\varepsilon]$ se réduit à un point, donc la première intégrale tend vers $0$ ; la seconde tend vers $0$ quand $A \\to +\\infty$. Donc $I = 0$."
     ],
     "fausse": 3,
-    "explication": "Un intervalle qui rétrécit ne suffit pas quand l'intégrande explose. Ici $e^{-2\\varepsilon}\\ln 2 \\le \\int_\\varepsilon^{2\\varepsilon} \\frac{e^{-u}}{u}\\,\\mathrm du \\le e^{-\\varepsilon}\\ln 2$, qui tend vers $\\ln 2$. Donc $I = \\ln 2$. Le résultat $I = 0$ était d'ailleurs suspect : l'intégrande est strictement positif."
+    "explication": "Un intervalle qui rétrécit ne suffit pas quand l'intégrande explose. Ici, en encadrant $e^{-u}$ sur $[\\varepsilon, 2\\varepsilon]$, on obtient $e^{-2\\varepsilon}\\ln 2 \\le \\int_\\varepsilon^{2\\varepsilon} \\frac{e^{-u}}{u}\\,\\mathrm du \\le e^{-\\varepsilon}\\ln 2$, donc cette intégrale tend vers $\\ln 2$, et $I = \\ln 2$. Le résultat $I = 0$ était d'ailleurs suspect : l'intégrande est strictement positif."
   },
   {
     "id": "integration-err-04", "ch": "integration", "type": "erreur",
@@ -253,7 +253,7 @@
       "Donc $I = \\displaystyle\\sum_{n=1}^{+\\infty} \\frac1{n^2} = \\frac{\\pi^2}{6}$."
     ],
     "fausse": 2,
-    "explication": "Le reste vaut $\\frac{t\\,e^{-(N+1)t}}{1 - e^{-t}}$, qui tend vers $1$ quand $t \\to 0^+$ : la convergence n'est pas uniforme. Et sur un intervalle non borné, la convergence uniforme ne suffirait de toute façon pas. La bonne justification : les $u_n$ sont positives, intégrables, et $\\sum \\int |u_n| = \\sum \\frac1{n^2}$ converge (théorème d'intégration terme à terme)."
+    "explication": "Le reste d'ordre $N$ vaut $\\frac{t\\,e^{-(N+1)t}}{1 - e^{-t}}$, qui tend vers $1$ quand $t \\to 0^+$ : la convergence n'est pas uniforme. Et sur un intervalle non borné, la convergence uniforme ne suffirait de toute façon pas. La bonne justification est le théorème d'intégration terme à terme : les $u_n : t \\mapsto t\\,e^{-nt}$ sont positives et intégrables, et $\\sum \\int |u_n| = \\sum \\frac1{n^2}$ converge."
   },
   {
     "id": "integration-err-06", "ch": "integration", "type": "erreur",
@@ -306,7 +306,7 @@
         "retour": "La série obtenue relève du critère spécial des séries alternées, mais il faut prouver la décroissance de $|a_k|$ puis traiter les bornes non multiples de $\\pi$ : c'est plus long."
       }
     ],
-    "direction": "En $0$, $\\frac{\\sin t}{t} \\to 1$ : la fonction se prolonge par continuité, rien à faire. Sur $[1, X]$ : $\\int_1^X \\frac{\\sin t}{t}\\,\\mathrm dt = \\cos 1 - \\frac{\\cos X}{X} - \\int_1^X \\frac{\\cos t}{t^2}\\,\\mathrm dt$. Quand $X \\to +\\infty$, $\\frac{\\cos X}{X} \\to 0$ et $\\left|\\frac{\\cos t}{t^2}\\right| \\le \\frac1{t^2}$ est intégrable : l'intégrale converge."
+    "direction": "En $0$, $\\frac{\\sin t}{t} \\to 1$ : la fonction se prolonge par continuité, donc il n'y a pas de difficulté. Sur $[1, X]$, l'intégration par parties donne $\\int_1^X \\frac{\\sin t}{t}\\,\\mathrm dt = \\cos 1 - \\frac{\\cos X}{X} - \\int_1^X \\frac{\\cos t}{t^2}\\,\\mathrm dt$. Quand $X \\to +\\infty$, $\\frac{\\cos X}{X} \\to 0$ et $\\left|\\frac{\\cos t}{t^2}\\right| \\le \\frac1{t^2}$ est intégrable : l'intégrale converge."
   },
   {
     "id": "integration-piste-02", "ch": "integration", "type": "piste",
@@ -337,7 +337,7 @@
         "retour": "L'intervalle d'intégration $]0, +\\infty[$ n'est pas un segment, et l'intégrande n'est pas continu jusqu'en $t = 0$ lorsque $x < 1$."
       }
     ],
-    "direction": "Soit $0 < a < b$. Pour $x \\in \\,]a, b[$ et $t > 0$, $\\left|\\frac{\\partial}{\\partial x}\\left(t^{x-1}e^{-t}\\right)\\right| = |\\ln t|\\,t^{x-1}e^{-t} \\le |\\ln t|\\left(t^{a-1} + t^{b-1}\\right)e^{-t}$, intégrable sur $]0, +\\infty[$. Donc $\\Gamma$ est dérivable sur $]a, b[$, avec $\\Gamma'(x) = \\int_0^{+\\infty} \\ln t\\;t^{x-1}e^{-t}\\,\\mathrm dt$, continue par le théorème de continuité (même domination). $a$ et $b$ étant arbitraires, $\\Gamma$ est $\\mathcal C^1$ sur $]0, +\\infty[$."
+    "direction": "Soit $0 < a < b$. Pour $x \\in \\,]a, b[$ et $t > 0$, $\\left|\\frac{\\partial}{\\partial x}\\left(t^{x-1}e^{-t}\\right)\\right| = |\\ln t|\\,t^{x-1}e^{-t} \\le |\\ln t|\\left(t^{a-1} + t^{b-1}\\right)e^{-t}$, intégrable sur $]0, +\\infty[$. Donc $\\Gamma$ est dérivable sur $]a, b[$, avec $\\Gamma'(x) = \\int_0^{+\\infty} \\ln t\\;t^{x-1}e^{-t}\\,\\mathrm dt$, continue par le théorème de continuité (même domination). Comme $a$ et $b$ sont arbitraires, $\\Gamma$ est $\\mathcal C^1$ sur $]0, +\\infty[$."
   },
   {
     "id": "integration-piste-03", "ch": "integration", "type": "piste",
@@ -368,7 +368,7 @@
         "retour": "Les intégrales sur $[0, n]$ font apparaître des sommes inextricables ; seule la limite est demandée."
       }
     ],
-    "direction": "$f_n(t) \\to e^{-t}$ pour tout $t \\ge 0$, et $0 \\le f_n(t) \\le e^{t}e^{-2t} = e^{-t}$ car $\\ln(1 + u) \\le u$. Par convergence dominée (ou monotone), la limite vaut $\\int_0^{+\\infty} e^{-t}\\,\\mathrm dt = 1$."
+    "direction": "On prolonge l'intégrande par $0$ au-delà de $n$, ce qui définit $f_n$ sur $[0, +\\infty[$. Pour tout $t \\ge 0$, $f_n(t) \\to e^{t}e^{-2t} = e^{-t}$, et $0 \\le f_n(t) \\le e^{-t}$ car $\\ln(1 + u) \\le u$ donne $\\left(1 + \\frac tn\\right)^n \\le e^t$. Par convergence dominée (ou monotone), la limite vaut $\\int_0^{+\\infty} e^{-t}\\,\\mathrm dt = 1$."
   },
   {
     "id": "integration-piste-04", "ch": "integration", "type": "piste",
@@ -384,7 +384,7 @@
         "titre": "Développer $\\cos(xt)$ en série entière et intégrer terme à terme",
         "info": "Si $\\sum u_k$ converge simplement vers $S$ continue par morceaux, avec $u_k$ intégrables et $\\sum \\int |u_k| < +\\infty$, alors $\\int S = \\sum \\int u_k$.",
         "verdict": "bon",
-        "retour": "Ça marche : $\\sum \\int |u_k| = \\int_0^{+\\infty} \\mathrm{ch}(xt)\\,e^{-t^2}\\,\\mathrm dt < +\\infty$. Il faut ensuite calculer les $\\int_0^{+\\infty} t^{2k}e^{-t^2}\\,\\mathrm dt$ et reconnaître une série exponentielle."
+        "retour": "Cette piste marche, car $\\sum \\int |u_k| = \\int_0^{+\\infty} \\mathrm{ch}(xt)\\,e^{-t^2}\\,\\mathrm dt < +\\infty$. Il faut ensuite calculer les $\\int_0^{+\\infty} t^{2k}e^{-t^2}\\,\\mathrm dt$ et reconnaître une série exponentielle."
       },
       {
         "titre": "Chercher une primitive",
@@ -399,7 +399,7 @@
         "retour": "Le paramètre passe dans la gaussienne, $e^{-u^2/x^2}$, sans rien simplifier ; et ce changement n'a pas de sens pour $x = 0$."
       }
     ],
-    "direction": "$F'(x) = -\\int_0^{+\\infty} t\\,e^{-t^2}\\sin(xt)\\,\\mathrm dt$. Par parties, avec la primitive $-\\frac12 e^{-t^2}$ (crochet nul en $0$ et en $+\\infty$), $F'(x) = -\\frac x2 F(x)$. Donc $F(x) = F(0)\\,e^{-x^2/4} = \\frac{\\sqrt\\pi}{2}e^{-x^2/4}$."
+    "direction": "La domination par $t\\,e^{-t^2}$ permet de dériver sous le signe intégral : $F'(x) = -\\int_0^{+\\infty} t\\,e^{-t^2}\\sin(xt)\\,\\mathrm dt$. On intègre par parties, avec $-\\frac12 e^{-t^2}$ comme primitive de $t\\,e^{-t^2}$ ; le crochet est nul en $0$ et en $+\\infty$, et il reste $F'(x) = -\\frac x2 F(x)$. On résout cette équation différentielle : $F(x) = F(0)\\,e^{-x^2/4} = \\frac{\\sqrt\\pi}{2}e^{-x^2/4}$."
   },
   {
     "id": "integration-piste-05", "ch": "integration", "type": "piste",
@@ -430,7 +430,7 @@
         "retour": "Elle ignore la borne $0$, et remplacer l'intégrale par une série ne simplifie rien ici."
       }
     ],
-    "direction": "L'intégrande est continu et positif sur $]0, +\\infty[$. En $0$ : $\\frac{1 - e^{-t}}{t^\\alpha} \\sim t^{1-\\alpha}$, convergence si et seulement si $\\alpha < 2$. En $+\\infty$ : $\\frac{1 - e^{-t}}{t^\\alpha} \\sim \\frac{1}{t^\\alpha}$, convergence si et seulement si $\\alpha > 1$. Réponse : $1 < \\alpha < 2$."
+    "direction": "L'intégrande est continu et positif sur $]0, +\\infty[$. En $0$, $\\frac{1 - e^{-t}}{t^\\alpha} \\sim t^{1-\\alpha}$, donc l'intégrale y converge si et seulement si $\\alpha - 1 < 1$, c'est-à-dire $\\alpha < 2$. En $+\\infty$, $\\frac{1 - e^{-t}}{t^\\alpha} \\sim \\frac{1}{t^\\alpha}$, donc elle y converge si et seulement si $\\alpha > 1$. L'intégrale converge donc exactement pour $1 < \\alpha < 2$."
   },
   {
     "id": "integration-piste-06", "ch": "integration", "type": "piste",
@@ -461,7 +461,7 @@
         "retour": "$x\\,Lf(x) - \\ell = \\int_0^{+\\infty} x(f(t) - \\ell)e^{-xt}\\,\\mathrm dt$ : le morceau sur $[0, A]$ est majoré par $2\\|f\\|_\\infty\\,xA$, celui sur $[A, +\\infty[$ par $\\varepsilon$."
       }
     ],
-    "direction": "Par $u = xt$, $x\\,Lf(x) = \\int_0^{+\\infty} f\\!\\left(\\frac ux\\right)e^{-u}\\,\\mathrm du$. Pour toute suite $x_n \\to 0^+$, l'intégrande tend vers $\\ell\\,e^{-u}$ pour tout $u > 0$, avec la domination $\\|f\\|_\\infty e^{-u}$. Par convergence dominée, $x_n Lf(x_n) \\to \\ell$ ; d'où la limite par caractérisation séquentielle."
+    "direction": "Le changement de variable $u = xt$ donne $x\\,Lf(x) = \\int_0^{+\\infty} f\\!\\left(\\frac ux\\right)e^{-u}\\,\\mathrm du$. Pour toute suite $x_n \\to 0^+$, l'intégrande tend vers $\\ell\\,e^{-u}$ pour tout $u > 0$, avec la domination $\\|f\\|_\\infty e^{-u}$. Par convergence dominée, $x_n Lf(x_n) \\to \\ell$ ; d'où la limite par caractérisation séquentielle."
   },
   {
     "id": "integration-piste-07", "ch": "integration", "type": "piste",
@@ -492,7 +492,7 @@
         "retour": "La continuité de $F$ ne donne pas sa valeur. Il faut une information sur $F'$."
       }
     ],
-    "direction": "L'intégrande est continu sur $]0, 1[$, tend vers $x$ en $1$ et est intégrable en $0$. Sa dérivée partielle $t^x$ est dominée par $t^a$ sur $]a, +\\infty[$. Donc $F'(x) = \\int_0^1 t^x\\,\\mathrm dt = \\frac{1}{x+1}$ et, comme $F(0) = 0$, $F(x) = \\ln(1 + x)$."
+    "direction": "L'intégrande est continu sur $]0, 1[$, tend vers $x$ en $1$, et sa valeur absolue est majorée par $1 + t^x$ près de $0$ : il est donc intégrable. Sa dérivée partielle $t^x$ est dominée par $t^a$ sur $]a, +\\infty[$, pour tout $a > -1$. Donc $F'(x) = \\int_0^1 t^x\\,\\mathrm dt = \\frac{1}{x+1}$ et, comme $F(0) = 0$, $F(x) = \\ln(1 + x)$."
   },
   {
     "id": "integration-piste-08", "ch": "integration", "type": "piste",
@@ -523,7 +523,7 @@
         "retour": "On obtient $\\int_0^1 \\frac{\\ln(1-u)}{-u}\\,\\mathrm du$ : le problème est déplacé, pas résolu."
       }
     ],
-    "direction": "Pour $t \\in \\,]0, 1[$, $\\frac{\\ln t}{t-1} = \\sum_{n \\ge 0} (-\\ln t)\\,t^n$, termes positifs et intégrables, avec $\\int_0^1 -t^n \\ln t\\,\\mathrm dt = \\frac{1}{(n+1)^2}$ (par parties). La série $\\sum \\frac{1}{(n+1)^2}$ converge et la somme est continue sur $]0, 1[$ : le théorème d'intégration terme à terme conclut."
+    "direction": "Pour $t \\in \\,]0, 1[$, $\\frac{\\ln t}{t-1} = \\sum_{n \\ge 0} (-\\ln t)\\,t^n$, série dont les termes sont positifs et intégrables. Une intégration par parties donne $\\int_0^1 -t^n \\ln t\\,\\mathrm dt = \\frac{1}{(n+1)^2}$. La série $\\sum \\frac{1}{(n+1)^2}$ converge et la somme est continue sur $]0, 1[$ : le théorème d'intégration terme à terme conclut."
   },
   {
     "id": "integration-piste-09", "ch": "integration", "type": "piste",
@@ -582,10 +582,10 @@
         "titre": "Majorer $e^{-t^2} \\le e^{-t}$ pour $t \\ge 1$",
         "info": "Si $0 \\le f \\le g$, alors $\\int_x^{+\\infty} f \\le \\int_x^{+\\infty} g$.",
         "verdict": "impasse",
-        "retour": "On obtient $R(x) \\le e^{-x}$, majoration bien trop grossière, et aucun équivalent."
+        "retour": "On obtient $R(x) \\le e^{-x}$ : cette majoration est bien trop grossière et ne donne aucun équivalent."
       }
     ],
-    "direction": "$\\int_x^A e^{-t^2}\\,\\mathrm dt = \\left[-\\frac{e^{-t^2}}{2t}\\right]_x^A - \\int_x^A \\frac{e^{-t^2}}{2t^2}\\,\\mathrm dt$. Quand $A \\to +\\infty$ : $R(x) = \\frac{e^{-x^2}}{2x} - \\int_x^{+\\infty} \\frac{e^{-t^2}}{2t^2}\\,\\mathrm dt$, et le dernier terme est majoré par $\\frac{R(x)}{2x^2} = o(R(x))$. Donc $R(x) \\sim \\frac{e^{-x^2}}{2x}$."
+    "direction": "On intègre par parties : $\\int_x^A e^{-t^2}\\,\\mathrm dt = \\left[-\\frac{e^{-t^2}}{2t}\\right]_x^A - \\int_x^A \\frac{e^{-t^2}}{2t^2}\\,\\mathrm dt$. Quand $A \\to +\\infty$, on obtient $R(x) = \\frac{e^{-x^2}}{2x} - \\int_x^{+\\infty} \\frac{e^{-t^2}}{2t^2}\\,\\mathrm dt$, et le dernier terme est majoré par $\\frac{R(x)}{2x^2} = o(R(x))$. Donc $R(x) \\sim \\frac{e^{-x^2}}{2x}$."
   },
   {
     "id": "integration-piste-11", "ch": "integration", "type": "piste",
@@ -601,7 +601,7 @@
         "titre": "Comparaison somme-intégrale",
         "info": "Si $g$ est positive et décroissante, $\\int_k^{k+1} g \\le g(k) \\le \\int_{k-1}^{k} g$.",
         "verdict": "possible",
-        "retour": "Avec $g(t) = \\frac{n}{n^2 + t^2}$, on encadre la somme entre $\\arctan\\frac{n+1}{n} - \\arctan\\frac1n$ et $\\arctan 1$ : ça aboutit, en un peu plus long."
+        "retour": "Avec $g(t) = \\frac{n}{n^2 + t^2}$, on encadre la somme entre $\\arctan\\frac{n+1}{n} - \\arctan\\frac1n$ et $\\arctan 1$. Cette piste aboutit, en un peu plus long."
       },
       {
         "titre": "Sommation des équivalents",
@@ -613,10 +613,10 @@
         "titre": "Encadrer par $n$ fois le plus petit et le plus grand terme",
         "info": "Une somme de $n$ termes est comprise entre $n$ fois son plus petit terme et $n$ fois son plus grand.",
         "verdict": "impasse",
-        "retour": "On obtient seulement $\\frac12 \\le S_n \\le 1$ : un encadrement, pas une limite."
+        "retour": "On obtient seulement $\\frac12 \\le S_n \\le 1$ : cet encadrement ne donne pas la limite."
       }
     ],
-    "direction": "$S_n = \\frac1n\\sum_{k=1}^n f\\!\\left(\\frac kn\\right)$ avec $f(t) = \\frac{1}{1+t^2}$, continue sur $[0, 1]$. Donc $S_n \\to \\int_0^1 \\frac{\\mathrm dt}{1+t^2} = \\frac\\pi4$."
+    "direction": "On écrit $S_n = \\frac1n\\sum_{k=1}^n f\\!\\left(\\frac kn\\right)$ avec $f(t) = \\frac{1}{1+t^2}$, continue sur $[0, 1]$. Donc $S_n \\to \\int_0^1 \\frac{\\mathrm dt}{1+t^2} = \\frac\\pi4$."
   },
   {
     "id": "integration-piste-12", "ch": "integration", "type": "piste",
@@ -638,7 +638,7 @@
         "titre": "Couper en $[0, 1 - \\eta]$ et $[1 - \\eta, 1]$",
         "info": "Sur $[0, 1-\\eta]$, $t^n \\le (1 - \\eta)^n$ tend uniformément vers $0$ ; le morceau restant est de longueur $\\eta$.",
         "verdict": "possible",
-        "retour": "Avec la continuité uniforme de $f$, ça aboutit, mais c'est refaire à la main une convergence dominée."
+        "retour": "Avec la continuité uniforme de $f$, cette piste aboutit, mais elle revient à refaire à la main une convergence dominée."
       },
       {
         "titre": "Changement de variable $u = t^n$",
@@ -647,7 +647,7 @@
         "retour": "On obtient $\\frac1n\\int_0^1 f(u)\\,u^{\\frac1n - 1}\\,\\mathrm du$, intégrale impropre en $0$ qui n'est pas plus simple à étudier."
       }
     ],
-    "direction": "Pour $t \\in [0, 1[$, $t^n \\to 0$ donc $f(t^n) \\to f(0)$ par continuité ; en $t = 1$, la valeur reste $f(1)$. La limite est continue par morceaux et $|f(t^n)| \\le \\|f\\|_\\infty$. Par convergence dominée, $\\int_0^1 f(t^n)\\,\\mathrm dt \\to f(0)$."
+    "direction": "Pour $t \\in [0, 1[$, $t^n \\to 0$ donc $f(t^n) \\to f(0)$ par continuité ; en $t = 1$, la valeur reste $f(1)$. La limite simple est continue par morceaux et $|f(t^n)| \\le \\|f\\|_\\infty$. Par convergence dominée, $\\int_0^1 f(t^n)\\,\\mathrm dt \\to f(0)$."
   },
   {
     "id": "integration-piste-13", "ch": "integration", "type": "piste",
@@ -678,7 +678,7 @@
         "retour": "La continuité de $\\widehat f$ et de $\\widehat{f'}$ ne relie pas ces deux fonctions."
       }
     ],
-    "direction": "$f(x) = f(0) + \\int_0^x f'$ et $f'$ est intégrable : $f$ a des limites finies en $\\pm\\infty$, nécessairement nulles puisque $f$ est intégrable. Sur $[-A, A]$, $\\int_{-A}^{A} f'(t)e^{-i\\xi t}\\,\\mathrm dt = \\left[f(t)e^{-i\\xi t}\\right]_{-A}^{A} + i\\xi\\int_{-A}^{A} f(t)e^{-i\\xi t}\\,\\mathrm dt$, et on fait tendre $A$ vers $+\\infty$."
+    "direction": "On écrit $f(x) = f(0) + \\int_0^x f'$. Comme $f'$ est intégrable, $f$ a des limites finies en $\\pm\\infty$, nécessairement nulles puisque $f$ est intégrable. Sur $[-A, A]$, $\\int_{-A}^{A} f'(t)e^{-i\\xi t}\\,\\mathrm dt = \\left[f(t)e^{-i\\xi t}\\right]_{-A}^{A} + i\\xi\\int_{-A}^{A} f(t)e^{-i\\xi t}\\,\\mathrm dt$, et on fait tendre $A$ vers $+\\infty$."
   },
   {
     "id": "integration-cours-01", "ch": "integration", "type": "cours",
@@ -687,7 +687,7 @@
     "question": "L'intégrale $\\displaystyle\\int_0^{+\\infty}\\frac{\\mathrm dt}{t^\\alpha(1 + t)}$ converge si et seulement si :",
     "choix": ["$0 < \\alpha < 1$","$\\alpha < 1$","$\\alpha > 0$","$\\alpha > 1$"],
     "bonne": 0,
-    "explication": "En $0$, la fonction est équivalente à $\\frac1{t^\\alpha}$ : il faut $\\alpha < 1$. En $+\\infty$, à $\\frac{1}{t^{\\alpha + 1}}$ : il faut $\\alpha + 1 > 1$. Les deux conditions ensemble donnent $0 < \\alpha < 1$."
+    "explication": "En $0$, la fonction est équivalente à $\\frac1{t^\\alpha}$ : il faut $\\alpha < 1$. En $+\\infty$, elle est équivalente à $\\frac{1}{t^{\\alpha + 1}}$ : il faut $\\alpha + 1 > 1$, c'est-à-dire $\\alpha > 0$. Les deux conditions ensemble donnent $0 < \\alpha < 1$."
   },
   {
     "id": "integration-cours-02", "ch": "integration", "type": "cours",
@@ -696,12 +696,12 @@
     "question": "La limite de $I_n = \\displaystyle\\int_0^n\\left(1 - \\frac tn\\right)^n e^{t/2}\\,\\mathrm dt$ est :",
     "choix": ["$2$","$1$","$+\\infty$","$\\frac12$"],
     "bonne": 0,
-    "explication": "On pose $f_n(t) = \\left(1 - \\frac tn\\right)^n e^{t/2}$ sur $[0, n]$ et $0$ au-delà. Alors $f_n(t) \\to e^{-t/2}$, et $\\ln(1 - u) \\le -u$ donne $0 \\le f_n(t) \\le e^{-t}e^{t/2} = e^{-t/2}$, intégrable sur $[0, +\\infty[$. Donc $I_n \\to \\int_0^{+\\infty}e^{-t/2}\\,\\mathrm dt = 2$."
+    "explication": "On pose $f_n(t) = \\left(1 - \\frac tn\\right)^n e^{t/2}$ sur $[0, n]$ et $0$ au-delà. Alors $f_n(t) \\to e^{-t/2}$, et $\\ln(1 - u) \\le -u$ donne $0 \\le f_n(t) \\le e^{-t}e^{t/2} = e^{-t/2}$, intégrable sur $[0, +\\infty[$. Par convergence dominée, $I_n \\to \\int_0^{+\\infty}e^{-t/2}\\,\\mathrm dt = 2$."
   },
   {
     "id": "integration-cours-03", "ch": "integration", "type": "cours",
     "titre": "Dériver une intégrale à paramètre",
-    "enonce": "Soit $F(x) = \\displaystyle\\int_I f(x, t)\\,\\mathrm dt$. Si $f(x, \\cdot)$ est intégrable pour tout $x$, si $f(\\cdot, t)$ est de classe $\\mathcal C^1$ sur $J$ et si $\\left|\\frac{\\partial f}{\\partial x}(x, t)\\right| \\le \\varphi(t)$ avec $\\varphi$ intégrable, alors $F$ est $\\mathcal C^1$ et $F'(x) = \\displaystyle\\int_I\\frac{\\partial f}{\\partial x}(x, t)\\,\\mathrm dt$. La **domination sur tout segment** de $J$ suffit : la dérivabilité est une propriété locale.",
+    "enonce": "Soit $F(x) = \\displaystyle\\int_I f(x, t)\\,\\mathrm dt$. Si $f(x, \\cdot)$ est intégrable pour tout $x$, si $f(\\cdot, t)$ est de classe $\\mathcal C^1$ sur $J$, si $\\frac{\\partial f}{\\partial x}(x, \\cdot)$ est continue par morceaux et si $\\left|\\frac{\\partial f}{\\partial x}(x, t)\\right| \\le \\varphi(t)$ avec $\\varphi$ intégrable et indépendante de $x$, alors $F$ est $\\mathcal C^1$ et $F'(x) = \\displaystyle\\int_I\\frac{\\partial f}{\\partial x}(x, t)\\,\\mathrm dt$. La **domination sur tout segment** de $J$ suffit : la dérivabilité est une propriété locale.",
     "question": "Pour montrer que $F(x) = \\displaystyle\\int_0^{+\\infty}\\frac{e^{-xt}}{1 + t^2}\\,\\mathrm dt$ est $\\mathcal C^1$ sur $]0, +\\infty[$, on domine $\\left|\\frac{\\partial f}{\\partial x}(x, t)\\right| = \\frac{t\\,e^{-xt}}{1 + t^2}$ par :",
     "choix": ["$\\frac{t\\,e^{-at}}{1 + t^2}$ pour $x \\ge a$, où $a > 0$ est quelconque","$\\frac{t}{1 + t^2}$ pour tout $x > 0$","$\\frac{1}{1 + t^2}$ pour tout $x > 0$","$t\\,e^{-xt}$, qui est intégrable pour chaque $x > 0$"],
     "bonne": 0,

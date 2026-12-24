@@ -108,7 +108,7 @@
        "type": "vf",
        "enonce": "$\\int_{-1}^{1} t^5\\,\\mathrm dt = 0$.",
        "reponse": true,
-       "explication": "$t \\mapsto t^5$ est impaire et l'intervalle est symétrique : l'aire à gauche compense exactement celle de droite."
+       "explication": "La fonction $t \\mapsto t^5$ est impaire et l'intervalle est symétrique : l'aire à gauche compense exactement celle de droite."
       },
       {
        "type": "qcm",
@@ -120,13 +120,13 @@
         "$8$"
        ],
        "bonne": 0,
-       "explication": "Ce sont deux triangles de base $2$ et de hauteur $2$, d'aire $2$ chacun. La valeur absolue est paire et positive : rien ne se compense, le leurre $0$ vient de la confusion avec une fonction impaire."
+       "explication": "Ce sont deux triangles de base $2$ et de hauteur $2$, d'aire $2$ chacun. La valeur absolue est paire et positive, donc rien ne se compense. Le leurre $0$ vient d'une confusion avec une fonction impaire."
       },
       {
        "type": "vf",
        "enonce": "La fonction qui vaut $\\frac1x$ sur $]0, 1]$ et $0$ en $0$ est continue par morceaux sur $[0, 1]$.",
        "reponse": false,
-       "explication": "Elle n'a pas de limite finie en $0$. Continue par morceaux impose des limites finies au bord de chaque morceau."
+       "explication": "Elle n'a pas de limite finie en $0$. Or une fonction continue par morceaux doit avoir des limites finies au bord de chaque morceau."
       }
      ]
     },
@@ -162,7 +162,7 @@
       },
       {
        "k": "att",
-       "t": "Les deux hypothèses comptent. Sans la positivité : $t \\mapsto t - \\frac12$ est d'intégrale nulle sur $[0, 1]$ sans être nulle. Sans la continuité : la fonction nulle partout sauf en $\\frac12$, où elle vaut $1$, est positive, d'intégrale nulle, et pas nulle."
+       "t": "Les deux hypothèses comptent. Sans la positivité, le résultat est faux : $t \\mapsto t - \\frac12$ est d'intégrale nulle sur $[0, 1]$ sans être nulle. Sans la continuité, il est faux aussi : la fonction nulle partout sauf en $\\frac12$, où elle vaut $1$, est positive et d'intégrale nulle, mais elle n'est pas la fonction nulle."
       }
      ],
      "quiz": [
@@ -170,7 +170,7 @@
        "type": "vf",
        "enonce": "Si $f$ est continue sur $[0, 1]$ et si $\\int_0^1 f = 0$, alors $f$ est nulle.",
        "reponse": false,
-       "explication": "Il faut aussi que $f$ soit positive. $f(t) = t - \\frac12$ est continue, d'intégrale nulle, mais pas nulle : les aires positive et négative se compensent."
+       "explication": "Il faut aussi que $f$ soit positive. Par exemple, $f(t) = t - \\frac12$ est continue, d'intégrale nulle, mais pas nulle : les aires positive et négative se compensent."
       },
       {
        "type": "vf",
@@ -202,11 +202,11 @@
       },
       {
        "k": "p",
-       "t": "C'est l'inégalité de Cauchy-Schwarz pour le produit scalaire $\\langle f, g\\rangle = \\int_a^b fg$ sur les fonctions continues. La preuve classique : le polynôme $\\lambda \\mapsto \\int_a^b (f + \\lambda g)^2$ est positif, donc son discriminant est négatif ou nul."
+       "t": "C'est l'inégalité de Cauchy-Schwarz pour le produit scalaire $\\langle f, g\\rangle = \\int_a^b fg$ sur les fonctions continues. Voici la preuve classique. Si $\\int_a^b g^2 \\ne 0$, l'expression $\\int_a^b (f + \\lambda g)^2$ est un polynôme du second degré en $\\lambda$. Il est toujours positif ou nul, donc son discriminant est négatif ou nul, et c'est l'inégalité cherchée."
       },
       {
        "k": "ex",
-       "t": "Avec $g = 1$ sur $[0, 1]$ : $\\left(\\int_0^1 f\\right)^2 \\le \\int_0^1 f^2$. La moyenne au carré est inférieure à la moyenne des carrés."
+       "t": "En prenant $g = 1$ sur $[0, 1]$, on obtient $\\left(\\int_0^1 f\\right)^2 \\le \\int_0^1 f^2$ : le carré de la moyenne est inférieur ou égal à la moyenne des carrés."
       },
       {
        "k": "def",
@@ -240,13 +240,13 @@
         "uniformément, mais pas en moyenne"
        ],
        "bonne": 0,
-       "explication": "$\\int_0^1 t^{2n} = \\frac{1}{2n + 1} \\to 0$, mais $\\sup_{[0,1]} t^n = 1$. Le dernier choix est impossible : la convergence uniforme entraîne toujours la convergence en moyenne sur un segment."
+       "explication": "On calcule $\\int_0^1 t^{2n}\\,\\mathrm dt = \\frac{1}{2n + 1} \\to 0$, donc la suite tend vers $0$ en moyenne quadratique. Mais $\\sup_{[0,1]} t^n = 1$ pour tout $n$, donc la convergence n'est pas uniforme. L'inverse, uniformément mais pas en moyenne, est impossible : la convergence uniforme entraîne toujours la convergence en moyenne sur un segment."
       },
       {
        "type": "vf",
        "enonce": "Sur $[0, 1]$, si $\\|f_n\\|_1 \\to 0$, alors $\\|f_n\\|_\\infty \\to 0$.",
        "reponse": false,
-       "explication": "$t^n$ est un contre-exemple : la moyenne tend vers $0$, le sup reste égal à $1$."
+       "explication": "La suite $f_n(t) = t^n$ est un contre-exemple : $\\|f_n\\|_1 = \\frac{1}{n+1}$ tend vers $0$, mais le sup reste égal à $1$."
       }
      ]
     },
@@ -432,13 +432,13 @@
         "$+\\infty$"
        ],
        "bonne": 0,
-       "explication": "$\\frac{1}{n + k} = \\frac1n \\cdot \\frac{1}{1 + k/n}$ : somme de Riemann de $t \\mapsto \\frac{1}{1 + t}$ sur $[0, 1]$, d'intégrale $\\ln 2$. Le leurre $0$ vient de ce que chaque terme tend vers $0$ ; mais il y en a $n$."
+       "explication": "On écrit $\\frac{1}{n + k} = \\frac1n \\cdot \\frac{1}{1 + k/n}$ : c'est une somme de Riemann de $t \\mapsto \\frac{1}{1 + t}$ sur $[0, 1]$, d'intégrale $\\ln 2$. Le leurre $0$ vient de ce que chaque terme tend vers $0$, mais il y a $n$ termes."
       },
       {
        "type": "vf",
        "enonce": "Si $f$ est continue sur $[0, 1]$, alors $\\frac1n\\sum_{k=0}^{n-1} f\\left(\\frac kn\\right) \\to \\int_0^1 f$.",
        "reponse": true,
-       "explication": "Somme de Riemann « à gauche » sur $[0, 1]$ : le théorème s'applique aux fonctions continues par morceaux, donc aux continues."
+       "explication": "C'est une somme de Riemann « à gauche » sur $[0, 1]$. Le théorème s'applique aux fonctions continues par morceaux, donc aux fonctions continues."
       }
      ]
     }
@@ -463,7 +463,7 @@
       },
       {
        "k": "att",
-       "t": "Si $f$ est seulement continue par morceaux, $F$ est continue, mais n'est dérivable qu'aux points où $f$ est continue. Avec $f$ la partie entière, $F(x) = \\int_0^x \\lfloor t \\rfloor\\,\\mathrm dt$ a une pente $0$ juste avant $1$ et une pente $1$ juste après : pas de dérivée en $1$."
+       "t": "Si $f$ est seulement continue par morceaux, $F$ est continue, et elle est dérivable en tout point où $f$ est continue, mais elle peut ne pas l'être ailleurs. Avec $f$ la partie entière, $F(x) = \\int_0^x \\lfloor t \\rfloor\\,\\mathrm dt$ a une pente $0$ juste avant $1$ et une pente $1$ juste après : elle n'est pas dérivable en $1$."
       },
       {
        "k": "met",
@@ -486,7 +486,7 @@
         "$\\cos x$"
        ],
        "bonne": 0,
-       "explication": "$f(v(x))\\,v'(x)$ avec $v(x) = x^2$ : on évalue $\\cos$ en $x^2$ et on multiplie par $2x$. Le leurre $\\cos(x^2)$ oublie le facteur $v'(x)$."
+       "explication": "On applique la formule $f(v(x))\\,v'(x)$ avec $v(x) = x^2$ : on évalue $\\cos$ en $x^2$ et on multiplie par $2x$. Le leurre $\\cos(x^2)$ oublie le facteur $v'(x)$."
       },
       {
        "type": "vf",
@@ -498,7 +498,7 @@
        "type": "vf",
        "enonce": "Si $f$ est continue sur $[0, 1]$ et si $\\int_0^x f = 0$ pour tout $x \\in [0, 1]$, alors $f$ est nulle.",
        "reponse": true,
-       "explication": "La fonction $x \\mapsto \\int_0^x f$ est nulle, donc sa dérivée, qui est $f$, aussi. Ici pas besoin de positivité : l'hypothèse porte sur toutes les bornes $x$."
+       "explication": "La fonction $x \\mapsto \\int_0^x f$ est nulle, donc sa dérivée, qui est $f$, aussi. Ici, la positivité n'est pas nécessaire, car l'hypothèse porte sur toutes les bornes $x$."
       }
      ]
     },
@@ -539,7 +539,7 @@
         "utiliser la parité de l'intégrande"
        ],
        "bonne": 0,
-       "explication": "En dérivant $t$, on obtient $1$, et il reste $\\int \\cos t$, immédiat. Dans l'autre sens, on ferait apparaître $t^2$ : c'est pire."
+       "explication": "En dérivant $t$, on obtient $1$, et il reste une intégrale de $\\cos t$, qui est immédiate. Dans l'autre sens, on ferait apparaître $t^2$, et l'intégrale serait plus compliquée qu'au départ."
       },
       {
        "type": "qcm",
@@ -584,7 +584,7 @@
       },
       {
        "k": "att",
-       "t": "$\\varphi$ doit être $\\mathcal C^1$ sur **tout** l'intervalle. Pour $I = \\int_{-1}^1 \\frac{\\mathrm dt}{1 + t^2}$, poser $t = \\frac1u$ donne $I = -I$, donc $I = 0$, alors que $I = \\frac\\pi2 > 0$. L'erreur : $u \\mapsto \\frac1u$ n'est pas définie en $0$, qui est entre $-1$ et $1$."
+       "t": "La fonction $\\varphi$ doit être $\\mathcal C^1$ sur **tout** l'intervalle. Pour $I = \\int_{-1}^1 \\frac{\\mathrm dt}{1 + t^2}$, poser $t = \\frac1u$ donne $I = -I$, donc $I = 0$, alors que $I = \\frac\\pi2 > 0$. L'erreur vient de ce que $u \\mapsto \\frac1u$ n'est pas définie en $0$, qui est entre $-1$ et $1$."
       }
      ],
      "quiz": [
@@ -598,7 +598,7 @@
         "$1$"
        ],
        "bonne": 0,
-       "explication": "Par $t \\mapsto \\frac\\pi2 - t$, elle est égale à $\\int_0^{\\pi/2} \\cos^2 t\\,\\mathrm dt$. Leur somme vaut $\\int_0^{\\pi/2} 1 = \\frac\\pi2$, donc chacune vaut $\\frac\\pi4$."
+       "explication": "Par le changement de variable $t \\mapsto \\frac\\pi2 - t$, cette intégrale est égale à $\\int_0^{\\pi/2} \\cos^2 t\\,\\mathrm dt$. Leur somme vaut $\\int_0^{\\pi/2} 1 = \\frac\\pi2$, donc chacune vaut $\\frac\\pi4$."
       },
       {
        "type": "qcm",
@@ -637,7 +637,7 @@
       {
        "k": "def",
        "titre": "Intégrale impropre convergente",
-       "t": "Soit $f$ continue par morceaux sur $[a, b[$, où $b$ est un réel ou $+\\infty$. On dit que $\\int_a^b f$ **converge** si $\\int_a^x f(t)\\,\\mathrm dt$ a une limite **finie** quand $x \\to b$ ; cette limite est la valeur de l'intégrale. Sinon, elle diverge. Même définition pour une borne de gauche ouverte. Si les deux bornes posent problème, on coupe en un point $c$, et les deux morceaux doivent converger."
+       "t": "Soit $f$ continue par morceaux sur $[a, b[$, où $b$ est un réel ou $+\\infty$. On dit que $\\int_a^b f$ **converge** si $\\int_a^x f(t)\\,\\mathrm dt$ a une limite **finie** quand $x \\to b$ ; cette limite est la valeur de l'intégrale. Sinon, elle diverge. On définit de même l'intégrale sur $]a, b]$, avec une limite en $a$. Si les deux bornes posent problème, on coupe en un point $c$, et les deux morceaux doivent converger."
       },
       {
        "k": "att",
@@ -664,7 +664,7 @@
         "$\\int_1^{+\\infty} \\frac{\\mathrm dt}{t}$"
        ],
        "bonne": 0,
-       "explication": "En $0$, il faut $\\alpha < 1$ : $\\alpha = \\frac12$ convient. En $+\\infty$, $\\frac{1}{\\sqrt t}$ décroît trop lentement ; en $0$, $\\frac{1}{t^2}$ explose trop vite ; $\\frac1t$ diverge des deux côtés."
+       "explication": "En $0$, il faut $\\alpha < 1$, et $\\alpha = \\frac12$ convient. En $+\\infty$, $\\frac{1}{\\sqrt t}$ décroît trop lentement ; en $0$, $\\frac{1}{t^2}$ tend trop vite vers $+\\infty$ ; quant à $\\frac1t$, son intégrale diverge des deux côtés."
       },
       {
        "type": "vf",
@@ -699,7 +699,7 @@
       },
       {
        "k": "ex",
-       "t": "- $\\int_1^{+\\infty} \\frac{t + 1}{t^3 + 2}\\,\\mathrm dt$ : en $+\\infty$, l'intégrande est équivalent à $\\frac{1}{t^2}$, donc l'intégrale converge.\n- $\\int_0^1 \\frac{\\sin t}{t^{3/2}}\\,\\mathrm dt$ : en $0$, $\\sin t \\sim t$, donc l'intégrande est équivalent à $\\frac{1}{t^{1/2}}$ : converge.\n- $\\int_0^{+\\infty} t^{10}e^{-t}\\,\\mathrm dt$ : $t^2 \\times t^{10}e^{-t} \\to 0$ par croissances comparées, donc $t^{10}e^{-t} = o\\left(\\frac1{t^2}\\right)$ : converge."
+       "t": "- $\\int_1^{+\\infty} \\frac{t + 1}{t^3 + 2}\\,\\mathrm dt$ : en $+\\infty$, l'intégrande est équivalent à $\\frac{1}{t^2}$, donc l'intégrale converge.\n- $\\int_0^1 \\frac{\\sin t}{t^{3/2}}\\,\\mathrm dt$ : en $0$, $\\sin t \\sim t$, donc l'intégrande est équivalent à $\\frac{1}{t^{1/2}}$, et l'intégrale converge.\n- $\\int_0^{+\\infty} t^{10}e^{-t}\\,\\mathrm dt$ : $t^2 \\times t^{10}e^{-t} \\to 0$ par croissances comparées, donc $t^{10}e^{-t} = o\\left(\\frac1{t^2}\\right)$ en $+\\infty$, et l'intégrale converge."
       },
       {
        "k": "att",
@@ -717,7 +717,7 @@
         "on ne peut pas conclure par comparaison"
        ],
        "bonne": 0,
-       "explication": "En $+\\infty$, c'est $t^2$ qui domine au dénominateur, pas $\\sqrt t$."
+       "explication": "En $+\\infty$, c'est $t^2$ qui domine au dénominateur, pas $\\sqrt t$. L'intégrande est positif et équivalent à $\\frac1{t^2}$, dont l'intégrale converge."
       },
       {
        "type": "vf",
@@ -762,7 +762,7 @@
       },
       {
        "k": "ex",
-       "t": "$\\frac{1}{\\sqrt{t^2 + 1}} \\sim \\frac1t$, qui n'est pas intégrable en $+\\infty$, donc $\\int_1^x \\frac{\\mathrm dt}{\\sqrt{t^2 + 1}} \\sim \\int_1^x \\frac{\\mathrm dt}{t} = \\ln x$."
+       "t": "En $+\\infty$, on a $\\frac{1}{\\sqrt{t^2 + 1}} \\sim \\frac1t$, qui n'est pas intégrable, donc $\\int_1^x \\frac{\\mathrm dt}{\\sqrt{t^2 + 1}} \\sim \\int_1^x \\frac{\\mathrm dt}{t} = \\ln x$."
       }
      ],
      "quiz": [
@@ -948,7 +948,7 @@
       },
       {
        "k": "att",
-       "t": "La **décroissance** est indispensable. $f(t) = |\\sin(\\pi t)|$ est positive, vaut $0$ en chaque entier, donc $\\sum f(n)$ converge (elle est nulle), alors que $\\int_0^{+\\infty} f$ diverge."
+       "t": "La **décroissance** est indispensable. La fonction $f(t) = |\\sin(\\pi t)|$ est positive et vaut $0$ en chaque entier, donc $\\sum f(n)$ converge (tous ses termes sont nuls). Pourtant $\\int_0^{+\\infty} f$ diverge, car chaque période apporte la même aire $\\frac2\\pi$."
       }
      ],
      "quiz": [
@@ -962,19 +962,19 @@
         "converge, car son terme tend vers $0$"
        ],
        "bonne": 0,
-       "explication": "$t \\mapsto \\frac{1}{t\\ln t}$ est positive et décroissante, et sa primitive $\\ln(\\ln t)$ tend vers $+\\infty$. Être plus petit qu'un terme de série divergente ne prouve rien."
+       "explication": "La fonction $t \\mapsto \\frac{1}{t\\ln t}$ est positive et décroissante, et sa primitive $\\ln(\\ln t)$ tend vers $+\\infty$. Être plus petit qu'un terme de série divergente ne prouve rien."
       },
       {
        "type": "vf",
        "enonce": "$\\sum_{k=1}^n \\frac1k \\sim \\ln n$.",
        "reponse": true,
-       "explication": "Par comparaison avec $\\int_1^n \\frac{\\mathrm dt}{t} = \\ln n$ ; plus précisément, la différence tend vers la constante d'Euler $\\gamma$."
+       "explication": "On compare la somme à $\\int_1^n \\frac{\\mathrm dt}{t} = \\ln n$. La différence tend vers la constante d'Euler $\\gamma$ ; elle est donc négligeable devant $\\ln n$, qui tend vers $+\\infty$."
       },
       {
        "type": "vf",
        "enonce": "Si $f$ est continue et positive sur $[0, +\\infty[$ et si $\\sum f(n)$ converge, alors $\\int_0^{+\\infty} f$ converge.",
        "reponse": false,
-       "explication": "Il faut que $f$ soit décroissante. $f(t) = |\\sin(\\pi t)|$ est nulle aux entiers, mais son intégrale diverge."
+       "explication": "Il faudrait que $f$ soit décroissante. Par exemple, $f(t) = |\\sin(\\pi t)|$ est nulle aux entiers, mais son intégrale diverge."
       }
      ]
     }
@@ -1175,20 +1175,20 @@
       },
       {
        "k": "p",
-       "t": "L'intuition : la fonction $\\varphi$ est un « toit » fixe sous lequel toutes les $f_n$ doivent rester. Comme ce toit a une aire finie, l'aire ne peut s'échapper ni dans un pic, ni vers l'infini. Dans les deux contre-exemples précédents, un tel toit n'existe pas : il devrait couvrir toutes les bosses, donc valoir au moins de l'ordre de $\\frac1t$ près de $0$, ce qui n'est pas intégrable."
+       "t": "L'intuition : la fonction $\\varphi$ est un « toit » fixe sous lequel toutes les $f_n$ doivent rester. Comme ce toit a une aire finie, l'aire ne peut s'échapper ni dans un pic, ni vers l'infini. Dans les deux contre-exemples précédents, un tel toit n'existe pas. Pour couvrir toutes les bosses, il devrait être au moins de l'ordre de $\\frac1t$ près de $0$ ; pour couvrir tous les rectangles de hauteur $\\frac1n$ sur $[0, n]$, il devrait être au moins de l'ordre de $\\frac1t$ en $+\\infty$. Dans les deux cas, il ne serait pas intégrable."
       },
       {
        "k": "met",
        "titre": "Plan de rédaction",
-       "t": "- On cherche la limite simple $f$, en fixant $t$.\n- On majore $|f_n(t)|$ par une expression $\\varphi(t)$ **sans $n$**.\n- Vérifier que $\\varphi$ est intégrable sur $I$.\n- Conclure : $\\int_I f_n \\to \\int_I f$."
+       "t": "- On cherche la limite simple $f$, en fixant $t$.\n- On majore $|f_n(t)|$ par une expression $\\varphi(t)$ **sans $n$**.\n- On vérifie que $\\varphi$ est intégrable sur $I$.\n- On conclut que $\\int_I f_n \\to \\int_I f$."
       },
       {
        "k": "ex",
-       "t": "$\\int_0^{+\\infty} \\frac{\\mathrm dt}{1 + t^n}$, pour $n \\ge 2$. La limite simple vaut $1$ sur $[0, 1[$, $\\frac12$ en $1$ et $0$ sur $]1, +\\infty[$. Cherchons une domination : $\\frac{1}{1 + t^n} \\le 1$ sur $[0, 1]$, et $\\frac{1}{1 + t^n} \\le \\frac{1}{t^n} \\le \\frac{1}{t^2}$ pour $t \\ge 1$. Le toit $\\varphi$ (égal à $1$ puis à $\\frac{1}{t^2}$) est intégrable, donc l'intégrale tend vers $\\int_0^1 1\\,\\mathrm dt = 1$."
+       "t": "On cherche la limite de $\\int_0^{+\\infty} \\frac{\\mathrm dt}{1 + t^n}$, pour $n \\ge 2$. La limite simple vaut $1$ sur $[0, 1[$, $\\frac12$ en $1$ et $0$ sur $]1, +\\infty[$. Cherchons une domination : $\\frac{1}{1 + t^n} \\le 1$ sur $[0, 1]$, et $\\frac{1}{1 + t^n} \\le \\frac{1}{t^n} \\le \\frac{1}{t^2}$ pour $t \\ge 1$. Le toit $\\varphi$ (égal à $1$ puis à $\\frac{1}{t^2}$) est intégrable, donc l'intégrale tend vers $\\int_0^1 1\\,\\mathrm dt = 1$."
       },
       {
        "k": "ex",
-       "t": "$\\int_0^n \\left(1 - \\frac tn\\right)^n\\mathrm dt \\to \\int_0^{+\\infty} e^{-t}\\,\\mathrm dt = 1$. On prolonge l'intégrande par $0$ au-delà de $n$, et l'inégalité $1 - u \\le e^{-u}$ fournit le toit $\\varphi(t) = e^{-t}$."
+       "t": "$\\int_0^n \\left(1 - \\frac tn\\right)^n\\mathrm dt \\to \\int_0^{+\\infty} e^{-t}\\,\\mathrm dt = 1$. On prolonge l'intégrande par $0$ au-delà de $n$, et l'inégalité $1 - u \\le e^{-u}$, avec $u = \\frac tn$, fournit le toit $\\varphi(t) = e^{-t}$. Pour la limite simple, $n\\ln\\left(1 - \\frac tn\\right) \\to -t$, donc $\\left(1 - \\frac tn\\right)^n \\to e^{-t}$."
       }
      ],
      "quiz": [
@@ -1196,7 +1196,7 @@
        "type": "vf",
        "enonce": "Dans le théorème de convergence dominée, la fonction dominante $\\varphi$ peut dépendre de $n$.",
        "reponse": false,
-       "explication": "Tout repose sur un toit **fixe**. Avec un $\\varphi_n$ qui dépend de $n$, on ne contrôle rien : on pourrait toujours prendre $\\varphi_n = |f_n|$."
+       "explication": "Tout repose sur un toit **fixe**. Avec une fonction $\\varphi_n$ qui dépend de $n$, on ne contrôle rien, car on pourrait toujours prendre $\\varphi_n = |f_n|$."
       },
       {
        "type": "qcm",
@@ -1220,7 +1220,7 @@
         "la limite simple n'est pas continue par morceaux"
        ],
        "bonne": 0,
-       "explication": "Les bosses sont continues, l'intervalle est un segment, la limite est la fonction nulle. Ce qui manque, c'est un toit intégrable."
+       "explication": "Les bosses sont continues, l'intervalle est un segment et la limite est la fonction nulle : ces hypothèses sont vérifiées. Ce qui manque, c'est un toit intégrable. En effet, la bosse $f_n$ vaut $n$ en $t = \\frac1n$, donc un toit devrait valoir au moins $\\frac1t$ en ces points."
       }
      ]
     },
@@ -1234,7 +1234,7 @@
       },
       {
        "k": "p",
-       "t": "Ici, pas besoin de toit : la croissance empêche l'aire de s'échapper. C'est l'outil naturel pour les séries de fonctions **positives** : les sommes partielles forment une suite croissante."
+       "t": "Ici, on n'a pas besoin de toit : la croissance empêche l'aire de s'échapper. C'est l'outil naturel pour les séries de fonctions **positives** : les sommes partielles forment une suite croissante."
       },
       {
        "k": "thm",
@@ -1268,7 +1268,7 @@
         "appliquer la convergence monotone"
        ],
        "bonne": 0,
-       "explication": "$\\sum \\frac{1}{n + 1}$ diverge : l'hypothèse du théorème terme à terme manque, mais cela ne prouve pas que l'interversion est fausse. Les sommes partielles valent $\\frac{1 - (-t)^{N+1}}{1 + t}$, majorées par $2$ : la convergence dominée donne $\\int_0^1 \\frac{\\mathrm dt}{1 + t} = \\ln 2 = \\sum \\frac{(-1)^n}{n + 1}$. La suite n'est pas monotone, à cause des signes alternés."
+       "explication": "$\\sum \\frac{1}{n + 1}$ diverge : l'hypothèse du théorème terme à terme manque, mais cela ne prouve pas que l'interversion est fausse. Les sommes partielles valent $\\frac{1 - (-t)^{N+1}}{1 + t}$ : elles tendent vers $\\frac1{1+t}$ sur $[0, 1[$ et leur valeur absolue est majorée par $2$. La convergence dominée donne donc $\\int_0^1 \\frac{\\mathrm dt}{1 + t} = \\ln 2 = \\sum \\frac{(-1)^n}{n + 1}$. La suite n'est pas monotone, à cause des signes alternés."
       },
       {
        "type": "vf",
@@ -1317,7 +1317,7 @@
        "type": "vf",
        "enonce": "$F(x) = \\int_0^{+\\infty} x\\,e^{-xt}\\,\\mathrm dt$ est continue sur $[0, +\\infty[$.",
        "reponse": false,
-       "explication": "$F = 1$ sur $]0, +\\infty[$ et $F(0) = 0$. Il n'existe pas de toit intégrable indépendant de $x$ près de $x = 0$."
+       "explication": "On a $F(x) = 1$ pour $x > 0$ et $F(0) = 0$, donc $F$ n'est pas continue en $0$. Il n'existe pas de toit intégrable indépendant de $x$ près de $x = 0$."
       },
       {
        "type": "vf",
@@ -1335,7 +1335,7 @@
         "$g(t) = 1$"
        ],
        "bonne": 0,
-       "explication": "$e^{-xt} \\le 1$ pour $x, t \\ge 0$, et $\\frac{1}{1 + t^2}$ est intégrable. Le deuxième choix dépend de $x$, le troisième n'est pas un majorant quand $x < 1$, le dernier n'est pas intégrable."
+       "explication": "On a $e^{-xt} \\le 1$ pour $x, t \\ge 0$, et $\\frac{1}{1 + t^2}$ est intégrable. Parmi les leurres, $e^{-xt}$ dépend de $x$, $e^{-t}$ n'est pas un majorant quand $x$ est petit, et la constante $1$ n'est pas intégrable sur $[0, +\\infty[$."
       }
      ]
     },
@@ -1378,7 +1378,7 @@
         "$-t^{x-1}e^{-t}$"
        ],
        "bonne": 0,
-       "explication": "$t^{x-1} = e^{(x-1)\\ln t}$ : dérivée en $x$, $(\\ln t)\\,t^{x-1}$. Le leurre $(x - 1)t^{x-2}$ est la dérivée par rapport à $t$."
+       "explication": "On écrit $t^{x-1} = e^{(x-1)\\ln t}$, dont la dérivée par rapport à $x$ est $(\\ln t)\\,t^{x-1}$. Le leurre $(x - 1)t^{x-2}$ est la dérivée par rapport à $t$."
       },
       {
        "type": "vf",
@@ -1394,7 +1394,7 @@
       {
        "k": "def",
        "titre": "La fonction Gamma",
-       "t": "$\\Gamma(x) = \\int_0^{+\\infty} t^{x-1}e^{-t}\\,\\mathrm dt$, définie pour $x > 0$ : en $+\\infty$, l'exponentielle l'emporte ; en $0$, $t^{x-1}$ est intégrable si et seulement si $x - 1 > -1$."
+       "t": "On pose $\\Gamma(x) = \\int_0^{+\\infty} t^{x-1}e^{-t}\\,\\mathrm dt$ pour $x > 0$. En $+\\infty$, l'exponentielle l'emporte et l'intégrale converge toujours. En $0$, l'intégrande est équivalent à $t^{x-1}$, intégrable si et seulement si $x - 1 > -1$, c'est-à-dire $x > 0$."
       },
       {
        "k": "thm",
@@ -1404,7 +1404,7 @@
       {
        "k": "def",
        "titre": "Transformée de Laplace",
-       "t": "Pour $f$ continue et bornée sur $[0, +\\infty[$ : $Lf(x) = \\int_0^{+\\infty} f(t)\\,e^{-xt}\\,\\mathrm dt$, définie pour $x > 0$ (domination par $\\sup|f| \\times e^{-xt}$). Par exemple, la transformée de la fonction constante $1$ est $\\frac1x$. On l'étend à des fonctions non bornées quand l'intégrale converge : la transformée de $e^{at}$ est $\\frac{1}{x - a}$, pour $x > a$."
+       "t": "Pour $f$ continue et bornée sur $[0, +\\infty[$ : $Lf(x) = \\int_0^{+\\infty} f(t)\\,e^{-xt}\\,\\mathrm dt$, définie pour $x > 0$, car $|f(t)\\,e^{-xt}| \\le \\sup|f| \\times e^{-xt}$, qui est intégrable. Par exemple, la transformée de la fonction constante $1$ est $\\frac1x$. On l'étend à des fonctions non bornées quand l'intégrale converge : la transformée de $e^{at}$ est $\\frac{1}{x - a}$, pour $x > a$."
       },
       {
        "k": "def",
@@ -1413,7 +1413,7 @@
       },
       {
        "k": "ex",
-       "t": "La gaussienne est (presque) sa propre transformée : pour $f(t) = e^{-t^2/2}$, on trouve $\\widehat f(\\xi) = \\sqrt{2\\pi}\\,e^{-\\xi^2/2}$, par la même méthode que pour l'intégrale de l'étape précédente : dérivation sous l'intégrale, puis équation différentielle."
+       "t": "La gaussienne est (presque) sa propre transformée : pour $f(t) = e^{-t^2/2}$, on trouve $\\widehat f(\\xi) = \\sqrt{2\\pi}\\,e^{-\\xi^2/2}$. La méthode est la même que pour l'intégrale de l'étape précédente : on dérive sous l'intégrale, puis on résout une équation différentielle."
       }
      ],
      "quiz": [
@@ -1439,7 +1439,7 @@
        "type": "vf",
        "enonce": "Si $f$ est intégrable sur $\\mathbb R$, alors $\\widehat f$ est continue sur $\\mathbb R$.",
        "reponse": true,
-       "explication": "$|f(t)e^{-i\\xi t}| = |f(t)|$, qui est intégrable et ne dépend pas de $\\xi$ : le théorème de continuité s'applique directement."
+       "explication": "On a $|f(t)e^{-i\\xi t}| = |f(t)|$, qui est intégrable et ne dépend pas de $\\xi$ : le théorème de continuité s'applique directement."
       },
       {
        "type": "qcm",

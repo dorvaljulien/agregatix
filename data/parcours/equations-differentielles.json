@@ -26,7 +26,7 @@
       },
       {
        "k": "ex",
-       "t": "$y' + \\dfrac yx = x$ sur $]0, +\\infty[$. Ici $A(x) = \\ln x$, donc les solutions de l'équation homogène sont les $\\dfrac\\lambda x$. On cherche une solution particulière de la forme $cx^2$ : on obtient $2cx + cx = x$, donc $c = \\frac13$. Les solutions sont les fonctions $x \\mapsto \\dfrac{x^2}3 + \\dfrac\\lambda x$ avec $\\lambda \\in \\mathbb R$."
+       "t": "Résolvons $y' + \\dfrac yx = x$ sur $]0, +\\infty[$. Ici $A(x) = \\ln x$, donc les solutions de l'équation homogène sont les $\\dfrac\\lambda x$. On cherche une solution particulière de la forme $cx^2$ : on obtient $2cx + cx = x$, donc $c = \\frac13$. Les solutions sont les fonctions $x \\mapsto \\dfrac{x^2}3 + \\dfrac\\lambda x$ avec $\\lambda \\in \\mathbb R$."
       },
       {
        "k": "att",
@@ -100,7 +100,7 @@
         "$\\lambda\\cos2x + \\mu\\sin2x$"
        ],
        "bonne": 0,
-       "explication": "$r^2 - 4r + 4 = (r - 2)^2$ : racine double."
+       "explication": "L'équation caractéristique s'écrit $r^2 - 4r + 4 = (r - 2)^2 = 0$ : $2$ est racine double."
       },
       {
        "type": "vf",
@@ -132,16 +132,16 @@
       {
        "k": "thm",
        "titre": "Wronskien",
-       "t": "Si $y_1, y_2$ sont solutions de l'équation homogène, $W = y_1y_2' - y_1'y_2$ vérifie $W' = -a(x)W$. Donc $W$ est toujours nul, ou ne s'annule jamais. $(y_1, y_2)$ est une base des solutions $\\iff W \\neq 0$."
+       "t": "Si $y_1, y_2$ sont solutions de l'équation homogène, $W = y_1y_2' - y_1'y_2$ vérifie $W' = -a(x)W$. Donc $W$ est toujours nul, ou ne s'annule jamais. La famille $(y_1, y_2)$ est une base des solutions si et seulement si $W$ ne s'annule pas."
       },
       {
        "k": "met",
        "titre": "Trouver une deuxième solution",
-       "t": "- Si $y_1$ ne s'annule pas, pose $y = \\lambda(x)y_1(x)$ : on obtient une équation d'ordre $1$ en $\\lambda'$.\n- Pour trouver une première solution : essaie $x^k$, $e^{kx}$, ou une **série entière**.\n- Équation d'Euler $x^2y'' + axy' + by = 0$ : pose $x = e^t$."
+       "t": "- Si $y_1$ ne s'annule pas, pose $y = \\lambda(x)y_1(x)$ : on obtient une équation d'ordre $1$ en $\\lambda'$.\n- Pour trouver une première solution : essaie $x^k$, $e^{kx}$, ou une **série entière**.\n- Équation d'Euler $x^2y'' + axy' + by = 0$ sur $]0, +\\infty[$ : pose $x = e^t$, et tu obtiens une équation à coefficients constants."
       },
       {
        "k": "ex",
-       "t": "$x^2y'' - 2y = 0$ sur $]0, +\\infty[$. On essaie $y = x^k$ : il faut $k(k - 1) = 2$, donc $k = 2$ ou $k = -1$. On a ainsi deux solutions indépendantes, et l'espace des solutions est de dimension $2$ : ce sont les fonctions $\\lambda x^2 + \\dfrac\\mu x$."
+       "t": "Résolvons $x^2y'' - 2y = 0$ sur $]0, +\\infty[$. On essaie $y = x^k$ : il faut $k(k - 1) = 2$, donc $k = 2$ ou $k = -1$. On a ainsi deux solutions indépendantes, et l'espace des solutions est de dimension $2$ : ce sont les fonctions $\\lambda x^2 + \\dfrac\\mu x$."
       }
      ],
      "quiz": [
@@ -149,7 +149,7 @@
        "type": "vf",
        "enonce": "Une solution non nulle de $y'' + b(x)y = 0$, avec $b$ continue sur $I$, peut vérifier $y(x_0) = 0$ et $y'(x_0) = 0$.",
        "reponse": false,
-       "explication": "La fonction nulle vérifie les mêmes conditions. Par unicité, c'est la seule."
+       "explication": "La fonction nulle vérifie les mêmes conditions. Par unicité, c'est la seule solution à les vérifier."
       },
       {
        "type": "qcm",
@@ -161,7 +161,7 @@
         "croissant"
        ],
        "bonne": 0,
-       "explication": "$W' = -a(x)W$ avec $a = 0$."
+       "explication": "On a $W' = -a(x)W$, et ici $a = 0$. Donc $W' = 0$ et $W$ est constant."
       },
       {
        "type": "qcm",
@@ -207,7 +207,7 @@
       },
       {
        "k": "ex",
-       "t": "$x' = x + 2y$, $y' = 2x + y$. $A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$ a pour valeurs propres $3$ (vecteur $(1, 1)$) et $-1$ (vecteur $(1, -1)$). Donc $x = c_1e^{3t} + c_2e^{-t}$ et $y = c_1e^{3t} - c_2e^{-t}$."
+       "t": "Le système $x' = x + 2y$, $y' = 2x + y$ a pour matrice $A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$. Ses valeurs propres sont $3$, de vecteur propre $(1, 1)$, et $-1$, de vecteur propre $(1, -1)$. Donc $x = c_1e^{3t} + c_2e^{-t}$ et $y = c_1e^{3t} - c_2e^{-t}$."
       },
       {
        "k": "thm",
@@ -232,13 +232,13 @@
        "type": "vf",
        "enonce": "$e^{t(A + B)} = e^{tA}e^{tB}$ pour toutes matrices carrées $A$ et $B$ de même taille.",
        "reponse": false,
-       "explication": "C'est vrai si $A$ et $B$ commutent."
+       "explication": "C'est vrai si $A$ et $B$ commutent, mais faux en général."
       },
       {
        "type": "vf",
        "enonce": "L'équation $y'' + ay' + by = 0$ se ramène à un système $X' = AX$.",
        "reponse": true,
-       "explication": "Avec $X = (y, y')$ et $A = \\begin{pmatrix} 0 & 1 \\\\ -b & -a \\end{pmatrix}$. Le polynôme caractéristique de $A$ est l'équation caractéristique."
+       "explication": "On pose $X = (y, y')$ et $A = \\begin{pmatrix} 0 & 1 \\\\ -b & -a \\end{pmatrix}$. Le polynôme caractéristique de $A$ est $r^2 + ar + b$ : ses valeurs propres sont les racines de l'équation caractéristique."
       }
      ]
     },
@@ -257,7 +257,7 @@
       },
       {
        "k": "ex",
-       "t": "$y' = y(1 - y)$, $y(0) = \\frac12$. Les constantes $0$ et $1$ sont solutions. Donc $0 < y < 1$ pour tout $t$, donc $y' > 0$ : $y$ est croissante et bornée, définie sur $\\mathbb R$, et elle converge en $+\\infty$ vers $1$, car la limite $\\ell > 0$ doit vérifier $\\ell(1 - \\ell) = 0$.",
+       "t": "Étudions $y' = y(1 - y)$, $y(0) = \\frac12$. Les constantes $0$ et $1$ sont solutions, et $y$ ne peut pas les croiser, donc $0 < y < 1$. Alors $y' > 0$ : $y$ est croissante. On admet ici qu'elle est définie sur $\\mathbb R$, comme toute solution maximale qui reste bornée.\n\nCroissante et majorée par $1$, $y$ a une limite $\\ell$ en $+\\infty$, avec $\\frac12 \\le \\ell \\le 1$. Alors $y' = y(1 - y)$ tend vers $\\ell(1 - \\ell)$. Si ce nombre était strictement positif, $y$ tendrait vers $+\\infty$, ce qui est exclu. Donc $\\ell(1 - \\ell) = 0$ et $\\ell = 1$.",
        "titre": "L'équation logistique"
       },
       {
@@ -287,13 +287,13 @@
         "périodique"
        ],
        "bonne": 0,
-       "explication": "$-1 < y < 1$ donne $y^2 - 1 < 0$. La limite annule $y^2 - 1$ : c'est $-1$ (et $y = -\\operatorname{th}t$)."
+       "explication": "Comme $-1 < y < 1$, on a $y' = y^2 - 1 < 0$ : $y$ décroît à partir de $y(0) = 0$. Sa limite en $+\\infty$ est négative et annule $y^2 - 1$, donc c'est $-1$. On peut d'ailleurs vérifier que $y = -\\operatorname{th}t$."
       },
       {
        "type": "vf",
        "enonce": "Une solution maximale de $y' = f(t, y)$, avec $f$ de classe $\\mathcal C^1$ sur $\\mathbb R^2$, est toujours définie sur $\\mathbb R$.",
        "reponse": false,
-       "explication": "$y' = y^2$ explose en temps fini."
+       "explication": "La solution de $y' = y^2$, $y(0) = 1$ explose en temps fini : elle n'est définie que sur $]-\\infty, 1[$."
       }
      ]
     }

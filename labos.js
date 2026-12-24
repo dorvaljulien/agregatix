@@ -37,7 +37,7 @@ const app = (M, v) => [M[0] * v[0] + M[1] * v[1], M[2] * v[0] + M[3] * v[1]];
     lecture(s) {
       const { M, propres } = MATS[s.m], t = s.a * Math.PI / 180, v = [Math.cos(t), Math.sin(t)], w = app(M, v);
       const ang = Math.acos(borner((v[0] * w[0] + v[1] * w[1]) / Math.hypot(...w), -1, 1)) * 180 / Math.PI;
-      return `$A = ${mat(...M.map(x => tx(x, x % 1 ? 1 : 0)))}$ ` + (s.al >= 0 ? `**Aligné : $Av = ${tx(propres[s.al][1], propres[s.al][1] % 1 ? 1 : 0)}\\,v$.** Direction propre trouvée.` : `Angle entre $v$ et $Av$ : ${nb(ang, 0)}°`);
+      return `$A = ${mat(...M.map(x => tx(x, x % 1 ? 1 : 0)))}$ ` + (s.al >= 0 ? `**Aligné : $Av = ${tx(propres[s.al][1], propres[s.al][1] % 1 ? 1 : 0)}\\,v$.** Tu as trouvé une direction propre.` : `Angle entre $v$ et $Av$ : ${nb(ang, 0)}°`);
     },
     missions: [
       { t: R`Matrice symétrique : trouve ses **deux** directions propres. Quel angle font-elles ?`, ok: s => s.vus[0].length === 2 },
@@ -46,17 +46,17 @@ const app = (M, v) => [M[0] * v[0] + M[1] * v[1], M[2] * v[0] + M[3] * v[1]];
       { t: R`Rotation : fais un demi-tour complet. Trouves-tu un alignement ?`, ok: s => s.tour.size >= 11 }],
     retenir: R`Un vecteur propre reste sur sa droite ; la valeur propre est le facteur d'étirement.
 
-- Matrice **symétrique réelle** : des directions propres orthogonales (théorème spectral).
-- Matrice diagonalisable quelconque : assez de directions propres, mais pas forcément orthogonales.
-- **Cisaillement** : une valeur propre double et une seule droite propre, donc non diagonalisable.
-- **Rotation** d'angle droit : aucune valeur propre réelle ; il faut passer dans $\mathbb C$.`,
+- Une matrice **symétrique réelle** a une base de vecteurs propres deux à deux orthogonaux : c'est le théorème spectral.
+- Une matrice diagonalisable quelconque a aussi une base de vecteurs propres, mais ils ne sont pas forcément orthogonaux.
+- Le **cisaillement** a une valeur propre double et une seule droite propre. Il n'est donc pas diagonalisable.
+- La **rotation** d'angle droit n'a aucune valeur propre réelle. Elle n'est diagonalisable que sur $\mathbb C$.`,
     ecrit: R`Pour montrer que $A$ est diagonalisable, tu cherches une base de vecteurs propres. Pose-toi ces questions dans l'ordre :
 
 - $A$ est-elle symétrique réelle ?
 - A-t-elle $n$ valeurs propres distinctes ?
 - L'énoncé donne-t-il un polynôme annulateur scindé à racines simples ?
 
-Si trois fois la réponse est non, compare la multiplicité de chaque valeur propre $\lambda$ avec $\dim\ker(A - \lambda I)$.`
+Si la réponse est non trois fois, regarde d'abord si $\chi_A$ est scindé. S'il ne l'est pas, $A$ n'est pas diagonalisable. S'il l'est, compare la multiplicité de chaque valeur propre $\lambda$ avec $\dim\ker(A - \lambda I)$ : $A$ est diagonalisable si et seulement si ces deux nombres sont toujours égaux.`
   });
 }
 
@@ -85,20 +85,20 @@ Si trois fois la réponse est non, compare la multiplicité de chaque valeur pro
     lecture(s) { const [a, b] = coord(s); return `$X_n = ${tx(a)}\\,\\lambda_1^n\\,e_1 ${b < 0 ? '-' : '+'} ${tx(Math.abs(b))}\\,\\lambda_2^n\\,e_2$ avec $\\lambda_1 = ${tx(s.l1)}$ et $\\lambda_2 = ${tx(s.l2)}$`; },
     missions: [
       { t: R`Fais converger $X_n$ vers $0$ en partant loin de l'origine, avec $\lambda_1$ **négative**.`, ok: s => s.l1 < 0 && s.l1 > -1 && Math.abs(s.l2) < 1 && Math.hypot(s.x, s.y) > 1.5 && s.n >= 12 },
-      { t: R`Fais partir $X_n$ à l'infini **en s'alignant** sur la droite verte.`, ok: s => { const [a] = coord(s); return Math.abs(s.l1) > 1 && Math.abs(s.l2) < .85 && Math.abs(a) > .2 && s.n >= 12; } },
+      { t: R`Choisis les valeurs propres pour que $X_n$ parte à l'infini **en s'alignant** sur la droite verte.`, ok: s => { const [a] = coord(s); return Math.abs(s.l1) > 1 && Math.abs(s.l2) < .85 && Math.abs(a) > .2 && s.n >= 12; } },
       { t: R`Avec $\lambda_1 = 1{,}2$ et $\lambda_2 = 0{,}5$, trouve quand même un $X_0 \neq 0$ dont les itérés tendent vers $0$.`, ok: s => { const [a, b] = coord(s); return Math.abs(s.l1 - 1.2) < .01 && Math.abs(s.l2 - .5) < .01 && Math.abs(a) < .06 && Math.abs(b) > .5; } }],
     retenir: R`Si $A = PDP^{-1}$, alors $A^n = PD^nP^{-1}$ : chaque coordonnée propre évolue seule.
 
-- Toutes les valeurs propres de module $< 1$ : $A^n \to 0$.
-- Sinon, c'est la valeur propre de **plus grand module** qui domine et impose la direction limite.
-- Partir pile sur une droite propre fait disparaître l'autre valeur propre.`,
+- Si toutes les valeurs propres sont de module strictement inférieur à $1$, alors $A^n \to 0$.
+- Si une valeur propre a un module **strictement plus grand** que l'autre, c'est elle qui domine. Dès que la coordonnée de $X_0$ sur sa droite propre n'est pas nulle, $X_n$ s'aligne sur cette droite.
+- Si $X_0$ est exactement sur une droite propre, les $X_n$ y restent, et l'autre valeur propre n'intervient plus.`,
     ecrit: R`Tu t'en sers pour les suites récurrentes linéaires, les chaînes de probabilités à deux états et les systèmes $X_{n+1} = AX_n$. Pense à décomposer $X_0$ sur une base de vecteurs propres plutôt qu'à calculer $P^{-1}$ : c'est plus court.`
   });
 }
 
 labo('applications', {
   ch: 'logique-ensembles', titre: 'Injective, surjective, bijective', ratio: .85,
-  idee: R`Chaque point de $E$ envoie **une** flèche vers $F$. Touche un point de $E$ : sa flèche passe au point suivant de $F$. Tu peux aussi changer le nombre d'éléments de $F$. En rouge, les points de $F$ atteints plusieurs fois ; en gris, ceux qui ne sont jamais atteints.`,
+  idee: R`Chaque point de $E$ envoie **une** flèche vers $F$. Touche un point de $E$ : sa flèche passe au point suivant de $F$. Tu peux aussi changer le nombre d'éléments de $F$. Les points de $F$ atteints plusieurs fois sont en rouge, et ceux qui ne sont jamais atteints sont en gris.`,
   vue: () => [-3, 3, -2.6, 2.6],
   etat: () => ({ n: 4, f: [0, 1, 1, 3] }),
   ctrl: [{ k: 'n', opts: [[3, R`$F$ a 3 éléments`], [4, '4 éléments'], [5, '5 éléments']], apres: s => { s.f = s.f.map(j => Math.min(j, s.n - 1)); } }],
@@ -124,7 +124,7 @@ labo('applications', {
     { t: R`Trouve une application injective qui n'est pas surjective.`, ok: s => new Set(s.f).size === 4 && s.n > 4 }],
   retenir: R`Avec $4$ éléments dans $E$, une application ne peut être injective que si $F$ a au moins $4$ éléments, et surjective que si $F$ en a au plus $4$.
 
-Quand $E$ et $F$ sont finis et ont le **même** nombre d'éléments, être injective et être surjective reviennent au même. C'est faux pour des ensembles infinis.`,
+Quand $E$ et $F$ sont finis et ont le **même** nombre d'éléments, être injective et être surjective reviennent au même. C'est faux pour des ensembles infinis : l'application $n \mapsto n + 1$ de $\mathbb N$ dans $\mathbb N$ est injective, mais $0$ n'a pas d'antécédent.`,
   ecrit: R`- Pour l'injectivité, écris : « Soient $x$ et $x'$ dans $E$ tels que $f(x) = f(x')$. Montrons que $x = x'$. »
 - Pour la surjectivité, écris : « Soit $y$ dans $F$. Cherchons $x$ dans $E$ tel que $f(x) = y$. »`
 });
@@ -149,13 +149,13 @@ labo('determinant', {
   },
   lecture(s) {
     const d = s.a[0] * s.b[1] - s.a[1] * s.b[0];
-    return `$\\det${mat(tx(s.a[0], 1), tx(s.b[0] + s.t * s.a[0], 1), tx(s.a[1], 1), tx(s.b[1] + s.t * s.a[1], 1))} \\approx ${tx(d)}$ ` + (Math.abs(d) < 1e-6 ? '**Colonnes liées : matrice non inversible.**' : d > 0 ? 'sens direct' : 'sens indirect');
+    return `$\\det${mat(tx(s.a[0], 1), tx(s.b[0] + s.t * s.a[0], 1), tx(s.a[1], 1), tx(s.b[1] + s.t * s.a[1], 1))} \\approx ${tx(d)}$ ` + (Math.abs(d) < 1e-6 ? '**Les colonnes sont liées : la matrice n\'est pas inversible.**' : d > 0 ? '(sens direct)' : '(sens indirect)');
   },
   missions: [
     { t: R`Annule le déterminant sans qu'aucune colonne soit nulle.`, ok: s => Math.abs(s.a[0] * s.b[1] - s.a[1] * s.b[0]) < 1e-6 && Math.hypot(...s.a) > .5 && Math.hypot(...s.b) > .5 },
     { t: R`Rends le déterminant plus petit que $-2$.`, ok: s => s.a[0] * s.b[1] - s.a[1] * s.b[0] < -2 },
-    { t: R`Bouge le curseur $t$ : le parallélogramme penche. L'aire change-t-elle ?`, ok: s => Math.abs(s.t) >= 1 && Math.abs(s.a[0] * s.b[1] - s.a[1] * s.b[0]) > .3 }],
-  retenir: R`$\det = 0$ si et seulement si les colonnes sont liées : le parallélogramme est aplati.
+    { t: R`Pousse le curseur $t$ jusqu'à $1$ ou $-1$ au moins : le parallélogramme penche. L'aire change-t-elle ?`, ok: s => Math.abs(s.t) >= 1 && Math.abs(s.a[0] * s.b[1] - s.a[1] * s.b[0]) > .3 }],
+  retenir: R`Le déterminant est nul si et seulement si les colonnes sont liées : le parallélogramme est alors aplati.
 
 Ajouter à une colonne un multiple d'une autre ne change ni la base ni la hauteur, donc **pas le déterminant**. Échanger deux colonnes change son signe. Multiplier une colonne par $k$ multiplie le déterminant par $k$, donc $\det(kA) = k^n\det A$.`,
   ecrit: R`Pour calculer un déterminant à paramètre, ne développe pas tout de suite : fais apparaître des zéros ou un facteur commun par des opérations $C_j \leftarrow C_j + kC_i$, puis développe suivant la colonne la plus creuse. Le résultat factorisé donne directement les cas où la matrice n'est pas inversible.`
@@ -186,10 +186,10 @@ Ajouter à une colonne un multiple d'une autre ne change ni la base ni la hauteu
       { t: R`Écrase complètement le plan : tous les points d'une même couleur ont la même image.`, ok: s => s.t >= .99 },
       { t: R`Trouve un vecteur $x \neq 0$ dont l'image est nulle.`, ok: s => Math.abs(s.x + s.y) < 1e-6 && Math.hypot(s.x, s.y) > .7 },
       { t: R`On a $u(1, 1) = b$ (point orange). Trouve une **autre** solution de $u(x) = b$, loin de $(1, 1)$.`, ok: s => Math.abs(s.x + s.y - 2) < 1e-6 && Math.hypot(s.x - 1, s.y - 1) > .9 }],
-    retenir: R`Le plan (dimension $2$) perd une dimension, le noyau, et il en reste une, l'image : $$\dim E = \dim\ker u + \mathrm{rg}\,u.$$
+    retenir: R`Le plan est de dimension $2$. L'application écrase une dimension, celle du noyau, et il en reste une, celle de l'image. C'est le théorème du rang, valable quand $E$ est de dimension finie : $$\dim E = \dim\ker u + \mathrm{rg}\,u.$$
 
 Les vecteurs de même image forment une droite parallèle au noyau. Les solutions de $u(x) = b$, quand il y en a, sont donc $x_0 + \ker u$ : une solution particulière plus le noyau.`,
-    ecrit: R`Pour un endomorphisme en dimension **finie** : injectif $\iff$ surjectif $\iff$ bijectif. Il suffit donc de montrer $\ker u = \{0\}$. Attention : le théorème du rang ne dit pas que $\ker u$ et $\mathrm{Im}\,u$ sont supplémentaires.`
+    ecrit: R`Pour un endomorphisme $u$ d'un espace de dimension **finie**, être injectif, être surjectif et être bijectif reviennent au même. Pour montrer que $u$ est bijectif, il suffit donc de montrer que $\ker u = \{0\}$. Attention : le théorème du rang ne dit pas que $\ker u$ et $\mathrm{Im}\,u$ sont supplémentaires.`
   });
 }
 
@@ -216,16 +216,16 @@ Les vecteurs de même image forment une droite parallèle au noyau. Les solution
     missions: [
       { t: R`Annule $\langle x - m, e_1\rangle$ **sans** annuler l'autre produit scalaire. La distance est-elle minimale ?`, ok: s => s.x === X0[0] && Math.abs(s.y - X0[1]) > .4 },
       { t: R`Trouve la position qui rend la distance minimale.`, ok: s => s.x === X0[0] && s.y === X0[1] }],
-    retenir: R`Le minimum de $\|x - m\|$ pour $m \in F$ est atteint en un seul point, le projeté orthogonal $p(x)$. Il est caractérisé par $x - p(x) \perp F$, c'est-à-dire $\langle x - p(x), e_i\rangle = 0$ pour **chaque** vecteur $e_i$ d'une base de $F$.
+    retenir: R`Soit $F$ un sous-espace de dimension finie. Le minimum de $\|x - m\|$ pour $m \in F$ est atteint en un seul point, le projeté orthogonal $p(x)$. Il est caractérisé par $x - p(x) \perp F$, c'est-à-dire $\langle x - p(x), e_i\rangle = 0$ pour **chaque** vecteur $e_i$ d'une base de $F$.
 
-Pythagore donne $d(x, F)^2 = \|x\|^2 - \|p(x)\|^2$.`,
-    ecrit: R`« Déterminer $\displaystyle\min_{a, b}\int_0^1 (t^2 - at - b)^2\,\mathrm dt$ » est exactement ce dessin, dans un espace de fonctions. Reconnais une distance à un sous-espace, écris les équations d'orthogonalité, résous le petit système en $a, b$. Aucune dérivée partielle n'est nécessaire.`
+Comme $p(x)$ et $x - p(x)$ sont orthogonaux, le théorème de Pythagore donne $d(x, F)^2 = \|x\|^2 - \|p(x)\|^2$.`,
+    ecrit: R`« Déterminer $\displaystyle\min_{a, b}\int_0^1 (t^2 - at - b)^2\,\mathrm dt$ » est exactement ce dessin, dans un espace de fonctions. Tu reconnais le carré d'une distance à un sous-espace, tu écris les équations d'orthogonalité, puis tu résous le petit système en $a$ et $b$. Aucune dérivée partielle n'est nécessaire.`
   });
 }
 
 labo('quadratique', {
   ch: 'quadratique-euclidien', titre: 'Signature d\'une forme quadratique', ratio: .9,
-  idee: R`On colorie le plan selon le signe de $q(x, y) = ax^2 + 2bxy + cy^2$ : vert si $q > 0$, rouge si $q < 0$. Les courbes sont $q = 1$ et $q = -1$. Change $a$, $b$, $c$ et observe la signature.`,
+  idee: R`On colorie le plan selon le signe de $q(x, y) = ax^2 + 2bxy + cy^2$ : vert si $q > 0$, rouge si $q < 0$. La courbe verte a pour équation $q = 1$ et la courbe rouge $q = -1$. Change $a$, $b$, $c$ et observe la signature.`,
   vue: () => [-2.6, 2.6],
   etat: () => ({ a: 1, b: 0, c: 1 }),
   ctrl: [{ k: 'a', lib: '$a$', min: -2, max: 2, pas: .25 }, { k: 'b', lib: '$b$', min: -2, max: 2, pas: .25 }, { k: 'c', lib: '$c$', min: -2, max: 2, pas: .25 }],
@@ -244,17 +244,17 @@ labo('quadratique', {
     return `$${mat(tx(s.a), tx(s.b), tx(s.b), tx(s.c))}$ a pour valeurs propres $${tx(l[0])}$ et $${tx(l[1])}$. **Signature $(${p}, ${n})$**, rang ${p + n}${p === 2 ? ' : définie positive' : n === 2 ? ' : définie négative' : p + n < 2 ? ' : dégénérée' : ''}. $ac - b^2 = ${tx(D)}$`;
   },
   missions: [
-    { t: R`Avec $a > 0$ et $c > 0$, fabrique pourtant une zone rouge : signature $(1, 1)$.`, ok: s => s.a > 0 && s.c > 0 && s.a * s.c < s.b * s.b },
+    { t: R`Avec $a > 0$ et $c > 0$, fabrique pourtant une zone rouge. La signature est alors $(1, 1)$.`, ok: s => s.a > 0 && s.c > 0 && s.a * s.c < s.b * s.b },
     { t: R`Obtiens une forme définie positive avec $b \neq 0$. À quoi ressemble la courbe $q = 1$ ?`, ok: s => s.a > 0 && s.b !== 0 && s.a * s.c > s.b * s.b },
     { t: R`Obtiens une forme non nulle mais **dégénérée**, avec $b \neq 0$ : tout un axe où $q$ s'annule sans changer de signe.`, ok: s => s.b !== 0 && Math.abs(s.a * s.c - s.b * s.b) < 1e-9 }],
-  retenir: R`Des coefficients diagonaux positifs ne suffisent **pas** : c'est $ac - b^2$ qui décide en dimension $2$.
+  retenir: R`Des coefficients diagonaux positifs ne suffisent **pas** pour que $q$ soit positive. En dimension $2$, on regarde d'abord le signe de $ac - b^2$.
 
-- $ac - b^2 > 0$ et $a > 0$ : définie positive, $q = 1$ est une ellipse.
-- $ac - b^2 < 0$ : signature $(1, 1)$, $q = 1$ est une hyperbole.
-- $ac - b^2 = 0$ (forme non nulle) : rang $1$, deux droites parallèles ou rien.
+- Si $ac - b^2 > 0$ et $a > 0$, $q$ est définie positive et la courbe $q = 1$ est une ellipse. Si $a < 0$, $q$ est définie négative et la courbe $q = 1$ est vide.
+- Si $ac - b^2 < 0$, la signature est $(1, 1)$ et la courbe $q = 1$ est une hyperbole.
+- Si $ac - b^2 = 0$ et $q \neq 0$, le rang est $1$. La courbe $q = 1$ est formée de deux droites parallèles si $q \ge 0$, et elle est vide si $q \le 0$.
 
-Les axes en pointillés sont les directions propres : ils sont toujours orthogonaux.`,
-  ecrit: R`La signature se lit de deux façons : signes des valeurs propres de la matrice symétrique, ou signes des carrés dans la réduction de Gauss (à condition que les formes linéaires soient indépendantes). La réduction de Gauss évite le polynôme caractéristique.`
+Les axes en pointillés sont des directions propres de la matrice : ils sont orthogonaux, d'après le théorème spectral.`,
+  ecrit: R`La signature se lit de deux façons : sur les signes des valeurs propres de la matrice symétrique, ou sur les signes des carrés dans la réduction de Gauss, à condition que les formes linéaires élevées au carré soient indépendantes. La réduction de Gauss évite le polynôme caractéristique.`
 });
 
 /* ================= TOPOLOGIE, SUITES ================= */
@@ -280,8 +280,8 @@ Les axes en pointillés sont les directions propres : ils sont toujours orthogon
       { t: R`Trouve un $p$ pour lequel le milieu sort de la boule. Quel axiome de norme est violé ?`, ok: s => P[s.i] < 1 }],
     retenir: R`L'inégalité triangulaire se **voit** : c'est la convexité de la boule. Si $N(u) \le 1$ et $N(v) \le 1$, alors $N\!\left(\frac{u + v}2\right) \le \frac{N(u) + N(v)}2 \le 1$.
 
-Toutes ces boules s'emboîtent entre le losange et le carré : $$\|x\|_\infty \le \|x\|_2 \le \|x\|_1 \le 2\|x\|_\infty.$$ C'est l'équivalence des normes en dimension finie.`,
-    ecrit: R`En dimension **finie**, toutes les normes sont équivalentes : ouvert, fermé, borné, convergent ne dépendent pas de la norme choisie. En dimension infinie, c'est faux : sur $\mathcal C^0([0, 1])$, $\|\cdot\|_1$ et $\|\cdot\|_\infty$ ne sont pas équivalentes. Dis toujours pour quelle norme tu travailles.`
+Pour $p \ge 1$, toutes ces boules s'emboîtent entre le losange et le carré. Dans $\mathbb R^2$, on a en effet $$\|x\|_\infty \le \|x\|_2 \le \|x\|_1 \le 2\|x\|_\infty.$$ C'est un exemple de l'équivalence des normes en dimension finie.`,
+    ecrit: R`En dimension **finie**, toutes les normes sont équivalentes : le fait qu'une partie soit ouverte, fermée ou bornée, ou qu'une suite converge, ne dépend pas de la norme choisie. En dimension infinie, c'est faux : sur $\mathcal C^0([0, 1])$, $\|\cdot\|_1$ et $\|\cdot\|_\infty$ ne sont pas équivalentes. Dis toujours pour quelle norme tu travailles.`
   });
 }
 
@@ -305,10 +305,12 @@ Toutes ces boules s'emboîtent entre le losange et le carré : $$\|x\|_\infty \l
     lecture(s) { const N = rang(s); return `$\\ell = ${tx(s.l)}$, $\\varepsilon = ${tx(s.e)}$ : ` + (N ? `gagné, $N = ${N}$ convient.` : '**aucun rang $N$ ne convient** : il reste toujours des termes dehors.'); },
     missions: [
       { t: R`Première suite, $\ell = 1$ : prends $\varepsilon \le 0{,}1$ et lis le rang $N$.`, ok: s => s.m === 'a' && s.l === 1 && s.e <= .1 + 1e-9 },
-      { t: R`Première suite : place $\ell$ sur une **mauvaise** valeur et trouve un $\varepsilon$ pour lequel elle perd.`, ok: s => s.m === 'a' && Math.abs(s.l - 1) > .15 && !rang(s) },
+      { t: R`Première suite : place $\ell$ sur une **mauvaise** valeur, à une distance d'au moins $0{,}2$ de $1$, et trouve un $\varepsilon$ pour lequel elle perd.`, ok: s => s.m === 'a' && Math.abs(s.l - 1) > .15 && !rang(s) },
       { t: R`Suite $(-1)^n$ : trouve un $\varepsilon$ qui la fait perdre pour $\ell = 0$.`, ok: s => s.m === 'c' && s.l === 0 && !rang(s) }],
     retenir: R`$$\forall \varepsilon > 0,\ \exists N,\ \forall n \ge N,\ |u_n - \ell| \le \varepsilon.$$ L'ordre compte : $N$ est choisi **après** $\varepsilon$, donc il en dépend. Pour montrer qu'une suite ne converge pas vers $\ell$, un seul mauvais $\varepsilon$ suffit.`,
-    ecrit: R`Reviens aux $\varepsilon$ seulement si aucun théorème ne s'applique (Cesàro, séries, interversions). Commence par « Soit $\varepsilon > 0$. », puis coupe la somme en deux : un début fini, que $\frac1n$ écrase, et une queue où tout est plus petit que $\varepsilon$.`
+    ecrit: R`Reviens aux $\varepsilon$ seulement si aucun théorème du cours ne s'applique. Commence toujours par « Soit $\varepsilon > 0$. ».
+
+L'exemple type est le lemme de Cesàro, où l'on étudie une moyenne $\frac1n\sum v_k$ avec $v_k \to 0$. On coupe la somme en deux. Le début contient un nombre fixé de termes, donc sa somme divisée par $n$ tend vers $0$. Dans la suite de la somme, tous les termes sont plus petits que $\varepsilon$ en valeur absolue.`
   });
 }
 
@@ -317,7 +319,7 @@ Toutes ces boules s'emboîtent entre le losange et le carré : $$\|x\|_\infty \l
   const it = (s, n) => { let u = s.u; for (let i = 0; i < n; i++) u = F[s.m].f(u, s); return u; };
   labo('cobweb', {
     ch: 'reels-suites', titre: 'Suites récurrentes : l\'escalier et l\'escargot', ratio: .9,
-    idee: R`Pour $u_{n+1} = f(u_n)$ : monte jusqu'à la courbe, va jusqu'à la droite $y = x$, recommence. Déplace $u_0$ sur l'axe et lance l'itération.`,
+    idee: R`Voici comment construire une suite $u_{n+1} = f(u_n)$ sur un dessin. Depuis $u_n$ sur l'axe, on rejoint la courbe à la verticale : on lit $f(u_n)$. On rejoint ensuite la droite $y = x$ à l'horizontale : son abscisse est $u_{n+1}$. Puis on recommence. Déplace $u_0$ sur l'axe et lance l'itération.`,
     vue: s => F[s.m].v,
     etat: () => ({ m: 'r', u: 4.6, n: 1, r: 2.8, t: 0, hs: new Set() }),
     anime(s, dt) { s.t += dt * 5; s.n = Math.min(40, 1 + Math.floor(s.t)); return s.n < 40; },
@@ -334,9 +336,11 @@ Toutes ces boules s'emboîtent entre le losange et le carré : $$\|x\|_\infty \l
       { t: R`$\sqrt{2 + x}$ : itère depuis un $u_0 > 2$, puis depuis un $u_0 < 2$. La suite est monotone dans les deux cas, mais dans quel sens ?`, ok: s => s.hs.has('h') && s.hs.has('b') },
       { t: R`$\cos x$ : $f$ est décroissante près du point fixe. Observe l'escargot sur au moins $12$ étapes.`, ok: s => s.m === 'c' && s.n >= 12 },
       { t: R`$r\,x(1 - x)$ : trouve un $r$ pour lequel la suite ne converge pas et finit par **alterner entre deux valeurs**.`, ok: s => { if (s.m !== 'l' || s.n < 30) return false; const a = it(s, 400), b = it(s, 401), c = it(s, 402); return Math.abs(a - c) < 1e-3 && Math.abs(a - b) > .05; } }],
-    retenir: R`- $f$ **croissante** sur un intervalle stable : $(u_n)$ est monotone, et son sens est donné par le signe de $u_1 - u_0$ (l'escalier).
-- $f$ **décroissante** : $(u_{2n})$ et $(u_{2n+1})$ sont monotones de sens contraires (l'escargot).
-- Près d'un point fixe $\ell$ : $|f'(\ell)| < 1$ attire, $|f'(\ell)| > 1$ repousse.`,
+    retenir: R`On suppose que $u_0$ est dans un intervalle stable par $f$.
+
+- Si $f$ est **croissante** sur cet intervalle, $(u_n)$ est monotone, et le signe de $u_1 - u_0$ donne son sens. Le dessin est un escalier.
+- Si $f$ est **décroissante**, $(u_{2n})$ et $(u_{2n+1})$ sont monotones de sens contraires. Le dessin est un escargot.
+- Soit $\ell$ un point fixe où $f$ est dérivable. Si $|f'(\ell)| < 1$, il attire les suites qui partent assez près de lui. Si $|f'(\ell)| > 1$, il les repousse.`,
     ecrit: R`La rédaction tient en quatre étapes.
 
 - On trouve un intervalle **fermé** $I$, stable par $f$ et contenant $u_0$.
@@ -344,7 +348,7 @@ Toutes ces boules s'emboîtent entre le losange et le carré : $$\|x\|_\infty \l
 - On montre qu'elle est bornée : elle converge donc vers un réel $\ell \in I$.
 - Comme $f$ est continue, $\ell$ est un point fixe de $f$.
 
-Si $|f'| \le k < 1$ sur $I$, les accroissements finis donnent mieux : $|u_n - \ell| \le k^n|u_0 - \ell|$.`
+Si $|f'| \le k < 1$ sur $I$, l'inégalité des accroissements finis donne aussi la vitesse : $|u_n - \ell| \le k^n|u_0 - \ell|$.`
   });
 }
 
@@ -366,10 +370,10 @@ labo('newton', {
     return 'Erreurs successives : ' + e.join(' → ');
   },
   missions: [
-    { t: R`$x^2 - 2$ : pars d'au moins $x_0 = 3$ et descends sous $10^{-10}$ d'erreur. Combien d'étapes ?`, ok: s => { if (s.m !== 'a' || s.x < 3) return false; let x = s.x; for (let i = 0; i < s.n; i++) x = (x + 2 / x) / 2; return Math.abs(x - Math.SQRT2) < 1e-10; } },
+    { t: R`$x^2 - 2$ : pars d'au moins $x_0 = 3$ et descends sous $10^{-10}$ d'erreur. Combien d'étapes faut-il ?`, ok: s => { if (s.m !== 'a' || s.x < 3) return false; let x = s.x; for (let i = 0; i < s.n; i++) x = (x + 2 / x) / 2; return Math.abs(x - Math.SQRT2) < 1e-10; } },
     { t: R`$\arctan x$ : trouve un $x_0$ pour lequel la méthode **diverge**.`, ok: s => s.m === 'b' && Math.abs(s.x) > 1.3918 && s.n >= 3 }],
-  retenir: R`Près d'une racine simple, l'erreur vérifie $e_{n+1} \approx C\,e_n^2$ : le nombre de décimales exactes double à chaque étape. Mais partir trop loin peut faire diverger la méthode.`,
-  ecrit: R`Pour $f$ de classe $\mathcal C^2$, strictement croissante et **convexe**, partir à droite de la racine garantit une suite décroissante minorée, donc convergente. C'est l'argument attendu, plus simple que la vitesse quadratique, qui vient ensuite avec Taylor-Lagrange.`
+  retenir: R`Si $f$ est de classe $\mathcal C^2$, l'erreur près d'une racine simple vérifie $e_{n+1} \approx C\,e_n^2$ : le nombre de décimales exactes double à peu près à chaque étape. Mais partir trop loin peut faire diverger la méthode.`,
+  ecrit: R`Pour $f$ de classe $\mathcal C^2$, strictement croissante et **convexe**, partir à droite de la racine garantit une suite décroissante et minorée par la racine. Elle converge donc, et par continuité sa limite est la racine. Démontre d'abord cette convergence. La vitesse quadratique vient ensuite, avec l'inégalité de Taylor-Lagrange.`
 });
 
 /* ================= FONCTIONS ================= */
@@ -378,7 +382,7 @@ labo('newton', {
   const T = (g, x, n) => { let t = 0, p = 1; for (let k = 0; k <= n; k++) { t += F[g].a(k) * p * (F[g].c ? 1 : 1); p *= F[g].c ? x : x / (k + 1); } return t; };
   labo('taylor', {
     ch: 'series-entieres', titre: 'Taylor : approcher, et le mur du rayon', ratio: .85,
-    idee: R`La courbe orange est $f$, la bleue son polynôme de Taylor en $0$ d'ordre $n$. Augmente $n$ et déplace le point pour lire l'erreur.`,
+    idee: R`La courbe orange est celle de $f$, et la bleue celle de son polynôme de Taylor en $0$ d'ordre $n$. Augmente $n$ et déplace le point pour lire l'erreur.`,
     vue: s => s.g === 'e' ? [-4, 4, -3, 9] : s.g === 's' ? [-7, 7, -3.4, 3.4] : [-2.6, 2.6, -2.4, 2.4],
     etat: () => ({ g: 's', n: 1, x: 1.5 }),
     ctrl: [{ k: 'g', opts: [['s', R`$\sin x$`], ['e', '$e^x$'], ['l', R`$\ln(1 + x)$`], ['i', R`$\frac1{1 + x^2}$`]], apres: s => { s.x = 1.5; } }, { k: 'n', lib: 'Ordre $n$', min: 0, max: 20, pas: 1 }],
@@ -392,9 +396,9 @@ labo('newton', {
     missions: [
       { t: R`$\sin$ : place le point au-delà de $x = 3$ et rends l'erreur plus petite que $0{,}1$.`, ok: s => s.g === 's' && s.x >= 3 && Math.abs(Math.sin(s.x) - T('s', s.x, s.n)) < .1 },
       { t: R`$\frac1{1 + x^2}$ : place le point au-delà de $x = 1{,}2$ et monte à l'ordre $12$ ou plus. Que fait l'erreur ?`, ok: s => s.g === 'i' && s.x >= 1.2 && s.n >= 12 },
-      { t: R`$\ln(1 + x)$ : dans la zone verte, à moins de $0{,}7$ de l'origine et loin de $0$, obtiens une erreur sous $0{,}001$.`, ok: s => s.g === 'l' && Math.abs(s.x) <= .7 && Math.abs(s.x) > .3 && Math.abs(F.l.f(s.x) - T('l', s.x, s.n)) < .001 }],
-    retenir: R`Pour $\sin$ et $\exp$, le rayon de convergence est infini : à $x$ fixé, augmenter $n$ finit toujours par gagner. Pour $\frac1{1 + x^2}$, qui est pourtant lisse sur tout $\mathbb R$, rien à faire au-delà de $|x| = 1$ : la série $\sum(-1)^nx^{2n}$ diverge. L'obstacle est complexe : la fraction explose en $x = \pm i$.`,
-    ecrit: R`Ne confonds pas **développement limité** (comportement près de $0$, ordre fixé) et **série entière** (égalité exacte sur $]-R, R[$). Pour montrer qu'une fonction de classe $\mathcal C^\infty$ est développable en série entière, il faut prouver que le reste de Taylor tend vers $0$ quand $n \to \infty$.`
+      { t: R`$\ln(1 + x)$ : place le point dans la zone verte, à une distance de $0$ comprise entre $0{,}3$ et $0{,}7$, et obtiens une erreur inférieure à $0{,}001$.`, ok: s => s.g === 'l' && Math.abs(s.x) <= .7 && Math.abs(s.x) > .3 && Math.abs(F.l.f(s.x) - T('l', s.x, s.n)) < .001 }],
+    retenir: R`Pour $\sin$ et $\exp$, le rayon de convergence est infini : à $x$ fixé, l'erreur tend vers $0$ quand $n$ augmente. La fonction $\frac1{1 + x^2}$ est pourtant de classe $\mathcal C^\infty$ sur tout $\mathbb R$, mais augmenter $n$ ne sert à rien dès que $|x| \ge 1$, car la série $\sum(-1)^nx^{2n}$ diverge. L'obstacle se voit dans $\mathbb C$ : le dénominateur $1 + x^2$ s'annule en $x = \pm i$, à distance $1$ de l'origine.`,
+    ecrit: R`Ne confonds pas deux notions. Un **développement limité** décrit le comportement près de $0$, à un ordre fixé. Un **développement en série entière** est une égalité exacte sur un intervalle $]-r, r[$. Pour montrer qu'une fonction de classe $\mathcal C^\infty$ est développable en série entière, il faut prouver que, pour chaque $x$ de cet intervalle, le reste de Taylor tend vers $0$ quand $n \to \infty$.`
   });
 }
 
@@ -413,7 +417,7 @@ labo('accroissements-finis', {
   missions: [
     { t: R`Trouve un $c$ qui convient.`, ok: s => { const f = x => x ** 3 / 3 - x + .3; return Math.abs((f(s.b) - f(s.a)) / (s.b - s.a) - s.c * s.c + 1) < .01; } },
     { t: R`Cas de Rolle : rends la corde presque horizontale, puis trouve $c$. Que vaut $f'(c)$ ?`, ok: s => { const f = x => x ** 3 / 3 - x + .3, p = (f(s.b) - f(s.a)) / (s.b - s.a); return Math.abs(p) < .12 && Math.abs(p - s.c * s.c + 1) < .01; } }],
-  retenir: R`Si $f$ est continue sur $[a, b]$ et dérivable sur $]a, b[$, il existe $c \in\,]a, b[$ tel que $f(b) - f(a) = (b - a)f'(c)$. Le théorème donne l'**existence** de $c$, ni sa valeur ni son unicité.`,
+  retenir: R`Soit $f$ une fonction à valeurs réelles. Si $f$ est continue sur $[a, b]$ et dérivable sur $]a, b[$, il existe $c \in\,]a, b[$ tel que $f(b) - f(a) = (b - a)f'(c)$. Le théorème donne l'**existence** de $c$, ni sa valeur ni son unicité.`,
   ecrit: R`L'égalité est fausse pour des fonctions à valeurs complexes ou vectorielles : avec $f(t) = e^{it}$ sur $[0, 2\pi]$, on a $f(2\pi) = f(0)$ mais $f'$ ne s'annule jamais. Utilise alors l'**inégalité** $\|f(b) - f(a)\| \le (b - a)\sup\|f'\|$, valable pour $f$ de classe $\mathcal C^1$.`
 });
 
@@ -432,13 +436,20 @@ labo('accroissements-finis', {
       c.axes({ grille: false }); c.aire(u => A[1] + (B[1] - A[1]) * (u - s.a) / (s.b - s.a), f, s.a, s.b, viole(s) ? 'f' : 'b'); c.courbe(f, 'm', { e: 3 }); c.seg(A, B, 'a', { e: 3 });
       c.seg([x, f(x)], [x, h], ko ? 'f' : 'b', { e: 3 }); c.point([x, h], 'a', 6); c.point([x, f(x)], 'm', 6); c.texte(A, 'a', 'a', { dx: -20, dy: -12 }); c.texte(B, 'b', 'a', { dx: 12, dy: 14 });
     },
-    lecture(s) { const f = F[s.m].f, x = s.t * s.a + (1 - s.t) * s.b; return `Courbe : $${tx(f(x))}$. Corde : $${tx(s.t * f(s.a) + (1 - s.t) * f(s.b))}$. ` + (viole(s) ? '**La corde passe sous la courbe : $f$ n\'est pas convexe ici.**' : 'Corde au-dessus.'); },
+    lecture(s) { const f = F[s.m].f, x = s.t * s.a + (1 - s.t) * s.b; return `Courbe : $${tx(f(x))}$. Corde : $${tx(s.t * f(s.a) + (1 - s.t) * f(s.b))}$. ` + (viole(s) ? '**La corde passe sous la courbe : $f$ n\'est pas convexe ici.**' : 'La corde est au-dessus de la courbe.'); },
     missions: [
       { t: R`$e^x$ : place $a$ et $b$ à plus de $2$ d'écart et parcours $t$ autour de $0{,}5$. Peux-tu mettre la corde en défaut ?`, ok: s => s.m === 'e' && s.b - s.a > 2 && Math.abs(s.t - .5) < .2 },
       { t: R`$x^3$ : trouve une corde qui passe sous la courbe.`, ok: s => s.m === 'c' && viole(s) },
       { t: R`$|x|$ n'est pas dérivable en $0$. Est-elle convexe ? Essaie une corde qui enjambe $0$.`, ok: s => s.m === 'a' && s.a < -.5 && s.b > .5 }],
-    retenir: R`Convexe : la courbe est **sous ses cordes** et, si $f$ est dérivable, **au-dessus de ses tangentes**. Une fonction convexe peut avoir un coin ($|x|$). Si $f$ est deux fois dérivable sur un intervalle : convexe $\iff f'' \ge 0$.`,
-    ecrit: R`C'est une machine à inégalités : $e^x \ge 1 + x$ (tangente en $0$), $\ln x \le x - 1$, $\sin x \ge \frac2\pi x$ sur $[0, \frac\pi2]$ (corde d'une fonction concave), et $\sqrt{ab} \le \frac{a + b}2$ (concavité de $\ln$). Cite « par convexité de… » et précise corde ou tangente.`
+    retenir: R`La courbe d'une fonction convexe est **sous ses cordes** et, si $f$ est dérivable, **au-dessus de ses tangentes**. Une fonction convexe n'est pas forcément dérivable : $|x|$ a un coin en $0$. Si $f$ est deux fois dérivable sur un intervalle, elle y est convexe si et seulement si $f'' \ge 0$.`,
+    ecrit: R`La convexité donne beaucoup d'inégalités classiques.
+
+- $e^x \ge 1 + x$ : la courbe est au-dessus de sa tangente en $0$.
+- $\ln x \le x - 1$ pour $x > 0$ : $\ln$ est concave, donc sous sa tangente en $1$.
+- $\sin x \ge \frac2\pi x$ sur $[0, \frac\pi2]$ : $\sin$ y est concave, donc au-dessus de sa corde.
+- $\sqrt{ab} \le \frac{a + b}2$ pour $a, b > 0$ : on utilise la concavité de $\ln$.
+
+Écris « par convexité de… », et précise si tu utilises une corde ou une tangente.`
   });
 }
 
@@ -448,7 +459,7 @@ labo('accroissements-finis', {
   const XB = [-3, -1, 1, 3], err = s => { const X = noeuds(s), Y = X.map(f); let m = 0; for (let i = 0; i <= 400; i++) { const x = -5 + i / 40; m = Math.max(m, Math.abs(f(x) - lag(X, Y, x))); } return m; };
   labo('lagrange', {
     ch: 'anneaux-polynomes', titre: 'Interpolation de Lagrange', ratio: .85,
-    idee: R`Par $n$ points d'abscisses distinctes passe un **unique** polynôme de degré au plus $n - 1$. Regarde d'abord les briques $L_i$, puis assemble-les, puis découvre un piège.`,
+    idee: R`Par $n$ points d'abscisses distinctes passe un **unique** polynôme de degré au plus $n - 1$. Regarde d'abord les briques $L_i$, assemble-les, puis découvre un piège.`,
     vue: s => s.m === 'r' ? [-5.4, 5.4, -1, 2] : [-4, 4, -3.2, 3.2],
     etat: () => ({ m: 'b', i: 2, Y: [1, -1, 1.5, .5], n: 5, t: 'u' }),
     ctrl: [{ k: 'm', opts: [['b', 'Brique $L_i$'], ['l', 'Assembler'], ['r', 'Le piège de Runge']] }, { k: 'i', lib: 'Indice $i$', min: 1, max: 4, pas: 1, si: s => s.m === 'b', apres: s => { s.vu = (s.vu || new Set()).add(s.i); } }, { k: 't', opts: [['u', 'Points réguliers'], ['c', 'Points de Tchebychev']], si: s => s.m === 'r' }, { k: 'n', lib: 'Nombre de points', min: 3, max: 17, pas: 1, si: s => s.m === 'r' }],
@@ -462,14 +473,18 @@ labo('accroissements-finis', {
     },
     lecture: s => s.m === 'b' ? `$L_${s.i}(x_${s.i}) = 1$ et $L_${s.i}$ s'annule en tous les autres points.` : s.m === 'l' ? '$P = y_1L_1 + y_2L_2 + y_3L_3 + y_4L_4$ (briques en gris).' : `${s.n} points : erreur maximale $\\approx ${tx(err(s))}$ sur $[-5, 5]$`,
     missions: [
-      { t: R`Fais défiler les quatre briques : où vaut $1$ et où s'annule chacune ?`, ok: s => s.vu && s.vu.size >= 3 },
+      { t: R`Fais défiler les quatre briques. En quel point chacune vaut-elle $1$, et en quels points s'annule-t-elle ?`, ok: s => s.vu && s.vu.size >= 3 },
       { t: R`Assemble : déplace au moins deux points. Le polynôme s'adapte par simple combinaison linéaire.`, ok: s => s.bouge && s.bouge.size >= 2 },
       { t: R`Runge : avec des points **réguliers**, fais dépasser $1$ à l'erreur maximale.`, ok: s => s.m === 'r' && s.t === 'u' && err(s) > 1 },
       { t: R`Répare : même fonction, erreur sous $0{,}15$ avec les points de Tchebychev.`, ok: s => s.m === 'r' && s.t === 'c' && err(s) < .15 }],
     retenir: R`$L_i = \displaystyle\prod_{j \neq i}\frac{X - x_j}{x_i - x_j}$ et $P = \displaystyle\sum_i y_iL_i$. La famille $(L_i)$ est une **base** de $K_{n-1}[X]$, et les coordonnées de $P$ y sont ses valeurs $P(x_i)$.
 
 Plus de points ne veut pas dire meilleure approximation : avec des points réguliers, l'erreur peut exploser au bord.`,
-    ecrit: R`L'interpolation est partout en algèbre : prouver qu'une application $P \mapsto (P(x_1), \dots, P(x_n))$ est un isomorphisme, inverser une matrice de Vandermonde, ou écrire un projecteur spectral comme polynôme en $A$ : $p_i = L_i(A)$ quand $A$ est diagonalisable de valeurs propres distinctes $x_1, \dots, x_n$.`
+    ecrit: R`L'interpolation sert souvent en algèbre.
+
+- Elle prouve que l'application $P \mapsto (P(x_1), \dots, P(x_n))$ est un isomorphisme de $K_{n-1}[X]$ sur $K^n$.
+- Elle permet d'inverser une matrice de Vandermonde.
+- Elle permet d'écrire un projecteur spectral comme un polynôme en $A$. Si $A$ est diagonalisable et si $x_1, \dots, x_n$ sont ses valeurs propres distinctes, la projection sur $\ker(A - x_iI)$, parallèlement à la somme des autres sous-espaces propres, est $L_i(A)$.`
   });
 }
 
@@ -490,7 +505,7 @@ Plus de points ne veut pas dire meilleure approximation : avec des points régul
     },
     lecture(s) { const S = somme(s), e = Math.abs(S - 1 / 3); return `Somme $\\approx ${tx(S, 5)}$, erreur $\\approx ${tx(e, 5)}$. ` + (s.m === 'g' || s.m === 'd' ? `$n \\times$ erreur $\\approx ${tx(s.n * e, 3)}$` : `$n^2 \\times$ erreur $\\approx ${tx(s.n * s.n * e, 3)}$`); },
     missions: [
-      { t: R`À gauche : fais descendre l'erreur sous $0{,}01$. Combien de rectangles ?`, ok: s => s.m === 'g' && Math.abs(somme(s) - 1 / 3) < .01 },
+      { t: R`À gauche : fais descendre l'erreur sous $0{,}01$. Combien de rectangles faut-il ?`, ok: s => s.m === 'g' && Math.abs(somme(s) - 1 / 3) < .01 },
       { t: R`Trapèzes : même précision avec $6$ morceaux ou moins.`, ok: s => s.m === 't' && s.n <= 6 && Math.abs(somme(s) - 1 / 3) < .01 }],
     retenir: R`Pour $f$ continue sur $[0, 1]$ : $\displaystyle\frac1n\sum_{k=1}^n f\!\left(\frac kn\right) \to \int_0^1 f$. Quand $f$ est assez régulière, l'erreur est en général d'ordre $\frac1n$ pour les rectangles à gauche ou à droite, et d'ordre $\frac1{n^2}$ pour le milieu et les trapèzes.`,
     ecrit: R`Devant une limite de somme dont les termes changent avec $n$, factorise $\frac1n$ et cherche $\frac kn$. Exemple : $\displaystyle\sum_{k=1}^n\frac1{n + k} = \frac1n\sum_{k=1}^n\frac1{1 + k/n} \to \int_0^1\frac{\mathrm dx}{1 + x} = \ln 2$. Cite la continuité de $f$ sur le segment.`
@@ -502,7 +517,7 @@ Plus de points ne veut pas dire meilleure approximation : avec des points régul
   const sup = s => { if (s.m === 'p') return s.a ** s.n; let m = 0; const N = 1500; for (let i = 0; i <= N; i++) m = Math.max(m, Math.abs(F[s.m].f(s.a * i / N, s.n))); return m; };
   labo('convergence-uniforme', {
     ch: 'suites-series-fonctions', titre: 'Convergence uniforme : entrer dans le tube', ratio: .9,
-    idee: R`La limite simple est ici la fonction nulle (sauf au point $1$ pour $x^n$). La convergence est **uniforme** si, pour chaque $\varepsilon$, toute la courbe finit par tenir dans le tube vert **d'un seul coup**.`,
+    idee: R`La limite simple est ici la fonction nulle (sauf au point $1$ pour $x^n$). La convergence est **uniforme** si, pour chaque $\varepsilon$, il existe un rang à partir duquel la courbe **entière** tient dans le tube vert.`,
     vue: s => [-.04, 1.06, s.m === 's' ? -1.15 : -.35, 1.15],
     etat: () => ({ m: 'p', n: 3, e: .2, a: 1 }),
     anime(s, dt) { s.t = (s.t || s.n) + dt * 14; s.n = Math.min(80, Math.floor(s.t)); return s.n < 80; },
@@ -517,13 +532,15 @@ Plus de points ne veut pas dire meilleure approximation : avec des points régul
     missions: [
       { t: R`$x^n$ sur $[0, 1[$ : monte $n$ à $80$. La courbe entre-t-elle dans le tube ?`, ok: s => s.m === 'p' && s.a === 1 && s.n >= 80 },
       { t: R`$x^n$ : réduis l'intervalle à $[0, a]$ avec $0{,}8 \le a \le 0{,}95$ et fais entrer toute la courbe dans un tube $\varepsilon \le 0{,}1$.`, ok: s => s.m === 'p' && s.a >= .8 && s.a <= .95 && s.e <= .1 + 1e-9 && sup(s) <= s.e },
-      { t: R`Deuxième suite : la bosse glisse vers $0$ sans jamais baisser. Vérifie le sup pour $n \ge 40$.`, ok: s => s.m === 'b' && s.n >= 40 },
+      { t: R`Deuxième suite : la bosse glisse vers $0$ sans jamais baisser. Vérifie la valeur du sup pour $n \ge 40$.`, ok: s => s.m === 'b' && s.n >= 40 },
       { t: R`Troisième suite : malgré les oscillations, fais entrer la courbe dans un tube $\varepsilon \le 0{,}2$.`, ok: s => s.m === 's' && s.e <= .2 + 1e-9 && sup(s) <= s.e }],
-    retenir: R`Convergence simple : à $x$ fixé, $f_n(x) \to f(x)$. Convergence uniforme : $\|f_n - f\|_\infty \to 0$, la **pire** erreur tend vers $0$.
+    retenir: R`La convergence est simple si, pour chaque $x$ fixé, $f_n(x) \to f(x)$. Elle est uniforme si $\|f_n - f\|_\infty \to 0$, c'est-à-dire si la **pire** erreur tend vers $0$.
 
-- $x^n$ sur $[0, 1[$ : simple, pas uniforme, car le sup vaut toujours $1$. Sur $[0, a]$ avec $a < 1$ : uniforme, car le sup vaut $a^n$.
-- $\frac{nx}{1 + n^2x^2}$ : le sup reste égal à $\frac12$, atteint en $x = \frac1n$.`,
-    ecrit: R`Pour montrer la convergence uniforme : majorer $|f_n(x) - f(x)|$ par une suite **indépendante de $x$** qui tend vers $0$. Pour la nier : exhiber $x_n$ avec $|f_n(x_n) - f(x_n)| \not\to 0$. Si elle échoue sur $I$, essaie sur tout segment de $I$ : cela suffit pour la continuité de la limite.`
+- Sur $[0, 1[$, la suite $x^n$ converge simplement, mais pas uniformément, car le sup vaut toujours $1$. Sur $[0, a]$ avec $a < 1$, elle converge uniformément, car le sup vaut $a^n$.
+- Pour $\frac{nx}{1 + n^2x^2}$, le sup reste égal à $\frac12$, atteint en $x = \frac1n$. La convergence n'est donc pas uniforme.`,
+    ecrit: R`Pour montrer la convergence uniforme, majore $|f_n(x) - f(x)|$ par une suite **indépendante de $x$** qui tend vers $0$. Pour montrer qu'elle n'est pas uniforme, trouve une suite $(x_n)$ telle que $|f_n(x_n) - f(x_n)|$ ne tende pas vers $0$.
+
+Si la convergence n'est pas uniforme sur $I$, regarde si elle l'est sur tout segment de $I$ : quand les $f_n$ sont continues, cela suffit pour que la limite soit continue sur $I$.`
   });
 }
 
@@ -534,7 +551,7 @@ Plus de points ne veut pas dire meilleure approximation : avec des points régul
     d: { f: (x, n) => Math.exp(-x) * Math.cos(x) ** (2 * n), i: n => { let t = 0; for (let i = 0; i < 6000; i++) t += Math.exp(-(i + .5) / 300) * Math.cos((i + .5) / 300) ** (2 * n) / 300; return t; }, env: x => x >= 0 ? Math.exp(-x) : NaN, v: [-.2, 7, -.16, 1.2], n: 60, txt: 'Toutes les courbes restent sous φ(x) = e⁻ˣ, d\'aire finie.' } };
   labo('domination', {
     ch: 'integration', titre: 'Convergence dominée : où part l\'aire ?', ratio: .9,
-    idee: R`Dans les trois cas, $f_n(x) \to 0$ pour presque tout $x$. L'aire sous la courbe tend-elle vers $0$ ? Augmente $n$, puis affiche l'enveloppe : une courbe qui passe au-dessus de **toutes** les $f_n$ à la fois.`,
+    idee: R`Dans les trois cas, $f_n(x) \to 0$ pour chaque $x$, sauf en quelques points isolés du troisième cas. L'aire sous la courbe tend-elle vers $0$ ? Augmente $n$, puis affiche l'enveloppe : une courbe qui passe au-dessus de **toutes** les $f_n$ à la fois.`,
     vue: s => G[s.m].v,
     etat: () => ({ m: 'g', n: 1, e: 0 }),
     anime(s, dt) { s.t += dt * (s.m === 'd' ? 16 : 4); s.n = Math.min(G[s.m].n, 1 + Math.floor(s.t)); return s.n < G[s.m].n; },
@@ -550,10 +567,10 @@ Plus de points ne veut pas dire meilleure approximation : avec des points régul
       { t: R`Bosse glissante : monte $n$ au-delà de $8$ avec l'enveloppe. L'aire s'échappe à l'infini.`, ok: s => s.m === 'g' && s.n > 8 && s.e === 1 },
       { t: R`Pic au bord : monte $n$ au-delà de $10$ avec l'enveloppe. L'aire se concentre en $0$.`, ok: s => s.m === 'p' && s.n > 10 && s.e === 1 },
       { t: R`Cas dominé : monte $n$ au-delà de $40$ avec l'enveloppe. Cette fois, l'aire disparaît vraiment.`, ok: s => s.m === 'd' && s.n > 40 && s.e === 1 }],
-    retenir: R`Théorème de convergence dominée. Si $f_n \to f$ simplement (fonctions continues par morceaux) et si $|f_n(x)| \le \varphi(x)$ pour tout $n$ et tout $x$, avec $\varphi$ **intégrable et indépendante de $n$**, alors $\displaystyle\int f_n \to \int f$.
+    retenir: R`Voici le théorème de convergence dominée. Soient $f_n$ et $f$ des fonctions continues par morceaux sur un intervalle, telles que $f_n \to f$ simplement. Si $|f_n(x)| \le \varphi(x)$ pour tout $n$ et tout $x$, avec $\varphi$ **intégrable et indépendante de $n$**, alors $\displaystyle\int f_n \to \int f$.
 
 La domination empêche l'aire de s'échapper à l'infini ou de se concentrer en un point.`,
-    ecrit: R`Rédige toujours trois points.
+    ecrit: R`Rédige toujours ces trois points.
 
 - La convergence simple : tu fixes $x$ et tu calcules la limite de $f_n(x)$.
 - La régularité : les $f_n$ et $f$ sont continues par morceaux.
@@ -577,11 +594,11 @@ labo('serie-integrale', {
   missions: [
     { t: R`$\alpha = 1$ : pousse $n$ à $30$ ou plus. $S_n$ grandit, mais à quelle vitesse ?`, ok: s => Math.abs(s.a - 1) < .01 && s.n >= 30 },
     { t: R`Trouve la plus petite valeur du curseur $\alpha$ pour laquelle la série **converge**.`, ok: s => Math.abs(s.a - 1.1) < .01 }],
-  retenir: R`Pour $f$ continue, positive et **décroissante** : $\displaystyle f(k + 1) \le \int_k^{k+1}f \le f(k)$. En sommant, la série et l'intégrale sont de même nature.
+  retenir: R`Si $f$ est continue, positive et **décroissante** sur $[1, +\infty[$, alors $\displaystyle f(k + 1) \le \int_k^{k+1}f \le f(k)$. En sommant, on voit que la série $\sum f(k)$ et l'intégrale de $f$ sur $[1, +\infty[$ sont de même nature.
 
 - $\sum\frac1{n^\alpha}$ converge si et seulement si $\alpha > 1$.
 - $H_n = \sum_{k=1}^n\frac1k \sim \ln n$.`,
-  ecrit: R`Cette comparaison donne aussi des **équivalents** : de sommes partielles si la série diverge, de restes si elle converge. Par exemple $\displaystyle\sum_{k > n}\frac1{k^2} \sim \frac1n$. Fais le dessin au brouillon pour ne pas inverser les inégalités, et écris « car $f$ est décroissante ».`
+  ecrit: R`Cette comparaison donne souvent aussi des **équivalents** : celui des sommes partielles si la série diverge, celui des restes si elle converge. Par exemple, $\displaystyle\sum_{k > n}\frac1{k^2} \sim \frac1n$. Fais le dessin au brouillon pour ne pas inverser les inégalités, et écris « car $f$ est décroissante ».`
 });
 
 {
@@ -611,13 +628,19 @@ labo('serie-integrale', {
     },
     lecture(s) { let m = 0; for (let i = 0; i <= 1500; i++) m = Math.max(m, som(s, Math.PI * i / 1500)); return `Énergie captée (Parseval) : **${nb(100 * en(s), 1)} %**. Maximum de la somme partielle : $${tx(m, 3)}$ (signal : $1$)`; },
     missions: [
-      { t: R`Créneau : capte au moins $95\,\%$ de l'énergie. Combien d'harmoniques faut-il ?`, ok: s => s.m === 'c' && en(s) >= .95 },
+      { t: R`Créneau : capte au moins $95\,\%$ de l'énergie. Jusqu'à quel $N$ faut-il aller ?`, ok: s => s.m === 'c' && en(s) >= .95 },
       { t: R`Triangle : dépasse $99\,\%$ avec $N \le 3$. Pourquoi est-ce si rapide ?`, ok: s => s.m === 't' && s.n <= 3 && en(s) >= .99 },
       { t: R`Créneau : monte $N$ au maximum. Le dépassement près du saut disparaît-il ?`, ok: s => s.m === 'c' && s.n >= 39 }],
-    retenir: R`- **Parseval** : la somme des carrés des coefficients redonne l'énergie du signal. L'erreur quadratique tend toujours vers $0$ pour une fonction continue par morceaux.
-- **Plus la fonction est régulière, plus les coefficients décroissent vite** : en $\frac1k$ avec un saut, en $\frac1{k^2}$ pour le triangle, continu et $\mathcal C^1$ par morceaux.
-- **Gibbs** : près d'un saut, le dépassement ne disparaît pas (environ $9\,\%$ du saut) ; il se resserre. La convergence n'est donc pas uniforme.`,
-    ecrit: R`Choisis bien ton théorème : **Dirichlet** ($\mathcal C^1$ par morceaux) donne la valeur en un point ; continue **et** $\mathcal C^1$ par morceaux donne la convergence normale ; **Parseval** (continue par morceaux) donne des sommes de carrés. Calculer $\sum\frac1{n^2}$ se fait des deux façons.`
+    retenir: R`- **Formule de Parseval.** La somme des carrés des coefficients, avec les bons facteurs, redonne l'énergie du signal. Pour une fonction $2\pi$-périodique et continue par morceaux, l'erreur quadratique tend donc toujours vers $0$.
+- **Régularité.** Plus la fonction est régulière, plus les coefficients décroissent vite. Ils sont en $\frac1k$ pour le créneau, qui a un saut, et en $\frac1{k^2}$ pour le triangle, qui est continu et $\mathcal C^1$ par morceaux.
+- **Phénomène de Gibbs.** Près d'un saut, le dépassement ne disparaît pas : il reste d'environ $9\,\%$ du saut, mais il se resserre autour du saut. La convergence n'est donc pas uniforme.`,
+    ecrit: R`Choisis ton théorème d'après les hypothèses que tu as. Dans les trois cas, $f$ est $2\pi$-périodique.
+
+- Si $f$ est $\mathcal C^1$ par morceaux, le théorème de **Dirichlet** donne la somme de la série en chaque point : c'est la demi-somme des limites à gauche et à droite.
+- Si $f$ est de plus **continue**, la série converge normalement vers $f$.
+- Si $f$ est seulement continue par morceaux, la formule de **Parseval** donne la somme des carrés des coefficients.
+
+La somme $\sum\frac1{n^2}$ se calcule aussi bien avec Dirichlet qu'avec Parseval.`
   });
 }
 
@@ -645,8 +668,8 @@ labo('phase', {
     { t: R`Fabrique un **centre** : des trajectoires fermées.`, ok: s => Math.abs(s.T) < 1e-9 && s.D > 0 },
     { t: R`Fabrique un **col** : deux valeurs propres réelles de signes contraires.`, ok: s => s.D < -1e-9 },
     { t: R`Fabrique un système où tout tend vers $0$ **sans tourner** : deux valeurs propres réelles strictement négatives.`, ok: s => s.D > 1e-9 && s.T < 0 && s.T * s.T >= 4 * s.D - 1e-9 }],
-  retenir: R`Les valeurs propres de $A$ décident de tout. Partie réelle négative : on revient vers $0$. Partie imaginaire non nulle : on tourne. Toutes les solutions tendent vers $0$ si et seulement si toutes les valeurs propres ont une partie réelle **strictement négative**.`,
-  ecrit: R`Si $A = PDP^{-1}$, les solutions de $X' = AX$ sont $X(t) = \sum c_ie^{\lambda_it}V_i$, où $V_i$ est propre pour $\lambda_i$. Écris directement cette forme : inutile de calculer $P^{-1}$. Et deux trajectoires ne se croisent jamais, par unicité dans Cauchy-Lipschitz.`
+  retenir: R`Les valeurs propres de $A$ décident de l'allure des trajectoires. Si leurs parties réelles sont strictement négatives, on revient vers $0$. Si leurs parties imaginaires sont non nulles, on tourne autour de $0$. Toutes les solutions tendent vers $0$ si et seulement si toutes les valeurs propres ont une partie réelle **strictement négative**.`,
+  ecrit: R`Si $A = PDP^{-1}$, les solutions de $X' = AX$ sont $X(t) = \sum c_ie^{\lambda_it}V_i$, où $V_i$ est propre pour $\lambda_i$. Écris directement cette forme : il est inutile de calculer $P^{-1}$. Par ailleurs, deux trajectoires distinctes ne se croisent jamais, d'après l'unicité dans le théorème de Cauchy-Lipschitz.`
 });
 
 /* ================= ARITHMÉTIQUE, GROUPES ================= */
@@ -668,8 +691,10 @@ labo('phase', {
       { t: R`Trouve $a$ et $b$ premiers entre eux, tous deux au moins égaux à $20$ et différents.`, ok: s => s.a !== s.b && s.b >= 20 && pgcd(s.a, s.b) === 1 },
       { t: R`Obtiens un PGCD égal à $6$ avec au moins $3$ divisions.`, ok: s => pgcd(s.a, s.b) === 6 && etapes(s.a, s.b).length >= 3 },
       { t: R`Trouve un couple qui demande au moins $7$ divisions. Indice : deux termes consécutifs d'une suite célèbre.`, ok: s => etapes(s.a, s.b).length >= 7 }],
-    retenir: R`$a \wedge b = b \wedge r$ quand $a = bq + r$ : c'est tout l'algorithme. En remontant les divisions, on obtient des entiers $u, v$ tels que $au + bv = a \wedge b$ (Bézout). La réciproque ne vaut que pour $1$ : $a \wedge b = 1 \iff \exists u, v,\ au + bv = 1$.`,
-    ecrit: R`Le même algorithme marche dans $K[X]$. Il sert à : inverser dans $\mathbb Z/n\mathbb Z$, résoudre $ax + by = c$, résoudre un système de congruences, et prouver le lemme des noyaux. Pour « premiers entre eux », écris une relation de Bézout : c'est la preuve la plus courte.`
+    retenir: R`Tout l'algorithme repose sur une égalité : si $a = bq + r$, alors $a \wedge b = b \wedge r$. En remontant les divisions, on obtient des entiers $u, v$ tels que $au + bv = a \wedge b$ : c'est une relation de Bézout.
+
+Dans l'autre sens, une égalité $au + bv = d$ prouve seulement que $a \wedge b$ divise $d$. Si $d = 1$, on peut donc conclure que $a \wedge b = 1$.`,
+    ecrit: R`Le même algorithme marche dans $K[X]$, où $K$ est un corps. Les relations de Bézout qu'il fournit servent à inverser un élément de $\mathbb Z/n\mathbb Z$, à résoudre $ax + by = c$, à résoudre un système de congruences et à prouver le lemme des noyaux. Pour montrer que deux entiers sont premiers entre eux, écris une relation de Bézout : c'est souvent la preuve la plus courte.`
   });
 }
 
@@ -692,8 +717,10 @@ labo('cyclique', {
     { t: R`$n = 12$ : trouve un générateur autre que $1$, $5$ et $11$.`, ok: s => s.n === 12 && s.k === 7 },
     { t: R`$n = 12$ : trouve un élément d'ordre $4$.`, ok: s => s.n === 12 && 12 / pgcd(12, s.k) === 4 },
     { t: R`Choisis $n$ premier ($n \ge 5$) et essaie trois valeurs de $k$. Que remarques-tu ?`, ok: s => { const m = {}; s.vus.forEach(v => { const n = v.split(':')[0]; m[n] = (m[n] || 0) + 1; }); return Object.values(m).some(x => x >= 3); } }],
-  retenir: R`Dans $\mathbb Z/n\mathbb Z$, l'ordre de $\overline k$ est $\dfrac n{n \wedge k}$. Les générateurs sont les $\overline k$ avec $k \wedge n = 1$ ; il y en a $\varphi(n)$. Si $n$ est premier, tout élément non nul engendre. Pour chaque diviseur $d$ de $n$, il y a un **unique** sous-groupe d'ordre $d$.`,
-  ecrit: R`Le même dessin est celui des racines $n$-ièmes de l'unité : $e^{2ik\pi/n}$ est d'ordre $\frac n{n \wedge k}$. Et Lagrange : l'ordre d'un élément divise l'ordre du groupe, d'où $x^{|G|} = e$, le petit théorème de Fermat et le théorème d'Euler.`
+  retenir: R`Dans $\mathbb Z/n\mathbb Z$, l'ordre de $\overline k$ est $\dfrac n{n \wedge k}$. Les générateurs sont les $\overline k$ avec $k \wedge n = 1$ ; il y en a $\varphi(n)$. Si $n$ est premier, tout élément non nul est donc un générateur. Pour chaque diviseur $d$ de $n$, il y a un **unique** sous-groupe d'ordre $d$.`,
+  ecrit: R`Ce dessin est aussi celui des racines $n$-ièmes de l'unité : dans $\mathbb C^*$, $e^{2ik\pi/n}$ est d'ordre $\frac n{n \wedge k}$.
+
+Pense aussi au théorème de Lagrange : dans un groupe fini $G$, l'ordre d'un élément $x$ divise l'ordre du groupe, donc $x^{|G|} = e$. Appliqué au groupe des inversibles de $\mathbb Z/n\mathbb Z$, ce résultat donne le théorème d'Euler et, quand $n$ est premier, le petit théorème de Fermat.`
 });
 
 {
@@ -724,10 +751,10 @@ labo('cyclique', {
       { t: R`Fabrique une permutation **paire** (signature $+1$) d'ordre $4$.`, ok: s => ordre(s.p) === 4 && sig(s.p) === 1 }],
     retenir: R`Toute permutation se décompose en cycles à supports disjoints, de façon unique à l'ordre près.
 
-- **Ordre** : le PPCM des longueurs des cycles.
-- **Signature** : $(-1)^{\ell - 1}$ pour un cycle de longueur $\ell$, puis on multiplie. Chaque transposition change le signe.
+- L'**ordre** d'une permutation est le PPCM des longueurs de ses cycles.
+- La **signature** d'un cycle de longueur $\ell$ est $(-1)^{\ell - 1}$. Celle d'une permutation est le produit des signatures de ses cycles. Composer avec une transposition change le signe.
 - Un cycle de longueur **paire** est donc une permutation **impaire**.`,
-    ecrit: R`Commence toujours par la décomposition en cycles disjoints : elle donne ordre, signature et classe de conjugaison (deux permutations sont conjuguées dans $S_n$ si et seulement si elles ont les mêmes longueurs de cycles). Attention à l'ordre de composition : $\sigma\tau$ signifie « $\tau$ d'abord ».`
+    ecrit: R`Commence toujours par la décomposition en cycles disjoints : elle donne l'ordre, la signature et la classe de conjugaison. En effet, deux permutations sont conjuguées dans $S_n$ si et seulement si leurs cycles ont les mêmes longueurs. Fais attention à l'ordre de composition : pour calculer $\sigma\tau$, on applique d'abord $\tau$, puis $\sigma$.`
   });
 }
 
@@ -750,8 +777,8 @@ labo('cyclique', {
     missions: [
       { t: R`Dé : rends l'écart inférieur à $1\,\%$. Faut-il un grand $n$ ?`, ok: s => s.m === 'd' && ecart(s) < .01 },
       { t: R`Loi très asymétrique : monte jusqu'à $n = 50$. La cloche finit-elle par gagner ?`, ok: s => s.m === 'r' && s.n >= 50 }],
-    retenir: R`Théorème central limite : si les $X_i$ sont **indépendantes, de même loi, avec une variance finie $\sigma^2 > 0$**, alors $\displaystyle\frac{S_n - n\mu}{\sigma\sqrt n}$ converge **en loi** vers $\mathcal N(0, 1)$. La forme de départ s'efface ; seuls comptent $\mu$ et $\sigma$. La vitesse, elle, dépend de l'asymétrie.`,
-    ecrit: R`La loi des grands nombres dit que la moyenne $\frac{S_n}n$ tend vers $\mu$. Le théorème central limite précise la taille de l'écart qui reste : il est de l'ordre de $\frac\sigma{\sqrt n}$. On en déduit l'intervalle de confiance asymptotique à $95\,\%$ : $\left[\overline X_n \pm 1{,}96\,\frac\sigma{\sqrt n}\right]$.`
+    retenir: R`Voici le théorème central limite. Si les $X_i$ sont **indépendantes, de même loi, avec une variance finie $\sigma^2 > 0$**, alors $\displaystyle\frac{S_n - n\mu}{\sigma\sqrt n}$ converge **en loi** vers $\mathcal N(0, 1)$. La forme de départ s'efface ; seuls comptent $\mu$ et $\sigma$. En revanche, la vitesse dépend de la loi de départ : elle est plus lente quand cette loi est très asymétrique.`,
+    ecrit: R`La loi des grands nombres dit que la moyenne $\frac{S_n}n$ tend vers $\mu$. Le théorème central limite précise la taille de l'écart qui reste : il est de l'ordre de $\frac\sigma{\sqrt n}$. Quand $\sigma$ est connu, on en déduit un intervalle de confiance asymptotique pour $\mu$ au niveau $95\,\%$, en notant $\overline X_n = \frac{S_n}n$ : $\left[\overline X_n \pm 1{,}96\,\frac\sigma{\sqrt n}\right]$.`
   });
 }
 
@@ -760,7 +787,7 @@ labo('cyclique', {
   const dehors = s => s.tr.filter(t => Math.abs(t[s.n / 5 - 1] - .5) >= s.e).length;
   labo('grands-nombres', {
     ch: 'probabilites', titre: 'Loi des grands nombres et Tchebychev', ratio: .8,
-    idee: R`$24$ joueurs lancent chacun une pièce équilibrée. Chaque ligne est la fréquence de « pile » d'un joueur. Combien sont encore hors de la bande après $n$ lancers ? L'inégalité de Tchebychev donne une garantie.`,
+    idee: R`Chacun des $24$ joueurs lance une pièce équilibrée : la probabilité de « pile » est $p = 0{,}5$. Chaque ligne montre la fréquence $F_n$ de « pile » d'un joueur. Combien sont encore hors de la bande après $n$ lancers ? L'inégalité de Tchebychev donne une garantie.`,
     vue: () => [-30, 1030, .1, .9],
     etat: () => ({ e: .1, n: 100, tr: tirer(), vus: 0 }),
     ctrl: [{ k: 'n', lib: 'Nombre de lancers $n$', min: 10, max: 1000, pas: 10 }, { k: 'e', lib: R`$\varepsilon$`, min: .02, max: .2, pas: .01 }, { bouton: '🎲 Relancer les 24 joueurs', act: s => { s.tr = tirer(); s.vus++; } }],
@@ -769,14 +796,14 @@ labo('cyclique', {
       for (const t of s.tr) { const h = Math.abs(t[s.n / 5 - 1] - .5) >= s.e; c.ligne(t.slice(0, s.n / 5).map((y, i) => [5 * (i + 1), y]), h ? 'f' : 'a', { e: 1.2, alpha: h ? .9 : .5 }); c.point([s.n, t[s.n / 5 - 1]], h ? 'f' : 'b', 3.5); }
       c.seg([s.n, .1], [s.n, .9], 'm', { e: 1.5, tirets: true });
     },
-    lecture(s) { const b = Math.min(1, .25 / (s.n * s.e * s.e)); return `Hors de la bande : **${dehors(s)} sur 24**, soit ${nb(100 * dehors(s) / 24, 0)} %. Garantie de Tchebychev : $\\mathbb P(|F_n - p| \\ge \\varepsilon) \\le \\frac{p(1 - p)}{n\\varepsilon^2} ${.25 / (s.n * s.e * s.e) >= 1 ? '\\text{, ici plus grand que } 1 \\text{ : inutile}' : '= ' + tx(100 * b, 1) + '\\,\\%'}$`; },
+    lecture(s) { const b = Math.min(1, .25 / (s.n * s.e * s.e)); return `Hors de la bande : **${dehors(s)} sur 24**, soit ${nb(100 * dehors(s) / 24, 0)} %. Garantie de Tchebychev : $\\mathbb P(|F_n - p| \\ge \\varepsilon) \\le \\frac{p(1 - p)}{n\\varepsilon^2} ${.25 / (s.n * s.e * s.e) >= 1 ? '\\text{, ici au moins égal à } 1 \\text{ : inutile}' : '= ' + tx(100 * b, 1) + '\\,\\%'}$`; },
     missions: [
-      { t: R`Avec $\varepsilon = 0{,}1$, trouve un $n$ pour lequel Tchebychev garantit moins de $5\,\%$ de joueurs dehors.`, ok: s => Math.abs(s.e - .1) < 1e-9 && s.n > 500 },
+      { t: R`Avec $\varepsilon = 0{,}1$, trouve un $n$ pour lequel Tchebychev garantit que chaque joueur a une probabilité inférieure à $5\,\%$ d'être dehors.`, ok: s => Math.abs(s.e - .1) < 1e-9 && s.n > 500 },
       { t: R`Relance trois fois les joueurs : la majoration est-elle proche de la réalité, ou très prudente ?`, ok: s => s.vus >= 3 }],
-    retenir: R`Tchebychev : $\displaystyle\mathbb P(|X - \mathbb E(X)| \ge \varepsilon) \le \frac{\mathbb V(X)}{\varepsilon^2}$. Appliquée à la moyenne de $n$ variables indépendantes de même loi, la variance devient $\frac{\sigma^2}n$, et la probabilité tend vers $0$ : c'est la loi faible des grands nombres.
+    retenir: R`Si $X$ admet une variance, l'inégalité de Bienaymé-Tchebychev s'écrit $\displaystyle\mathbb P(|X - \mathbb E(X)| \ge \varepsilon) \le \frac{\mathbb V(X)}{\varepsilon^2}$ pour tout $\varepsilon > 0$. Prenons pour $X$ la moyenne de $n$ variables indépendantes, de même loi et de variance $\sigma^2$. Alors $\mathbb V(X) = \frac{\sigma^2}n$, donc la probabilité tend vers $0$ quand $n \to +\infty$ : c'est la loi faible des grands nombres.
 
 La majoration est toujours vraie, mais souvent très prudente.`,
-    ecrit: R`Le raisonnement est toujours le même. Tu calcules $\mathbb E(X)$, puis $\mathbb V(X)$, en citant l'**indépendance** pour additionner les variances. Tu appliques enfin l'inégalité de Bienaymé-Tchebychev et tu conclus. Pour l'espérance d'une somme, l'indépendance est inutile : c'est la linéarité.`
+    ecrit: R`Le raisonnement est toujours le même. Tu calcules $\mathbb E(X)$, puis $\mathbb V(X)$, en citant l'**indépendance** pour additionner les variances. Tu appliques enfin l'inégalité de Bienaymé-Tchebychev et tu conclus. Pour l'espérance d'une somme, l'indépendance est inutile : la linéarité suffit.`
   });
 }
 

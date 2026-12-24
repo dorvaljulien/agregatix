@@ -3,67 +3,67 @@
     "id": "courbes-vf-01", "ch": "courbes", "type": "vf",
     "enonce": "Soit $f : \\mathbb R \\to \\mathbb R^2$ de classe $\\mathcal C^\\infty$ et $t_0 \\in \\mathbb R$. Si $f'(t_0) = 0$, la courbe n'admet pas de tangente au point $M(t_0)$.",
     "reponse": false,
-    "explication": "Contre-exemple : $f(t) = (t^2, t^3)$ en $t_0 = 0$. La direction de la sécante $(M(0)M(t))$ est celle de $\\frac{f(t)}{t^2} = (1, t) \\to (1, 0)$ : la tangente existe, c'est l'axe $(Ox)$. En général, si $p$ est le plus petit entier tel que $f^{(p)}(t_0) \\ne 0$, la tangente est dirigée par $f^{(p)}(t_0)$."
+    "explication": "Prends $f(t) = (t^2, t^3)$ en $t_0 = 0$, où $f'(0) = 0$. La direction de la sécante $(M(0)M(t))$ est celle de $\\frac{f(t)}{t^2} = (1, t) \\to (1, 0)$ : la tangente existe, c'est l'axe $(Ox)$. En général, si l'une des dérivées de $f$ en $t_0$ est non nulle et si $p$ est le plus petit entier tel que $f^{(p)}(t_0) \\ne 0$, la tangente est dirigée par $f^{(p)}(t_0)$."
   },
   {
     "id": "courbes-vf-02", "ch": "courbes", "type": "vf",
     "enonce": "Soit $f : \\mathbb R \\to \\mathbb R^2$ de classe $\\mathcal C^\\infty$ et $t_0$ tel que $f(t) \\ne f(t_0)$ pour $t \\ne t_0$. Alors la droite $(M(t_0)M(t))$ admet une position limite quand $t \\to t_0$.",
     "reponse": false,
-    "explication": "Soit $g(t) = e^{-1/t^2}$ pour $t \\ne 0$, $g(0) = 0$, fonction de classe $\\mathcal C^\\infty$ dont toutes les dérivées sont nulles en $0$. L'arc $f(t) = (g(t), g(t))$ pour $t \\ge 0$, $f(t) = (-g(t), g(t))$ pour $t < 0$ est de classe $\\mathcal C^\\infty$. Son support est le graphe de $x \\mapsto |x|$ près de $O$ : la sécante a pour pente $1$ à droite, $-1$ à gauche. Le résultat devient vrai s'il existe $p$ tel que $f^{(p)}(t_0) \\ne 0$."
+    "explication": "Soit $g(t) = e^{-1/t^2}$ pour $t \\ne 0$ et $g(0) = 0$ : cette fonction est de classe $\\mathcal C^\\infty$ et toutes ses dérivées sont nulles en $0$. L'arc défini par $f(t) = (g(t), g(t))$ pour $t \\ge 0$ et $f(t) = (-g(t), g(t))$ pour $t < 0$ est donc de classe $\\mathcal C^\\infty$. Son support est le graphe de $x \\mapsto |x|$ près de $O$ : la sécante issue de $O$ a pour pente $1$ quand $t > 0$ et $-1$ quand $t < 0$, donc elle n'a pas de position limite. Le résultat devient vrai s'il existe $p$ tel que $f^{(p)}(t_0) \\ne 0$."
   },
   {
     "id": "courbes-vf-03", "ch": "courbes", "type": "vf",
     "enonce": "Soit $f : I \\to \\mathbb R^2$ de classe $\\mathcal C^1$ et $\\varphi : J \\to I$ un $\\mathcal C^1$-difféomorphisme (changement de paramètre birégulier). Le point de paramètre $u$ est régulier pour $f \\circ \\varphi$ si et seulement si le point de paramètre $\\varphi(u)$ est régulier pour $f$, et les tangentes coïncident.",
     "reponse": true,
-    "explication": "$(f \\circ \\varphi)'(u) = \\varphi'(u)\\, f'(\\varphi(u))$ avec $\\varphi'(u) \\ne 0$ : les deux vecteurs dérivés sont nuls en même temps et, sinon, colinéaires."
+    "explication": "On a $(f \\circ \\varphi)'(u) = \\varphi'(u)\\, f'(\\varphi(u))$, avec $\\varphi'(u) \\ne 0$ puisque $\\varphi$ est un difféomorphisme. Les deux vecteurs dérivés sont donc nuls en même temps et, sinon, ils sont colinéaires et dirigent la même tangente."
   },
   {
     "id": "courbes-vf-04", "ch": "courbes", "type": "vf",
     "enonce": "Soit $f : \\mathbb R \\to \\mathbb R^2$ de classe $\\mathcal C^\\infty$ et $M(t_0)$ un point régulier tel que $f''(t_0)$ est colinéaire à $f'(t_0)$. Alors $M(t_0)$ est un point d'inflexion.",
     "reponse": false,
-    "explication": "Contre-exemple : $f(t) = (t, t^4)$ en $0$. On a $f'(0) = (1, 0)$ et $f''(0) = 0$, colinéaires, mais la courbe $y = x^4$ reste au-dessus de sa tangente. Ici $p = 1$ et le premier vecteur dérivé non colinéaire est $f^{(4)}(0)$ : $q = 4$ est pair, le point est d'allure ordinaire. Il y a inflexion quand $q$ est impair."
+    "explication": "Prends $f(t) = (t, t^4)$ en $0$. Les vecteurs $f'(0) = (1, 0)$ et $f''(0) = (0, 0)$ sont colinéaires, mais la courbe $y = x^4$ reste au-dessus de sa tangente. Ici $p = 1$ et le premier vecteur dérivé non colinéaire est $f^{(4)}(0)$ : $q = 4$ est pair, le point est d'allure ordinaire. En un point régulier, il y a inflexion quand $q$ est impair."
   },
   {
     "id": "courbes-vf-05", "figure": {"x":[-1.35,1.35],"y":[-1.35,1.35],"el":[{"t":"param","x":"pow(cos(t),3)","y":"pow(sin(t),3)","de":0,"a":6.2832}]}, "ch": "courbes", "type": "vf",
     "enonce": "La longueur de l'astroïde $f(t) = (\\cos^3 t, \\sin^3 t)$, $t \\in [0, 2\\pi]$, vaut $6$.",
     "reponse": true,
-    "explication": "$f'(t) = 3\\sin t\\cos t\\,(-\\cos t, \\sin t)$, donc $\\|f'(t)\\| = 3|\\sin t\\cos t|$. Par symétrie, $L = 4\\displaystyle\\int_0^{\\pi/2} 3\\sin t\\cos t\\,\\mathrm dt = 4 \\cdot \\frac32 = 6$. Attention à la valeur absolue : sans elle, l'intégrale sur $[0, 2\\pi]$ est nulle."
+    "explication": "On calcule $f'(t) = 3\\sin t\\cos t\\,(-\\cos t, \\sin t)$, donc $\\|f'(t)\\| = 3|\\sin t\\cos t|$. Par symétrie, la longueur vaut quatre fois celle du premier quart, où $\\sin t\\cos t \\ge 0$ : $L = 4\\displaystyle\\int_0^{\\pi/2} 3\\sin t\\cos t\\,\\mathrm dt = 4 \\cdot \\frac32 = 6$. Attention à la valeur absolue : sans elle, l'intégrale sur $[0, 2\\pi]$ est nulle."
   },
   {
     "id": "courbes-vf-06", "ch": "courbes", "type": "vf",
     "enonce": "Soit $f$ un arc plan régulier de classe $\\mathcal C^2$ et $\\gamma$ sa courbure signée (relative au repère de Frenet orienté par le sens de parcours). Pour tout changement de paramètre birégulier $\\varphi$ de classe $\\mathcal C^2$, la courbure de $f \\circ \\varphi$ au paramètre $u$ vaut $\\gamma(\\varphi(u))$.",
     "reponse": false,
-    "explication": "C'est vrai si $\\varphi$ est croissante. Si $\\varphi$ est décroissante, le sens de parcours change et la courbure change de signe. Exemple : $(\\cos t, \\sin t)$ a pour courbure $1$, alors que $(\\cos u, -\\sin u)$, obtenu avec $\\varphi(u) = -u$, a pour courbure $-1$. La valeur absolue de la courbure, elle, est invariante."
+    "explication": "C'est vrai si $\\varphi$ est croissante. Si $\\varphi$ est décroissante, le sens de parcours change et la courbure change de signe. Par exemple, $(\\cos t, \\sin t)$ a pour courbure $1$, alors que $(\\cos u, -\\sin u)$, obtenu avec $\\varphi(u) = -u$, a pour courbure $-1$. La valeur absolue de la courbure, elle, est invariante."
   },
   {
     "id": "courbes-vf-07", "ch": "courbes", "type": "vf",
     "enonce": "Soit $I$ un intervalle et $f : I \\to \\mathbb R^2$ un arc régulier de classe $\\mathcal C^2$ dont la courbure est nulle en tout point. Alors le support de $f$ est contenu dans une droite.",
     "reponse": true,
-    "explication": "Avec un paramétrage par abscisse curviligne, $\\frac{\\mathrm dT}{\\mathrm ds} = \\gamma N = 0$ : $T$ est constant sur l'intervalle, donc $M(s) = M(s_0) + (s - s_0)\\,T$. L'hypothèse « intervalle » est indispensable."
+    "explication": "Avec un paramétrage par abscisse curviligne, $\\frac{\\mathrm dT}{\\mathrm ds} = \\gamma N = 0$ : $T$ est constant sur l'intervalle, donc $M(s) = M(s_0) + (s - s_0)\\,T$. Il est indispensable que $I$ soit un intervalle : sur une réunion de deux intervalles disjoints, $T$ pourrait changer de l'un à l'autre."
   },
   {
     "id": "courbes-vf-08", "ch": "courbes", "type": "vf",
     "enonce": "Soit $\\rho$ de classe $\\mathcal C^1$ et la courbe polaire $M(\\theta) = O + \\rho(\\theta)\\,\\vec u(\\theta)$, où $\\vec u(\\theta) = (\\cos\\theta, \\sin\\theta)$. Si $\\rho(\\theta_0) = 0$, alors $M(\\theta_0)$ est un point singulier.",
     "reponse": false,
-    "explication": "Avec $\\vec v(\\theta) = \\vec u(\\theta + \\frac\\pi2)$, on a $\\frac{\\mathrm dM}{\\mathrm d\\theta} = \\rho'\\vec u + \\rho\\,\\vec v$, nul seulement si $\\rho = \\rho' = 0$. Contre-exemple : le cercle $\\rho = \\cos\\theta$ en $\\theta_0 = \\frac\\pi2$, où $\\rho' = -1$ : le point $O$ est régulier, de tangente dirigée par $\\vec u(\\theta_0)$. En revanche le pôle de la cardioïde $\\rho = 1 + \\cos\\theta$ ($\\theta_0 = \\pi$) est singulier."
+    "explication": "Avec $\\vec v(\\theta) = \\vec u(\\theta + \\frac\\pi2)$, on a $\\frac{\\mathrm dM}{\\mathrm d\\theta} = \\rho'\\vec u + \\rho\\,\\vec v$, qui n'est nul que si $\\rho = \\rho' = 0$. Prends le cercle $\\rho = \\cos\\theta$ en $\\theta_0 = \\frac\\pi2$ : on y a $\\rho = 0$ mais $\\rho' = -1$. Le point $M(\\theta_0) = O$ est donc régulier, de tangente dirigée par $\\vec u(\\theta_0)$. En revanche le pôle de la cardioïde $\\rho = 1 + \\cos\\theta$ (atteint en $\\theta_0 = \\pi$) est singulier, car $\\rho'(\\pi) = -\\sin\\pi = 0$."
   },
   {
     "id": "courbes-vf-09", "ch": "courbes", "type": "vf",
     "enonce": "Soit $n \\ge 1$ et $B_{k,n}(t) = \\binom nk t^k (1-t)^{n-k}$. Toute courbe de Bézier $t \\mapsto \\sum_{k=0}^n B_{k,n}(t)\\,P_k$, $t \\in [0, 1]$, est contenue dans l'enveloppe convexe de ses points de contrôle $P_0, \\dots, P_n$.",
     "reponse": true,
-    "explication": "Pour $t \\in [0, 1]$, les $B_{k,n}(t) = \\binom nk t^k (1-t)^{n-k}$ sont positifs et de somme $(t + 1 - t)^n = 1$ : chaque point de la courbe est un barycentre à coefficients positifs des $P_k$."
+    "explication": "Pour $t \\in [0, 1]$, les $B_{k,n}(t) = \\binom nk t^k (1-t)^{n-k}$ sont positifs, et leur somme vaut $(t + 1 - t)^n = 1$ d'après la formule du binôme : chaque point de la courbe est un barycentre à coefficients positifs des $P_k$."
   },
   {
     "id": "courbes-vf-10", "ch": "courbes", "type": "vf",
     "enonce": "Toute courbe de Bézier passe par chacun de ses points de contrôle.",
     "reponse": false,
-    "explication": "Elle passe par $P_0$ ($t = 0$) et $P_n$ ($t = 1$), pas par les autres en général. Avec $P_0 = (0,0)$, $P_1 = (1,1)$, $P_2 = (2,0)$ : $B(t) = (2t, 2t(1-t))$, dont l'ordonnée ne dépasse pas $\\frac12$. La courbe n'atteint jamais $P_1$."
+    "explication": "Elle passe par $P_0$ (pour $t = 0$) et par $P_n$ (pour $t = 1$), mais en général pas par les autres. Avec $P_0 = (0,0)$, $P_1 = (1,1)$ et $P_2 = (2,0)$, on obtient $B(t) = (2t, 2t(1-t))$, dont l'ordonnée ne dépasse pas $\\frac12$. La courbe n'atteint donc jamais $P_1$."
   },
   {
     "id": "courbes-vf-11", "ch": "courbes", "type": "vf",
     "enonce": "Soit $a > 0$, $b \\ne 0$ et l'hélice $f(t) = (a\\cos t, a\\sin t, bt)$. Pour tout $t$, le plan osculateur en $M(t)$ contient le point $H(t) = (0, 0, bt)$ de l'axe $(Oz)$.",
     "reponse": true,
-    "explication": "$f''(t) = (-a\\cos t, -a\\sin t, 0) = \\overrightarrow{M(t)H(t)}$. Comme $f'(t)$ et $f''(t)$ sont libres, le plan osculateur est $M(t) + \\mathrm{Vect}(f'(t), f''(t))$, et il contient $H(t)$."
+    "explication": "On a $f''(t) = (-a\\cos t, -a\\sin t, 0) = \\overrightarrow{M(t)H(t)}$. Les vecteurs $f'(t)$ et $f''(t)$ sont libres, car $f''(t)$ est horizontal et non nul alors que la troisième coordonnée de $f'(t)$ est $b \\ne 0$. Le plan osculateur est $M(t) + \\mathrm{Vect}(f'(t), f''(t))$, et il contient $M(t) + f''(t) = H(t)$."
   },
   {
     "id": "courbes-qcm-01", "ch": "courbes", "type": "qcm",
@@ -75,7 +75,7 @@
       "un point d'allure ordinaire"
     ],
     "bonne": 0,
-    "explication": "Dans le repère $(M(t_0), f^{(p)}, f^{(q)})$, les coordonnées sont équivalentes à $\\frac{t^p}{p!}$ et $\\frac{t^q}{q!}$. $p$ pair : la courbe revient en arrière (rebroussement). $q$ impair : elle traverse sa tangente (première espèce). Seconde espèce : $p$ et $q$ pairs. Inflexion : $p$ et $q$ impairs."
+    "explication": "Dans le repère $(M(t_0), f^{(p)}(t_0), f^{(q)}(t_0))$, la formule de Taylor-Young montre que les coordonnées de $M(t)$ sont équivalentes à $\\frac{(t - t_0)^p}{p!}$ et $\\frac{(t - t_0)^q}{q!}$. Comme $p$ est pair, la première garde le même signe de part et d'autre de $t_0$ : la courbe revient en arrière, c'est un rebroussement. Comme $q$ est impair, la seconde change de signe : la courbe traverse sa tangente, et le rebroussement est de première espèce. Il serait de seconde espèce si $p$ et $q$ étaient pairs. On aurait une inflexion si $p$ et $q$ étaient impairs, et un point ordinaire si $p$ était impair et $q$ pair."
   },
   {
     "id": "courbes-qcm-02", "ch": "courbes", "type": "qcm",
@@ -87,7 +87,7 @@
       "$0$"
     ],
     "bonne": 0,
-    "explication": "$N$ est la rotation d'angle $+\\frac\\pi2$ de $T$, rotation linéaire qui commute avec la dérivation : $N' = \\mathrm{rot}(\\gamma N) = -\\gamma T$. Autre argument : $N$ unitaire donne $N' \\perp N$, et dériver $\\langle T, N\\rangle = 0$ donne $\\langle T, N'\\rangle = -\\gamma$."
+    "explication": "Le vecteur $N$ est l'image de $T$ par la rotation $\\mathrm{rot}$ d'angle $+\\frac\\pi2$. Cette rotation est linéaire et constante, donc on peut dériver à travers elle : $N' = \\mathrm{rot}(T') = \\mathrm{rot}(\\gamma N) = -\\gamma T$. On peut aussi raisonner avec le produit scalaire : comme $N$ est unitaire, $N'$ est orthogonal à $N$, et en dérivant $\\langle T, N\\rangle = 0$ on obtient $\\langle T, N'\\rangle = -\\gamma$."
   },
   {
     "id": "courbes-qcm-03", "ch": "courbes", "type": "qcm",
@@ -99,7 +99,7 @@
       "$\\dfrac{x'x'' + y'y''}{(x'^2 + y'^2)^{3/2}}$"
     ],
     "bonne": 0,
-    "explication": "$\\gamma = \\frac{\\det(f', f'')}{\\|f'\\|^3}$. Contrôle sur le cercle $(R\\cos t, R\\sin t)$ : $\\det(f', f'') = R^2$ et $\\|f'\\|^3 = R^3$, d'où $\\frac1R$. Le deuxième choix donne $1$, le troisième $\\frac1R$ seulement parce que la vitesse est constante, le quatrième ($\\langle f', f''\\rangle$) mesure la variation de la vitesse et vaut $0$."
+    "explication": "La formule est $\\gamma = \\frac{\\det(f', f'')}{\\|f'\\|^3}$. On la contrôle sur le cercle $(R\\cos t, R\\sin t)$ : $\\det(f', f'') = R^2$ et $\\|f'\\|^3 = R^3$, d'où $\\gamma = \\frac1R$. Avec le dénominateur $x'^2 + y'^2$ sans la puissance $\\frac32$, on trouverait $1$. La formule avec $\\sqrt{x''^2 + y''^2}$ donne bien $\\frac1R$, mais seulement parce que la vitesse est constante. Celle avec $x'x'' + y'y''$ mesure la variation de la vitesse et vaut $0$."
   },
   {
     "id": "courbes-qcm-04", "figure": {"x":[-0.9,2.5],"y":[-1.7,1.7],"legende":"La cardioïde, pour $a = 1$.","el":[{"t":"polaire","r":"1+cos(t)","de":-3.1416,"a":3.1416}]}, "ch": "courbes", "type": "qcm",
@@ -111,7 +111,7 @@
       "$16a$"
     ],
     "bonne": 0,
-    "explication": "$\\rho^2 + \\rho'^2 = 2a^2(1 + \\cos\\theta) = 4a^2\\cos^2\\frac\\theta2$, et $\\cos\\frac\\theta2 \\ge 0$ sur $[-\\pi, \\pi]$. Donc $L = \\displaystyle\\int_{-\\pi}^{\\pi} 2a\\cos\\frac\\theta2\\,\\mathrm d\\theta = 8a$."
+    "explication": "On a $\\rho' = -a\\sin\\theta$, donc $\\rho^2 + \\rho'^2 = 2a^2(1 + \\cos\\theta) = 4a^2\\cos^2\\frac\\theta2$, et $\\cos\\frac\\theta2 \\ge 0$ sur $[-\\pi, \\pi]$. Donc $L = \\displaystyle\\int_{-\\pi}^{\\pi} 2a\\cos\\frac\\theta2\\,\\mathrm d\\theta = 8a$."
   },
   {
     "id": "courbes-qcm-05", "figure": {"x":[-0.5,6.8],"y":[-0.5,2.6],"unites":false,"legende":"Une arche de cycloïde, pour $R = 1$.","el":[{"t":"param","x":"t-sin(t)","y":"1-cos(t)","de":0,"a":6.2832}]}, "ch": "courbes", "type": "qcm",
@@ -123,7 +123,7 @@
       "$8R$"
     ],
     "bonne": 0,
-    "explication": "$\\|f'(t)\\| = 2R\\sin\\frac t2$ sur $]0, 2\\pi[$ et $\\det(f', f'') = R^2(\\cos t - 1) = -2R^2\\sin^2\\frac t2$. Donc $|\\gamma| = \\frac{1}{4R\\sin(t/2)}$ et le rayon de courbure vaut $4R\\sin\\frac t2$, soit $4R$ au sommet. Ce n'est pas le rayon $R$ du cercle qui roule."
+    "explication": "On calcule $\\|f'(t)\\| = 2R\\sin\\frac t2$ sur $]0, 2\\pi[$ et $\\det(f', f'') = R^2(\\cos t - 1) = -2R^2\\sin^2\\frac t2$. Donc $|\\gamma| = \\frac{|\\det(f', f'')|}{\\|f'\\|^3} = \\frac{1}{4R\\sin(t/2)}$ et le rayon de courbure vaut $4R\\sin\\frac t2$, soit $4R$ au sommet. Ce n'est pas le rayon $R$ du cercle qui roule."
   },
   {
     "id": "courbes-qcm-06", "figure": {"x":[-0.5,1.5],"y":[-0.35,1.4],"axes":false,"legende":"Le polygone de contrôle.","el":[{"t":"seg","a":[0,0],"b":[0,1],"c":"d","tirets":true},{"t":"seg","a":[0,1],"b":[1,1],"c":"d","tirets":true},{"t":"seg","a":[1,1],"b":[1,0],"c":"d","tirets":true},{"t":"pt","p":[0,0],"n":"P₀","pos":"so"},{"t":"pt","p":[0,1],"n":"P₁","pos":"no"},{"t":"pt","p":[1,1],"n":"P₂","pos":"ne"},{"t":"pt","p":[1,0],"n":"P₃","pos":"se"}]}, "ch": "courbes", "type": "qcm",
@@ -135,7 +135,7 @@
       "$\\left(\\frac12, \\frac23\\right)$"
     ],
     "bonne": 0,
-    "explication": "Milieux successifs : $(0, \\frac12)$, $(\\frac12, 1)$, $(1, \\frac12)$, puis $(\\frac14, \\frac34)$, $(\\frac34, \\frac34)$, enfin $(\\frac12, \\frac34)$. Contrôle par les polynômes de Bernstein : $\\frac18(P_0 + 3P_1 + 3P_2 + P_3) = (\\frac12, \\frac34)$."
+    "explication": "Pour $t = \\frac12$, l'algorithme prend des milieux successifs. On trouve d'abord $(0, \\frac12)$, $(\\frac12, 1)$ et $(1, \\frac12)$, puis $(\\frac14, \\frac34)$ et $(\\frac34, \\frac34)$, enfin $(\\frac12, \\frac34)$. On peut contrôler avec les polynômes de Bernstein : $\\frac18(P_0 + 3P_1 + 3P_2 + P_3) = (\\frac12, \\frac34)$."
   },
   {
     "id": "courbes-err-01", "ch": "courbes", "type": "erreur",
@@ -159,7 +159,7 @@
       "Un point stationnaire est un point de rebroussement : la courbe rebrousse chemin en $M(0)$."
     ],
     "fausse": 3,
-    "explication": "Stationnaire ne veut pas dire rebroussement. Avec $p = 3$ impair et $q = 6$ pair, le point est d'allure ordinaire. D'ailleurs le support est la parabole $y = x^2$, parcourue sans retour en arrière : seul le paramétrage est singulier."
+    "explication": "Un point stationnaire n'est pas forcément un point de rebroussement. Avec $p = 3$ impair et $q = 6$ pair, le point est d'allure ordinaire. D'ailleurs le support est la parabole $y = x^2$, parcourue sans retour en arrière : seul le paramétrage est singulier."
   },
   {
     "id": "courbes-err-03", "ch": "courbes", "type": "erreur",
@@ -170,7 +170,7 @@
       "Donc $L = \\displaystyle\\int_0^{2\\pi} 2a\\cos\\frac\\theta2\\,\\mathrm d\\theta$."
     ],
     "fausse": 2,
-    "explication": "$\\sqrt{\\cos^2 u} = |\\cos u|$, et $\\cos\\frac\\theta2 < 0$ sur $]\\pi, 2\\pi]$. L'intégrale écrite vaut d'ailleurs $0$, absurde pour une longueur. Par symétrie, $L = 2\\displaystyle\\int_0^{\\pi} 2a\\cos\\frac\\theta2\\,\\mathrm d\\theta = 8a$."
+    "explication": "On a $\\sqrt{\\cos^2 u} = |\\cos u|$, et $\\cos\\frac\\theta2 < 0$ sur $]\\pi, 2\\pi]$. L'intégrale écrite vaut d'ailleurs $0$, ce qui est absurde pour une longueur. Par symétrie de la courbe par rapport à $(Ox)$, $L = 2\\displaystyle\\int_0^{\\pi} 2a\\cos\\frac\\theta2\\,\\mathrm d\\theta = 8a$."
   },
   {
     "id": "courbes-err-04", "ch": "courbes", "type": "erreur",
@@ -181,7 +181,7 @@
       "Donc la courbure en $M(t)$ vaut, en valeur absolue, $\\|f''(t)\\| = \\sqrt{a^2\\cos^2 t + b^2\\sin^2 t}$."
     ],
     "fausse": 2,
-    "explication": "$t$ n'est pas une abscisse curviligne : $\\|f'(t)\\|$ n'est pas constant. Il faut $|\\gamma| = \\frac{|\\det(f', f'')|}{\\|f'\\|^3} = \\frac{ab}{(a^2\\sin^2 t + b^2\\cos^2 t)^{3/2}}$. Test rapide : pour $a = b = R$, la copie donnerait $R$ au lieu de $\\frac1R$."
+    "explication": "Le paramètre $t$ n'est pas une abscisse curviligne, car $\\|f'(t)\\|$ n'est pas constamment égal à $1$. Il faut utiliser $|\\gamma| = \\frac{|\\det(f', f'')|}{\\|f'\\|^3} = \\frac{ab}{(a^2\\sin^2 t + b^2\\cos^2 t)^{3/2}}$. On peut tester sur le cercle : pour $a = b = R$, la copie donnerait $R$ au lieu de $\\frac1R$."
   },
   {
     "id": "courbes-err-05", "ch": "courbes", "type": "erreur",
@@ -193,7 +193,7 @@
       "Donc $(B_{0,n}, \\dots, B_{n,n})$ est une base de $\\mathbb R_n[X]$."
     ],
     "fausse": 2,
-    "explication": "Ce sont des degrés **distincts** qui donnent une famille libre (famille échelonnée). Contre-exemple : $(X, 2X)$. Il faut utiliser la valuation : $B_{k,n} = \\binom nk X^k + (\\text{termes de degré} > k)$, les valuations $0, 1, \\dots, n$ sont distinctes, donc la famille est libre. La conclusion est juste."
+    "explication": "Ce sont des degrés **distincts** qui donnent une famille libre (on parle de famille échelonnée). Par exemple, $(X, 2X)$ est liée. Il faut regarder ici la valuation, c'est-à-dire le plus petit degré présent : $B_{k,n} = \\binom nk X^k + (\\text{termes de degré} > k)$. Les valuations $0, 1, \\dots, n$ sont distinctes, donc la famille est libre. La conclusion de la copie est juste, mais pas son argument."
   },
   {
     "id": "courbes-piste-01", "figure": {"quand":"apres","x":[-0.12,0.8],"y":[-0.12,0.8],"unites":false,"legende":"Les deux branches sont du même côté de la tangente $(Ox)$.","el":[{"t":"param","x":"t*t","y":"pow(t,4)+pow(t,5)","de":-0.88,"a":0},{"t":"param","x":"t*t","y":"pow(t,4)+pow(t,5)","de":0,"a":0.8,"c":"m"},{"t":"pt","p":[0,0],"c":"t"}]}, "ch": "courbes", "type": "piste",
@@ -215,7 +215,7 @@
         "titre": "Tangente dirigée par $f'(0)$",
         "info": "En un point régulier $M(t_0)$, la tangente est la droite passant par $M(t_0)$ dirigée par $f'(t_0)$.",
         "verdict": "impasse",
-        "retour": "$f'(0) = 0$ : le point est stationnaire, cette règle ne s'applique pas."
+        "retour": "Ici $f'(0) = 0$ : le point est stationnaire, donc cette règle ne s'applique pas."
       },
       {
         "titre": "Chercher où la dérivée seconde $y''(x)$ s'annule",
@@ -224,7 +224,7 @@
         "retour": "Au voisinage de $M(0)$, la courbe n'est pas un graphe au-dessus de l'axe $(Ox)$ : à chaque $x > 0$ correspondent deux points."
       }
     ],
-    "direction": "$f''(0) = (2, 0)$, $f'''(0) = (0, 0)$, $f^{(4)}(0) = (0, 24)$ : $p = 2$, $q = 4$. Les deux sont pairs : rebroussement de seconde espèce, de tangente $(Ox)$. Les deux branches $y = x^2 \\pm x^{5/2}$ sont du même côté de la tangente."
+    "direction": "On a $f'(0) = (0, 0)$, $f''(0) = (2, 0)$, $f'''(0) = (0, 0)$ et $f^{(4)}(0) = (0, 24)$, donc $p = 2$ et $q = 4$. Les deux sont pairs : c'est un rebroussement de seconde espèce, de tangente $(Ox)$. Les deux branches $y = x^2 \\pm x^{5/2}$ sont du même côté de la tangente."
   },
   {
     "id": "courbes-piste-02", "figure": {"x":[-0.5,6.8],"y":[-0.5,2.6],"unites":false,"legende":"Une arche de cycloïde, pour $R = 1$.","el":[{"t":"param","x":"t-sin(t)","y":"1-cos(t)","de":0,"a":6.2832}]}, "ch": "courbes", "type": "piste",
@@ -255,7 +255,7 @@
         "retour": "Elle donne seulement $L \\ge 2\\pi R$, pas la valeur exacte."
       }
     ],
-    "direction": "$\\|f'(t)\\|^2 = R^2\\left((1 - \\cos t)^2 + \\sin^2 t\\right) = 2R^2(1 - \\cos t) = 4R^2\\sin^2\\frac t2$. Sur $[0, 2\\pi]$, $\\sin\\frac t2 \\ge 0$, donc $L = \\displaystyle\\int_0^{2\\pi} 2R\\sin\\frac t2\\,\\mathrm dt = 8R$."
+    "direction": "On calcule $\\|f'(t)\\|^2 = R^2\\left((1 - \\cos t)^2 + \\sin^2 t\\right) = 2R^2(1 - \\cos t) = 4R^2\\sin^2\\frac t2$. Sur $[0, 2\\pi]$, $\\sin\\frac t2 \\ge 0$, donc $L = \\displaystyle\\int_0^{2\\pi} 2R\\sin\\frac t2\\,\\mathrm dt = 8R$."
   },
   {
     "id": "courbes-piste-03", "ch": "courbes", "type": "piste",
@@ -277,7 +277,7 @@
         "titre": "Rayon $1/\\|f''(0)\\|$",
         "info": "Pour un arc $s \\mapsto g(s)$ paramétré par abscisse curviligne, $|\\gamma(s)| = \\|g''(s)\\|$.",
         "verdict": "impasse",
-        "retour": "$t$ n'est pas une abscisse curviligne ($\\|f'\\|$ n'est pas constante) : on trouverait $\\frac1a$, ce qui est faux."
+        "retour": "Le paramètre $t$ n'est pas une abscisse curviligne, car $\\|f'\\|$ n'est pas constamment égale à $1$. On trouverait un rayon $\\frac1a$, ce qui est faux dès que $b \\ne 1$."
       },
       {
         "titre": "Cercle principal $x^2 + y^2 = a^2$",
@@ -286,7 +286,7 @@
         "retour": "Tangent ne veut pas dire osculateur : ce cercle n'a pas la bonne courbure si $a \\ne b$."
       }
     ],
-    "direction": "$\\gamma(0) = \\frac{ab}{b^3} = \\frac{a}{b^2}$, et en $A$ le vecteur $N$ vaut $(-1, 0)$. Le cercle osculateur a pour rayon $\\frac{b^2}{a}$ et pour centre $\\left(a - \\frac{b^2}{a}, 0\\right)$. Le développement $x = a - \\frac{a}{2b^2}y^2 + o(y^2)$ donne le même rayon."
+    "direction": "On obtient $\\gamma(0) = \\frac{ab}{b^3} = \\frac{a}{b^2}$. En $A$, le vecteur $T$ vaut $(0, 1)$, donc $N$ vaut $(-1, 0)$. Le cercle osculateur a pour rayon $\\frac{b^2}{a}$ et pour centre $\\left(a - \\frac{b^2}{a}, 0\\right)$. Le développement $x = a - \\frac{a}{2b^2}y^2 + o(y^2)$ donne le même rayon."
   },
   {
     "id": "courbes-piste-04", "ch": "courbes", "type": "piste",
@@ -317,7 +317,7 @@
         "retour": "Ce n'est vrai que si $\\rho$ est constant, ce qui n'est pas le cas ici."
       }
     ],
-    "direction": "$\\tan V = \\frac{1 + \\cos\\theta}{-\\sin\\theta} = -\\cot\\frac\\theta2 = \\tan\\left(\\frac\\theta2 + \\frac\\pi2\\right)$, donc $V \\equiv \\frac\\theta2 + \\frac\\pi2 \\pmod \\pi$ (en $\\theta = 0$, $\\rho' = 0$ et $V = \\frac\\pi2$ directement). L'angle avec $(Ox)$ est $\\theta + V \\equiv \\frac{3\\theta}{2} + \\frac\\pi2 \\pmod\\pi$."
+    "direction": "Pour $\\theta \\ne 0$, on a $\\tan V = \\frac{1 + \\cos\\theta}{-\\sin\\theta} = -\\cot\\frac\\theta2 = \\tan\\left(\\frac\\theta2 + \\frac\\pi2\\right)$, donc $V \\equiv \\frac\\theta2 + \\frac\\pi2 \\pmod \\pi$. En $\\theta = 0$, $\\rho' = 0$ : la tangente est dirigée par $\\vec v$, donc $V = \\frac\\pi2$ et la formule reste vraie. L'angle avec $(Ox)$ est $\\theta + V \\equiv \\frac{3\\theta}{2} + \\frac\\pi2 \\pmod\\pi$."
   },
   {
     "id": "courbes-piste-05", "figure": {"quand":"apres","x":[-3,3],"y":[-3,3],"legende":"Le folium et son asymptote $x + y + 1 = 0$.","el":[{"t":"droite","a":[0,-1],"b":[-1,0],"c":"m","tirets":true},{"t":"param","x":"3*t/(1+t*t*t)","y":"3*t*t/(1+t*t*t)","de":-0.985,"a":12},{"t":"param","x":"3*t/(1+t*t*t)","y":"3*t*t/(1+t*t*t)","de":-40,"a":-1.015}]}, "ch": "courbes", "type": "piste",
@@ -348,7 +348,7 @@
         "retour": "Ici les deux coordonnées tendent vers l'infini."
       }
     ],
-    "direction": "$\\frac yx = t \\to -1$, puis $x + y + 1 = \\frac{(t+1)^2}{t^2 - t + 1}$, qui tend vers $0$. La droite $x + y + 1 = 0$ est asymptote, et la courbe est du côté $x + y + 1 > 0$."
+    "direction": "On a $\\frac yx = t \\to -1$, puis on calcule $x + y + 1 = \\frac{(t+1)^2}{t^2 - t + 1}$, qui tend vers $0$. La droite $x + y + 1 = 0$ est donc asymptote. Comme cette quantité est strictement positive pour $t \\ne -1$, la courbe est du côté $x + y + 1 > 0$."
   },
   {
     "id": "courbes-piste-06", "ch": "courbes", "type": "piste",
@@ -379,7 +379,7 @@
         "retour": "Ici $C$ et $t \\mapsto A + t(B - A)$ ont mêmes valeurs et mêmes dérivées en $0$ et $1$. Pour $n \\le 3$, leur différence est polynomiale de degré $\\le 3$, avec $0$ et $1$ racines doubles, donc nulle : ça conclut. Dès $n \\ge 4$, ces quatre données ne suffisent plus : la méthode ne traite qu'une partie des cas."
       }
     ],
-    "direction": "$\\sum_k B_{k,n}(t)\\,P_k = \\left(\\sum_k B_{k,n}(t)\\right)A + \\frac1n\\left(\\sum_k k\\,B_{k,n}(t)\\right)(B - A)$. La première somme vaut $1$, la seconde $nt$ (binôme ou espérance de $\\mathcal B(n,t)$). D'où $A + t(B - A)$."
+    "direction": "En remplaçant $P_k$ par son expression, on obtient $\\sum_k B_{k,n}(t)\\,P_k = \\left(\\sum_k B_{k,n}(t)\\right)A + \\frac1n\\left(\\sum_k k\\,B_{k,n}(t)\\right)(B - A)$. La première somme vaut $1$ d'après la formule du binôme. La seconde vaut $nt$ : c'est l'espérance de la loi $\\mathcal B(n,t)$. On trouve donc $C(t) = A + t(B - A)$."
   },
   {
     "id": "courbes-piste-07", "ch": "courbes", "type": "piste",
@@ -410,7 +410,7 @@
         "retour": "C'est une minoration : elle ne prouve pas la finitude."
       }
     ],
-    "direction": "$f'(t) = e^t(\\cos t - \\sin t, \\sin t + \\cos t)$, donc $\\|f'(t)\\| = \\sqrt2\\,e^t$. Alors $\\int_a^0 \\sqrt2\\,e^t\\,\\mathrm dt = \\sqrt2(1 - e^a) \\to \\sqrt2$ : la longueur vaut $\\sqrt2$."
+    "direction": "On a $f'(t) = e^t(\\cos t - \\sin t, \\sin t + \\cos t)$, donc $\\|f'(t)\\| = \\sqrt2\\,e^t$. Alors $\\int_a^0 \\sqrt2\\,e^t\\,\\mathrm dt = \\sqrt2(1 - e^a)$, qui tend vers $\\sqrt2$ quand $a \\to -\\infty$ : la longueur est finie et vaut $\\sqrt2$."
   },
   {
     "id": "courbes-piste-08", "ch": "courbes", "type": "piste",
@@ -420,7 +420,7 @@
         "titre": "Plan dirigé par $f'$ et $f''$",
         "info": "Si $f'(t)$ et $f''(t)$ sont libres, le plan osculateur en $M(t)$ est $M(t) + \\mathrm{Vect}(f'(t), f''(t))$ ; un vecteur normal est $f'(t) \\wedge f''(t)$.",
         "verdict": "bon",
-        "retour": "Un produit vectoriel et une équation de plan."
+        "retour": "Il suffit de calculer un produit vectoriel, puis d'écrire l'équation du plan."
       },
       {
         "titre": "Limite du plan passant par trois points voisins",
@@ -441,7 +441,7 @@
         "retour": "Ce plan contient la tangente mais pas $f''(t)$, qui est horizontal et pointe vers l'axe : ce n'est pas le plan osculateur."
       }
     ],
-    "direction": "$f'(t) = (-a\\sin t, a\\cos t, b)$, $f''(t) = (-a\\cos t, -a\\sin t, 0)$, et $f' \\wedge f'' = a\\,(b\\sin t, -b\\cos t, a)$. Plan osculateur : $b(x\\sin t - y\\cos t) + a(z - bt) = 0$."
+    "direction": "On a $f'(t) = (-a\\sin t, a\\cos t, b)$, $f''(t) = (-a\\cos t, -a\\sin t, 0)$, et $f' \\wedge f'' = a\\,(b\\sin t, -b\\cos t, a)$. Ce vecteur est non nul et normal au plan osculateur, qui passe par $M(t)$. En simplifiant par $a$, on obtient l'équation $b(x\\sin t - y\\cos t) + a(z - bt) = 0$."
   },
   {
     "id": "courbes-piste-09", "ch": "courbes", "type": "piste",
@@ -472,7 +472,7 @@
         "retour": "Être sur la normale ne suffit pas à être le centre de courbure : l'affirmation n'est pas justifiée."
       }
     ],
-    "direction": "La normale en $M(t)$ est orthogonale à $f'(t)$ et contient $M(t)$ et $\\Omega$, donc $\\langle f'(t), f(t) - \\Omega\\rangle = 0$. La dérivée de $\\|f(t) - \\Omega\\|^2$ est nulle sur l'intervalle $I$ : cette distance est constante."
+    "direction": "La normale en $M(t)$ est orthogonale à $f'(t)$ et contient $M(t)$ et $\\Omega$, donc $\\langle f'(t), f(t) - \\Omega\\rangle = 0$. La dérivée de $\\|f(t) - \\Omega\\|^2$ est donc nulle sur l'intervalle $I$, et la distance de $M(t)$ à $\\Omega$ est constante. Elle n'est pas nulle, sinon $f$ serait constante alors que l'arc est régulier : le support est bien contenu dans un cercle de centre $\\Omega$."
   },
   {
     "id": "courbes-piste-10", "ch": "courbes", "type": "piste",
@@ -503,35 +503,35 @@
         "retour": "$y'(t) = 3t^2 + 1 > 0$ : il n'y a aucun point stationnaire, et les inflexions cherchées sont en des points réguliers."
       }
     ],
-    "direction": "$\\det(f', f'') = 2t \\cdot 6t - 2(3t^2 + 1) = 6t^2 - 2$, qui s'annule en changeant de signe en $t = \\pm\\frac1{\\sqrt3}$, points réguliers. Les points d'inflexion sont $\\left(\\frac13, \\pm\\frac{4\\sqrt3}{9}\\right)$."
+    "direction": "Avec $f'(t) = (2t, 3t^2 + 1)$ et $f''(t) = (2, 6t)$, on a $\\det(f', f'') = 2t \\cdot 6t - 2(3t^2 + 1) = 6t^2 - 2$. Ce déterminant s'annule en changeant de signe en $t = \\pm\\frac1{\\sqrt3}$, et tous les points de la courbe sont réguliers. Les points d'inflexion sont $\\left(\\frac13, \\pm\\frac{4\\sqrt3}{9}\\right)$."
   },
   {
     "id": "courbes-cours-01", "ch": "courbes", "type": "cours",
     "titre": "Tangente et points singuliers",
-    "enonce": "En un point régulier ($f'(t_0) \\neq 0$), la tangente est dirigée par $f'(t_0)$. En général, elle est dirigée par le premier vecteur dérivé non nul $f^{(p)}(t_0)$. Avec $q$ le premier ordre $> p$ tel que $f^{(q)}(t_0)$ ne soit pas colinéaire à $f^{(p)}(t_0)$ : $p$ impair, $q$ pair : point ordinaire ; $p$ impair, $q$ impair : inflexion ; $p$ pair, $q$ impair : rebroussement de première espèce ; $p$ pair, $q$ pair : de seconde espèce.",
+    "enonce": "En un point régulier ($f'(t_0) \\neq 0$), la tangente est dirigée par $f'(t_0)$. En général, elle est dirigée par le premier vecteur dérivé non nul $f^{(p)}(t_0)$. On note $q$ le premier ordre $> p$ tel que $f^{(q)}(t_0)$ ne soit pas colinéaire à $f^{(p)}(t_0)$. Les parités de $p$ et $q$ donnent alors l'allure de la courbe :\n- si $p$ est impair et $q$ pair, le point est ordinaire ;\n- si $p$ et $q$ sont impairs, c'est un point d'inflexion ;\n- si $p$ est pair et $q$ impair, c'est un rebroussement de première espèce ;\n- si $p$ et $q$ sont pairs, c'est un rebroussement de seconde espèce.",
     "figure": {"x":[-0.9,1.9],"y":[-1.4,1.4],"legende":"$(t^2, t^3)$ : $p = 2$, $q = 3$, rebroussement de première espèce.","el":[{"t":"param","x":"t*t","y":"t*t*t","de":-1.15,"a":1.15},{"t":"pt","p":[0,0],"c":"m"}]},
     "question": "L'arc $f(t) = (t^2 + t^3,\\ t^4)$ présente en $t = 0$ :",
     "choix": ["un rebroussement de seconde espèce","un rebroussement de première espèce","un point d'inflexion","un point ordinaire"],
     "bonne": 0,
-    "explication": "$f'(0) = 0$, $f''(0) = (2, 0)$ donc $p = 2$. Puis $f'''(0) = (6, 0)$ est colinéaire, et $f^{(4)}(0) = (0, 24)$ ne l'est pas : $q = 4$. Les deux sont pairs : les deux branches arrivent du même côté de la tangente."
+    "explication": "On a $f'(0) = 0$ et $f''(0) = (2, 0)$, donc $p = 2$. Puis $f'''(0) = (6, 0)$ est colinéaire à $f''(0)$, et $f^{(4)}(0) = (0, 24)$ ne l'est pas : $q = 4$. Les deux sont pairs : c'est un rebroussement de seconde espèce, où les deux branches arrivent du même côté de la tangente."
   },
   {
     "id": "courbes-cours-02", "ch": "courbes", "type": "cours",
     "titre": "Longueur d'un arc",
-    "enonce": "La longueur d'un arc de classe $\\mathcal C^1$ est $L = \\displaystyle\\int_a^b\\|f'(t)\\|\\,\\mathrm dt$ ; elle ne dépend pas du paramétrage. En polaires, $\\|f'(\\theta)\\| = \\sqrt{\\rho^2 + \\rho'^2}$. L'abscisse curviligne vérifie $s' = \\|f'\\|$. **Piège** : $\\sqrt{u^2} = |u|$, garder la valeur absolue.",
+    "enonce": "La longueur d'un arc de classe $\\mathcal C^1$ est $L = \\displaystyle\\int_a^b\\|f'(t)\\|\\,\\mathrm dt$ ; elle ne dépend pas du paramétrage. En polaires, $\\|f'(\\theta)\\| = \\sqrt{\\rho^2 + \\rho'^2}$. L'abscisse curviligne vérifie $s' = \\|f'\\|$. **Piège** : $\\sqrt{u^2} = |u|$, il faut donc garder la valeur absolue.",
     "question": "La longueur de la spirale d'équation polaire $\\rho = e^\\theta$, $\\theta \\in [0, 2\\pi]$, vaut :",
     "choix": ["$\\sqrt2\\,(e^{2\\pi} - 1)$","$e^{2\\pi} - 1$","$2(e^{2\\pi} - 1)$","$\\sqrt2\\,e^{2\\pi}$"],
     "bonne": 0,
-    "explication": "$\\rho' = \\rho = e^\\theta$, donc $\\sqrt{\\rho^2 + \\rho'^2} = \\sqrt2\\,e^\\theta$ et $L = \\sqrt2\\int_0^{2\\pi}e^\\theta\\,\\mathrm d\\theta = \\sqrt2\\,(e^{2\\pi} - 1)$. Oublier $\\rho'^2$ donne $e^{2\\pi} - 1$."
+    "explication": "Ici $\\rho' = \\rho = e^\\theta$, donc $\\sqrt{\\rho^2 + \\rho'^2} = \\sqrt2\\,e^\\theta$ et $L = \\sqrt2\\int_0^{2\\pi}e^\\theta\\,\\mathrm d\\theta = \\sqrt2\\,(e^{2\\pi} - 1)$. Oublier $\\rho'^2$ donne $e^{2\\pi} - 1$."
   },
   {
     "id": "courbes-cours-03", "ch": "courbes", "type": "cours",
     "titre": "Courbure",
-    "enonce": "Pour un arc plan birégulier : $\\gamma = \\dfrac{\\det(f', f'')}{\\|f'\\|^3} = \\dfrac{x'y'' - y'x''}{(x'^2 + y'^2)^{3/2}}$, et le rayon de courbure est $R = \\frac1\\gamma$. Formules de Frenet : $\\frac{\\mathrm dT}{\\mathrm ds} = \\gamma N$, $\\frac{\\mathrm dN}{\\mathrm ds} = -\\gamma T$. Pour un graphe $y = g(x)$ : $\\gamma = \\frac{g''}{(1 + g'^2)^{3/2}}$. Un cercle de rayon $R$ a une courbure constante $\\pm\\frac1R$.",
+    "enonce": "Pour un arc plan birégulier, la courbure signée est $\\gamma = \\dfrac{\\det(f', f'')}{\\|f'\\|^3} = \\dfrac{x'y'' - y'x''}{(x'^2 + y'^2)^{3/2}}$, et le rayon de courbure est $R = \\frac1{|\\gamma|}$. Les formules de Frenet s'écrivent $\\frac{\\mathrm dT}{\\mathrm ds} = \\gamma N$ et $\\frac{\\mathrm dN}{\\mathrm ds} = -\\gamma T$. Pour un graphe $y = g(x)$, on a $\\gamma = \\frac{g''}{(1 + g'^2)^{3/2}}$. Un cercle de rayon $R$ a une courbure constante $\\pm\\frac1R$.",
     "figure": {"x":[-2.3,2.3],"y":[-0.5,2.7],"unites":false,"legende":"La parabole $y = \\frac{x^2}{2}$ et son cercle osculateur au sommet.","el":[{"t":"f","e":"x*x/2"},{"t":"cercle","o":[0,1],"r":1,"c":"m"},{"t":"pt","p":[0,1],"c":"m"}]},
     "question": "Le rayon de courbure de la parabole $y = x^2$ en son sommet vaut :",
     "choix": ["$\\frac12$","$2$","$1$","$\\frac14$"],
     "bonne": 0,
-    "explication": "$g'(0) = 0$ et $g''(0) = 2$, donc $\\gamma = 2$ et $R = \\frac12$. Le centre de courbure est $\\left(0, \\frac12\\right)$, à ne pas confondre avec le foyer $\\left(0, \\frac14\\right)$."
+    "explication": "Avec $g(x) = x^2$, on a $g'(0) = 0$ et $g''(0) = 2$, donc $\\gamma = 2$ et $R = \\frac12$. Le centre de courbure est $\\left(0, \\frac12\\right)$, à ne pas confondre avec le foyer $\\left(0, \\frac14\\right)$."
   }
 ]

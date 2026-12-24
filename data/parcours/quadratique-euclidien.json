@@ -25,7 +25,7 @@
       },
       {
        "k": "att",
-       "t": "Le caractère **défini** est le point à rédiger. Pour $\\int_0^1f^2 = 0$, l'argument est : $f^2$ est continue, positive et d'intégrale nulle, donc $f^2 = 0$. Sans la continuité, c'est faux : une fonction nulle sauf en un point a une intégrale nulle."
+       "t": "Le caractère **défini** est le point à rédiger. Si $\\int_0^1f^2 = 0$, on écrit que $f^2$ est continue, positive et d'intégrale nulle, donc que $f^2 = 0$ et $f = 0$. Sans la continuité, c'est faux : une fonction nulle sauf en un point a une intégrale nulle."
       }
      ],
      "quiz": [
@@ -33,13 +33,13 @@
        "type": "vf",
        "enonce": "Sur $\\mathbb R^2$, $\\langle x, y\\rangle = x_1y_1 - x_2y_2$ est un produit scalaire.",
        "reponse": false,
-       "explication": "Avec $x = (0, 1)$, $\\langle x, x\\rangle = -1 < 0$ : la positivité échoue."
+       "explication": "Avec $x = (0, 1)$, on obtient $\\langle x, x\\rangle = -1 < 0$, donc cette application n'est pas positive."
       },
       {
        "type": "vf",
        "enonce": "Sur $\\mathbb R^2$, $\\langle x, y\\rangle = x_1y_1$ est un produit scalaire.",
        "reponse": false,
-       "explication": "Elle est bilinéaire, symétrique et positive, mais pas définie : $x = (0, 1)$ n'est pas nul et $\\langle x, x\\rangle = 0$."
+       "explication": "Cette application est bilinéaire, symétrique et positive, mais elle n'est pas définie : $x = (0, 1)$ n'est pas nul et pourtant $\\langle x, x\\rangle = 0$."
       },
       {
        "type": "qcm",
@@ -51,7 +51,7 @@
         "$P(0)Q(1)$"
        ],
        "bonne": 0,
-       "explication": "Pour la première, $\\langle P, P\\rangle = 0$ donne trois racines à un polynôme de degré au plus $2$ : il est nul. Avec deux points seulement, $X(X - 1)$ est non nul et de « norme » nulle."
+       "explication": "Avec les trois points $0$, $1$ et $2$, $\\langle P, P\\rangle = 0$ donne trois racines à un polynôme de degré au plus $2$ : il est nul. Avec un ou deux points seulement, $P = X(X - 1)$ est non nul et vérifie $\\langle P, P\\rangle = 0$. Quant à $P(0)Q(1)$, elle n'est même pas symétrique."
       }
      ]
     },
@@ -65,7 +65,7 @@
       },
       {
        "k": "p",
-       "t": "L'idée de la preuve est à connaître. Si $y \\neq 0$, le trinôme $t \\mapsto \\|x + ty\\|^2 = \\|y\\|^2t^2 + 2t\\langle x, y\\rangle + \\|x\\|^2$ est toujours positif, donc son discriminant est négatif ou nul. C'est exactement l'inégalité."
+       "t": "L'idée de la preuve est à connaître. Si $y = 0$, les deux membres sont nuls. Si $y \\neq 0$, le trinôme $t \\mapsto \\|x + ty\\|^2 = \\|y\\|^2t^2 + 2t\\langle x, y\\rangle + \\|x\\|^2$ est positif ou nul pour tout $t$, donc son discriminant $4\\langle x, y\\rangle^2 - 4\\|x\\|^2\\|y\\|^2$ est négatif ou nul. C'est exactement l'inégalité."
       },
       {
        "k": "thm",
@@ -74,7 +74,7 @@
       },
       {
        "k": "ex",
-       "t": "Avec $y = (1, \\dots, 1)$ dans $\\mathbb R^n$ : $\\left(\\sum x_i\\right)^2 \\le n\\sum x_i^2$. Avec la fonction $g = 1$ sur $[0, 1]$ : $\\left(\\int_0^1f\\right)^2 \\le \\int_0^1f^2$.",
+       "t": "Avec $y = (1, \\dots, 1)$ dans $\\mathbb R^n$, l'inégalité donne $\\left(\\sum x_i\\right)^2 \\le n\\sum x_i^2$. Avec la fonction $g = 1$ sur $[0, 1]$, elle donne $\\left(\\int_0^1f\\right)^2 \\le \\int_0^1f^2$.",
        "titre": "L'astuce du vecteur constant"
       },
       {
@@ -94,7 +94,7 @@
         "$0$"
        ],
        "bonne": 0,
-       "explication": "L'inégalité de Cauchy-Schwarz donne $100 \\le 10\\sum x_i^2$. L'égalité a lieu quand tous les $x_i$ sont égaux, donc à $1$."
+       "explication": "L'inégalité de Cauchy-Schwarz donne $100 \\le 10\\sum x_i^2$. L'égalité a lieu quand tous les $x_i$ sont égaux, donc égaux à $1$ : le minimum $10$ est bien atteint."
       },
       {
        "type": "vf",
@@ -106,7 +106,7 @@
        "type": "vf",
        "enonce": "Une famille orthogonale est toujours libre.",
        "reponse": false,
-       "explication": "Il faut que les vecteurs soient non nuls : $(0, x)$ est orthogonale et liée."
+       "explication": "Il faut que les vecteurs soient non nuls : la famille $(0, x)$ est orthogonale, mais elle est liée."
       }
      ]
     },
@@ -125,7 +125,7 @@
       {
        "k": "met",
        "titre": "Procédé de Gram-Schmidt",
-       "t": "À partir d'une famille libre $(v_1, v_2, \\dots)$ :\n- on norme : $e_1 = \\dfrac{v_1}{\\|v_1\\|}$ ;\n- on retire à $v_2$ sa composante sur $e_1$ : $w_2 = v_2 - \\langle v_2, e_1\\rangle e_1$, puis on norme ;\n- on retire à $v_3$ ses composantes sur $e_1$ **et** $e_2$, puis on norme, etc.\n\nÀ chaque étape, $\\mathrm{Vect}(e_1, \\dots, e_k) = \\mathrm{Vect}(v_1, \\dots, v_k)$."
+       "t": "À partir d'une famille libre $(v_1, v_2, \\dots)$ :\n- on norme : $e_1 = \\dfrac{v_1}{\\|v_1\\|}$ ;\n- on retire à $v_2$ sa composante sur $e_1$ : $w_2 = v_2 - \\langle v_2, e_1\\rangle e_1$, puis on norme ;\n- on retire à $v_3$ ses composantes sur $e_1$ **et** $e_2$, puis on norme, et ainsi de suite.\n\nÀ chaque étape, $\\mathrm{Vect}(e_1, \\dots, e_k) = \\mathrm{Vect}(v_1, \\dots, v_k)$."
       },
       {
        "k": "fig",
@@ -237,7 +237,7 @@
       },
       {
        "k": "ex",
-       "t": "Dans $\\mathbb R^2$, $v_1 = (3, 4)$ et $v_2 = (1, 0)$. La norme de $v_1$ est $5$, donc $e_1 = \\left(\\frac35, \\frac45\\right)$. Ensuite $\\langle v_2, e_1\\rangle = \\frac35$, donc $w_2 = (1, 0) - \\frac35\\left(\\frac35, \\frac45\\right) = \\left(\\frac{16}{25}, -\\frac{12}{25}\\right)$, de norme $\\frac45$, donc $e_2 = \\left(\\frac45, -\\frac35\\right)$."
+       "t": "Dans $\\mathbb R^2$, prenons $v_1 = (3, 4)$ et $v_2 = (1, 0)$. La norme de $v_1$ est $5$, donc $e_1 = \\left(\\frac35, \\frac45\\right)$. Ensuite $\\langle v_2, e_1\\rangle = \\frac35$, donc $w_2 = (1, 0) - \\frac35\\left(\\frac35, \\frac45\\right) = \\left(\\frac{16}{25}, -\\frac{12}{25}\\right)$, de norme $\\frac45$, donc $e_2 = \\left(\\frac45, -\\frac35\\right)$."
       }
      ],
      "quiz": [
@@ -251,7 +251,7 @@
         "$\\sqrt3$"
        ],
        "bonne": 0,
-       "explication": "$\\|x\\|^2 = 4 + 1 + 4 = 9$. Le leurre $9$ oublie la racine carrée."
+       "explication": "Dans une base orthonormée, $\\|x\\|^2$ est la somme des carrés des coordonnées : $4 + 1 + 4 = 9$. Donc $\\|x\\| = 3$. Le leurre $9$ oublie la racine carrée."
       },
       {
        "type": "vf",
@@ -269,7 +269,7 @@
         "$X - \\frac13$"
        ],
        "bonne": 0,
-       "explication": "On retire à $X$ sa composante sur $1$ : $\\langle X, 1\\rangle = \\int_0^1t\\,\\mathrm dt = \\frac12$."
+       "explication": "Le polynôme $1$ est de norme $1$. On retire donc à $X$ sa composante sur $1$, qui vaut $\\langle X, 1\\rangle = \\int_0^1t\\,\\mathrm dt = \\frac12$."
       }
      ]
     }
@@ -320,7 +320,7 @@
        "type": "vf",
        "enonce": "Si $x \\in F$, alors $p(x) = x$ et $d(x, F) = 0$.",
        "reponse": true,
-       "explication": "$x = x + 0$ est la décomposition, avec $0 \\in F^\\perp$."
+       "explication": "On écrit $x = x + 0$ avec $x \\in F$ et $0 \\in F^\\perp$. Par unicité de la décomposition, $p(x) = x$, et la distance vaut $\\|x - p(x)\\| = 0$."
       }
      ]
     },
@@ -339,7 +339,7 @@
       },
       {
        "k": "ex",
-       "t": "Projeté de $x = (1, 2, 3)$ sur la droite dirigée par $v = (1, 1, 1)$ : $p(x) = \\dfrac{\\langle x, v\\rangle}{\\|v\\|^2}v = \\dfrac63v = (2, 2, 2)$. Le reste $x - p(x) = (-1, 0, 1)$ est bien orthogonal à $v$."
+       "t": "Le projeté de $x = (1, 2, 3)$ sur la droite dirigée par $v = (1, 1, 1)$ est $p(x) = \\dfrac{\\langle x, v\\rangle}{\\|v\\|^2}v = \\dfrac63v = (2, 2, 2)$. Le reste $x - p(x) = (-1, 0, 1)$ est bien orthogonal à $v$."
       },
       {
        "k": "met",
@@ -376,7 +376,7 @@
         "$p(x) \\perp x$"
        ],
        "bonne": 0,
-       "explication": "D'après le théorème de Pythagore, $\\|x\\|^2 = \\|p(x)\\|^2 + \\|x - p(x)\\|^2$."
+       "explication": "D'après le théorème de Pythagore, $\\|x\\|^2 = \\|p(x)\\|^2 + \\|x - p(x)\\|^2$, donc $\\|p(x)\\|^2 \\le \\|x\\|^2$."
       }
      ]
     },
@@ -408,13 +408,13 @@
         "$\\mathbb R_1[X]$"
        ],
        "bonne": 0,
-       "explication": "$at^2 + bt + c$ décrit tous les polynômes de degré au plus $2$."
+       "explication": "Quand $a$, $b$ et $c$ varient, $at^2 + bt + c$ décrit tous les polynômes de degré au plus $2$."
       },
       {
        "type": "vf",
-       "enonce": "Dans l'exemple précédent, on peut prévoir que $a = c = 0$.",
+       "enonce": "Pour $\\displaystyle\\min_{a, b, c}\\int_{-1}^1(t^3 - at^2 - bt - c)^2\\,\\mathrm dt$, on peut prévoir sans calcul que le minimum est atteint avec $a = c = 0$.",
        "reponse": true,
-       "explication": "Sur $[-1, 1]$, $t^3$ est impair, donc orthogonal aux fonctions paires $1$ et $t^2$. Et $t$ leur est orthogonal aussi : le projeté est un multiple de $t$."
+       "explication": "Sur $[-1, 1]$, l'intégrale d'une fonction impaire est nulle. Donc $t^3$ et $t$, qui sont impairs, sont orthogonaux aux fonctions paires $1$ et $t^2$. Le projeté de $t^3$ est alors un multiple de $t$."
       },
       {
        "type": "vf",
@@ -437,7 +437,7 @@
       {
        "k": "def",
        "titre": "Matrice orthogonale",
-       "t": "$O \\in M_n(\\mathbb R)$ est orthogonale si $O^{\\mathsf T}O = I_n$. De façon équivalente :\n- ses colonnes forment une base orthonormée de $\\mathbb R^n$ ;\n- $\\|OX\\| = \\|X\\|$ pour toute colonne $X$ : elle conserve les longueurs.\n\nAlors $O^{-1} = O^{\\mathsf T}$. Elles forment un groupe, noté $O_n(\\mathbb R)$ ; celles de déterminant $1$ forment $SO_n(\\mathbb R)$."
+       "t": "$O \\in M_n(\\mathbb R)$ est orthogonale si $O^{\\mathsf T}O = I_n$. De façon équivalente :\n- ses colonnes forment une base orthonormée de $\\mathbb R^n$ ;\n- $\\|OX\\| = \\|X\\|$ pour toute colonne $X$ : elle conserve les longueurs.\n\nAlors $O^{-1} = O^{\\mathsf T}$. Les matrices orthogonales forment un groupe, noté $O_n(\\mathbb R)$. Celles de déterminant $1$ forment le groupe $SO_n(\\mathbb R)$."
       },
       {
        "k": "thm",
@@ -447,12 +447,12 @@
       {
        "k": "thm",
        "titre": "En dimension $2$",
-       "t": "$O_2(\\mathbb R)$ contient exactement :\n- les **rotations** $\\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix}$, de déterminant $1$ ;\n- les **réflexions** $\\begin{pmatrix} \\cos\\theta & \\sin\\theta \\\\ \\sin\\theta & -\\cos\\theta \\end{pmatrix}$, de déterminant $-1$, symétriques par rapport à une droite."
+       "t": "$O_2(\\mathbb R)$ contient exactement :\n- les **rotations** $\\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix}$, de déterminant $1$ ;\n- les **réflexions** $\\begin{pmatrix} \\cos\\theta & \\sin\\theta \\\\ \\sin\\theta & -\\cos\\theta \\end{pmatrix}$, de déterminant $-1$, qui sont les symétries orthogonales par rapport à une droite."
       },
       {
        "k": "thm",
        "titre": "En dimension $3$",
-       "t": "Une matrice de $SO_3(\\mathbb R)$ est une rotation autour d'un axe. L'axe est $\\ker(O - I_3)$ et l'angle vérifie $\\mathrm{tr}\\,O = 1 + 2\\cos\\theta$."
+       "t": "Une matrice $O \\in SO_3(\\mathbb R)$ est celle d'une rotation autour d'un axe. Si $O \\neq I_3$, l'axe est la droite $\\ker(O - I_3)$. L'angle $\\theta$ vérifie $\\mathrm{tr}\\,O = 1 + 2\\cos\\theta$."
       },
       {
        "k": "att",
@@ -476,13 +476,13 @@
         "$\\pi$"
        ],
        "bonne": 0,
-       "explication": "$1 + 2\\cos\\theta = 0$ donne $\\cos\\theta = -\\frac12$. C'est le cas de la permutation circulaire des trois axes."
+       "explication": "L'égalité $1 + 2\\cos\\theta = 0$ donne $\\cos\\theta = -\\frac12$, donc un angle de $\\frac{2\\pi}3$. C'est le cas de la permutation circulaire des trois axes."
       },
       {
        "type": "vf",
        "enonce": "Une matrice dont les colonnes sont deux à deux orthogonales est orthogonale.",
        "reponse": false,
-       "explication": "Il faut aussi que les colonnes soient de norme $1$. $2I_2$ est un contre-exemple."
+       "explication": "Il faut aussi que les colonnes soient de norme $1$. La matrice $2I_2$ est un contre-exemple : ses colonnes sont orthogonales, mais de norme $2$."
       }
      ]
     },
@@ -491,12 +491,12 @@
      "blocs": [
       {
        "k": "p",
-       "t": "Dans un espace euclidien, chaque endomorphisme $u$ a un **adjoint** $u^*$, défini par $\\langle u(x), y\\rangle = \\langle x, u^*(y)\\rangle$. Dans une base orthonormée, sa matrice est la transposée de celle de $u$. Les endomorphismes égaux à leur adjoint sont les plus sympathiques."
+       "t": "Dans un espace euclidien, chaque endomorphisme $u$ a un **adjoint** $u^*$, défini par $\\langle u(x), y\\rangle = \\langle x, u^*(y)\\rangle$. Dans une base orthonormée, sa matrice est la transposée de celle de $u$. On s'intéresse ici aux endomorphismes égaux à leur adjoint."
       },
       {
        "k": "def",
        "titre": "Endomorphisme symétrique",
-       "t": "$u$ est symétrique (ou autoadjoint) si $\\langle u(x), y\\rangle = \\langle x, u(y)\\rangle$ pour tous $x, y$. Cela équivaut à : sa matrice dans une base **orthonormée** est symétrique."
+       "t": "$u$ est symétrique (ou autoadjoint) si $\\langle u(x), y\\rangle = \\langle x, u(y)\\rangle$ pour tous $x, y$. Cela équivaut à dire que sa matrice dans une base **orthonormée** est symétrique."
       },
       {
        "k": "thm",
@@ -505,7 +505,7 @@
       },
       {
        "k": "ex",
-       "t": "Preuve du premier point : si $u(x) = \\lambda x$ et $u(y) = \\mu y$, alors $\\lambda\\langle x, y\\rangle = \\langle u(x), y\\rangle = \\langle x, u(y)\\rangle = \\mu\\langle x, y\\rangle$. Comme $\\lambda \\neq \\mu$, $\\langle x, y\\rangle = 0$.",
+       "t": "Prouvons le premier point. Si $u(x) = \\lambda x$ et $u(y) = \\mu y$, alors $\\lambda\\langle x, y\\rangle = \\langle u(x), y\\rangle = \\langle x, u(y)\\rangle = \\mu\\langle x, y\\rangle$. Comme $\\lambda \\neq \\mu$, $\\langle x, y\\rangle = 0$.",
        "titre": "À savoir refaire"
       }
      ],
@@ -514,7 +514,7 @@
        "type": "vf",
        "enonce": "Une projection orthogonale est un endomorphisme symétrique.",
        "reponse": true,
-       "explication": "$\\langle p(x), y\\rangle = \\langle p(x), p(y)\\rangle = \\langle x, p(y)\\rangle$, car $y - p(y)$ et $x - p(x)$ sont orthogonaux à $F$."
+       "explication": "On a $\\langle p(x), y\\rangle = \\langle p(x), p(y)\\rangle = \\langle x, p(y)\\rangle$, car $y - p(y)$ et $x - p(x)$ sont orthogonaux à $F$, qui contient $p(x)$ et $p(y)$."
       },
       {
        "type": "vf",
@@ -532,7 +532,7 @@
         "$\\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}$"
        ],
        "bonne": 0,
-       "explication": "Il doit être orthogonal au premier : $1 \\times 2 + 2 \\times (-1) = 0$."
+       "explication": "Il doit être orthogonal au premier, car les deux valeurs propres sont distinctes. C'est le cas de $(2, -1)$ : $1 \\times 2 + 2 \\times (-1) = 0$."
       }
      ]
     },
@@ -546,7 +546,7 @@
       },
       {
        "k": "p",
-       "t": "Ce théorème donne trois choses d'un coup : les valeurs propres sont réelles, la matrice est diagonalisable, et on peut choisir des vecteurs propres orthonormés. Pas de $P^{-1}$ à calculer : c'est $P^{\\mathsf T}$."
+       "t": "Ce théorème donne trois choses d'un coup : les valeurs propres sont réelles, la matrice est diagonalisable, et on peut choisir des vecteurs propres orthonormés. Il n'y a pas d'inverse à calculer, puisque $P^{-1} = P^{\\mathsf T}$."
       },
       {
        "k": "thm",
@@ -580,13 +580,13 @@
         "$\\sqrt{30}$"
        ],
        "bonne": 0,
-       "explication": "$X^{\\mathsf T}AX = \\sum\\lambda_ix_i^2 \\le 5\\sum x_i^2 = 5$, atteint pour $X$ vecteur propre unitaire associé à $5$."
+       "explication": "Dans une base orthonormée de vecteurs propres, $X^{\\mathsf T}AX = \\sum\\lambda_ix_i^2 \\le 5\\sum x_i^2 = 5$. Cette valeur est atteinte pour $X$ vecteur propre unitaire associé à $5$."
       },
       {
        "type": "vf",
        "enonce": "Pour toute matrice $M \\in M_n(\\mathbb R)$, $M^{\\mathsf T}M$ est diagonalisable à valeurs propres positives ou nulles.",
        "reponse": true,
-       "explication": "Elle est symétrique réelle, et $X^{\\mathsf T}M^{\\mathsf T}MX = \\|MX\\|^2 \\ge 0$."
+       "explication": "Elle est symétrique réelle, donc diagonalisable d'après le théorème spectral. Et $X^{\\mathsf T}M^{\\mathsf T}MX = \\|MX\\|^2 \\ge 0$ pour tout $X$, donc ses valeurs propres sont positives ou nulles."
       }
      ]
     }
@@ -612,7 +612,7 @@
       {
        "k": "met",
        "titre": "Écrire la matrice",
-       "t": "Les coefficients des carrés vont sur la diagonale. Le coefficient de $x_ix_j$ se **partage en deux** entre les positions $(i, j)$ et $(j, i)$. Pour $x^2 + 4xy + 3y^2$ : $\\begin{pmatrix} 1 & 2 \\\\ 2 & 3 \\end{pmatrix}$."
+       "t": "Les coefficients des carrés vont sur la diagonale. Le coefficient de $x_ix_j$ se **partage en deux** entre les positions $(i, j)$ et $(j, i)$. Par exemple, la matrice de $x^2 + 4xy + 3y^2$ est $\\begin{pmatrix} 1 & 2 \\\\ 2 & 3 \\end{pmatrix}$."
       },
       {
        "k": "att",
@@ -636,7 +636,7 @@
        "type": "vf",
        "enonce": "$q(2x) = 2q(x)$ pour toute forme quadratique.",
        "reponse": false,
-       "explication": "$q(\\lambda x) = \\lambda^2q(x)$, donc $q(2x) = 4q(x)$."
+       "explication": "Pour tout réel $\\lambda$, on a $q(\\lambda x) = \\lambda^2q(x)$, donc $q(2x) = 4q(x)$."
       },
       {
        "type": "vf",
@@ -651,7 +651,7 @@
      "blocs": [
       {
        "k": "p",
-       "t": "But : écrire $q$ comme combinaison de carrés de formes linéaires **indépendantes**. C'est la mise sous forme canonique du lycée, répétée variable par variable."
+       "t": "Le but est d'écrire $q$ comme combinaison de carrés de formes linéaires **indépendantes**. C'est la mise sous forme canonique du lycée, répétée variable par variable."
       },
       {
        "k": "met",
@@ -684,7 +684,7 @@
         "$(1, 0)$"
        ],
        "bonne": 0,
-       "explication": "$q = (x + 2y)^2 - y^2$. Tous les coefficients de $q$ sont positifs, et pourtant $q(-2, 1) = -1 < 0$."
+       "explication": "On a $q = (x + 2y)^2 - y^2$, avec un carré positif et un carré négatif. Tous les coefficients de $q$ sont positifs, et pourtant $q(-2, 1) = -1 < 0$."
       },
       {
        "type": "qcm",
@@ -696,7 +696,7 @@
         "$(1, 1)$"
        ],
        "bonne": 0,
-       "explication": "$(x + z)(y + z) - z^2 = \\frac14(x + y + 2z)^2 - \\frac14(x - y)^2 - z^2$ : un carré positif et deux négatifs, indépendants."
+       "explication": "On écrit $q = (x + z)(y + z) - z^2 = \\frac14(x + y + 2z)^2 - \\frac14(x - y)^2 - z^2$. Les trois formes linéaires sont indépendantes, avec un coefficient positif et deux négatifs."
       },
       {
        "type": "vf",
@@ -711,7 +711,7 @@
      "blocs": [
       {
        "k": "p",
-       "t": "En dimension $2$, la signature se voit : les zones où $q$ est positive et négative dessinent le plan."
+       "t": "En dimension $2$, la signature se voit : il suffit de regarder dans quelles zones du plan $q$ est positive et dans lesquelles elle est négative."
       },
       {
        "k": "labo",
@@ -720,7 +720,7 @@
       {
        "k": "met",
        "titre": "En dimension $2$, sans calcul long",
-       "t": "Pour $A = \\begin{pmatrix} a & b \\\\ b & c \\end{pmatrix}$ : si $\\det A > 0$, les valeurs propres ont le même signe, celui de $a$. Si $\\det A < 0$, la signature est $(1, 1)$. C'est ce critère qui sert à classer les points critiques d'une fonction de deux variables, avec la matrice hessienne."
+       "t": "Pour $A = \\begin{pmatrix} a & b \\\\ b & c \\end{pmatrix}$ : si $\\det A > 0$, les valeurs propres ont le même signe, celui de $a$. Si $\\det A < 0$, elles sont de signes contraires et la signature est $(1, 1)$. Si $\\det A = 0$, la forme est dégénérée. En effet, $\\det A$ est le produit des deux valeurs propres. C'est ce critère qui sert à classer les points critiques d'une fonction de deux variables, avec la matrice hessienne."
       }
      ],
      "quiz": [
@@ -734,13 +734,13 @@
         "définie négative"
        ],
        "bonne": 0,
-       "explication": "$\\det\\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix} = 1 > 0$ et $a = 2 > 0$. On peut aussi écrire $q = x^2 + (x + y)^2$."
+       "explication": "On a $\\det\\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix} = 1 > 0$ et $a = 2 > 0$, donc les deux valeurs propres sont strictement positives. On peut aussi écrire $q = x^2 + (x + y)^2$."
       },
       {
        "type": "vf",
        "enonce": "Une forme quadratique est définie positive si et seulement si c'est le carré de la norme associée à un produit scalaire.",
        "reponse": true,
-       "explication": "Sa forme polaire est bilinéaire, symétrique et définie positive : c'est un produit scalaire $b$, et $q(x) = b(x, x)$."
+       "explication": "Si $q$ est définie positive, sa forme polaire $b$ est bilinéaire, symétrique et définie positive : c'est un produit scalaire, et $q(x) = b(x, x)$. Réciproquement, $\\|x\\|^2$ est strictement positif pour $x \\neq 0$."
       },
       {
        "type": "vf",

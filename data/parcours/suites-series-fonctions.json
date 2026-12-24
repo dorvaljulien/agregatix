@@ -31,7 +31,7 @@
       {
        "k": "thm",
        "titre": "Lien",
-       "t": "La convergence uniforme entraîne la convergence simple, vers la même limite. La réciproque est fausse : $x^n$ sur $[0, 1[$."
+       "t": "La convergence uniforme entraîne la convergence simple, vers la même limite. La réciproque est fausse, comme le montre $x^n$ sur $[0, 1[$."
       }
      ],
      "quiz": [
@@ -39,7 +39,7 @@
        "type": "vf",
        "enonce": "Si $(f_n)$ converge uniformément vers $f$ sur $I$, elle converge simplement vers $f$ sur $I$.",
        "reponse": true,
-       "explication": "$|f_n(x) - f(x)| \\le \\|f_n - f\\|_\\infty$ pour chaque $x$."
+       "explication": "Pour chaque $x$, $|f_n(x) - f(x)| \\le \\|f_n - f\\|_\\infty$, et ce majorant tend vers $0$."
       },
       {
        "type": "qcm",
@@ -57,7 +57,7 @@
        "type": "vf",
        "enonce": "Sur $[-5, 5]$, $f_n(x) = \\dfrac xn$ converge uniformément vers $0$.",
        "reponse": true,
-       "explication": "$\\sup_{[-5, 5]}\\left|\\frac xn\\right| = \\frac5n \\to 0$. L'intervalle compte autant que la suite."
+       "explication": "On a $\\sup_{[-5, 5]}\\left|\\frac xn\\right| = \\frac5n \\to 0$, donc la convergence est uniforme. L'intervalle compte autant que la suite."
       }
      ]
     },
@@ -90,13 +90,13 @@
         "pas du tout"
        ],
        "bonne": 0,
-       "explication": "$|f_n(x)| \\le \\dfrac1{n + 1}$, qui ne dépend pas de $x$."
+       "explication": "On a $|f_n(x)| \\le \\dfrac1{n + 1}$ pour tout $x$ : ce majorant ne dépend pas de $x$ et tend vers $0$."
       },
       {
        "type": "vf",
        "enonce": "Si $(f_n)$ converge uniformément sur $[a, 1]$ pour tout $a \\in \\,]0, 1]$, alors elle converge uniformément sur $]0, 1]$.",
        "reponse": false,
-       "explication": "$nxe^{-nx}$ est un contre-exemple : le problème se réfugie près de $0$. Uniforme sur tout segment ne veut pas dire uniforme."
+       "explication": "La suite $nxe^{-nx}$ est un contre-exemple : elle vaut $\\frac1e$ en $\\frac1n$, et ces points se rapprochent de $0$. La convergence uniforme sur chaque $[a, 1]$ ne donne donc pas la convergence uniforme sur $]0, 1]$."
       },
       {
        "type": "qcm",
@@ -108,7 +108,7 @@
         "$x_n = 0$"
        ],
        "bonne": 0,
-       "explication": "$\\left(1 - \\frac1n\\right)^n \\to \\frac1e \\neq 0$. Avec un point fixe, on n'observe que la convergence simple."
+       "explication": "En ces points, $f_n$ vaut $\\left(1 - \\frac1n\\right)^n$, qui tend vers $\\frac1e \\neq 0$ : l'écart à la limite nulle ne disparaît pas. Avec un point fixe, on n'observe que la convergence simple."
       }
      ]
     }
@@ -147,7 +147,7 @@
        "type": "vf",
        "enonce": "Une limite simple de fonctions continues est continue.",
        "reponse": false,
-       "explication": "$x^n$ sur $[0, 1]$ : la limite vaut $0$ sur $[0, 1[$ et $1$ en $1$."
+       "explication": "Sur $[0, 1]$, la limite simple de $x^n$ vaut $0$ sur $[0, 1[$ et $1$ en $1$ : elle est discontinue en $1$."
       },
       {
        "type": "vf",
@@ -208,7 +208,7 @@
         "$\\ln2$"
        ],
        "bonne": 0,
-       "explication": "L'intégrande tend vers $1$ sur $[0, 1[$, dominée par $1$ sur $[0, 1]$ : par convergence dominée, la limite est $1$. La convergence n'est pas uniforme, mais la domination suffit."
+       "explication": "La fonction intégrée tend vers $1$ sur $[0, 1[$ et elle est majorée par $1$ sur $[0, 1]$ : par convergence dominée, la limite est $1$. La convergence n'est pas uniforme, car la limite vaut $\\frac12$ en $1$ et n'est donc pas continue, mais la domination suffit."
       },
       {
        "type": "qcm",
@@ -246,15 +246,15 @@
       {
        "k": "thm",
        "titre": "Les implications",
-       "t": "Normale $\\Rightarrow$ uniforme $\\Rightarrow$ simple. Normale $\\Rightarrow$ absolue en chaque point. Aucune réciproque n'est vraie."
+       "t": "La convergence normale entraîne la convergence uniforme, qui entraîne la convergence simple. La convergence normale entraîne aussi la convergence absolue en chaque point. Aucune de ces réciproques n'est vraie."
       },
       {
        "k": "ex",
-       "t": "$\\displaystyle\\sum_{n \\ge 1}\\frac{\\sin(nx)}{n^2}$ : $\\left|\\frac{\\sin(nx)}{n^2}\\right| \\le \\frac1{n^2}$. La série converge normalement sur $\\mathbb R$, et sa somme est continue."
+       "t": "Pour la série $\\displaystyle\\sum_{n \\ge 1}\\frac{\\sin(nx)}{n^2}$, on a $\\left|\\frac{\\sin(nx)}{n^2}\\right| \\le \\frac1{n^2}$ pour tout $x$, et $\\sum\\frac1{n^2}$ converge. La série converge donc normalement sur $\\mathbb R$, et sa somme est continue."
       },
       {
        "k": "ex",
-       "t": "$\\displaystyle\\sum_{n \\ge 1}\\frac{(-1)^n}{n + x^2}$ ne converge pas normalement sur $\\mathbb R$, car le sup vaut $\\frac1n$. Mais elle converge **uniformément** : à $x$ fixé, critère des séries alternées, et $|R_n(x)| \\le \\dfrac1{n + 1 + x^2} \\le \\dfrac1{n + 1}$.",
+       "t": "$\\displaystyle\\sum_{n \\ge 1}\\frac{(-1)^n}{n + x^2}$ ne converge pas normalement sur $\\mathbb R$, car la borne supérieure du terme d'indice $n$ vaut $\\frac1n$ et $\\sum\\frac1n$ diverge. Mais elle converge **uniformément**. En effet, à $x$ fixé, le critère des séries alternées s'applique et donne $|R_n(x)| \\le \\dfrac1{n + 1 + x^2} \\le \\dfrac1{n + 1}$.",
        "titre": "Uniforme sans être normale"
       }
      ],
@@ -269,7 +269,7 @@
        "type": "vf",
        "enonce": "Si $\\sum f_n$ converge uniformément sur $I$, alors $(f_n)$ converge uniformément vers $0$ sur $I$.",
        "reponse": true,
-       "explication": "$f_n$ est la différence de deux sommes partielles consécutives. C'est un bon test pour réfuter : $\\sum x^n$ ne converge pas uniformément sur $]-1, 1[$, car $\\|x^n\\|_\\infty = 1$."
+       "explication": "La fonction $f_n$ est la différence de deux sommes partielles consécutives, qui convergent uniformément vers la même limite. C'est un bon test pour réfuter : $\\sum x^n$ ne converge pas uniformément sur $]-1, 1[$, car $\\|x^n\\|_\\infty = 1$."
       },
       {
        "type": "qcm",
@@ -281,7 +281,7 @@
         "nulle part"
        ],
        "bonne": 0,
-       "explication": "Pour $|x| \\le 1$, $\\left|\\frac{x^n}{n^2}\\right| \\le \\frac1{n^2}$. Pour $|x| > 1$, le terme général ne tend pas vers $0$."
+       "explication": "Pour $|x| \\le 1$, on a $\\left|\\frac{x^n}{n^2}\\right| \\le \\frac1{n^2}$, et $\\sum\\frac1{n^2}$ converge. Pour $|x| > 1$, le terme général ne tend pas vers $0$."
       }
      ]
     },
@@ -300,7 +300,7 @@
       },
       {
        "k": "ex",
-       "t": "$S(x) = \\displaystyle\\sum_{n \\ge 1}\\frac{e^{-nx}}{n^2}$ sur $[0, +\\infty[$. Pour tout $x \\ge 0$, $\\left|\\frac{e^{-nx}}{n^2}\\right| \\le \\frac1{n^2}$. La série converge donc normalement et $S$ est continue sur $[0, +\\infty[$.\n\nSoit $a > 0$. Pour $x \\ge a$, les dérivées vérifient $\\left|\\frac{-e^{-nx}}n\\right| \\le \\frac{e^{-na}}n$, terme général d'une série convergente. Donc $S$ est de classe $\\mathcal C^1$ sur $[a, +\\infty[$ pour tout $a > 0$, c'est-à-dire sur $]0, +\\infty[$.\n\nQuand $x \\to +\\infty$, chaque terme tend vers $0$ et la convergence est uniforme, donc $S(x) \\to 0$."
+       "t": "Étudions $S(x) = \\displaystyle\\sum_{n \\ge 1}\\frac{e^{-nx}}{n^2}$ sur $[0, +\\infty[$. Pour tout $x \\ge 0$, $\\left|\\frac{e^{-nx}}{n^2}\\right| \\le \\frac1{n^2}$. La série converge donc normalement et $S$ est continue sur $[0, +\\infty[$.\n\nSoit $a > 0$. Pour $x \\ge a$, les dérivées vérifient $\\left|\\frac{-e^{-nx}}n\\right| \\le \\frac{e^{-na}}n \\le (e^{-a})^n$, terme général d'une série géométrique convergente. Donc $S$ est de classe $\\mathcal C^1$ sur $[a, +\\infty[$ pour tout $a > 0$, c'est-à-dire sur $]0, +\\infty[$.\n\nQuand $x \\to +\\infty$, chaque terme tend vers $0$. Comme la convergence est uniforme sur $[0, +\\infty[$, le théorème de la double limite donne $S(x) \\to 0$."
       },
       {
        "k": "att",
@@ -324,7 +324,7 @@
         "$S$ n'est pas continue en $0$"
        ],
        "bonne": 0,
-       "explication": "$S$ est bien définie et continue en $0$, mais la domination des dérivées n'y est plus possible."
+       "explication": "$S$ est bien définie et continue en $0$, mais les dérivées y valent $\\frac{-1}n$ : aucune majoration par une série convergente n'est possible sur un intervalle qui contient $0$."
       },
       {
        "type": "vf",

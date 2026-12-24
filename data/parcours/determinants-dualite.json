@@ -12,7 +12,7 @@
      "blocs": [
       {
        "k": "p",
-       "t": "En dimension $2$, le déterminant est l'aire signée du parallélogramme construit sur les colonnes ; en dimension $3$, un volume. Il est nul exactement quand les colonnes sont liées, c'est-à-dire quand la figure est aplatie."
+       "t": "En dimension $2$, le déterminant est l'aire signée du parallélogramme construit sur les colonnes. En dimension $3$, c'est le volume signé du parallélépipède. Il est nul exactement quand les colonnes sont liées, c'est-à-dire quand la figure est aplatie."
       },
       {
        "k": "labo",
@@ -25,7 +25,7 @@
       },
       {
        "k": "att",
-       "t": "$\\det(A + B) \\neq \\det A + \\det B$ en général. Avec $A = I_2$ et $B = -I_2$ : $\\det(A + B) = 0$, mais $\\det A + \\det B = 2$."
+       "t": "$\\det(A + B) \\neq \\det A + \\det B$ en général. Avec $A = I_2$ et $B = -I_2$, on a $\\det(A + B) = 0$, mais $\\det A + \\det B = 2$."
       }
      ],
      "quiz": [
@@ -39,7 +39,7 @@
         "$20$"
        ],
        "bonne": 0,
-       "explication": "$2^3 \\times 5 = 40$ : chacune des trois colonnes est multipliée par $2$."
+       "explication": "Chacune des trois colonnes est multipliée par $2$, donc le déterminant est multiplié par $2^3$ : il vaut $8 \\times 5 = 40$."
       },
       {
        "type": "vf",
@@ -51,7 +51,7 @@
        "type": "vf",
        "enonce": "Si $A \\in M_3(\\mathbb R)$ est antisymétrique ($A^{\\mathsf T} = -A$), alors $A$ n'est pas inversible.",
        "reponse": true,
-       "explication": "$\\det A = \\det(A^{\\mathsf T}) = \\det(-A) = (-1)^3\\det A = -\\det A$, donc $\\det A = 0$. En dimension paire, le signe vaut $+1$ et l'argument ne donne plus rien."
+       "explication": "On a $\\det A = \\det(A^{\\mathsf T}) = \\det(-A) = (-1)^3\\det A = -\\det A$, donc $\\det A = 0$. En dimension paire, le signe vaut $+1$ et l'argument ne donne plus rien."
       }
      ]
     },
@@ -70,7 +70,7 @@
       },
       {
        "k": "ex",
-       "t": "$D = \\begin{vmatrix} a & b & b \\\\ b & a & b \\\\ b & b & a \\end{vmatrix}$. Chaque ligne a pour somme $a + 2b$. Avec $C_1 \\leftarrow C_1 + C_2 + C_3$, on factorise : $D = (a + 2b)\\begin{vmatrix} 1 & b & b \\\\ 1 & a & b \\\\ 1 & b & a \\end{vmatrix}$. On effectue ensuite $L_2 \\leftarrow L_2 - L_1$ et $L_3 \\leftarrow L_3 - L_1$ : la matrice devient triangulaire, avec $1$, $a - b$ et $a - b$ sur la diagonale. Donc $D = (a + 2b)(a - b)^2$.",
+       "t": "Calculons $D = \\begin{vmatrix} a & b & b \\\\ b & a & b \\\\ b & b & a \\end{vmatrix}$. Chaque ligne a pour somme $a + 2b$. Avec $C_1 \\leftarrow C_1 + C_2 + C_3$, on factorise : $D = (a + 2b)\\begin{vmatrix} 1 & b & b \\\\ 1 & a & b \\\\ 1 & b & a \\end{vmatrix}$. On effectue ensuite $L_2 \\leftarrow L_2 - L_1$ et $L_3 \\leftarrow L_3 - L_1$ : la matrice devient triangulaire, avec $1$, $a - b$ et $a - b$ sur la diagonale. Donc $D = (a + 2b)(a - b)^2$.",
        "titre": "Le grand classique"
       }
      ],
@@ -85,7 +85,7 @@
         "$8$"
        ],
        "bonne": 0,
-       "explication": "$(a + 2b)(a - b)^2$ avec $a = 3$ et $b = 1$ : $5 \\times 4 = 20$."
+       "explication": "On applique la formule $(a + 2b)(a - b)^2$ avec $a = 3$ et $b = 1$, ce qui donne $5 \\times 4 = 20$."
       },
       {
        "type": "vf",
@@ -117,7 +117,7 @@
       },
       {
        "k": "p",
-       "t": "Pourquoi c'est naturel : cette matrice est celle de l'application $P \\mapsto (P(x_1), \\dots, P(x_n))$ sur les polynômes de degré au plus $n - 1$. Si les $x_i$ sont distincts, un polynôme non nul de degré au plus $n - 1$ ne peut pas s'annuler en $n$ points : l'application est injective, donc bijective."
+       "t": "Ce résultat est naturel. Dans les bases canoniques, cette matrice est celle de l'application $P \\mapsto (P(x_1), \\dots, P(x_n))$, définie sur les polynômes de degré au plus $n - 1$ et à valeurs dans $K^n$. Si les $x_i$ sont distincts, un polynôme non nul de degré au plus $n - 1$ ne peut pas s'annuler en $n$ points : l'application est injective, donc bijective puisque les deux espaces sont de dimension $n$."
       },
       {
        "k": "met",
@@ -148,7 +148,7 @@
        "type": "vf",
        "enonce": "Si deux des $x_i$ sont égaux, le déterminant de Vandermonde est nul.",
        "reponse": true,
-       "explication": "Deux lignes sont alors égales, et un facteur $x_j - x_i$ est nul."
+       "explication": "La matrice a alors deux lignes égales. On le voit aussi sur la formule, où un facteur $x_j - x_i$ est nul."
       }
      ]
     }
@@ -174,7 +174,7 @@
       {
        "k": "def",
        "titre": "Hyperplan",
-       "t": "Un **hyperplan** est le noyau d'une forme linéaire **non nulle**. En dimension $n$, ce sont exactement les sous-espaces de dimension $n - 1$. Il n'y a donc qu'**une** équation."
+       "t": "Un **hyperplan** est le noyau d'une forme linéaire **non nulle**. En dimension $n$, ce sont exactement les sous-espaces de dimension $n - 1$. Une **seule** équation suffit donc à décrire un hyperplan."
       },
       {
        "k": "thm",
@@ -199,13 +199,13 @@
         "$2$"
        ],
        "bonne": 0,
-       "explication": "C'est le noyau d'une forme linéaire non nulle sur un espace de dimension $9$ : un hyperplan."
+       "explication": "C'est le noyau de la trace, qui est une forme linéaire non nulle sur un espace de dimension $9$. C'est donc un hyperplan, de dimension $9 - 1 = 8$."
       },
       {
        "type": "vf",
        "enonce": "$\\{P \\in \\mathbb R_4[X] \\mid P(2) = 0\\}$ est de dimension $4$.",
        "reponse": true,
-       "explication": "$P \\mapsto P(2)$ est une forme linéaire non nulle sur un espace de dimension $5$."
+       "explication": "C'est le noyau de $P \\mapsto P(2)$, qui est une forme linéaire non nulle sur un espace de dimension $5$. Sa dimension est donc $5 - 1 = 4$."
       }
      ]
     },
@@ -243,13 +243,13 @@
         "$3$ ou $4$ selon le cas"
        ],
        "bonne": 0,
-       "explication": "Distincts veut dire que les deux formes ne sont pas proportionnelles : elles sont de rang $2$, donc $5 - 2 = 3$."
+       "explication": "Comme les hyperplans sont distincts, les deux formes ne sont pas proportionnelles. Elles sont donc de rang $2$, et l'intersection est de dimension $5 - 2 = 3$."
       },
       {
        "type": "vf",
        "enonce": "Trois hyperplans de $\\mathbb R^3$ se coupent toujours seulement en $\\{0\\}$.",
        "reponse": false,
-       "explication": "Seulement si les trois formes sont indépendantes. Les plans $x = 0$, $y = 0$ et $x + y = 0$ contiennent tous l'axe des $z$."
+       "explication": "C'est vrai seulement si les trois formes sont indépendantes. Les plans $x = 0$, $y = 0$ et $x + y = 0$ contiennent tous l'axe des $z$."
       },
       {
        "type": "qcm",
@@ -298,7 +298,7 @@
         "$y$"
        ],
        "bonne": 0,
-       "explication": "$(x, y) = (x - y)e_1 + y\\,e_2$. Le leurre $x$ oublie que $e_1^*$ dépend de **toute** la base, pas seulement de $e_1$."
+       "explication": "On décompose $(x, y) = (x - y)e_1 + y\\,e_2$, et $e_1^*(x, y)$ est le coefficient de $e_1$. Le leurre $x$ oublie que $e_1^*$ dépend de **toute** la base, pas seulement de $e_1$."
       },
       {
        "type": "vf",
@@ -308,9 +308,9 @@
       },
       {
        "type": "vf",
-       "enonce": "Dans l'écriture précédente, $a_0 = \\displaystyle\\int_0^1L_0$.",
+       "enonce": "Soit $L_0 \\in \\mathbb R_2[X]$ le polynôme de Lagrange qui vaut $1$ en $0$, et $0$ en $\\frac12$ et en $1$. Si $\\displaystyle\\int_0^1P = a_0P(0) + a_1P\\!\\left(\\tfrac12\\right) + a_2P(1)$ pour tout $P \\in \\mathbb R_2[X]$, alors $a_0 = \\displaystyle\\int_0^1L_0$.",
        "reponse": true,
-       "explication": "On applique la formule à $P = L_0$, qui vaut $1$ en $0$ et $0$ aux deux autres points."
+       "explication": "On applique la formule à $P = L_0$. Comme $L_0$ vaut $1$ en $0$ et $0$ aux deux autres points, il ne reste que $a_0$ à droite."
       }
      ]
     }

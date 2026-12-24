@@ -12,7 +12,7 @@
      "blocs": [
       {
        "k": "p",
-       "t": "Un espace vectoriel sur $K$ ($\\mathbb R$ ou $\\mathbb C$) est un ensemble où l'on sait additionner deux éléments et les multiplier par un scalaire, avec les règles de calcul habituelles. Les exemples à avoir en tête : $\\mathbb R^n$, les polynômes $K[X]$, les matrices $M_{n,p}(K)$, les fonctions de $\\mathbb R$ dans $\\mathbb R$, les suites réelles."
+       "t": "Un espace vectoriel sur $K$ ($\\mathbb R$ ou $\\mathbb C$) est un ensemble où l'on sait additionner deux éléments et les multiplier par un scalaire, avec les règles de calcul habituelles. Les exemples à avoir en tête sont $\\mathbb R^n$, les polynômes $K[X]$, les matrices $M_{n,p}(K)$, les fonctions de $\\mathbb R$ dans $\\mathbb R$, les suites réelles."
       },
       {
        "k": "def",
@@ -22,7 +22,7 @@
       {
        "k": "met",
        "titre": "Montrer qu'une partie $F$ est un sous-espace vectoriel",
-       "t": "Vérifier que $0 \\in F$ et que $\\lambda x + y \\in F$ pour tous $x, y \\in F$ et tout scalaire $\\lambda$. Souvent plus rapide : écrire $F$ comme un noyau (ensemble des solutions d'équations linéaires sans second membre) ou comme un $\\mathrm{Vect}$."
+       "t": "On vérifie que $0 \\in F$ et que $\\lambda x + y \\in F$ pour tous $x, y \\in F$ et tout scalaire $\\lambda$. Il est souvent plus rapide d'écrire $F$ comme un noyau (ensemble des solutions d'équations linéaires sans second membre) ou comme un $\\mathrm{Vect}$."
       },
       {
        "k": "ex",
@@ -34,7 +34,7 @@
        "type": "vf",
        "enonce": "L'ensemble des suites réelles convergentes est un sous-espace vectoriel de l'espace des suites réelles.",
        "reponse": true,
-       "explication": "La suite nulle converge, et si $u_n \\to \\ell$ et $v_n \\to \\ell'$, alors $\\lambda u_n + v_n \\to \\lambda\\ell + \\ell'$."
+       "explication": "La suite nulle converge, et si $u_n \\to \\ell$ et $v_n \\to \\ell'$, alors $\\lambda u_n + v_n \\to \\lambda\\ell + \\ell'$ : une combinaison linéaire de suites convergentes converge."
       },
       {
        "type": "vf",
@@ -72,7 +72,7 @@
       {
        "k": "met",
        "titre": "Reconnaître vite",
-       "t": "- Deux vecteurs sont liés si et seulement s'ils sont colinéaires.\n- Une famille qui contient le vecteur nul, ou deux fois le même vecteur, est liée.\n- Des polynômes non nuls de degrés deux à deux distincts forment une famille libre (regarder le terme de plus haut degré dans une combinaison nulle)."
+       "t": "- Deux vecteurs sont liés si et seulement s'ils sont colinéaires.\n- Une famille qui contient le vecteur nul, ou deux fois le même vecteur, est liée.\n- Des polynômes non nuls de degrés deux à deux distincts forment une famille libre (pour le voir, on regarde le terme de plus haut degré dans une combinaison nulle)."
       },
       {
        "k": "ex",
@@ -84,7 +84,7 @@
        "type": "vf",
        "enonce": "La famille $\\big((1, 2), (2, 4)\\big)$ est libre dans $\\mathbb R^2$.",
        "reponse": false,
-       "explication": "$(2, 4) = 2(1, 2)$ : les deux vecteurs sont colinéaires."
+       "explication": "On a $(2, 4) = 2(1, 2)$ : les deux vecteurs sont colinéaires, donc la famille est liée."
       },
       {
        "type": "vf",
@@ -112,7 +112,7 @@
       {
        "k": "thm",
        "titre": "Dimension",
-       "t": "Si $E$ possède une famille génératrice finie, toutes ses bases ont le même nombre d'éléments : c'est la **dimension** de $E$. Repères : $\\dim K^n = n$, $\\dim K_n[X] = n + 1$, $\\dim M_{n,p}(K) = np$."
+       "t": "Si $E$ possède une famille génératrice finie, toutes ses bases ont le même nombre d'éléments : c'est la **dimension** de $E$. Trois dimensions à connaître : $\\dim K^n = n$, $\\dim K_n[X] = n + 1$ et $\\dim M_{n,p}(K) = np$."
       },
       {
        "k": "thm",
@@ -139,7 +139,7 @@
         "infinie"
        ],
        "bonne": 0,
-       "explication": "Une base est $(1, X, X^2, X^3, X^4)$ : cinq vecteurs. Il ne faut pas oublier le polynôme constant $1$."
+       "explication": "Une base est $(1, X, X^2, X^3, X^4)$, qui compte cinq vecteurs. Il ne faut pas oublier le polynôme constant $1$."
       },
       {
        "type": "vf",
@@ -163,7 +163,7 @@
         "$F \\cap G = \\{0\\}$"
        ],
        "bonne": 0,
-       "explication": "$F$ est un sous-espace de $G$ de même dimension finie : $F = G$."
+       "explication": "$F$ est un sous-espace de $G$, et il a la même dimension finie que $G$. Il lui est donc égal."
       }
      ]
     }
@@ -180,11 +180,11 @@
       {
        "k": "def",
        "titre": "Application linéaire",
-       "t": "$f : E \\to F$ est **linéaire** si $f(\\lambda x + y) = \\lambda f(x) + f(y)$ pour tous $x, y \\in E$ et tout scalaire $\\lambda$. Conséquence immédiate : $f(0) = 0$. Quand $F = E$, on parle d'**endomorphisme**."
+       "t": "$f : E \\to F$ est **linéaire** si $f(\\lambda x + y) = \\lambda f(x) + f(y)$ pour tous $x, y \\in E$ et tout scalaire $\\lambda$. En particulier, $f(0) = 0$. Quand $F = E$, on parle d'**endomorphisme**."
       },
       {
        "k": "ex",
-       "t": "Exemples :\n- $(x, y) \\mapsto (2x + y,\\ x - y)$ sur $\\mathbb R^2$ ;\n- la dérivation $P \\mapsto P'$ sur $K[X]$ ;\n- la trace $M \\mapsto \\mathrm{tr}\\,M$, de $M_n(K)$ dans $K$ ;\n- $f \\mapsto \\int_0^1 f(t)\\,\\mathrm dt$ sur les fonctions continues.\n\nContre-exemples : $x \\mapsto x + 1$ (elle n'envoie pas $0$ sur $0$), $x \\mapsto x^2$, et $M \\mapsto \\det M$ (car $\\det(2M) = 2^n\\det M$).",
+       "t": "Exemples :\n- $(x, y) \\mapsto (2x + y,\\ x - y)$ sur $\\mathbb R^2$ ;\n- la dérivation $P \\mapsto P'$ sur $K[X]$ ;\n- la trace $M \\mapsto \\mathrm{tr}\\,M$, de $M_n(K)$ dans $K$ ;\n- $f \\mapsto \\int_0^1 f(t)\\,\\mathrm dt$ sur les fonctions continues.\n\nNe sont pas linéaires : $x \\mapsto x + 1$ (elle n'envoie pas $0$ sur $0$), $x \\mapsto x^2$, et $M \\mapsto \\det M$ si $n \\ge 2$ (car $\\det(2M) = 2^n\\det M$, et non $2\\det M$).",
        "titre": "Exemples à avoir en tête"
       },
       {
@@ -198,13 +198,13 @@
        "type": "vf",
        "enonce": "L'application $M \\mapsto M^{\\mathsf T}$ (transposée) est linéaire sur $M_n(\\mathbb R)$.",
        "reponse": true,
-       "explication": "$(\\lambda M + N)^{\\mathsf T} = \\lambda M^{\\mathsf T} + N^{\\mathsf T}$."
+       "explication": "On a $(\\lambda M + N)^{\\mathsf T} = \\lambda M^{\\mathsf T} + N^{\\mathsf T}$, car transposer revient à déplacer les coefficients sans les modifier."
       },
       {
        "type": "vf",
        "enonce": "L'application $(x, y) \\mapsto xy$, de $\\mathbb R^2$ dans $\\mathbb R$, est linéaire.",
        "reponse": false,
-       "explication": "$f(1, 1) = 1$, mais $f(2, 2) = 4 \\neq 2f(1, 1)$."
+       "explication": "En notant $f$ cette application, on a $f(1, 1) = 1$, mais $f(2, 2) = 4 \\neq 2f(1, 1)$."
       },
       {
        "type": "qcm",
@@ -216,7 +216,7 @@
         "$(6, 2)$"
        ],
        "bonne": 0,
-       "explication": "$(3, 1) = 3(1, 0) + (0, 1)$, donc $f(3, 1) = 3(1, 1) + (2, -1) = (5, 2)$."
+       "explication": "On décompose $(3, 1) = 3(1, 0) + (0, 1)$. Par linéarité, $f(3, 1) = 3(1, 1) + (2, -1) = (5, 2)$."
       }
      ]
     },
@@ -235,7 +235,7 @@
       },
       {
        "k": "p",
-       "t": "Pourquoi le noyau suffit pour l'injectivité : $f(x) = f(y)$ équivaut à $f(x - y) = 0$, c'est-à-dire à $x - y \\in \\ker f$. Si le noyau est réduit à $\\{0\\}$, cela force $x = y$."
+       "t": "Voici pourquoi le noyau suffit pour l'injectivité. Par linéarité, $f(x) = f(y)$ équivaut à $f(x - y) = 0$, c'est-à-dire à $x - y \\in \\ker f$. Si le noyau est réduit à $\\{0\\}$, cela force $x = y$."
       },
       {
        "k": "met",
@@ -244,7 +244,7 @@
       },
       {
        "k": "ex",
-       "t": "La dérivation $D : P \\mapsto P'$ sur $\\mathbb R_n[X]$ : $\\ker D$ est formé des constantes (dimension $1$), et $\\mathrm{Im}\\,D = \\mathbb R_{n-1}[X]$ (dimension $n$). $D$ n'est ni injective ni surjective."
+       "t": "Soit $D : P \\mapsto P'$ la dérivation sur $\\mathbb R_n[X]$, avec $n \\ge 1$. Son noyau est formé des constantes, donc il est de dimension $1$. Son image est $\\mathbb R_{n-1}[X]$, de dimension $n$. $D$ n'est donc ni injective ni surjective."
       },
       {
        "k": "labo",
@@ -280,7 +280,7 @@
        "type": "vf",
        "enonce": "Sur $\\mathbb R[X]$, l'application $P \\mapsto XP$ est injective.",
        "reponse": true,
-       "explication": "Si $XP = 0$, alors $P = 0$ : le noyau est réduit à $\\{0\\}$."
+       "explication": "Si $XP = 0$, alors $P = 0$. Le noyau est donc réduit à $\\{0\\}$."
       }
      ]
     },
@@ -290,7 +290,7 @@
       {
        "k": "thm",
        "titre": "Théorème du rang",
-       "t": "Si $E$ est de dimension finie et $f : E \\to F$ linéaire : $$\\dim E = \\dim \\ker f + \\mathrm{rg}\\,f.$$"
+       "t": "Si $E$ est de dimension finie et si $f : E \\to F$ est linéaire, alors $$\\dim E = \\dim \\ker f + \\mathrm{rg}\\,f.$$"
       },
       {
        "k": "p",
@@ -329,7 +329,7 @@
        "type": "vf",
        "enonce": "Si $A \\in M_n(\\mathbb R)$ et si le système $AX = 0$ n'a que la solution $X = 0$, alors $A$ est inversible.",
        "reponse": true,
-       "explication": "$\\ker A = \\{0\\}$ : $A$ est injective, donc bijective puisqu'elle est carrée."
+       "explication": "L'hypothèse signifie que $\\ker A = \\{0\\}$, donc que l'application $X \\mapsto AX$ est injective. Comme $A$ est carrée, cette application est bijective et $A$ est inversible."
       }
      ]
     }
@@ -350,12 +350,12 @@
       },
       {
        "k": "ex",
-       "t": "La dérivation sur $\\mathbb R_2[X]$, dans la base $(1, X, X^2)$ : $D(1) = 0$, $D(X) = 1$, $D(X^2) = 2X$. Sa matrice est $\\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}$."
+       "t": "Prenons la dérivation $D$ sur $\\mathbb R_2[X]$, dans la base $(1, X, X^2)$. On a $D(1) = 0$, $D(X) = 1$ et $D(X^2) = 2X$, donc sa matrice est $\\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}$."
       },
       {
        "k": "thm",
        "titre": "Calculs",
-       "t": "Si $X$ est la colonne des coordonnées de $x$, celle de $f(x)$ est $AX$. La matrice de $g \\circ f$ est le produit $BA$, dans cet ordre : on applique $f$ d'abord, et sa matrice est à droite. $f$ est bijective si et seulement si sa matrice (carrée) est inversible."
+       "t": "Soit $A$ la matrice de $f$. Si $X$ est la colonne des coordonnées de $x$, celle de $f(x)$ est $AX$. Si $B$ est la matrice de $g$, celle de $g \\circ f$ est le produit $BA$, dans cet ordre : on applique $f$ d'abord, et sa matrice est à droite. Enfin, $f$ est bijective si et seulement si sa matrice (carrée) est inversible."
       },
       {
        "k": "att",
@@ -373,7 +373,7 @@
         "$\\begin{pmatrix} 2 & 1 \\\\ 0 & 1 \\end{pmatrix}$"
        ],
        "bonne": 0,
-       "explication": "Première colonne : les coordonnées de $f(e_1)$, soit $(1, 1)$. Deuxième colonne : celles de $f(e_2)$, soit $(0, 2)$. Le piège est d'écrire les images en lignes."
+       "explication": "La première colonne contient les coordonnées de $f(e_1)$, soit $(1, 1)$, et la deuxième celles de $f(e_2)$, soit $(0, 2)$. Le piège est d'écrire les images en lignes."
       },
       {
        "type": "vf",
@@ -414,11 +414,11 @@
       },
       {
        "k": "p",
-       "t": "Pour retenir $A' = P^{-1}AP$, lire de droite à gauche : $P$ convertit des coordonnées nouvelles en anciennes, $A$ applique $f$ en anciennes coordonnées, et $P^{-1}$ reconvertit le résultat en nouvelles coordonnées."
+       "t": "Pour retenir $A' = P^{-1}AP$, on lit de droite à gauche : $P$ convertit des coordonnées nouvelles en anciennes, $A$ applique $f$ en anciennes coordonnées, et $P^{-1}$ reconvertit le résultat en nouvelles coordonnées."
       },
       {
        "k": "ex",
-       "t": "$f$ a pour matrice $A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$ dans la base canonique. Dans la base $\\big((1, 1), (1, -1)\\big)$ : $f(1, 1) = (3, 3) = 3\\,(1, 1)$ et $f(1, -1) = (-1, 1) = -(1, -1)$. La nouvelle matrice est $\\mathrm{diag}(3, -1)$, obtenue sans calculer $P^{-1}$ : on a lu directement les images des nouveaux vecteurs."
+       "t": "Supposons que $f$ a pour matrice $A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$ dans la base canonique, et prenons la base $\\big((1, 1), (1, -1)\\big)$. On calcule $f(1, 1) = (3, 3) = 3\\,(1, 1)$ et $f(1, -1) = (-1, 1) = -(1, -1)$. La nouvelle matrice est donc $\\mathrm{diag}(3, -1)$. On l'a obtenue sans calculer $P^{-1}$, en lisant directement les images des nouveaux vecteurs."
       }
      ],
      "quiz": [
@@ -438,7 +438,7 @@
        "type": "vf",
        "enonce": "Si $f(e_1) = 2e_1$ et $f(e_2) = 5e_2$, la matrice de $f$ dans la base $(e_1, e_2)$ est diagonale.",
        "reponse": true,
-       "explication": "Colonnes $(2, 0)$ et $(0, 5)$ : c'est $\\mathrm{diag}(2, 5)$. Une base de vecteurs propres donne une matrice diagonale."
+       "explication": "Ses colonnes sont $(2, 0)$ et $(0, 5)$, donc c'est $\\mathrm{diag}(2, 5)$. Une base de vecteurs propres donne une matrice diagonale."
       },
       {
        "type": "qcm",
@@ -450,7 +450,7 @@
         "la matrice nulle"
        ],
        "bonne": 0,
-       "explication": "$f^2(e_1) = 0$, $f^2(e_2) = f(e_1) = 0$, $f^2(e_3) = f(e_2) = e_1$. Seule la troisième colonne est non nulle, et elle vaut $(1, 0, 0)$."
+       "explication": "On note $f^2 = f \\circ f$. On a $f^2(e_1) = f(0) = 0$, $f^2(e_2) = f(e_1) = 0$ et $f^2(e_3) = f(e_2) = e_1$. Seule la troisième colonne est non nulle, et elle vaut $(1, 0, 0)$."
       }
      ]
     },
@@ -478,7 +478,7 @@
       {
        "k": "met",
        "titre": "Montrer que deux matrices ne sont pas semblables",
-       "t": "Trouver un invariant qui diffère : rang, trace, déterminant, valeurs propres, ou encore le rang de $A - \\lambda I_n$ pour une valeur propre $\\lambda$."
+       "t": "On cherche un invariant qui diffère : rang, trace, déterminant, valeurs propres, ou encore le rang de $A - \\lambda I_n$ pour une valeur propre $\\lambda$."
       }
      ],
      "quiz": [
@@ -498,7 +498,7 @@
         "$A$ n'est pas diagonale"
        ],
        "bonne": 0,
-       "explication": "$\\det A = 3$ et $\\det B = 4$. Les traces sont égales ($4$), les rangs aussi ($2$). Et une matrice non diagonale peut très bien être semblable à une matrice diagonale."
+       "explication": "On a $\\det A = 3$ et $\\det B = 4$, alors que deux matrices semblables ont le même déterminant. Les traces sont égales à $4$ et les rangs à $2$, donc ils ne permettent pas de conclure. Et une matrice non diagonale peut très bien être semblable à une matrice diagonale."
       },
       {
        "type": "vf",

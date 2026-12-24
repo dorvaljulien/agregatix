@@ -56,7 +56,7 @@
         "l'intégrale de $f$ sur une période"
        ],
        "bonne": 0,
-       "explication": "$c_0 = \\displaystyle\\frac1{2\\pi}\\int_{-\\pi}^\\pi f$ : l'intégrale divisée par la longueur."
+       "explication": "On a $c_0 = \\displaystyle\\frac1{2\\pi}\\int_{-\\pi}^\\pi f$ : c'est l'intégrale de $f$ sur une période, divisée par la longueur de cette période."
       },
       {
        "type": "vf",
@@ -80,7 +80,7 @@
       },
       {
        "k": "ex",
-       "t": "Appliquons Parseval au créneau. Le carré de $f$ vaut $1$ (sauf en des points isolés), donc $1 = \\displaystyle\\frac12\\sum_{k \\ge 0}\\frac{16}{\\pi^2(2k + 1)^2}$, d'où $\\displaystyle\\sum_{k=0}^{+\\infty}\\frac1{(2k + 1)^2} = \\frac{\\pi^2}8$. On en tire $\\displaystyle\\sum_{n=1}^{+\\infty}\\frac1{n^2}$ : si $S$ est cette somme, la somme des termes d'indice pair est $\\sum\\frac1{(2k)^2} = \\frac S4$. Les termes d'indice impair donnent donc $\\frac34S = \\frac{\\pi^2}8$, et $S = \\frac{\\pi^2}6$."
+       "t": "Appliquons Parseval au créneau. Le carré de $f$ vaut $1$ (sauf en des points isolés), et les seuls coefficients non nuls sont $b_{2k+1} = \\frac4{\\pi(2k + 1)}$. Donc $1 = \\displaystyle\\frac12\\sum_{k \\ge 0}\\frac{16}{\\pi^2(2k + 1)^2}$, d'où $\\displaystyle\\sum_{k=0}^{+\\infty}\\frac1{(2k + 1)^2} = \\frac{\\pi^2}8$. On en tire $\\displaystyle\\sum_{n=1}^{+\\infty}\\frac1{n^2}$ : si $S$ est cette somme, la somme des termes d'indice pair est $\\sum\\frac1{(2k)^2} = \\frac S4$. Les termes d'indice impair donnent donc $\\frac34S = \\frac{\\pi^2}8$, et $S = \\frac{\\pi^2}6$."
       },
       {
        "k": "met",
@@ -105,13 +105,13 @@
        "type": "vf",
        "enonce": "Deux fonctions continues et $2\\pi$-périodiques qui ont les mêmes coefficients de Fourier sont égales.",
        "reponse": true,
-       "explication": "Leur différence est continue et a tous ses coefficients nuls ; Parseval donne une intégrale de carré nulle."
+       "explication": "Leur différence $g$ est continue et a tous ses coefficients nuls. Parseval donne $\\int|g|^2 = 0$, donc $g = 0$ puisque $|g|^2$ est continue et positive."
       },
       {
        "type": "vf",
        "enonce": "Parseval exige que $f$ soit continue.",
        "reponse": false,
-       "explication": "Continue par morceaux suffit : on l'a utilisé avec le créneau."
+       "explication": "Il suffit que $f$ soit continue par morceaux : on l'a utilisé avec le créneau, qui n'est pas continu."
       }
      ]
     }
@@ -142,7 +142,7 @@
       },
       {
        "k": "att",
-       "t": "Vérifie la continuité **au raccord** : la fonction $2\\pi$-périodique égale à $x$ sur $]-\\pi, \\pi]$ n'est pas continue en $\\pi$. Et si $f$ n'est pas continue, la convergence ne peut pas être uniforme : une limite uniforme de fonctions continues est continue."
+       "t": "Vérifie la continuité **au raccord** : la fonction $2\\pi$-périodique égale à $x$ sur $]-\\pi, \\pi]$ n'est pas continue en $\\pi$. Et si $f$ n'est pas continue, sa série de Fourier ne peut pas converger uniformément vers $f$ : une limite uniforme de fonctions continues est continue."
       }
      ],
      "quiz": [
@@ -162,7 +162,7 @@
        "type": "vf",
        "enonce": "La série de Fourier du créneau converge uniformément.",
        "reponse": false,
-       "explication": "Les sommes partielles sont continues et la limite ne l'est pas. C'est ce que montre le phénomène de Gibbs."
+       "explication": "Les sommes partielles sont continues et la limite ne l'est pas, alors qu'une limite uniforme de fonctions continues est continue. Le phénomène de Gibbs montre ce défaut près du saut."
       },
       {
        "type": "qcm",
@@ -174,7 +174,7 @@
         "diverge en $0$"
        ],
        "bonne": 0,
-       "explication": "$f(x) = |x|$ sur $[-\\pi, \\pi]$ : le raccord en $\\pi$ est continu, et $f$ est $\\mathcal C^1$ par morceaux."
+       "explication": "On a $f(x) = |x|$ sur $[-\\pi, \\pi]$. Le raccord en $\\pi$ est continu et $f$ est $\\mathcal C^1$ par morceaux : le théorème de convergence normale s'applique."
       }
      ]
     },
@@ -184,20 +184,20 @@
       {
        "k": "thm",
        "titre": "Coefficients de la dérivée",
-       "t": "Si $f$ est continue et de classe $\\mathcal C^1$ par morceaux, $2\\pi$-périodique : $c_n(f') = in\\,c_n(f)$. Si $f$ est de classe $\\mathcal C^k$ : $c_n(f^{(k)}) = (in)^kc_n(f)$, donc $c_n(f) = o\\left(\\dfrac1{|n|^k}\\right)$."
+       "t": "Si $f$ est continue et de classe $\\mathcal C^1$ par morceaux, $2\\pi$-périodique : $c_n(f') = in\\,c_n(f)$. Si $f$ est de classe $\\mathcal C^k$ : $c_n(f^{(k)}) = (in)^kc_n(f)$. Comme $c_n(f^{(k)}) \\to 0$, on en déduit $c_n(f) = o\\left(\\dfrac1{|n|^k}\\right)$."
       },
       {
        "k": "p",
-       "t": "La preuve est une intégration par parties où le crochet s'annule par périodicité. Le message : plus $f$ est lisse, plus ses coefficients s'éteignent vite. Un saut donne du $\\frac1n$, un coin donne du $\\frac1{n^2}$."
+       "t": "La preuve est une intégration par parties où le crochet s'annule parce que $f$ est continue et périodique. Le message : plus $f$ est lisse, plus ses coefficients s'éteignent vite. Un saut donne du $\\frac1n$, un coin donne du $\\frac1{n^2}$."
       },
       {
        "k": "met",
        "titre": "Résoudre une équation avec Fourier",
-       "t": "Pour trouver les solutions $2\\pi$-périodiques de $y'' + ky = f$, on prend les coefficients de chaque côté : $(k - n^2)c_n(y) = c_n(f)$. On en déduit $c_n(y)$ si $k \\neq n^2$. Si $k = n^2$ pour un certain $n$, il faut $c_n(f) = 0$ , sinon il n'y a aucune solution périodique : c'est le phénomène de **résonance**."
+       "t": "Pour trouver les solutions $2\\pi$-périodiques de $y'' + ky = f$, on prend les coefficients de chaque côté : $(k - n^2)c_n(y) = c_n(f)$. On en déduit $c_n(y)$ si $k \\neq n^2$. Si $k = n^2$ pour un certain entier $n$, il faut $c_n(f) = c_{-n}(f) = 0$, sinon il n'y a aucune solution $2\\pi$-périodique : c'est le phénomène de **résonance**."
       },
       {
        "k": "ex",
-       "t": "Pour $y'' - y = \\cos(2x)$, on cherche $y = \\alpha\\cos(2x)$. En reportant, $-4\\alpha - \\alpha = 1$, donc $\\alpha = -\\frac15$. L'unique solution $2\\pi$-périodique est $y = -\\frac15\\cos(2x)$."
+       "t": "Pour $y'' - y = \\cos(2x)$, on cherche $y = \\alpha\\cos(2x)$. En reportant, $-4\\alpha - \\alpha = 1$, donc $\\alpha = -\\frac15$. Ici $k = -1$ n'est jamais égal à $n^2$, donc tous les $c_n(y)$ sont imposés : l'unique solution $2\\pi$-périodique est $y = -\\frac15\\cos(2x)$."
       }
      ],
      "quiz": [
@@ -211,7 +211,7 @@
         "est un polynôme trigonométrique"
        ],
        "bonne": 0,
-       "explication": "Si $f$ était continue et $\\mathcal C^1$ par morceaux, on aurait $c_n(f) = \\frac{c_n(f')}{in} = o\\left(\\frac1n\\right)$."
+       "explication": "Si $f$ était continue et $\\mathcal C^1$ par morceaux, on aurait $c_n(f) = \\frac{c_n(f')}{in} = o\\left(\\frac1n\\right)$, car $c_n(f') \\to 0$."
       },
       {
        "type": "vf",

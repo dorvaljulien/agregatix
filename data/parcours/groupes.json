@@ -91,7 +91,7 @@
        "type": "vf",
        "enonce": "L'ensemble des entiers impairs est un sous-groupe de $(\\mathbb Z, +)$.",
        "reponse": false,
-       "explication": "Il ne contient pas le neutre $0$. Et la somme de deux impairs est paire."
+       "explication": "Cet ensemble ne contient pas le neutre $0$. De plus, il n'est pas stable : la somme de deux impairs est paire."
       },
       {
        "type": "vf",
@@ -145,7 +145,7 @@
        "type": "vf",
        "enonce": "Un morphisme de groupes envoie toujours le neutre sur le neutre.",
        "reponse": true,
-       "explication": "$f(e) = f(ee) = f(e)f(e)$, et on simplifie par $f(e)$ : $f(e) = e'$."
+       "explication": "On a $f(e) = f(ee) = f(e)f(e)$. En simplifiant par $f(e)$, on obtient $f(e) = e'$."
       },
       {
        "type": "qcm",
@@ -163,7 +163,7 @@
        "type": "vf",
        "enonce": "Un morphisme de groupes dont le noyau est réduit au neutre est injectif.",
        "reponse": true,
-       "explication": "Si $f(g) = f(h)$, alors $f(gh^{-1}) = e'$, donc $gh^{-1} = e$ et $g = h$."
+       "explication": "Si $f(g) = f(h)$, alors $f(gh^{-1}) = f(g)f(h)^{-1} = e'$. Donc $gh^{-1}$ est dans le noyau : $gh^{-1} = e$, c'est-à-dire $g = h$."
       }
      ]
     }
@@ -213,7 +213,7 @@
        "type": "vf",
        "enonce": "Dans $\\mathbb C^*$, le sous-groupe engendré par $i$ a $4$ éléments.",
        "reponse": true,
-       "explication": "Les puissances de $i$ sont $1, i, -1, -i$, puis on recommence : $i^4 = 1$."
+       "explication": "Comme $i^4 = 1$, les puissances de $i$ se répètent de quatre en quatre : ce sont $1$, $i$, $-1$ et $-i$."
       },
       {
        "type": "vf",
@@ -238,11 +238,11 @@
       {
        "k": "thm",
        "titre": "La propriété clé",
-       "t": "Si $g$ est d'ordre $n$, alors pour tout entier $k$ : $$g^k = e \\iff n \\mid k.$$ Preuve : on écrit $k = nq + r$ avec $0 \\le r < n$, d'où $g^k = g^r$, et $g^r = e$ force $r = 0$ par minimalité de $n$."
+       "t": "Si $g$ est d'ordre $n$, alors pour tout entier $k$ : $$g^k = e \\iff n \\mid k.$$ Pour le prouver, on écrit $k = nq + r$ avec $0 \\le r < n$. Comme $g^n = e$, on a $g^k = g^r$. Si $r$ n'était pas nul, $g^r$ serait différent de $e$ par minimalité de $n$. Donc $g^k = e$ si et seulement si $r = 0$."
       },
       {
        "k": "ex",
-       "t": "- Dans $\\mathbb Z/12\\mathbb Z$, la classe de $8$ : $8, 16 \\equiv 4, 24 \\equiv 0$. Elle est d'ordre $3$.\n- Dans $\\mathbb Z/n\\mathbb Z$, la classe de $k$ est d'ordre $\\frac{n}{\\mathrm{pgcd}(n, k)}$. On retrouve $\\frac{12}{4} = 3$.\n- La rotation d'angle $\\frac{2\\pi}{5}$ est d'ordre $5$. Dans $\\mathbb R^*$, $-1$ est d'ordre $2$ et $2$ est d'ordre infini."
+       "t": "- Dans $\\mathbb Z/12\\mathbb Z$, on ajoute la classe de $8$ à elle-même : on trouve $8$, puis $16 \\equiv 4$, puis $24 \\equiv 0$. Elle est donc d'ordre $3$.\n- Dans $\\mathbb Z/n\\mathbb Z$, la classe de $k$ est d'ordre $\\frac{n}{\\mathrm{pgcd}(n, k)}$. On retrouve $\\frac{12}{4} = 3$.\n- La rotation d'angle $\\frac{2\\pi}{5}$ est d'ordre $5$. Dans $\\mathbb R^*$, $-1$ est d'ordre $2$ et $2$ est d'ordre infini."
       },
       {
        "k": "att",
@@ -310,7 +310,7 @@
      "quiz": [
       {
        "type": "qcm",
-       "enonce": "Combien la classe de $k$ peut-elle prendre de valeurs pour engendrer $\\mathbb Z/10\\mathbb Z$ ?",
+       "enonce": "Combien d'éléments de $\\mathbb Z/10\\mathbb Z$ engendrent ce groupe à eux seuls ?",
        "choix": [
         "$4$",
         "$5$",
@@ -318,13 +318,13 @@
         "$10$"
        ],
        "bonne": 0,
-       "explication": "Il faut $\\mathrm{pgcd}(k, 10) = 1$ : $k \\in \\{1, 3, 7, 9\\}$, soit $\\varphi(10) = 4$. Le leurre $9$ oublie que les éléments non nuls ne sont pas tous générateurs."
+       "explication": "La classe de $k$ engendre le groupe si et seulement si $\\mathrm{pgcd}(k, 10) = 1$. C'est le cas pour $k \\in \\{1, 3, 7, 9\\}$, ce qui fait $\\varphi(10) = 4$ générateurs. Le leurre $9$ oublie que les éléments non nuls ne sont pas tous générateurs."
       },
       {
        "type": "vf",
        "enonce": "Tout groupe à $4$ éléments est cyclique.",
        "reponse": false,
-       "explication": "$\\mathbb Z/2\\mathbb Z \\times \\mathbb Z/2\\mathbb Z$ n'a aucun élément d'ordre $4$."
+       "explication": "Le groupe $\\mathbb Z/2\\mathbb Z \\times \\mathbb Z/2\\mathbb Z$ a $4$ éléments, mais aucun n'est d'ordre $4$ : il n'est pas cyclique."
       },
       {
        "type": "vf",
@@ -339,7 +339,7 @@
      "blocs": [
       {
        "k": "p",
-       "t": "L'idée : un sous-groupe $H$ découpe $G$ en morceaux qui ont tous la même taille que $H$. Ces morceaux sont les « translatés » $gH$. Dans $\\mathbb Z/6\\mathbb Z$, avec $H = \\{\\bar 0, \\bar 3\\}$ : $\\{\\bar 0, \\bar 3\\}$, $\\{\\bar 1, \\bar 4\\}$, $\\{\\bar 2, \\bar 5\\}$. Trois morceaux de taille $2$, et $3 \\times 2 = 6$."
+       "t": "L'idée : un sous-groupe $H$ découpe $G$ en morceaux qui ont tous la même taille que $H$. Ces morceaux sont les « translatés » $gH$. Dans $\\mathbb Z/6\\mathbb Z$, avec $H = \\{\\bar 0, \\bar 3\\}$, les morceaux sont $\\{\\bar 0, \\bar 3\\}$, $\\{\\bar 1, \\bar 4\\}$ et $\\{\\bar 2, \\bar 5\\}$. Il y a trois morceaux de taille $2$, et $3 \\times 2 = 6$."
       },
       {
        "k": "thm",
@@ -353,7 +353,7 @@
       },
       {
        "k": "ex",
-       "t": "Petit théorème de Fermat. $(\\mathbb Z/p\\mathbb Z)^*$ est un groupe à $p - 1$ éléments ; donc $a^{p-1} \\equiv 1 \\pmod p$ si $p$ ne divise pas $a$. Plus généralement, $a^{\\varphi(n)} \\equiv 1 \\pmod n$ si $a$ est premier avec $n$ (Euler)."
+       "t": "On retrouve le petit théorème de Fermat. Si $p$ est premier, $(\\mathbb Z/p\\mathbb Z)^*$ est un groupe à $p - 1$ éléments, donc $a^{p-1} \\equiv 1 \\pmod p$ si $p$ ne divise pas $a$. Plus généralement, les inversibles de $\\mathbb Z/n\\mathbb Z$ forment un groupe à $\\varphi(n)$ éléments, donc $a^{\\varphi(n)} \\equiv 1 \\pmod n$ si $a$ est premier avec $n$ (théorème d'Euler)."
       },
       {
        "k": "att",
@@ -365,7 +365,7 @@
        "type": "vf",
        "enonce": "Un groupe d'ordre $15$ peut avoir un sous-groupe d'ordre $6$.",
        "reponse": false,
-       "explication": "$6$ ne divise pas $15$ : Lagrange l'interdit."
+       "explication": "D'après le théorème de Lagrange, l'ordre d'un sous-groupe divise $15$. Or $6$ ne divise pas $15$."
       },
       {
        "type": "vf",
@@ -399,7 +399,7 @@
      "blocs": [
       {
        "k": "p",
-       "t": "Conjuguer $h$ par $g$, c'est calculer $ghg^{-1}$ : on « change de point de vue ». Pour les matrices, c'est le changement de base, $PAP^{-1}$. Pour une rotation de l'espace, conjuguer par une isométrie $g$ donne la rotation de même angle autour de l'axe transporté par $g$."
+       "t": "Conjuguer $h$ par $g$, c'est calculer $ghg^{-1}$ : on « change de point de vue ». Pour les matrices, c'est le changement de base, $PAP^{-1}$. Pour une rotation de l'espace, conjuguer par une autre rotation $g$ donne la rotation de même angle autour de l'axe transporté par $g$."
       },
       {
        "k": "def",
@@ -408,7 +408,7 @@
       },
       {
        "k": "ex",
-       "t": "- Dans un groupe abélien, tous les sous-groupes sont distingués, car $ghg^{-1} = h$.\n- Le noyau d'un morphisme est toujours distingué : $f(ghg^{-1}) = f(g)\\,e'\\,f(g)^{-1} = e'$. Ainsi $SL_n \\lhd GL_n$ (noyau de $\\det$) et $\\mathfrak A_n \\lhd \\mathfrak S_n$ (noyau de la signature).\n- Tout sous-groupe d'**indice $2$** est distingué."
+       "t": "- Dans un groupe abélien, tous les sous-groupes sont distingués, car $ghg^{-1} = h$.\n- Le noyau d'un morphisme est toujours distingué : $f(ghg^{-1}) = f(g)\\,e'\\,f(g)^{-1} = e'$. Ainsi $SL_n \\lhd GL_n$ (noyau de $\\det$) et $\\mathfrak A_n \\lhd \\mathfrak S_n$ (noyau de la signature).\n- Tout sous-groupe $H$ d'**indice $2$** est distingué : pour $g \\notin H$, $gH$ et $Hg$ sont tous les deux égaux au complémentaire de $H$."
       },
       {
        "k": "att",
@@ -420,7 +420,7 @@
        "type": "vf",
        "enonce": "Si $H$ est distingué dans $G$, alors $gh = hg$ pour tous $g \\in G$, $h \\in H$.",
        "reponse": false,
-       "explication": "On a seulement $ghg^{-1} \\in H$. Par exemple $\\mathfrak A_3 = \\{\\mathrm{id}, (1\\,2\\,3), (1\\,3\\,2)\\}$ est distingué dans $\\mathfrak S_3$ (indice $2$), mais $(1\\,2)$ ne commute pas avec $(1\\,2\\,3)$."
+       "explication": "On a seulement $ghg^{-1} \\in H$. Par exemple $\\mathfrak A_3 = \\{\\mathrm{id}, (1\\,2\\,3), (1\\,3\\,2)\\}$ est distingué dans $\\mathfrak S_3$, car il est d'indice $2$, mais $(1\\,2)$ ne commute pas avec $(1\\,2\\,3)$."
       },
       {
        "type": "vf",
@@ -502,7 +502,7 @@
       {
        "k": "met",
        "titre": "Identifier un quotient $G/H$",
-       "t": "Chercher un morphisme **surjectif** de $G$ vers un groupe connu, dont le **noyau** est exactement $H$. Le quotient est alors isomorphe à ce groupe connu. Les trois vérifications : morphisme, surjectif, noyau égal à $H$."
+       "t": "Chercher un morphisme **surjectif** de $G$ vers un groupe connu, dont le **noyau** est exactement $H$. Le quotient est alors isomorphe à ce groupe connu. Il y a donc trois vérifications à faire : l'application est un morphisme, elle est surjective, et son noyau est égal à $H$."
       },
       {
        "k": "ex",
@@ -564,7 +564,7 @@
       {
        "k": "def",
        "titre": "Orbite, stabilisateur",
-       "t": "- L'**orbite** de $x$ : $G \\cdot x = \\{g \\cdot x,\\ g \\in G\\}$, tous les points où l'on peut envoyer $x$.\n- Le **stabilisateur** de $x$ : $G_x = \\{g \\in G,\\ g \\cdot x = x\\}$, les éléments qui ne bougent pas $x$. C'est un sous-groupe de $G$.\n- Les orbites forment une **partition** de $X$. L'action est **transitive** s'il n'y a qu'une orbite."
+       "t": "- L'**orbite** de $x$ est $G \\cdot x = \\{g \\cdot x,\\ g \\in G\\}$, l'ensemble des points où l'on peut envoyer $x$.\n- Le **stabilisateur** de $x$ est $G_x = \\{g \\in G,\\ g \\cdot x = x\\}$, l'ensemble des éléments qui ne bougent pas $x$. C'est un sous-groupe de $G$.\n- Les orbites forment une **partition** de $X$. L'action est **transitive** s'il n'y a qu'une orbite."
       },
       {
        "k": "fig",
@@ -675,7 +675,7 @@
        "type": "vf",
        "enonce": "Le stabilisateur d'un point est un sous-groupe de $G$.",
        "reponse": true,
-       "explication": "$e$ fixe $x$ ; si $g$ et $h$ fixent $x$, alors $gh$ et $g^{-1}$ aussi."
+       "explication": "Le neutre $e$ fixe $x$. Si $g$ et $h$ fixent $x$, alors $gh$ et $g^{-1}$ le fixent aussi."
       }
      ]
     },
@@ -690,7 +690,7 @@
       {
        "k": "met",
        "titre": "Compter les éléments d'un groupe de symétries",
-       "t": "Faire agir le groupe sur des objets bien choisis, souvent de façon transitive, puis multiplier la taille de l'orbite par celle du stabilisateur.\n\nExemple : les rotations qui laissent un cube stable agissent sur ses $6$ faces, transitivement. Celles qui fixent une face donnée sont les $4$ rotations d'axe passant par les centres de cette face et de la face opposée (angles $0$, $\\frac\\pi2$, $\\pi$, $\\frac{3\\pi}2$). Il y a donc $6 \\times 4 = 24$ rotations."
+       "t": "On fait agir le groupe sur des objets bien choisis, si possible de façon transitive, puis on multiplie la taille de l'orbite par celle du stabilisateur.\n\nPar exemple, les rotations qui laissent un cube stable agissent transitivement sur ses $6$ faces. Celles qui fixent une face donnée sont les $4$ rotations d'axe passant par les centres de cette face et de la face opposée (angles $0$, $\\frac\\pi2$, $\\pi$, $\\frac{3\\pi}2$). Il y a donc $6 \\times 4 = 24$ rotations."
       },
       {
        "k": "thm",
@@ -699,7 +699,7 @@
       },
       {
        "k": "att",
-       "t": "Un même groupe peut se compter de plusieurs façons, et c'est un bon contrôle. Pour les rotations du cube : $8$ sommets $\\times$ $3$ rotations fixant un sommet (autour d'une grande diagonale) $= 24$, et $12$ arêtes $\\times$ $2$ $= 24$."
+       "t": "Un même groupe peut se compter de plusieurs façons, et c'est un bon contrôle. Pour les rotations du cube, on peut partir des $8$ sommets : chacun est fixé par $3$ rotations, autour d'une grande diagonale, ce qui donne $8 \\times 3 = 24$. On peut aussi partir des $12$ arêtes : chacune est laissée stable par $2$ rotations, l'identité et un demi-tour, ce qui donne $12 \\times 2 = 24$."
       }
      ],
      "quiz": [
@@ -717,9 +717,9 @@
       },
       {
        "type": "vf",
-       "enonce": "La taille d'une orbite divise toujours l'ordre du groupe.",
+       "enonce": "Quand un groupe fini agit sur un ensemble, la taille d'une orbite divise toujours l'ordre du groupe.",
        "reponse": true,
-       "explication": "$|G| = |G \\cdot x| \\times |G_x|$."
+       "explication": "Si $G$ est fini, on a $|G| = |G \\cdot x| \\times |G_x|$, donc $|G \\cdot x|$ divise $|G|$."
       },
       {
        "type": "qcm",
@@ -731,7 +731,7 @@
         "$4$ rotations"
        ],
        "bonne": 0,
-       "explication": "Orbite-stabilisateur : $4 \\times 3 = 12$. Le leurre $24$ compte aussi les isométries qui renversent l'orientation (réflexions, etc.)."
+       "explication": "L'orbite d'un sommet a $4$ éléments et son stabilisateur en a $3$, donc il y a $4 \\times 3 = 12$ rotations. Le leurre $24$ compte aussi les isométries qui renversent l'orientation (réflexions, etc.)."
       }
      ]
     },
@@ -754,7 +754,7 @@
       {
        "k": "thm",
        "titre": "Le centre d'un $p$-groupe",
-       "t": "Si $|G| = p^n$ avec $p$ premier et $n \\ge 1$, alors le centre $Z(G)$ n'est pas réduit à $\\{e\\}$. Preuve : la formule des classes pour la conjugaison s'écrit $|G| = |Z(G)| + \\sum \\frac{|G|}{|G_{x_i}|}$, la somme portant sur les classes à plus d'un élément. Chacun de ces termes est une puissance de $p$ autre que $1$, donc divisible par $p$, et $|G|$ aussi : $p$ divise $|Z(G)|$."
+       "t": "Si $|G| = p^n$ avec $p$ premier et $n \\ge 1$, alors le centre $Z(G)$ n'est pas réduit à $\\{e\\}$.\n\nEn effet, la formule des classes pour la conjugaison s'écrit $|G| = |Z(G)| + \\sum \\frac{|G|}{|G_{x_i}|}$, la somme portant sur les classes à plus d'un élément. Chaque terme de la somme divise $p^n$ et est différent de $1$, donc il est divisible par $p$. Comme $|G|$ l'est aussi, $p$ divise $|Z(G)|$, et $Z(G)$ a au moins $p$ éléments."
       }
      ],
      "quiz": [
@@ -762,7 +762,7 @@
        "type": "vf",
        "enonce": "Dans un groupe abélien, chaque classe de conjugaison n'a qu'un élément.",
        "reponse": true,
-       "explication": "$gxg^{-1} = x$ pour tous $g, x$ : chaque élément n'est conjugué qu'à lui-même. Le centre est tout le groupe."
+       "explication": "Dans un groupe abélien, $gxg^{-1} = x$ pour tous $g$ et $x$, donc chaque élément n'est conjugué qu'à lui-même. Le centre est alors le groupe tout entier."
       },
       {
        "type": "vf",
@@ -814,7 +814,7 @@
       },
       {
        "k": "ex",
-       "t": "$\\sigma$ envoie $1 \\to 3$, $2 \\to 5$, $3 \\to 4$, $4 \\to 1$, $5 \\to 2$. En suivant $1$ : $1 \\to 3 \\to 4 \\to 1$. Puis $2 \\to 5 \\to 2$. Donc $\\sigma = (1\\,3\\,4)(2\\,5)$, d'ordre $\\mathrm{ppcm}(3, 2) = 6$."
+       "t": "Soit $\\sigma$ la permutation qui envoie $1$ sur $3$, $2$ sur $5$, $3$ sur $4$, $4$ sur $1$ et $5$ sur $2$. En partant de $1$, on parcourt $1 \\to 3 \\to 4 \\to 1$. En partant de $2$, on parcourt $2 \\to 5 \\to 2$. Donc $\\sigma = (1\\,3\\,4)(2\\,5)$, et son ordre est $\\mathrm{ppcm}(3, 2) = 6$."
       },
       {
        "k": "att",
@@ -881,7 +881,7 @@
         "$(5\\,4\\,3)$"
        ],
        "bonne": 0,
-       "explication": "On renomme les éléments du cycle par $(1\\,2)$ : $3, 4, 5$ sont fixés, donc le cycle ne change pas. C'est cohérent : les supports sont disjoints, les deux permutations commutent."
+       "explication": "On renomme les éléments du cycle avec $(1\\,2)$, qui fixe $3$, $4$ et $5$ : le cycle ne change donc pas. C'est cohérent, car les supports sont disjoints et les deux permutations commutent."
       },
       {
        "type": "vf",
@@ -893,7 +893,7 @@
        "type": "vf",
        "enonce": "Un $5$-cycle s'écrit comme produit de $4$ transpositions.",
        "reponse": true,
-       "explication": "Un $k$-cycle est produit de $k - 1$ transpositions."
+       "explication": "Un $k$-cycle est produit de $k - 1$ transpositions. Par exemple, $(1\\,2\\,3\\,4\\,5) = (1\\,2)(2\\,3)(3\\,4)(4\\,5)$."
       }
      ]
     },
@@ -931,13 +931,13 @@
         "$-4$"
        ],
        "bonne": 0,
-       "explication": "$(-1)^{4-1} = -1$ : c'est un produit de $3$ transpositions. Le piège : « $4$ est pair, donc le cycle est pair ». C'est l'inverse."
+       "explication": "Un $4$-cycle est un produit de $3$ transpositions, donc sa signature est $(-1)^3 = -1$. Le piège est de se dire que $4$ est pair, donc que le cycle est pair : c'est l'inverse."
       },
       {
        "type": "vf",
        "enonce": "$\\mathfrak A_4$ a $12$ éléments.",
        "reponse": true,
-       "explication": "$\\frac{4!}{2} = 12$."
+       "explication": "Le groupe $\\mathfrak A_4$ contient la moitié des permutations de $\\mathfrak S_4$, c'est-à-dire $\\frac{4!}{2} = 12$."
       },
       {
        "type": "vf",
@@ -960,21 +960,21 @@
       {
        "k": "def",
        "titre": "Groupe linéaire et groupe spécial linéaire",
-       "t": "$E$ est un espace vectoriel de dimension finie $n$ sur un corps $K$. $GL(E)$ est le groupe des automorphismes de $E$ (en matrices : $GL_n(K)$). $SL(E)$, le noyau de $\\det : GL(E) \\to K^*$, est formé de ceux de déterminant $1$. Comme $\\det$ est surjectif, $GL(E)/SL(E) \\simeq K^*$."
+       "t": "Soit $E$ un espace vectoriel de dimension finie $n \\ge 1$ sur un corps commutatif $K$. $GL(E)$ est le groupe des automorphismes de $E$ ; en matrices, c'est $GL_n(K)$. $SL(E)$ est le noyau de $\\det : GL(E) \\to K^*$ : il est formé des automorphismes de déterminant $1$. Comme $\\det$ est surjectif, $GL(E)/SL(E) \\simeq K^*$."
       },
       {
        "k": "def",
        "titre": "Groupes orthogonaux",
-       "t": "$E$ est euclidien. $O(E)$ est le groupe des endomorphismes qui conservent la norme : $\\|u(x)\\| = \\|x\\|$. En base orthonormée, leurs matrices vérifient $A^\\top A = I_n$. Leur déterminant vaut $\\pm 1$. $SO(E)$, ceux de déterminant $1$, est un sous-groupe d'indice $2$ : ce sont les **rotations**."
+       "t": "Soit $E$ un espace euclidien. $O(E)$ est le groupe des endomorphismes qui conservent la norme : $\\|u(x)\\| = \\|x\\|$. En base orthonormée, leurs matrices vérifient $A^\\top A = I_n$. Leur déterminant vaut $\\pm 1$. $SO(E)$ est formé de ceux de déterminant $1$, qu'on appelle les **rotations** : c'est un sous-groupe d'indice $2$ de $O(E)$."
       },
       {
        "k": "def",
        "titre": "Groupes unitaires",
-       "t": "$E$ est hermitien (complexe). $U(E)$ est formé des endomorphismes qui conservent la norme ; matriciellement $\\bar A^\\top A = I_n$. Le déterminant est de module $1$, et $SU(E)$ est le noyau de $\\det : U(E) \\to \\mathbb U$."
+       "t": "Soit $E$ un espace hermitien, donc complexe. $U(E)$ est formé des endomorphismes qui conservent la norme. En base orthonormée, leurs matrices vérifient $\\bar A^\\top A = I_n$. Le déterminant est de module $1$, et $SU(E)$ est le noyau de $\\det : U(E) \\to \\mathbb U$."
       },
       {
        "k": "ex",
-       "t": "- $SO(2)$ est formé des rotations du plan $\\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix}$. Il est **commutatif**, isomorphe à $\\mathbb U$ par $\\theta \\mapsto e^{i\\theta}$.\n- $O(2)$ n'est pas commutatif : deux réflexions d'axes différents ne commutent pas en général.\n- $SO(3)$ n'est pas commutatif : tourner d'un quart de tour autour de l'axe des $x$ puis autour de l'axe des $y$ ne donne pas le même résultat que dans l'autre ordre."
+       "t": "- $SO(2)$ est formé des rotations du plan $\\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix}$. Il est **commutatif**, et isomorphe à $\\mathbb U$ : à la rotation d'angle $\\theta$, on associe $e^{i\\theta}$.\n- $O(2)$ n'est pas commutatif : deux réflexions d'axes différents ne commutent pas en général.\n- $SO(3)$ n'est pas commutatif : tourner d'un quart de tour autour de l'axe des $x$ puis autour de l'axe des $y$ ne donne pas le même résultat que dans l'autre ordre."
       }
      ],
      "quiz": [
@@ -994,7 +994,7 @@
         "n'importe quel complexe de module $1$"
        ],
        "bonne": 0,
-       "explication": "$A^\\top A = I_n$ donne $(\\det A)^2 = 1$. Les deux valeurs se produisent : $1$ pour une rotation, $-1$ pour une réflexion."
+       "explication": "En prenant le déterminant dans $A^\\top A = I_n$, on obtient $(\\det A)^2 = 1$. Les deux valeurs se produisent : $1$ pour une rotation, $-1$ pour une réflexion."
       },
       {
        "type": "qcm",
@@ -1006,7 +1006,7 @@
         "$8$"
        ],
        "bonne": 0,
-       "explication": "On choisit la première colonne non nulle : $2^2 - 1 = 3$ choix ; la seconde hors de la droite engendrée par la première : $2^2 - 2 = 2$ choix. Soit $3 \\times 2 = 6$. Le leurre $16$ compte toutes les matrices, inversibles ou non."
+       "explication": "La première colonne doit être non nulle, ce qui laisse $2^2 - 1 = 3$ choix. La seconde doit être hors de la droite engendrée par la première, ce qui laisse $2^2 - 2 = 2$ choix. Il y a donc $3 \\times 2 = 6$ matrices inversibles. Le leurre $16$ compte toutes les matrices, inversibles ou non."
       }
      ]
     },
@@ -1025,7 +1025,7 @@
       {
        "k": "def",
        "titre": "Homothéties et translations",
-       "t": "L'homothétie de centre $\\Omega$ et de rapport $\\lambda \\ne 0$ envoie $M$ sur $\\Omega + \\lambda\\overrightarrow{\\Omega M}$ ; sa partie linéaire est $\\lambda\\,\\mathrm{id}$. L'ensemble $HT(E)$ des homothéties et des translations est un sous-groupe de $GA(E)$ : ce sont exactement les applications affines dont la partie linéaire est une homothétie vectorielle $\\lambda\\,\\mathrm{id}$."
+       "t": "L'homothétie de centre $\\Omega$ et de rapport $\\lambda \\ne 0$ envoie $M$ sur $\\Omega + \\lambda\\overrightarrow{\\Omega M}$ ; sa partie linéaire est $\\lambda\\,\\mathrm{id}$. L'ensemble $HT(E)$ des homothéties et des translations est un sous-groupe de $GA(E)$ : ce sont exactement les applications affines dont la partie linéaire est une homothétie vectorielle $\\lambda\\,\\mathrm{id}$ avec $\\lambda \\ne 0$."
       },
       {
        "k": "thm",
@@ -1048,7 +1048,7 @@
        "type": "vf",
        "enonce": "Le groupe des translations est distingué dans le groupe affine.",
        "reponse": true,
-       "explication": "C'est le noyau du morphisme $f \\mapsto \\vec f$."
+       "explication": "Le groupe des translations est le noyau du morphisme $f \\mapsto \\vec f$, et un noyau est toujours distingué."
       },
       {
        "type": "qcm",
@@ -1070,7 +1070,7 @@
       {
        "k": "def",
        "titre": "Isométries, déplacements",
-       "t": "$E$ est un espace affine euclidien. Une **isométrie** conserve les distances ; elle est automatiquement affine, de partie linéaire dans $O(\\vec E)$. Un **déplacement** est une isométrie dont la partie linéaire est dans $SO(\\vec E)$ (elle conserve l'orientation). Les déplacements forment un sous-groupe d'indice $2$ du groupe des isométries."
+       "t": "Soit $E$ un espace affine euclidien. Une **isométrie** conserve les distances ; elle est automatiquement affine, de partie linéaire dans $O(\\vec E)$. Un **déplacement** est une isométrie dont la partie linéaire est dans $SO(\\vec E)$ (elle conserve l'orientation). Les déplacements forment un sous-groupe d'indice $2$ du groupe des isométries."
       },
       {
        "k": "def",
@@ -1084,7 +1084,7 @@
       },
       {
        "k": "ex",
-       "t": "$z \\mapsto (1 + i)z + 1$ : $a = 1 + i = \\sqrt2\\,e^{i\\pi/4}$. Rapport $\\sqrt2$, angle $\\frac\\pi4$, centre $\\omega = \\frac{1}{1 - (1 + i)} = \\frac{1}{-i} = i$."
+       "t": "Prenons $z \\mapsto (1 + i)z + 1$. Ici $a = 1 + i = \\sqrt2\\,e^{i\\pi/4}$ et $b = 1$. C'est donc la similitude de rapport $\\sqrt2$, d'angle $\\frac\\pi4$ et de centre $\\omega = \\frac{1}{1 - (1 + i)} = \\frac{1}{-i} = i$."
       }
      ],
      "quiz": [
@@ -1098,13 +1098,13 @@
         "rapport $2i$, angle $\\pi$"
        ],
        "bonne": 0,
-       "explication": "$a = 2i = 2e^{i\\pi/2}$ : le rapport est $|a| = 2$ et l'angle $\\arg a = \\frac\\pi2$. Le terme $3$ change seulement la position du centre."
+       "explication": "Ici $a = 2i = 2e^{i\\pi/2}$, donc le rapport est $|a| = 2$ et l'angle est $\\arg a = \\frac\\pi2$. Le terme $3$ change seulement la position du centre."
       },
       {
        "type": "vf",
        "enonce": "Toute similitude directe du plan qui n'est pas une translation a un unique point fixe.",
        "reponse": true,
-       "explication": "$az + b = z$ équivaut à $z = \\frac{b}{1 - a}$, possible et unique dès que $a \\ne 1$."
+       "explication": "Une telle similitude s'écrit $z \\mapsto az + b$ avec $a \\ne 1$. L'équation $az + b = z$ a alors une solution et une seule, $z = \\frac{b}{1 - a}$."
       },
       {
        "type": "vf",
@@ -1290,11 +1290,11 @@
         "$24$ éléments"
        ],
        "bonne": 0,
-       "explication": "$2n$ avec $n = 6$ : $6$ rotations et $6$ réflexions. Le leurre $720 = 6!$ compterait toutes les permutations des sommets, mais une isométrie doit garder les sommets voisins voisins."
+       "explication": "Le groupe diédral $D_n$ a $2n$ éléments. Pour $n = 6$, il y a $6$ rotations et $6$ réflexions, soit $12$ éléments. Le leurre $720 = 6!$ compterait toutes les permutations des sommets, mais une isométrie doit garder les sommets voisins voisins."
       },
       {
        "type": "vf",
-       "enonce": "La composée de deux réflexions dont les axes font un angle $\\frac\\pi4$ est le quart de tour.",
+       "enonce": "La composée de deux réflexions dont les axes font un angle $\\frac\\pi4$ est un quart de tour.",
        "reponse": true,
        "explication": "L'angle de la rotation est le double de l'angle entre les axes : $2 \\times \\frac\\pi4 = \\frac\\pi2$."
       },
@@ -1311,7 +1311,7 @@
      "blocs": [
       {
        "k": "p",
-       "t": "Dans l'espace, on distingue les **déplacements** (rotations, qui conservent l'orientation) des **isométries** en général. Pour trouver la structure du groupe, on cherche des objets sur lesquels il agit : sommets, faces, diagonales."
+       "t": "Dans l'espace, on distingue les **déplacements**, qui conservent l'orientation, des **isométries** en général. Les déplacements qui laissent stable un tétraèdre ou un cube fixent son centre : ce sont donc des rotations. Pour trouver la structure du groupe, on cherche des objets sur lesquels il agit : sommets, faces, diagonales."
       },
       {
        "k": "thm",
@@ -1321,7 +1321,7 @@
       {
        "k": "thm",
        "titre": "Cube",
-       "t": "Le groupe des déplacements qui laissent un cube stable a $24$ éléments (orbite-stabilisateur sur les $6$ faces : $6 \\times 4$). Il agit sur les $4$ grandes diagonales du cube, et cette action le rend isomorphe à $\\mathfrak S_4$. Le groupe de **toutes** les isométries du cube a $48$ éléments : il contient la symétrie centrale $-\\mathrm{id}$, qui commute avec tout, et il est isomorphe à $\\mathfrak S_4 \\times \\mathbb Z/2\\mathbb Z$."
+       "t": "Le groupe des déplacements qui laissent un cube stable a $6 \\times 4 = 24$ éléments, comme on l'a vu en le faisant agir sur les $6$ faces. Il agit aussi sur les $4$ grandes diagonales du cube, et seule l'identité les laisse toutes stables. On obtient donc un morphisme injectif vers $\\mathfrak S_4$, qui a aussi $24$ éléments : c'est un isomorphisme. Le groupe de **toutes** les isométries du cube a $48$ éléments : il contient la symétrie centrale $-\\mathrm{id}$, qui commute avec tout, et il est isomorphe à $\\mathfrak S_4 \\times \\mathbb Z/2\\mathbb Z$."
       },
       {
        "k": "att",
@@ -1339,7 +1339,7 @@
         "$\\mathfrak S_6$"
        ],
        "bonne": 0,
-       "explication": "Il agit fidèlement sur les $4$ grandes diagonales, et a $24 = 4!$ éléments. Le leurre $\\mathfrak S_8$ croit qu'on peut permuter les $8$ sommets n'importe comment."
+       "explication": "Il agit fidèlement sur les $4$ grandes diagonales : seule l'identité les laisse toutes stables. Comme il a $24 = 4!$ éléments, il est isomorphe à $\\mathfrak S_4$. Le leurre $\\mathfrak S_8$ croit qu'on peut permuter les $8$ sommets n'importe comment."
       },
       {
        "type": "qcm",

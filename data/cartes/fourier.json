@@ -3,13 +3,13 @@
     "id": "fourier-vf-01", "ch": "fourier", "type": "vf",
     "enonce": "Soit $f$ une fonction réelle, $2\\pi$-périodique et continue par morceaux. Alors $\\displaystyle\\frac1\\pi\\int_{-\\pi}^{\\pi} f(t)^2\\,\\mathrm dt = \\frac{a_0^2}{2} + \\sum_{n \\ge 1} \\left(a_n^2 + b_n^2\\right)$.",
     "reponse": true,
-    "explication": "C'est Parseval, valable dès que $f$ est continue par morceaux : $\\frac1{2\\pi}\\int_{-\\pi}^{\\pi} |f|^2 = \\sum_{n \\in \\mathbb Z} |c_n|^2 = \\frac{a_0^2}{4} + \\frac12\\sum_{n \\ge 1}(a_n^2 + b_n^2)$, multiplié par $2$. Le piège est le terme constant : avec la convention $S_n = \\frac{a_0}2 + \\dots$, il apparaît en $\\frac{a_0^2}{2}$ ici, pas en $a_0^2$."
+    "explication": "C'est la formule de Parseval, valable dès que $f$ est continue par morceaux : $\\frac1{2\\pi}\\int_{-\\pi}^{\\pi} |f|^2 = \\sum_{n \\in \\mathbb Z} |c_n|^2 = \\frac{a_0^2}{4} + \\frac12\\sum_{n \\ge 1}(a_n^2 + b_n^2)$. On obtient l'énoncé en multipliant par $2$. Le piège est le terme constant : avec la convention $S_n = \\frac{a_0}2 + \\dots$, il apparaît en $\\frac{a_0^2}{2}$ ici, pas en $a_0^2$."
   },
   {
     "id": "fourier-vf-02", "ch": "fourier", "type": "vf",
     "enonce": "Soit $f$ une fonction $2\\pi$-périodique et continue par morceaux. Alors, pour tout $x \\in \\mathbb R$, $S_n(f)(x) \\to f(x)$ quand $n \\to +\\infty$.",
     "reponse": false,
-    "explication": "Contre-exemple : le créneau $f = 1$ sur $[0, \\pi[$, $f = -1$ sur $[\\pi, 2\\pi[$. Ses coefficients sont $a_n = 0$ et $b_n = \\frac{4}{\\pi n}$ pour $n$ impair, $0$ sinon, donc $S_n(f)(0) = 0$ pour tout $n$, alors que $f(0) = 1$. Si $f$ est de plus $\\mathcal C^1$ par morceaux, Dirichlet donne la convergence vers $\\frac{f(x^+) + f(x^-)}{2}$."
+    "explication": "Le créneau, égal à $1$ sur $[0, \\pi[$ et à $-1$ sur $[\\pi, 2\\pi[$, est un contre-exemple. Ses coefficients sont $a_n = 0$ et $b_n = \\frac{4}{\\pi n}$ pour $n$ impair, $0$ sinon, donc $S_n(f)(0) = 0$ pour tout $n$, alors que $f(0) = 1$. Si $f$ est de plus $\\mathcal C^1$ par morceaux, Dirichlet donne la convergence vers $\\frac{f(x^+) + f(x^-)}{2}$."
   },
   {
     "id": "fourier-vf-03", "ch": "fourier", "type": "vf",
@@ -21,7 +21,7 @@
     "id": "fourier-vf-04", "ch": "fourier", "type": "vf",
     "enonce": "Soit $f$ une fonction $2\\pi$-périodique, continue et de classe $\\mathcal C^1$ par morceaux. Alors la série $\\sum_{n \\in \\mathbb Z} |c_n(f)|$ converge.",
     "reponse": true,
-    "explication": "Pour $n \\ne 0$, $c_n(f) = \\frac{c_n(f')}{in}$, donc $|c_n(f)| \\le \\frac12\\left(|c_n(f')|^2 + \\frac1{n^2}\\right)$. La série $\\sum |c_n(f')|^2$ converge par Bessel appliqué à $f'$, continue par morceaux. D'où la convergence normale de la série de Fourier de $f$."
+    "explication": "Pour $n \\ne 0$, $c_n(f) = \\frac{c_n(f')}{in}$. L'inégalité $ab \\le \\frac12(a^2 + b^2)$ donne alors $|c_n(f)| \\le \\frac12\\left(|c_n(f')|^2 + \\frac1{n^2}\\right)$. La série $\\sum |c_n(f')|^2$ converge par Bessel appliqué à $f'$, continue par morceaux, et $\\sum \\frac1{n^2}$ converge aussi. Donc $\\sum |c_n(f)|$ converge, et la série de Fourier de $f$ converge normalement."
   },
   {
     "id": "fourier-vf-05", "ch": "fourier", "type": "vf",
@@ -33,13 +33,13 @@
     "id": "fourier-vf-06", "ch": "fourier", "type": "vf",
     "enonce": "Il existe une fonction $f$ $2\\pi$-périodique et continue par morceaux telle que $b_n(f) = \\frac{1}{\\sqrt n}$ pour tout $n \\ge 1$.",
     "reponse": false,
-    "explication": "Par l'inégalité de Bessel, $\\sum_{n \\ge 1} b_n(f)^2 \\le \\frac1\\pi\\int_{-\\pi}^{\\pi} f^2 < +\\infty$, alors que $\\sum \\frac1n$ diverge. Piège : la série $\\sum \\frac{\\sin nx}{\\sqrt n}$ converge pourtant en tout point (transformation d'Abel) ; sa somme n'est simplement pas une fonction continue par morceaux."
+    "explication": "Par l'inégalité de Bessel, $\\sum_{n \\ge 1} b_n(f)^2 \\le \\frac1\\pi\\int_{-\\pi}^{\\pi} |f|^2 < +\\infty$, alors que $\\sum \\frac1n$ diverge. Attention, la série $\\sum \\frac{\\sin nx}{\\sqrt n}$ converge pourtant en tout point (transformation d'Abel) ; sa somme n'est simplement pas une fonction continue par morceaux."
   },
   {
     "id": "fourier-vf-07", "ch": "fourier", "type": "vf",
     "enonce": "Soit $f$ continue et $2\\pi$-périodique, et $\\mathcal T_n$ l'espace des polynômes trigonométriques de degré au plus $n$. Alors $S_n(f)$ minimise $\\|f - P\\|_\\infty$ pour $P \\in \\mathcal T_n$.",
     "reponse": false,
-    "explication": "$S_n(f)$ est la meilleure approximation **en moyenne quadratique**, pas uniforme. Contre-exemple avec $n = 0$ et $f(x) = x^2$ sur $[-\\pi, \\pi]$ : $S_0(f) = \\frac{\\pi^2}3$ donne $\\|f - S_0(f)\\|_\\infty = \\frac{2\\pi^2}{3}$, alors que la constante $\\frac{\\pi^2}{2}$ donne $\\frac{\\pi^2}{2}$."
+    "explication": "$S_n(f)$ est la meilleure approximation **en moyenne quadratique**, mais pas pour la norme uniforme. Prends $n = 0$ et $f(x) = x^2$ sur $[-\\pi, \\pi]$, prolongée par périodicité : $S_0(f) = \\frac{\\pi^2}3$ donne $\\|f - S_0(f)\\|_\\infty = \\frac{2\\pi^2}{3}$, alors que la constante $\\frac{\\pi^2}{2}$ donne un écart de $\\frac{\\pi^2}{2}$ seulement."
   },
   {
     "id": "fourier-vf-08", "ch": "fourier", "type": "vf",
@@ -63,7 +63,7 @@
     "id": "fourier-vf-11", "ch": "fourier", "type": "vf",
     "enonce": "Soit $f$ une fonction $2\\pi$-périodique et continue par morceaux telle que $\\sum_{n \\in \\mathbb Z} |c_n(f)|$ converge. Alors $f$ est continue.",
     "reponse": false,
-    "explication": "Contre-exemple : $f$ vaut $1$ sur $2\\pi\\mathbb Z$ et $0$ ailleurs. Tous ses coefficients sont nuls, mais $f$ n'est pas continue. Ce qui est vrai : la somme $g$ de la série est continue (convergence normale) et, par Parseval appliqué à $f - g$, $f$ coïncide avec $g$ sauf en un nombre fini de points par période."
+    "explication": "Prends $f$ égale à $1$ sur $2\\pi\\mathbb Z$ et à $0$ ailleurs. Tous ses coefficients sont nuls, mais $f$ n'est pas continue. On peut seulement dire ceci : la somme $g$ de la série est continue (convergence normale) et, par Parseval appliqué à $f - g$, $f$ coïncide avec $g$ sauf en un nombre fini de points par période."
   },
   {
     "id": "fourier-vf-12", "ch": "fourier", "type": "vf",
@@ -129,7 +129,7 @@
       "$\\frac{\\pi^2}{8}$"
     ],
     "bonne": 0,
-    "explication": "Pour $f(x) = |x|$ sur $[-\\pi, \\pi]$ : $a_0 = \\pi$, $a_{2k+1} = -\\frac{4}{\\pi(2k+1)^2}$, les autres coefficients sont nuls. Parseval donne $\\frac{\\pi^2}{3} = \\frac{\\pi^2}{4} + \\frac{8}{\\pi^2}\\sum \\frac{1}{(2k+1)^4}$, d'où $\\frac{\\pi^4}{96}$. Puis $\\zeta(4) = \\frac{16}{15}\\cdot\\frac{\\pi^4}{96} = \\frac{\\pi^4}{90}$, et $\\frac{\\pi^2}{8}$ est la somme des $\\frac1{(2k+1)^2}$."
+    "explication": "Pour $f(x) = |x|$ sur $[-\\pi, \\pi]$ : $a_0 = \\pi$, $a_{2k+1} = -\\frac{4}{\\pi(2k+1)^2}$, les autres coefficients sont nuls. Parseval donne $\\frac{\\pi^2}{3} = \\frac{\\pi^2}{4} + \\frac{8}{\\pi^2}\\sum \\frac{1}{(2k+1)^4}$, d'où $\\frac{\\pi^4}{96}$. La valeur $\\frac{\\pi^4}{90}$ est celle de $\\zeta(4)$ : les termes d'indice pair y comptent pour $\\frac1{16}\\zeta(4)$, donc $\\zeta(4) = \\frac{16}{15}\\cdot\\frac{\\pi^4}{96}$. Enfin, $\\frac{\\pi^2}{8}$ est la somme des $\\frac1{(2k+1)^2}$."
   },
   {
     "id": "fourier-qcm-06", "ch": "fourier", "type": "qcm",
@@ -141,7 +141,7 @@
       "$\\frac{4}{n^2}$"
     ],
     "bonne": 0,
-    "explication": "Par parité, $a_n = \\frac2\\pi\\int_0^\\pi x^2\\cos(nx)\\,\\mathrm dx$, et deux intégrations par parties donnent $\\frac{4(-1)^n}{n^2}$. Contrôle : $a_0 = \\frac{2\\pi^2}3$ et la série en $x = 0$ donne $0 = \\frac{\\pi^2}{3} + 4\\sum \\frac{(-1)^n}{n^2}$, soit $\\sum_{n \\ge 1} \\frac{(-1)^{n+1}}{n^2} = \\frac{\\pi^2}{12}$, qui est bien positif. Le choix $\\frac4{n^2}$ est le coefficient de $x \\mapsto x^2$ sur $[0, 2\\pi[$, une autre fonction."
+    "explication": "Par parité, $a_n = \\frac2\\pi\\int_0^\\pi x^2\\cos(nx)\\,\\mathrm dx$, et deux intégrations par parties donnent $\\frac{4(-1)^n}{n^2}$. On peut vérifier le signe : $a_0 = \\frac{2\\pi^2}3$ et la série en $x = 0$ donne $0 = \\frac{\\pi^2}{3} + 4\\sum \\frac{(-1)^n}{n^2}$, soit $\\sum_{n \\ge 1} \\frac{(-1)^{n+1}}{n^2} = \\frac{\\pi^2}{12}$, qui est bien positif. Le choix $\\frac4{n^2}$ est le coefficient de $x \\mapsto x^2$ sur $[0, 2\\pi[$, une autre fonction."
   },
   {
     "id": "fourier-qcm-07", "ch": "fourier", "type": "qcm",
@@ -153,7 +153,7 @@
       "continue par morceaux et dérivable sur $]-\\pi, \\pi[$"
     ],
     "bonne": 0,
-    "explication": "L'intégration par parties sur chaque morceau laisse des termes de bord qui se compensent seulement si $f$ est continue. Contre-exemple aux trois leurres : $f(x) = x$ sur $]-\\pi, \\pi[$, $f(\\pi) = 0$, impaire et $\\mathcal C^1$ par morceaux. Alors $c_n(f') = 0$ pour $n \\ne 0$, mais $in\\,c_n(f) = -(-1)^n$."
+    "explication": "L'intégration par parties sur chaque morceau laisse des termes de bord qui se compensent seulement si $f$ est continue. Prends $f(x) = x$ sur $]-\\pi, \\pi[$ et $f(\\pi) = 0$. Elle est impaire, $\\mathcal C^1$ par morceaux et dérivable sur $]-\\pi, \\pi[$, mais pas continue : elle met en défaut les trois autres choix. En effet $c_n(f') = 0$ pour $n \\ne 0$, alors que $in\\,c_n(f) = -(-1)^n$."
   },
   {
     "id": "fourier-err-01", "ch": "fourier", "type": "erreur",
@@ -292,7 +292,7 @@
         "titre": "Coefficients de $f'$, puis Bessel et $|ab| \\le \\frac{a^2 + b^2}{2}$",
         "info": "Si $f$ est continue et $\\mathcal C^1$ par morceaux, $c_n(f') = in\\,c_n(f)$. Bessel : pour $g$ continue par morceaux, $\\sum |c_n(g)|^2 \\le \\frac1{2\\pi}\\int_{-\\pi}^{\\pi} |g|^2$.",
         "verdict": "bon",
-        "retour": "Pour $n \\ne 0$, $|c_n(f)| = \\frac{|c_n(f')|}{|n|}$ : produit de deux suites de carré sommable."
+        "retour": "Pour $n \\ne 0$, $|c_n(f)| = \\frac{|c_n(f')|}{|n|}$ est le produit de deux suites de carré sommable."
       },
       {
         "titre": "Lemme de Riemann-Lebesgue appliqué à $f'$",
@@ -323,7 +323,7 @@
         "titre": "Égalité de Parseval",
         "info": "Pour $f$ continue par morceaux et $2\\pi$-périodique : $\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi} |f|^2 = \\sum_{n \\in \\mathbb Z} |c_n(f)|^2$.",
         "verdict": "bon",
-        "retour": "On obtient $\\int |f|^2 = 0$, et $|f|^2$ est continue et positive."
+        "retour": "On obtient $\\int |f|^2 = 0$. Comme $|f|^2$ est continue et positive, elle est nulle."
       },
       {
         "titre": "Théorème de Fejér",
@@ -406,7 +406,7 @@
         "retour": "$\\sin(\\lambda t)$ n'a pas de limite simple quand $\\lambda \\to +\\infty$ : la convergence vers $0$ vient des oscillations, pas d'une limite ponctuelle."
       }
     ],
-    "direction": "Soit $\\varepsilon > 0$ et $\\varphi$ en escalier avec $\\|f - \\varphi\\|_\\infty \\le \\varepsilon$. Alors $\\left|\\int_a^b (f - \\varphi)(t)\\sin(\\lambda t)\\,\\mathrm dt\\right| \\le (b-a)\\varepsilon$, et $\\int_a^b \\varphi(t)\\sin(\\lambda t)\\,\\mathrm dt = O\\!\\left(\\frac1\\lambda\\right)$ par calcul explicite."
+    "direction": "Soit $\\varepsilon > 0$ et $\\varphi$ en escalier avec $\\|f - \\varphi\\|_\\infty \\le \\varepsilon$. Alors $\\left|\\int_a^b (f - \\varphi)(t)\\sin(\\lambda t)\\,\\mathrm dt\\right| \\le (b-a)\\varepsilon$, et $\\int_a^b \\varphi(t)\\sin(\\lambda t)\\,\\mathrm dt = O\\!\\left(\\frac1\\lambda\\right)$ par calcul explicite. Pour $\\lambda$ assez grand, l'intégrale est donc majorée en valeur absolue par $(b - a + 1)\\varepsilon$."
   },
   {
     "id": "fourier-piste-07", "ch": "fourier", "type": "piste",
@@ -484,7 +484,7 @@
         "titre": "Les coefficients ne sont pas sommables",
         "info": "Une série de fonctions $\\sum u_n$ converge normalement sur $\\mathbb R$ si $\\sum \\|u_n\\|_\\infty$ converge.",
         "verdict": "impasse",
-        "retour": "Ici $\\sum |b_n|$ diverge, donc pas de convergence normale. Mais une série peut converger uniformément sans converger normalement : on ne peut rien conclure."
+        "retour": "Ici $\\sum |b_n|$ diverge, donc la convergence n'est pas normale. Mais une série peut converger uniformément sans converger normalement : on ne peut rien conclure."
       },
       {
         "titre": "Phénomène de Gibbs",
@@ -496,7 +496,7 @@
         "titre": "Égalité de Parseval",
         "info": "Pour $f$ continue par morceaux, $\\|f - S_n(f)\\|_2 \\to 0$, avec $\\|g\\|_2^2 = \\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi} |g|^2$.",
         "verdict": "impasse",
-        "retour": "Elle établit une convergence en moyenne quadratique : rien sur la convergence uniforme, ni dans un sens ni dans l'autre."
+        "retour": "Elle établit une convergence en moyenne quadratique, qui ne permet ni de prouver ni de réfuter la convergence uniforme."
       }
     ],
     "direction": "$f$ est $\\mathcal C^1$ par morceaux et égale en tout point à la demi-somme de ses limites : par Dirichlet, $S_n(f) \\to f$ simplement. Si la convergence était uniforme, $f$ serait continue comme limite uniforme des polynômes trigonométriques $S_n(f)$ : contradiction en $0$."

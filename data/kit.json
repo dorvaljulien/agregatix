@@ -51,16 +51,16 @@
    "th": "alg",
    "quand": "Montrer que $E = F \\oplus G$",
    "pense": "En dimension finie, il suffit de montrer que $F \\cap G = \\{0\\}$ et que $\\dim F + \\dim G = \\dim E$. Sinon, on raisonne par analyse et synthèse : on cherche ce que doivent être les deux morceaux d'un vecteur, puis on vérifie qu'ils conviennent.",
-   "ecris": "Soit $x \\in F \\cap G$. (Ici, tu démontres que $x$ est nul.) Donc $F \\cap G = \\{0\\}$. De plus $\\dim F + \\dim G = \\dim E$, donc $E = F \\oplus G$.",
+   "ecris": "Soit $x \\in F \\cap G$. (Ici, tu démontres que $x$ est nul.) Donc $F \\cap G = \\{0\\}$. De plus $E$ est de dimension finie et $\\dim F + \\dim G = \\dim E$, donc $E = F \\oplus G$.",
    "piege": "L'égalité des dimensions ne suffit pas à elle seule : dans le plan, deux fois la même droite donne bien $1 + 1 = 2$."
   },
   {
    "id": "kit-alg-3",
    "th": "alg",
-   "quand": "Montrer que $\\mathrm{Im}\\,v \\subset \\ker u$, ou l'inverse",
+   "quand": "Montrer que $\\mathrm{Im}\\,v \\subset \\ker u$, ou utiliser l'égalité $u \\circ v = 0$",
    "pense": "Je traduis l'inclusion par une composée : $\\mathrm{Im}\\,v \\subset \\ker u \\iff u \\circ v = 0$.",
-   "ecris": "Soit $y \\in \\mathrm{Im}\\,v$. Il existe $x$ tel que $y = v(x)$, donc $u(y) = u(v(x)) = 0$.",
-   "piege": "$u \\circ v = 0$ n'entraîne ni $u = 0$ ni $v = 0$."
+   "ecris": "Soit $y \\in \\mathrm{Im}\\,v$. Il existe $x$ tel que $y = v(x)$, donc $u(y) = u(v(x)) = 0$, c'est-à-dire $y \\in \\ker u$. Donc $\\mathrm{Im}\\,v \\subset \\ker u$.",
+   "piege": "L'égalité $u \\circ v = 0$ n'entraîne ni $u = 0$ ni $v = 0$."
   },
   {
    "id": "kit-alg-4",
@@ -81,7 +81,7 @@
    "th": "alg",
    "quand": "Un polynôme $P$ de degré au plus $n$ connu par ses valeurs en $n + 1$ points distincts",
    "pense": "C'est l'interpolation de Lagrange : l'application $P \\mapsto (P(x_0), \\dots, P(x_n))$ est un isomorphisme.",
-   "ecris": "Cette application linéaire est injective, car un polynôme non nul de degré au plus $n$ a au plus $n$ racines. Les dimensions sont égales : elle est bijective."
+   "ecris": "Cette application linéaire est injective, car un polynôme non nul de degré au plus $n$ a au plus $n$ racines. Les espaces $\\mathbb R_n[X]$ et $\\mathbb R^{n+1}$ ont la même dimension finie $n + 1$, donc elle est bijective."
   },
   {
    "id": "kit-red-1",
@@ -89,7 +89,7 @@
    "quand": "Une relation du type $A^2 = A$, $A^2 = I$, $A^3 = A$, $A^m = I$",
    "pense": "Cette relation donne un polynôme annulateur. Je le factorise et je regarde si ses racines sont simples.",
    "ecris": "Le polynôme $P = \\dots$ annule $A$ et il est scindé à racines simples, donc $A$ est diagonalisable.",
-   "piege": "$X^m - 1$ est scindé sur $\\mathbb C$, mais il ne l'est pas sur $\\mathbb R$ dès que $m \\ge 3$."
+   "piege": "Le polynôme $X^m - 1$ est scindé sur $\\mathbb C$, mais il ne l'est pas sur $\\mathbb R$ dès que $m \\ge 3$. Précise donc sur quel corps tu travailles."
   },
   {
    "id": "kit-red-2",
@@ -97,7 +97,7 @@
    "quand": "Montrer qu'une matrice **symétrique réelle** est diagonalisable",
    "pense": "Le théorème spectral suffit : il n'y a rien à calculer.",
    "ecris": "$A$ est symétrique à coefficients réels, donc diagonalisable dans une base orthonormée d'après le théorème spectral.",
-   "piege": "C'est faux pour une matrice symétrique complexe : $\\begin{pmatrix} 1 & i \\\\ i & -1 \\end{pmatrix}$ est nilpotente non nulle."
+   "piege": "C'est faux pour une matrice symétrique complexe : $\\begin{pmatrix} 1 & i \\\\ i & -1 \\end{pmatrix}$ n'est pas diagonalisable, car elle est nilpotente et non nulle."
   },
   {
    "id": "kit-red-3",
@@ -105,7 +105,7 @@
    "quand": "Une matrice $n \\times n$ avec $n$ valeurs propres distinctes",
    "pense": "La matrice est diagonalisable, et chaque sous-espace propre est une droite.",
    "ecris": "$\\chi_A$ est scindé à racines simples, donc $A$ est diagonalisable et ses sous-espaces propres sont de dimension $1$.",
-   "piege": "C'est une condition suffisante, pas nécessaire : $I_n$ est diagonalisable."
+   "piege": "Cette condition est suffisante, mais elle n'est pas nécessaire : $I_n$ est diagonalisable alors que $1$ est sa seule valeur propre."
   },
   {
    "id": "kit-red-4",
@@ -119,7 +119,7 @@
    "th": "red",
    "quand": "$u \\circ v = v \\circ u$",
    "pense": "Chaque sous-espace propre de $u$ est stable par $v$. Le noyau et l'image de $u$ le sont aussi.",
-   "ecris": "Soit $x \\in E_\\lambda(u)$. Alors $u(v(x)) = v(u(x)) = \\lambda v(x)$, donc $v(x) \\in E_\\lambda(u)$."
+   "ecris": "Soit $x \\in E_\\lambda(u)$. Alors $u(v(x)) = v(u(x)) = \\lambda v(x)$, donc $v(x) \\in E_\\lambda(u)$. Ainsi $E_\\lambda(u)$ est stable par $v$."
   },
   {
    "id": "kit-red-6",
@@ -134,21 +134,21 @@
    "th": "euc",
    "quand": "Minimiser $\\int(f - at - b)^2$ ou une somme de carrés",
    "pense": "C'est le carré d'une distance à un sous-espace de dimension finie : on la calcule avec une projection orthogonale.",
-   "ecris": "C'est $d(f, F)^2$, avec $F$ de dimension finie. Le minimum est atteint en l'unique $g \\in F$ tel que $f - g \\perp F$.",
+   "ecris": "La quantité à minimiser est $\\|f - g\\|^2$, où $g$ parcourt un sous-espace $F$ de dimension finie. Son minimum est donc $d(f, F)^2$. Il est atteint en l'unique $g \\in F$ tel que $f - g$ soit orthogonal à $F$.",
    "piege": "Vérifie que l'expression vient bien d'un produit scalaire."
   },
   {
    "id": "kit-euc-2",
    "th": "euc",
-   "quand": "Montrer que $\\langle f, g\\rangle = \\int_a^bfg$ est défini",
-   "pense": "Une fonction continue et positive, d'intégrale nulle sur un segment, est nulle partout sur ce segment.",
+   "quand": "Montrer que la forme $\\langle f, g\\rangle = \\int_a^bfg$ est définie, sur l'espace des fonctions continues",
+   "pense": "J'utilise la propriété suivante : une fonction continue et positive, d'intégrale nulle sur un segment, est nulle partout sur ce segment.",
    "ecris": "$f^2$ est continue, positive et d'intégrale nulle sur $[a, b]$ avec $a < b$, donc $f^2 = 0$, donc $f = 0$."
   },
   {
    "id": "kit-euc-3",
    "th": "euc",
    "quand": "Une inégalité entre un produit et deux carrés, avec une somme ou une intégrale",
-   "pense": "C'est l'inégalité de Cauchy-Schwarz. Reste à choisir le produit scalaire et les deux vecteurs ; souvent, l'un des deux est constant, égal à $1$.",
+   "pense": "C'est l'inégalité de Cauchy-Schwarz. Il reste à choisir le produit scalaire et les deux vecteurs ; souvent, l'un des deux est constant, égal à $1$.",
    "ecris": "D'après l'inégalité de Cauchy-Schwarz, $\\left(\\sum a_kb_k\\right)^2 \\le \\sum a_k^2\\sum b_k^2$, avec égalité si et seulement si les vecteurs sont colinéaires."
   },
   {
@@ -173,7 +173,7 @@
    "quand": "Montrer que deux entiers (ou polynômes) sont premiers entre eux",
    "pense": "Je cherche une relation de Bézout $au + bv = 1$. Sinon, je suppose qu'ils ont un diviseur premier commun et j'aboutis à une contradiction.",
    "ecris": "On a $au + bv = 1$, donc d'après le théorème de Bézout, $a \\wedge b = 1$.",
-   "piege": "$au + bv = d$ prouve seulement que $a \\wedge b$ divise $d$."
+   "piege": "L'égalité $au + bv = d$ prouve seulement que $a \\wedge b$ divise $d$."
   },
   {
    "id": "kit-ari-2",
@@ -186,17 +186,17 @@
    "id": "kit-ari-3",
    "th": "ari",
    "quand": "Une grande puissance modulo $n$",
-   "pense": "J'applique le théorème d'Euler (ou de Fermat si $n$ est premier), puis je divise l'exposant par $\\varphi(n)$.",
-   "ecris": "$a \\wedge n = 1$, donc $a^{\\varphi(n)} \\equiv 1 \\pmod n$. On effectue la division euclidienne $k = q\\varphi(n) + s$. Alors $a^k = \\left(a^{\\varphi(n)}\\right)^q a^s \\equiv a^s \\pmod n$.",
+   "pense": "J'applique le théorème d'Euler (ou de Fermat si $n$ est premier), puis je remplace l'exposant par son reste dans la division euclidienne par $\\varphi(n)$.",
+   "ecris": "On a $a \\wedge n = 1$, donc d'après le théorème d'Euler $a^{\\varphi(n)} \\equiv 1 \\pmod n$. On effectue la division euclidienne $k = q\\varphi(n) + s$. Alors $a^k = \\left(a^{\\varphi(n)}\\right)^q a^s \\equiv a^s \\pmod n$.",
    "piege": "Vérifie $a \\wedge n = 1$ avant d'appliquer Euler."
   },
   {
    "id": "kit-ari-4",
    "th": "ari",
    "quand": "L'ordre d'un élément $x$ dans un groupe",
-   "pense": "$x^k = e \\iff \\mathrm{ord}(x) \\mid k$. Pour montrer que l'ordre est exactement $m$, je vérifie que $x^m = e$ et que $x^{m/p} \\neq e$ pour chaque premier $p \\mid m$.",
-   "ecris": "$x^m = e$, donc l'ordre de $x$ divise $m$. De plus $x^{m/p} \\neq e$ pour tout diviseur premier $p$ de $m$, donc cet ordre est exactement $m$.",
-   "piege": "$x^m = e$ ne prouve pas que l'ordre est $m$."
+   "pense": "$x^k = e \\iff \\mathrm{ord}(x) \\mid k$. Pour montrer que l'ordre est exactement $m$, je vérifie que $x^m = e$ et que $x^{m/p} \\neq e$ pour chaque diviseur premier $p$ de $m$.",
+   "ecris": "On a $x^m = e$, donc l'ordre de $x$ divise $m$. De plus $x^{m/p} \\neq e$ pour tout diviseur premier $p$ de $m$, donc cet ordre est exactement $m$.",
+   "piege": "L'égalité $x^m = e$ ne prouve pas que l'ordre est $m$ : elle prouve seulement qu'il divise $m$."
   },
   {
    "id": "kit-ari-5",
@@ -218,7 +218,7 @@
    "th": "ari",
    "quand": "Un polynôme qui s'annule en une infinité de points",
    "pense": "Ce polynôme est nul, car un polynôme non nul a un nombre fini de racines.",
-   "ecris": "$P - Q$ a une infinité de racines, donc $P - Q = 0$.",
+   "ecris": "Le polynôme $P - Q$ a une infinité de racines, donc $P - Q = 0$, c'est-à-dire $P = Q$.",
    "piege": "Une **fonction** peut avoir une infinité de zéros sans être nulle : précise que c'est un polynôme."
   },
   {
@@ -257,7 +257,7 @@
    "th": "sui",
    "quand": "Un équivalent d'une somme $\\sum_{k \\le n}f(k)$ avec $f$ monotone",
    "pense": "Je compare la somme à une intégrale de $f$, en encadrant $f$ sur chaque intervalle $[k, k + 1]$.",
-   "ecris": "$f$ est décroissante, donc $\\int_k^{k+1}f \\le f(k) \\le \\int_{k-1}^kf$ pour tout $k \\ge 2$. En sommant ces encadrements, on encadre $\\sum_{k \\le n}f(k)$ entre deux intégrales de $f$."
+   "ecris": "$f$ est continue et décroissante sur $[1, +\\infty[$, donc $\\int_k^{k+1}f \\le f(k) \\le \\int_{k-1}^kf$ pour tout $k \\ge 2$. En sommant ces encadrements, on encadre $\\sum_{k \\le n}f(k)$ entre deux intégrales de $f$."
   },
   {
    "id": "kit-sui-5",
@@ -279,7 +279,7 @@
    "th": "int",
    "quand": "$\\displaystyle\\lim_n\\int f_n$",
    "pense": "J'applique le théorème de convergence dominée : je calcule la limite simple des $f_n$, puis je cherche une fonction intégrable qui les domine toutes.",
-   "ecris": "Pour tout $n$ et tout $t$, $|f_n(t)| \\le \\varphi(t)$, où $\\varphi$ ne dépend pas de $n$ et est intégrable (tu dis pourquoi). De plus, $(f_n)$ converge simplement vers $f$. D'après le théorème de convergence dominée, $\\int f_n \\to \\int f$.",
+   "ecris": "Les fonctions $f_n$ et $f$ sont continues par morceaux. Pour tout $n$ et tout $t$, $|f_n(t)| \\le \\varphi(t)$, où $\\varphi$ ne dépend pas de $n$ et est intégrable (tu dis pourquoi). De plus, $(f_n)$ converge simplement vers $f$. D'après le théorème de convergence dominée, $\\int f_n \\to \\int f$.",
    "piege": "La fonction $\\varphi$ doit être intégrable sur **tout** l'intervalle, pas seulement près d'une borne."
   },
   {
@@ -295,7 +295,7 @@
    "th": "int",
    "quand": "Dériver $F(x) = \\displaystyle\\int h(x, t)\\,\\mathrm dt$",
    "pense": "J'applique le théorème de dérivation sous le signe intégrale. Il faut dominer $\\frac{\\partial h}{\\partial x}$, en général sur chaque segment ou sur chaque $[a, +\\infty[$ plutôt que sur l'intervalle entier.",
-   "ecris": "Soit $a > 0$. Pour $x \\ge a$ et tout $t$, $\\left|\\frac{\\partial h}{\\partial x}(x, t)\\right| \\le \\varphi_a(t)$, où $\\varphi_a$ est intégrable et ne dépend pas de $x$.",
+   "ecris": "Pour tout $x$, la fonction $t \\mapsto h(x, t)$ est intégrable, et $\\frac{\\partial h}{\\partial x}$ existe et est continue. Soit $a > 0$. Pour $x \\ge a$ et tout $t$, $\\left|\\frac{\\partial h}{\\partial x}(x, t)\\right| \\le \\varphi_a(t)$, où $\\varphi_a$ est intégrable et ne dépend pas de $x$. Donc $F$ est de classe $\\mathcal C^1$ sur $[a, +\\infty[$ et $F'(x) = \\int\\frac{\\partial h}{\\partial x}(x, t)\\,\\mathrm dt$.",
    "piege": "C'est la dérivée partielle qu'il faut dominer. Dominer $h$ ne suffit pas."
   },
   {
@@ -346,7 +346,7 @@
    "id": "kit-fon-4",
    "th": "fon",
    "quand": "Dériver une somme $\\sum f_n$",
-   "pense": "C'est la série des dérivées qui doit converger uniformément (normalement sur tout segment).",
+   "pense": "C'est la série des **dérivées** qui doit converger uniformément sur tout segment. Le plus souvent, je montre qu'elle y converge normalement.",
    "ecris": "Les $f_n$ sont de classe $\\mathcal C^1$, $\\sum f_n$ converge simplement et $\\sum f_n'$ converge normalement sur tout segment de $I$. Donc la somme $S$ est de classe $\\mathcal C^1$ et $S' = \\sum f_n'$."
   },
   {
@@ -369,7 +369,7 @@
    "id": "kit-top-1",
    "th": "top",
    "quand": "Montrer qu'un ensemble est fermé (ou ouvert)",
-   "pense": "Je l'écris comme image réciproque d'un fermé (ou d'un ouvert) par une application continue. Sinon, pour un fermé, j'utilise les suites : la limite d'une suite de points de l'ensemble doit rester dans l'ensemble.",
+   "pense": "J'écris cet ensemble comme image réciproque d'un fermé (ou d'un ouvert) par une application continue. Sinon, pour un fermé, j'utilise les suites : la limite d'une suite de points de l'ensemble doit rester dans l'ensemble.",
    "ecris": "$F = f^{-1}(\\{0\\})$ avec $f$ continue et $\\{0\\}$ fermé, donc $F$ est fermé.",
    "piege": "L'image **directe** d'un fermé par une application continue n'est pas toujours fermée."
   },
@@ -386,7 +386,7 @@
    "th": "top",
    "quand": "Montrer qu'une application linéaire est continue",
    "pense": "Si l'espace de départ est de dimension finie, c'est automatique. Sinon, je cherche une constante $C$ telle que $\\|u(x)\\| \\le C\\|x\\|$ pour tout $x$.",
-   "ecris": "$u$ est linéaire et pour tout $x$, $\\|u(x)\\| \\le C\\|x\\|$, donc $u$ est continue."
+   "ecris": "L'application $u$ est linéaire et, pour tout $x$, $\\|u(x)\\| \\le C\\|x\\|$, où $C$ ne dépend pas de $x$. Donc $u$ est continue."
   },
   {
    "id": "kit-top-4",
@@ -436,7 +436,7 @@
    "id": "kit-pro-4",
    "th": "pro",
    "quand": "La loi d'un maximum ou d'un minimum de variables indépendantes",
-   "pense": "Je passe par la fonction de répartition. Le maximum est inférieur ou égal à $x$ quand toutes les variables le sont, et le minimum est strictement supérieur à $x$ quand toutes le sont : dans les deux cas, on obtient une intersection.",
+   "pense": "Je passe par la fonction de répartition. Le maximum est inférieur ou égal à $x$ quand toutes les variables le sont, et le minimum est strictement supérieur à $x$ quand toutes le sont. Dans les deux cas, on obtient une intersection d'événements indépendants.",
    "ecris": "Pour tout réel $x$, $\\{\\max X_i \\le x\\} = \\bigcap\\{X_i \\le x\\}$. Par indépendance, $\\mathbb P(\\max X_i \\le x) = \\prod\\mathbb P(X_i \\le x)$."
   }
  ]

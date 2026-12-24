@@ -17,7 +17,7 @@
     "indices": [
      "Regarde $A$ : qu'a-t-elle de particulier par rapport à sa transposée ?"
     ],
-    "corrige": "La matrice $A$ est symétrique à coefficients **réels**. D'après le théorème spectral, elle est diagonalisable (et même dans une base orthonormée).\n\nOn lit $A = I_3 + J$. Chaque coefficient de $J^2$ vaut $1 + 1 + 1 = 3$, donc $J^2 = 3J$.",
+    "corrige": "La matrice $A$ est symétrique à coefficients **réels**. D'après le théorème spectral, elle est diagonalisable (et même dans une base orthonormée).\n\nLes coefficients de $A$ valent $1$ hors de la diagonale et $1 + 1$ sur la diagonale, donc $A = I_3 + J$. Chaque coefficient de $J^2$ vaut $1 + 1 + 1 = 3$, donc $J^2 = 3J$.",
     "criteres": [
      "« Symétrique **réelle** » est écrit, pas seulement « symétrique »",
      "Le théorème utilisé est nommé"
@@ -30,7 +30,7 @@
      "Étudie d'abord $J$ : quel est son rang ? Donc quelle est la dimension de son noyau ?",
      "Que vaut $J$ appliquée à la colonne $(1, 1, 1)$ ? Ensuite, $AX = X + JX$."
     ],
-    "corrige": "Les trois colonnes de $J$ sont égales et non nulles : $\\mathrm{rg}\\,J = 1$. Par le théorème du rang, $\\dim\\ker J = 3 - 1 = 2$, et $\\ker J$ est le plan $x + y + z = 0$. De plus, avec $V = \\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix}$, on a $JV = 3V$.\n\nComme $A = I_3 + J$, si $JX = \\mu X$ alors $AX = (1 + \\mu)X$. Donc :\n- $1$ est valeur propre de $A$, et $\\ker(A - I_3) = \\ker J$ est le plan $x + y + z = 0$, de base $\\begin{pmatrix} 1 \\\\ -1 \\\\ 0 \\end{pmatrix}, \\begin{pmatrix} 1 \\\\ 0 \\\\ -1 \\end{pmatrix}$ ;\n- $4$ est valeur propre de $A$, et $V \\in \\ker(A - 4I_3)$.\n\nLa somme des dimensions des sous-espaces propres ne dépasse pas $3$. Donc $\\dim\\ker(A - 4I_3) = 1$, ce sous-espace est $\\mathrm{Vect}(V)$, et il n'y a pas d'autre valeur propre.",
+    "corrige": "Les trois colonnes de $J$ sont égales et non nulles : $\\mathrm{rg}\\,J = 1$. Par le théorème du rang, $\\dim\\ker J = 3 - 1 = 2$, et $\\ker J$ est le plan d'équation $x + y + z = 0$. De plus, avec $V = \\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix}$, on a $JV = 3V$.\n\nComme $A = I_3 + J$, on en déduit deux valeurs propres de $A$.\n- $1$ est valeur propre de $A$, car $A - I_3 = J$, donc $\\ker(A - I_3) = \\ker J$. Ce plan a pour base $\\begin{pmatrix} 1 \\\\ -1 \\\\ 0 \\end{pmatrix}, \\begin{pmatrix} 1 \\\\ 0 \\\\ -1 \\end{pmatrix}$, car ces deux vecteurs vérifient $x + y + z = 0$ et ne sont pas colinéaires.\n- $4$ est valeur propre de $A$, car $AV = V + JV = 4V$.\n\nLes sous-espaces propres sont en somme directe, donc la somme de leurs dimensions ne dépasse pas $3$. Or $\\ker(A - I_3)$ est de dimension $2$. Donc $\\dim\\ker(A - 4I_3) = 1$, ce sous-espace est $\\mathrm{Vect}(V)$, et il n'y a pas d'autre valeur propre.",
     "criteres": [
      "Le rang de $J$ est utilisé au lieu de développer un déterminant $3 \\times 3$",
      "On explique pourquoi il n'y a pas d'autre valeur propre",
@@ -44,7 +44,7 @@
      "Tu as le choix entre une récurrence et la formule du binôme.",
      "Si tu choisis le binôme, remarque que $I_3$ et $J$ commutent, et $J^k = 3^{k-1}J$ pour $k \\ge 1$."
     ],
-    "corrige": "Les matrices $I_3$ et $J$ **commutent** : on peut appliquer la formule du binôme. Montrons par récurrence que $J^k = 3^{k-1}J$ pour tout $k \\ge 1$. C'est vrai pour $k = 1$. Si $J^k = 3^{k-1}J$, alors $J^{k+1} = 3^{k-1}J^2 = 3^{k-1} \\times 3J = 3^kJ$. Donc pour $n \\in \\mathbb N$ :\n$$A^n = (I_3 + J)^n = I_3 + \\sum_{k=1}^n\\binom nk 3^{k-1}J = I_3 + \\frac13\\left(\\sum_{k=1}^n\\binom nk3^k\\right)J.$$\nOr $\\displaystyle\\sum_{k=1}^n\\binom nk3^k = (1 + 3)^n - 1 = 4^n - 1$. D'où le résultat, valable aussi pour $n = 0$ : la somme est alors vide et $A^0 = I_3$.",
+    "corrige": "Les matrices $I_3$ et $J$ **commutent** : on peut appliquer la formule du binôme. Montrons par récurrence que $J^k = 3^{k-1}J$ pour tout $k \\ge 1$. C'est vrai pour $k = 1$. Si $J^k = 3^{k-1}J$, alors $J^{k+1} = 3^{k-1}J^2 = 3^{k-1} \\times 3J = 3^kJ$. Donc pour $n \\ge 1$, en isolant le terme $k = 0$, qui vaut $I_3$ :\n$$A^n = (I_3 + J)^n = I_3 + \\sum_{k=1}^n\\binom nk 3^{k-1}J = I_3 + \\frac13\\left(\\sum_{k=1}^n\\binom nk3^k\\right)J.$$\nOr $\\displaystyle\\sum_{k=1}^n\\binom nk3^k = (1 + 3)^n - 1 = 4^n - 1$, d'après la formule du binôme pour les réels. On obtient le résultat pour $n \\ge 1$. Il est vrai aussi pour $n = 0$, car $A^0 = I_3$ et $4^0 - 1 = 0$.",
     "criteres": [
      "« $I_3$ et $J$ commutent » est écrit avant le binôme (ou la récurrence est complète)",
      "Le terme $k = 0$ est traité à part, car $J^0 = I_3 \\neq 3^{-1}J$"
@@ -56,7 +56,7 @@
     "indices": [
      "Pose $X_n = (a_n, b_n, c_n)$ en colonne : $X_{n+1} = AX_n$."
     ],
-    "corrige": "Avec $X_n = \\begin{pmatrix} a_n \\\\ b_n \\\\ c_n \\end{pmatrix}$, on a $X_{n+1} = AX_n$, donc par récurrence $X_n = A^nX_0 = X_0 + \\dfrac{4^n - 1}3JX_0$. Comme $JX_0 = s\\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix}$ :\n$$a_n = a_0 + \\frac{4^n - 1}3s, \\quad b_n = b_0 + \\frac{4^n - 1}3s, \\quad c_n = c_0 + \\frac{4^n - 1}3s.$$\n- Si $s = 0$, les trois suites sont constantes.\n- Si $s \\neq 0$, $a_n \\sim b_n \\sim c_n \\sim \\dfrac{4^ns}3$ : les trois suites tendent vers $+\\infty$ si $s > 0$ et vers $-\\infty$ si $s < 0$.",
+    "corrige": "Avec $X_n = \\begin{pmatrix} a_n \\\\ b_n \\\\ c_n \\end{pmatrix}$, on a $X_{n+1} = AX_n$, donc par récurrence $X_n = A^nX_0 = X_0 + \\dfrac{4^n - 1}3JX_0$. Comme $JX_0 = s\\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix}$ :\n$$a_n = a_0 + \\frac{4^n - 1}3s, \\quad b_n = b_0 + \\frac{4^n - 1}3s, \\quad c_n = c_0 + \\frac{4^n - 1}3s.$$\n- Si $s = 0$, les trois suites sont constantes.\n- Si $s \\neq 0$, alors $a_n$, $b_n$ et $c_n$ sont tous équivalents à $\\dfrac{4^ns}3$. Les trois suites tendent vers $+\\infty$ si $s > 0$ et vers $-\\infty$ si $s < 0$.",
     "criteres": [
      "Le cas $s = 0$ est distingué",
      "Une phrase de conclusion répond à la question posée"
@@ -68,7 +68,7 @@
     "indices": [
      "$A$ est diagonalisable de valeurs propres $1$ et $4$."
     ],
-    "corrige": "$A$ est diagonalisable et ses valeurs propres sont $1$ et $4$ : le polynôme $(X - 1)(X - 4) = X^2 - 5X + 4$ annule $A$. (Vérification directe : $(A - I_3)(A - 4I_3) = J(J - 3I_3) = J^2 - 3J = 0$.)\n\nDonc $A^2 - 5A + 4I_3 = 0$, soit $A \\times \\frac14(5I_3 - A) = I_3$. Ainsi $A$ est inversible et $A^{-1} = \\frac14(5I_3 - A)$.",
+    "corrige": "$A$ est diagonalisable et ses valeurs propres distinctes sont $1$ et $4$. Son polynôme minimal est donc $(X - 1)(X - 4) = X^2 - 5X + 4$, qui annule $A$. On le vérifie directement : $(A - I_3)(A - 4I_3) = J(J - 3I_3) = J^2 - 3J = 0$.\n\nDonc $A^2 - 5A + 4I_3 = 0$, c'est-à-dire $A(5I_3 - A) = 4I_3$, soit $A \\times \\frac14(5I_3 - A) = I_3$. Ainsi $A$ est inversible et $A^{-1} = \\frac14(5I_3 - A)$.",
     "criteres": [
      "On écrit l'égalité $A \\times (\\dots) = I_3$ avant de conclure à l'inversibilité",
      "Une phrase de conclusion répond à la question posée"
@@ -80,7 +80,7 @@
     "indices": [
      "Cherche $B$ sous la même forme que $A$ : $B = I_3 + tJ$."
     ],
-    "corrige": "Cherchons $B = I_3 + tJ$ avec $t \\in \\mathbb R$. On calcule $B^2 = I_3 + 2tJ + t^2J^2 = I_3 + (2t + 3t^2)J$. Il suffit donc que $3t^2 + 2t - 1 = 0$, soit $t = \\frac13$ ou $t = -1$.\n\nLa matrice $B = I_3 + \\frac13J$ convient. (C'est la formule de la question 3 avec $n = \\frac12$ !)",
+    "corrige": "Cherchons $B = I_3 + tJ$ avec $t \\in \\mathbb R$. On calcule $B^2 = I_3 + 2tJ + t^2J^2 = I_3 + (2t + 3t^2)J$. Il suffit donc que $3t^2 + 2t - 1 = 0$, soit $t = \\frac13$ ou $t = -1$.\n\nLa matrice $B = I_3 + \\frac13J$ convient donc : $B^2 = I_3 + \\left(\\frac23 + \\frac39\\right)J = I_3 + J = A$. (On remarque que c'est la formule de la question 3 avec $n = \\frac12$.)",
     "criteres": [
      "La vérification $B^2 = A$ est écrite",
      "On a pensé à chercher $B$ parmi les combinaisons de $I_3$ et $J$"
@@ -107,7 +107,7 @@
     "indices": [
      "Quel polynôme annule $u$ ? Factorise-le."
     ],
-    "corrige": "Le polynôme $P = X^3 - X = X(X - 1)(X + 1)$ annule $u$. Il est **scindé à racines simples** sur $\\mathbb R$, et $E$ est de dimension finie : $u$ est donc diagonalisable.\n\nToute valeur propre de $u$ est racine de tout polynôme annulateur de $u$, donc $\\mathrm{Sp}(u) \\subset \\{-1, 0, 1\\}$.",
+    "corrige": "Le polynôme $P = X^3 - X = X(X - 1)(X + 1)$ annule $u$. Il est **scindé à racines simples** sur $\\mathbb R$, car ses racines $0$, $1$ et $-1$ sont distinctes. Comme $E$ est de dimension finie, $u$ est diagonalisable.\n\nToute valeur propre de $u$ est racine de tout polynôme annulateur de $u$, donc $\\mathrm{Sp}(u) \\subset \\{-1, 0, 1\\}$.",
     "criteres": [
      "« Scindé **à racines simples** » est écrit",
      "On écrit $\\subset$ et non $=$ pour le spectre"
@@ -119,7 +119,7 @@
     "indices": [
      "Pense au lemme des noyaux, ou à la caractérisation d'un endomorphisme diagonalisable par ses sous-espaces propres."
     ],
-    "corrige": "Les polynômes $X$, $X - 1$ et $X + 1$ sont deux à deux premiers entre eux et leur produit annule $u$. Le lemme des noyaux donne\n$$E = \\ker(u^3 - u) = \\ker u \\oplus \\ker(u - \\mathrm{id}) \\oplus \\ker(u + \\mathrm{id}).$$\nCertains de ces sous-espaces peuvent être réduits à $\\{0\\}$ ; l'égalité reste vraie.",
+    "corrige": "Les polynômes $X$, $X - 1$ et $X + 1$ sont deux à deux premiers entre eux et leur produit annule $u$. D'après le lemme des noyaux,\n$$E = \\ker(u^3 - u) = \\ker u \\oplus \\ker(u - \\mathrm{id}) \\oplus \\ker(u + \\mathrm{id}).$$\nCertains de ces sous-espaces peuvent être réduits à $\\{0\\}$ ; l'égalité reste vraie.",
     "criteres": [
      "« Deux à deux premiers entre eux » est écrit",
      "Le théorème utilisé est nommé"
@@ -132,7 +132,7 @@
      "Commence par $\\ker u \\cap \\mathrm{Im}\\,u$ : écris $x = u(y)$ avec $u(x) = 0$.",
      "Termine par les dimensions, grâce au théorème du rang."
     ],
-    "corrige": "Soit $x \\in \\ker u \\cap \\mathrm{Im}\\,u$. Il existe $y \\in E$ tel que $x = u(y)$, et $u(x) = 0$, donc $u^2(y) = 0$. En appliquant $u$ : $u^3(y) = 0$. Or $u^3(y) = u(y) = x$. Donc $x = 0$ : la somme est directe.\n\nPar le théorème du rang, $\\dim\\ker u + \\dim\\mathrm{Im}\\,u = \\dim E$. La somme directe $\\ker u \\oplus \\mathrm{Im}\\,u$ a donc la dimension de $E$ : elle est égale à $E$.",
+    "corrige": "Soit $x \\in \\ker u \\cap \\mathrm{Im}\\,u$. Il existe $y \\in E$ tel que $x = u(y)$, et $u(x) = 0$, donc $u^2(y) = 0$. En appliquant $u$ : $u^3(y) = 0$. Or $u^3(y) = u(y) = x$. Donc $x = 0$ : la somme est directe.\n\nComme $E$ est de dimension finie, le théorème du rang donne $\\dim\\ker u + \\dim\\mathrm{Im}\\,u = \\dim E$. La somme directe $\\ker u \\oplus \\mathrm{Im}\\,u$ a donc la dimension de $E$ : elle est égale à $E$.",
     "criteres": [
      "L'intersection est étudiée : le théorème du rang seul ne suffit pas",
      "La dimension finie est mentionnée quand elle sert"
@@ -144,7 +144,7 @@
     "indices": [
      "Écris la matrice de $u$ dans une base adaptée à la question 2."
     ],
-    "corrige": "Dans une base adaptée à la décomposition de la question 2, la matrice de $u$ est diagonale : $p$ fois $1$, $q$ fois $-1$ et $n - p - q$ fois $0$. Celle de $u^2$ est diagonale avec $p + q$ fois $1$ et des $0$ ailleurs.\n\nLe rang de $u$ est le nombre de coefficients diagonaux non nuls : $\\mathrm{rg}\\,u = p + q = \\mathrm{tr}(u^2)$. De plus, $\\mathrm{tr}\\,u = p - q$. Donc\n$$p = \\frac{\\mathrm{tr}(u^2) + \\mathrm{tr}(u)}2, \\qquad q = \\frac{\\mathrm{tr}(u^2) - \\mathrm{tr}(u)}2.$$",
+    "corrige": "On réunit une base de $\\ker(u - \\mathrm{id})$, une base de $\\ker(u + \\mathrm{id})$ et une base de $\\ker u$. D'après la question 2, on obtient une base de $E$. Dans cette base, la matrice de $u$ est diagonale : le coefficient $1$ apparaît $p$ fois, $-1$ apparaît $q$ fois et $0$ apparaît $n - p - q$ fois. La matrice de $u^2$ est le carré de celle-ci : elle est diagonale, avec $p + q$ fois le coefficient $1$ et des $0$ ailleurs.\n\nLe rang d'une matrice diagonale est le nombre de ses coefficients non nuls, donc $\\mathrm{rg}\\,u = p + q$. La trace ne dépend pas de la base choisie, donc $\\mathrm{tr}(u^2) = p + q = \\mathrm{rg}\\,u$ et $\\mathrm{tr}\\,u = p - q$. En additionnant et en soustrayant ces égalités, on obtient\n$$p = \\frac{\\mathrm{tr}(u^2) + \\mathrm{tr}(u)}2, \\qquad q = \\frac{\\mathrm{tr}(u^2) - \\mathrm{tr}(u)}2.$$",
     "criteres": [
      "La base adaptée est introduite clairement",
      "On utilise que la trace ne dépend pas de la base"
@@ -157,7 +157,7 @@
      "Dans la question 4, deux entiers décrivaient entièrement la matrice diagonale. Lesquels ?",
      "Compte les couples d'entiers naturels $(p, q)$ tels que $p + q \\le n$."
     ],
-    "corrige": "D'après ce qui précède, une telle matrice est semblable à $D_{p,q} = \\mathrm{diag}(1, \\dots, 1, -1, \\dots, -1, 0, \\dots, 0)$, avec $p$ fois $1$ et $q$ fois $-1$. Réciproquement, chaque $D_{p,q}$ vérifie $D_{p,q}^3 = D_{p,q}$.\n\nDeux matrices $D_{p,q}$ et $D_{p',q'}$ semblables ont la même trace et leurs carrés aussi, donc $(p, q) = (p', q')$ d'après la question 4. Il y a donc autant de classes que de couples $(p, q) \\in \\mathbb N^2$ tels que $p + q \\le n$. Pour chaque valeur $k$ de la somme $p + q$, il y a $k + 1$ couples. Le nombre de classes est donc\n$$\\sum_{k=0}^n(k + 1) = \\frac{(n + 1)(n + 2)}2.$$",
+    "corrige": "D'après ce qui précède, une telle matrice est semblable à $D_{p,q} = \\mathrm{diag}(1, \\dots, 1, -1, \\dots, -1, 0, \\dots, 0)$, avec $p$ fois $1$ et $q$ fois $-1$. Réciproquement, chaque $D_{p,q}$ vérifie $D_{p,q}^3 = D_{p,q}$.\n\nSi $D_{p,q}$ et $D_{p',q'}$ sont semblables, leurs carrés le sont aussi. Ces matrices ont donc la même trace, et leurs carrés aussi, d'où $(p, q) = (p', q')$ d'après la question 4. Il y a donc autant de classes que de couples $(p, q) \\in \\mathbb N^2$ tels que $p + q \\le n$. Pour chaque valeur $k$ de la somme $p + q$, il y a $k + 1$ couples, car $p$ prend les valeurs $0, 1, \\dots, k$. Le nombre de classes est donc\n$$\\sum_{k=0}^n(k + 1) = \\frac{(n + 1)(n + 2)}2.$$",
     "criteres": [
      "On montre que des couples différents donnent des classes différentes",
      "La réciproque (ou l'autre inclusion) est traitée"
@@ -170,14 +170,14 @@
      "$X^3 - X^2 = X^2(X - 1)$. Que peut-on dire de $X^2$ et $X - 1$ ?",
      "Pour un contre-exemple, cherche une matrice $N$ non nulle avec $N^2 = 0$."
     ],
-    "corrige": "Le polynôme $X^3 - X^2 = X^2(X - 1)$ annule $u$, et $X^2$ et $X - 1$ sont premiers entre eux. Le lemme des noyaux donne $E = \\ker(u^2) \\oplus \\ker(u - \\mathrm{id})$.\n\nEn général, $u$ n'est **pas** diagonalisable. Soit $N = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ : $N^2 = 0$, donc $N^3 = N^2$. Sa seule valeur propre est $0$ ; si $N$ était diagonalisable, elle serait semblable à la matrice nulle, donc nulle, ce qui est faux.\n\nLa racine double $0$ de $X^2(X - 1)$ empêche d'appliquer le critère de la question 1.",
+    "corrige": "Le polynôme $X^3 - X^2 = X^2(X - 1)$ annule $u$, et $X^2$ et $X - 1$ sont premiers entre eux. Le lemme des noyaux donne $E = \\ker(u^2) \\oplus \\ker(u - \\mathrm{id})$.\n\nEn général, $u$ n'est **pas** diagonalisable. Prenons $E = \\mathbb R^2$ et l'endomorphisme $u$ dont la matrice dans la base canonique est $N = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$. On a $N^2 = 0$, donc $N^3 = 0 = N^2$. La seule valeur propre de $N$ est $0$, car $N$ est triangulaire et ses coefficients diagonaux sont nuls. Si $N$ était diagonalisable, elle serait semblable à la matrice nulle, donc nulle, ce qui est faux.\n\nLa racine double $0$ de $X^2(X - 1)$ empêche d'appliquer le critère de la question 1.",
     "criteres": [
      "Un contre-exemple explicite est donné et justifié",
      "« Premiers entre eux » est écrit avant d'appliquer le lemme des noyaux"
     ]
    }
   ],
-  "bilan": "Une relation comme $u^3 = u$ est un **polynôme annulateur** offert par l'énoncé. Factorise-le : racines simples, donc diagonalisable ; racines multiples, donc lemme des noyaux seulement. Ensuite, la trace compte les dimensions."
+  "bilan": "Une relation comme $u^3 = u$ est un **polynôme annulateur** offert par l'énoncé. Factorise-le. S'il est scindé à racines simples, $u$ est diagonalisable. S'il a une racine multiple, il ne suffit pas pour conclure, mais le lemme des noyaux donne encore une décomposition de $E$. Ensuite, la trace permet de calculer les dimensions."
  },
  {
   "id": "moindres-carres",
@@ -196,7 +196,7 @@
     "indices": [
      "Vérifie quatre points : la forme est symétrique, bilinéaire, positive et définie. C'est le dernier qui demande un argument précis."
     ],
-    "corrige": "La symétrie et la bilinéarité viennent de la commutativité du produit et de la linéarité de l'intégrale. Pour $f \\in E$, $\\langle f, f\\rangle = \\displaystyle\\int_0^1 f^2 \\ge 0$ car $f^2 \\ge 0$ et $0 < 1$.\n\nSupposons $\\displaystyle\\int_0^1 f^2 = 0$. La fonction $f^2$ est **continue, positive et d'intégrale nulle** sur $[0, 1]$, donc elle est nulle, et $f = 0$. La forme est définie positive : c'est un produit scalaire.",
+    "corrige": "Pour $f, g \\in E$, la fonction $fg$ est continue sur $[0, 1]$, donc $\\langle f, g\\rangle$ est bien défini. La symétrie vient de la commutativité du produit. La linéarité par rapport à $f$ vient de la linéarité de l'intégrale, et la linéarité par rapport à $g$ s'en déduit par symétrie. Pour $f \\in E$, $\\langle f, f\\rangle = \\displaystyle\\int_0^1 f^2 \\ge 0$ car $f^2 \\ge 0$ et $0 < 1$.\n\nSupposons $\\displaystyle\\int_0^1 f^2 = 0$. La fonction $f^2$ est **continue, positive et d'intégrale nulle** sur $[0, 1]$, donc elle est nulle, et $f = 0$. La forme est définie positive : c'est un produit scalaire.",
     "criteres": [
      "« Continue, positive, d'intégrale nulle » : les trois mots y sont",
      "La bilinéarité et la symétrie sont mentionnées"
@@ -209,7 +209,7 @@
      "Applique le procédé de Gram-Schmidt : pars de $e_0 = 1$, puis retire à $t$ sa composante sur $e_0$.",
      "$\\displaystyle\\int_0^1\\left(t - \\tfrac12\\right)^2\\mathrm dt = \\tfrac1{12}$."
     ],
-    "corrige": "On applique le procédé de Gram-Schmidt à la famille libre $(1, t)$.\n\n$\\|1\\|^2 = \\displaystyle\\int_0^1 1\\,\\mathrm dt = 1$, donc $e_0 = 1$. Ensuite $\\langle t, e_0\\rangle = \\frac12$, et on pose $h(t) = t - \\frac12$. On a $\\|h\\|^2 = \\displaystyle\\int_0^1\\left(t - \\tfrac12\\right)^2\\mathrm dt = \\frac1{12}$. Donc\n$$e_1(t) = \\sqrt{12}\\left(t - \\tfrac12\\right) = \\sqrt3\\,(2t - 1).$$",
+    "corrige": "La famille $(1, t)$ est libre, car ce sont deux polynômes de degrés différents. On lui applique le procédé de Gram-Schmidt.\n\nOn a $\\|1\\|^2 = \\displaystyle\\int_0^1 1\\,\\mathrm dt = 1$, donc on prend $e_0 = 1$. Ensuite, $\\langle t, e_0\\rangle = \\displaystyle\\int_0^1 t\\,\\mathrm dt = \\frac12$. On retire à $t$ sa composante sur $e_0$ en posant $h(t) = t - \\frac12$. On a $\\|h\\|^2 = \\displaystyle\\int_0^1\\left(t - \\tfrac12\\right)^2\\mathrm dt = \\frac1{12}$. Donc\n$$e_1(t) = \\sqrt{12}\\left(t - \\tfrac12\\right) = \\sqrt3\\,(2t - 1).$$",
     "criteres": [
      "On retire la projection sur $e_0$ avant de normer",
      "La norme de $h$ est calculée"
@@ -222,7 +222,7 @@
      "$p(f) = \\langle f, e_0\\rangle e_0 + \\langle f, e_1\\rangle e_1$.",
      "Autre route, sans racines : cherche $at + b$ tel que $t^2 - at - b$ soit orthogonal à $1$ et à $t$."
     ],
-    "corrige": "Notons $f(t) = t^2$. Comme $(e_0, e_1)$ est une base **orthonormée** de $F$, $p(f) = \\langle f, e_0\\rangle e_0 + \\langle f, e_1\\rangle e_1$. On calcule\n$$\\langle f, e_0\\rangle = \\int_0^1 t^2\\,\\mathrm dt = \\frac13, \\qquad \\langle f, e_1\\rangle = \\sqrt3\\int_0^1(2t^3 - t^2)\\,\\mathrm dt = \\sqrt3\\left(\\frac12 - \\frac13\\right) = \\frac{\\sqrt3}6.$$\nDonc $p(f)(t) = \\dfrac13 + \\dfrac{\\sqrt3}6 \\times \\sqrt3\\,(2t - 1) = \\dfrac13 + t - \\dfrac12 = t - \\dfrac16$.\n\nVérification : $\\displaystyle\\int_0^1\\left(t^2 - t + \\tfrac16\\right)\\mathrm dt = \\tfrac13 - \\tfrac12 + \\tfrac16 = 0$.",
+    "corrige": "Notons $f(t) = t^2$. Comme $(e_0, e_1)$ est une base **orthonormée** de $F$, $p(f) = \\langle f, e_0\\rangle e_0 + \\langle f, e_1\\rangle e_1$. On calcule\n$$\\langle f, e_0\\rangle = \\int_0^1 t^2\\,\\mathrm dt = \\frac13, \\qquad \\langle f, e_1\\rangle = \\sqrt3\\int_0^1(2t^3 - t^2)\\,\\mathrm dt = \\sqrt3\\left(\\frac12 - \\frac13\\right) = \\frac{\\sqrt3}6.$$\nDonc $p(f)(t) = \\dfrac13 + \\dfrac{\\sqrt3}6 \\times \\sqrt3\\,(2t - 1) = \\dfrac13 + t - \\dfrac12 = t - \\dfrac16$.\n\nOn vérifie que $f - p(f)$ est bien orthogonal à la fonction $1$ : $\\displaystyle\\int_0^1\\left(t^2 - t + \\tfrac16\\right)\\mathrm dt = \\tfrac13 - \\tfrac12 + \\tfrac16 = 0$.",
     "criteres": [
      "On précise que la base est orthonormée avant d'utiliser la formule",
      "Une vérification rapide du résultat est faite"
@@ -235,7 +235,7 @@
      "$m = d(f, F)^2$.",
      "Pythagore : $\\|f - p(f)\\|^2 = \\|f\\|^2 - \\|p(f)\\|^2$."
     ],
-    "corrige": "Quand $(a, b)$ parcourt $\\mathbb R^2$, $t \\mapsto at + b$ parcourt $F$. Donc $m = \\displaystyle\\inf_{g \\in F}\\|f - g\\|^2$. Comme $F$ est de **dimension finie**, la projection orthogonale $p(f)$ existe et cet infimum est atteint en ce seul point.\n\nPar le théorème de Pythagore, $m = \\|f\\|^2 - \\|p(f)\\|^2$, avec $\\|f\\|^2 = \\displaystyle\\int_0^1 t^4\\,\\mathrm dt = \\frac15$ et $\\|p(f)\\|^2 = \\left(\\frac13\\right)^2 + \\left(\\frac{\\sqrt3}6\\right)^2 = \\frac19 + \\frac1{12} = \\frac7{36}$. Donc\n$$m = \\frac15 - \\frac7{36} = \\frac1{180},$$\natteint pour $a = 1$ et $b = -\\frac16$.",
+    "corrige": "Quand $(a, b)$ parcourt $\\mathbb R^2$, $t \\mapsto at + b$ parcourt $F$. Donc $m = \\displaystyle\\inf_{g \\in F}\\|f - g\\|^2$. Comme $F$ est de **dimension finie**, la projection orthogonale $p(f)$ existe et cet infimum est atteint en ce seul point.\n\nLes vecteurs $p(f)$ et $f - p(f)$ sont orthogonaux. Par le théorème de Pythagore, $m = \\|f - p(f)\\|^2 = \\|f\\|^2 - \\|p(f)\\|^2$, avec $\\|f\\|^2 = \\displaystyle\\int_0^1 t^4\\,\\mathrm dt = \\frac15$ et $\\|p(f)\\|^2 = \\left(\\frac13\\right)^2 + \\left(\\frac{\\sqrt3}6\\right)^2 = \\frac19 + \\frac1{12} = \\frac7{36}$. Donc\n$$m = \\frac15 - \\frac7{36} = \\frac1{180}.$$\nCe minimum est atteint quand $at + b = t - \\frac16$, c'est-à-dire pour $a = 1$ et $b = -\\frac16$.",
     "criteres": [
      "La dimension finie est mentionnée quand elle sert",
      "Le minimum est interprété comme une distance au carré"
@@ -248,7 +248,7 @@
      "Place-toi dans $\\mathbb R^n$ avec son produit scalaire usuel, et pose $x = (x_1, \\dots, x_n)$, $\\mathbf 1 = (1, \\dots, 1)$.",
      "Écris que $y - ax - b\\mathbf 1$ est orthogonal à $\\mathbf 1$, puis à $x$."
     ],
-    "corrige": "Dans $\\mathbb R^n$ euclidien usuel, posons $x = (x_i)$, $y = (y_i)$ et $\\mathbf 1 = (1, \\dots, 1)$. La somme vaut $\\|y - (ax + b\\mathbf 1)\\|^2$. Soit $G = \\mathrm{Vect}(x, \\mathbf 1)$. Le minimum est atteint quand $ax + b\\mathbf 1$ est le projeté orthogonal de $y$ sur $G$, qui existe et est unique. Comme les $x_i$ ne sont pas tous égaux, $(x, \\mathbf 1)$ est **libre** : le couple $(a, b)$ est unique lui aussi.\n\nOrthogonalité à $\\mathbf 1$ : $\\sum(y_i - ax_i - b) = 0$, soit $b = \\bar y - a\\bar x$. Le vecteur $y - ax - b\\mathbf 1$ est aussi orthogonal à $x$, donc à $x - \\bar x\\mathbf 1$. Or, en remplaçant $b$ par sa valeur, sa $i$-ème coordonnée est $(y_i - \\bar y) - a(x_i - \\bar x)$. L'orthogonalité s'écrit donc\n$$\\sum_i(x_i - \\bar x)(y_i - \\bar y) - a\\sum_i(x_i - \\bar x)^2 = 0, \\qquad \\text{d'où} \\qquad a = \\frac{\\sum_i(x_i - \\bar x)(y_i - \\bar y)}{\\sum_i(x_i - \\bar x)^2}.$$\nLe dénominateur est non nul car les $x_i$ ne sont pas tous égaux.",
+    "corrige": "Dans $\\mathbb R^n$ euclidien usuel, posons $x = (x_i)$, $y = (y_i)$ et $\\mathbf 1 = (1, \\dots, 1)$. La somme vaut $\\|y - (ax + b\\mathbf 1)\\|^2$. Soit $G = \\mathrm{Vect}(x, \\mathbf 1)$. Comme $G$ est de dimension finie, le minimum est atteint quand $ax + b\\mathbf 1$ est le projeté orthogonal de $y$ sur $G$, qui existe et est unique, et seulement dans ce cas. Les $x_i$ ne sont pas tous égaux, donc $x$ n'est pas un multiple de $\\mathbf 1$, et la famille $(x, \\mathbf 1)$ est **libre**. Le projeté s'écrit donc d'une seule façon sous la forme $ax + b\\mathbf 1$ : le couple $(a, b)$ est unique lui aussi.\n\nCe projeté est caractérisé par le fait que $y - ax - b\\mathbf 1$ est orthogonal à $\\mathbf 1$ et à $x$. L'orthogonalité à $\\mathbf 1$ s'écrit $\\sum(y_i - ax_i - b) = 0$. En divisant par $n$, on obtient $b = \\bar y - a\\bar x$. Le vecteur $y - ax - b\\mathbf 1$ est aussi orthogonal à $x$, donc à $x - \\bar x\\mathbf 1$. Or, en remplaçant $b$ par sa valeur, sa $i$-ème coordonnée est $(y_i - \\bar y) - a(x_i - \\bar x)$. L'orthogonalité s'écrit donc\n$$\\sum_i(x_i - \\bar x)(y_i - \\bar y) - a\\sum_i(x_i - \\bar x)^2 = 0, \\qquad \\text{d'où} \\qquad a = \\frac{\\sum_i(x_i - \\bar x)(y_i - \\bar y)}{\\sum_i(x_i - \\bar x)^2}.$$\nLe dénominateur est non nul, car c'est une somme de carrés dont l'un au moins est non nul : les $x_i$ ne sont pas tous égaux à $\\bar x$.",
     "criteres": [
      "L'unicité de $(a, b)$ vient de la liberté de $(x, \\mathbf 1)$",
      "On vérifie que le dénominateur n'est pas nul"
@@ -260,7 +260,7 @@
     "indices": [
      "Décompose $x = p(x) + (x - p(x))$, avec $x - p(x) \\in F^\\perp$."
     ],
-    "corrige": "Soient $x, y \\in E$. Comme $y - p(y) \\in F^\\perp$ et $p(x) \\in F$, on a $\\langle p(x), y\\rangle = \\langle p(x), p(y)\\rangle$. Le même argument avec les rôles échangés donne $\\langle x, p(y)\\rangle = \\langle p(x), p(y)\\rangle$. D'où l'égalité : $p$ est un endomorphisme symétrique.\n\nLes vecteurs $p(x) \\in F$ et $x - p(x) \\in F^\\perp$ sont orthogonaux : $\\|x\\|^2 = \\|p(x)\\|^2 + \\|x - p(x)\\|^2 \\ge \\|p(x)\\|^2$. Il y a égalité si et seulement si $x - p(x) = 0$, c'est-à-dire $x \\in F$.",
+    "corrige": "Soient $x, y \\in E$. Comme $y - p(y) \\in F^\\perp$ et $p(x) \\in F$, on a $\\langle p(x), y\\rangle = \\langle p(x), p(y)\\rangle$. Le même argument avec les rôles échangés donne $\\langle x, p(y)\\rangle = \\langle p(x), p(y)\\rangle$. D'où l'égalité : $p$ est un endomorphisme symétrique.\n\nLes vecteurs $p(x) \\in F$ et $x - p(x) \\in F^\\perp$ sont orthogonaux : $\\|x\\|^2 = \\|p(x)\\|^2 + \\|x - p(x)\\|^2 \\ge \\|p(x)\\|^2$. Il y a égalité si et seulement si $x - p(x) = 0$, c'est-à-dire $x = p(x)$, ce qui équivaut à $x \\in F$.",
     "criteres": [
      "Le cas d'égalité est traité dans les deux sens",
      "Chaque objet est introduit (« Soit… »)"
@@ -290,7 +290,7 @@
      "Montre que $\\mathbb U_n = \\{\\omega_n^k \\mid 0 \\le k \\le n - 1\\}$.",
      "$\\omega_n^k$ engendre $\\mathbb U_n$ si et seulement si $\\omega_n$ est une puissance de $\\omega_n^k$. Pense à Bézout."
     ],
-    "corrige": "$\\mathbb U_n$ est le noyau du morphisme $z \\mapsto z^n$ de $\\mathbb C^*$ dans $\\mathbb C^*$ : c'est un sous-groupe de $\\mathbb C^*$. Les $\\omega_n^k$, pour $0 \\le k \\le n - 1$, sont $n$ éléments deux à deux distincts de $\\mathbb U_n$, et $X^n - 1$ a au plus $n$ racines. Donc $\\mathbb U_n = \\{\\omega_n^k \\mid 0 \\le k \\le n - 1\\} = \\langle\\omega_n\\rangle$ : ce groupe est cyclique d'ordre $n$.\n\nL'élément $\\omega_n^k$ est générateur si et seulement s'il existe $u \\in \\mathbb Z$ tel que $\\omega_n^{ku} = \\omega_n$, c'est-à-dire $ku \\equiv 1 \\pmod n$, c'est-à-dire s'il existe $u, v \\in \\mathbb Z$ avec $ku + nv = 1$. D'après le théorème de Bézout, cela équivaut à $k \\wedge n = 1$.",
+    "corrige": "$\\mathbb U_n$ est le noyau du morphisme $z \\mapsto z^n$ de $\\mathbb C^*$ dans $\\mathbb C^*$ : c'est un sous-groupe de $\\mathbb C^*$. Les $\\omega_n^k$, pour $0 \\le k \\le n - 1$, sont $n$ éléments de $\\mathbb U_n$. Ils sont deux à deux distincts, car leurs arguments $\\frac{2k\\pi}n$ sont distincts dans $[0, 2\\pi[$. De plus, $X^n - 1$ a au plus $n$ racines. Donc $\\mathbb U_n = \\{\\omega_n^k \\mid 0 \\le k \\le n - 1\\} = \\langle\\omega_n\\rangle$ : ce groupe est cyclique d'ordre $n$.\n\nComme $\\omega_n$ engendre $\\mathbb U_n$, l'élément $\\omega_n^k$ est générateur si et seulement si $\\omega_n$ est une puissance de $\\omega_n^k$, c'est-à-dire s'il existe $u \\in \\mathbb Z$ tel que $\\omega_n^{ku} = \\omega_n$. Or $\\omega_n$ est d'ordre $n$, donc cette égalité équivaut à $ku \\equiv 1 \\pmod n$. La condition est donc qu'il existe $u, v \\in \\mathbb Z$ avec $ku + nv = 1$. D'après le théorème de Bézout, cela équivaut à $k \\wedge n = 1$.",
     "criteres": [
      "On justifie qu'il n'y a pas plus de $n$ éléments",
      "Bézout est cité pour les générateurs"
@@ -302,7 +302,7 @@
     "indices": [
      "Utilise les relations entre les coefficients et les racines d'un polynôme."
     ],
-    "corrige": "Le polynôme $X^n - 1$ est unitaire de degré $n$ et a $n$ racines distinctes, donc $X^n - 1 = \\displaystyle\\prod_{k=0}^{n-1}(X - \\omega_n^k)$.\n\nPour $n \\ge 2$, le coefficient de $X^{n-1}$ est nul, donc la somme des racines est $0$. Le terme constant est $-1 = (-1)^n\\displaystyle\\prod_{k=0}^{n-1}\\omega_n^k$, donc le produit des racines vaut $(-1)^{n-1}$.",
+    "corrige": "Le polynôme $X^n - 1$ est unitaire de degré $n$ et a $n$ racines distinctes, donc $X^n - 1 = \\displaystyle\\prod_{k=0}^{n-1}(X - \\omega_n^k)$.\n\nOn utilise les relations entre coefficients et racines. Pour $n \\ge 2$, le coefficient de $X^{n-1}$ est nul, et c'est l'opposé de la somme des racines, donc cette somme est $0$. Le terme constant est $-1 = (-1)^n\\displaystyle\\prod_{k=0}^{n-1}\\omega_n^k$, donc le produit des racines vaut $(-1)^{n-1}$.",
     "criteres": [
      "Les racines sont **distinctes** : c'est dit",
      "Le signe $(-1)^n$ du produit est correct"
@@ -315,7 +315,7 @@
      "Raisonne par double inclusion. Pour le sens difficile, écris $n \\wedge m = nu + mv$.",
      "Ces polynômes sont scindés à racines simples : leur PGCD se lit donc sur leurs racines communes."
     ],
-    "corrige": "Notons $d = n \\wedge m$. Si $z^d = 1$, comme $d$ divise $n$ et $m$, alors $z^n = z^m = 1$ : $\\mathbb U_d \\subset \\mathbb U_n \\cap \\mathbb U_m$.\n\nRéciproquement, soit $z \\in \\mathbb U_n \\cap \\mathbb U_m$. D'après Bézout, il existe $u, v \\in \\mathbb Z$ tels que $nu + mv = d$. Alors $z^d = (z^n)^u(z^m)^v = 1$, ce qui a un sens car $z \\neq 0$. Donc $z \\in \\mathbb U_d$.\n\nDans $\\mathbb C[X]$, $X^n - 1$ et $X^m - 1$ sont scindés à racines simples. Leur PGCD unitaire est donc le produit des $X - z$ pour $z$ racine commune, c'est-à-dire pour $z \\in \\mathbb U_d$ : c'est $X^d - 1$.",
+    "corrige": "Notons $d = n \\wedge m$. Soit $z \\in \\mathbb U_d$. Comme $d$ divise $n$ et $m$, l'égalité $z^d = 1$ entraîne $z^n = 1$ et $z^m = 1$. Donc $\\mathbb U_d \\subset \\mathbb U_n \\cap \\mathbb U_m$.\n\nRéciproquement, soit $z \\in \\mathbb U_n \\cap \\mathbb U_m$. D'après Bézout, il existe $u, v \\in \\mathbb Z$ tels que $nu + mv = d$. Alors $z^d = (z^n)^u(z^m)^v = 1$, ce qui a un sens car $z \\neq 0$. Donc $z \\in \\mathbb U_d$.\n\nDans $\\mathbb C[X]$, $X^n - 1$ et $X^m - 1$ sont scindés à racines simples. Leur PGCD unitaire est donc le produit des $X - z$ pour $z$ racine commune, c'est-à-dire pour $z \\in \\mathbb U_d$ : c'est $X^d - 1$.",
     "criteres": [
      "Les deux inclusions sont traitées séparément",
      "« À racines simples » justifie le PGCD"
@@ -352,14 +352,14 @@
     "indices": [
      "Simplifie $\\dfrac{X^n - 1}{X - 1}$ de deux façons."
     ],
-    "corrige": "En divisant la factorisation de la question 2 par $X - 1$, on obtient\n$$\\prod_{k=1}^{n-1}(X - \\omega_n^k) = \\frac{X^n - 1}{X - 1} = 1 + X + \\dots + X^{n-1}.$$\nC'est une égalité entre **polynômes** : on peut l'évaluer en $1$. Le membre de droite vaut $n$.",
+    "corrige": "Dans la factorisation de la question 2, le facteur $X - 1$ correspond à $k = 0$. En divisant par ce facteur, on obtient\n$$\\prod_{k=1}^{n-1}(X - \\omega_n^k) = \\frac{X^n - 1}{X - 1} = 1 + X + \\dots + X^{n-1}.$$\nLes deux membres extrêmes sont des **polynômes** égaux : on peut les évaluer en $1$. Le membre de droite est une somme de $n$ termes égaux à $1$, donc il vaut $n$. Ainsi $\\displaystyle\\prod_{k=1}^{n-1}(1 - \\omega_n^k) = n$.",
     "criteres": [
      "On n'évalue pas une fraction en $1$ : on passe par l'égalité de polynômes",
      "Une phrase de conclusion répond à la question posée"
     ]
    }
   ],
-  "bilan": "Un même outil a servi partout : le théorème de **Bézout**. Il donne les générateurs du groupe, l'intersection $\\mathbb U_n \\cap \\mathbb U_m$ et $A = I_p$. Et $X^n - 1$, à racines simples sur $\\mathbb C$, rend diagonalisable toute matrice d'ordre fini."
+  "bilan": "Un même outil a servi partout : le théorème de **Bézout**. Il donne les générateurs du groupe, l'intersection $\\mathbb U_n \\cap \\mathbb U_m$ et $A = I_p$. De plus, comme $X^n - 1$ est scindé à racines simples sur $\\mathbb C$, toute matrice complexe d'ordre fini est diagonalisable."
  },
  {
   "id": "racine-carree",
@@ -379,7 +379,7 @@
     "indices": [
      "Pour un sens, prends $X$ vecteur propre. Pour l'autre, utilise une base orthonormée de vecteurs propres."
     ],
-    "corrige": "$\\Rightarrow$ Soit $\\lambda$ une valeur propre de $S$ et $X \\neq 0$ un vecteur propre associé. Alors $0 \\le X^{\\mathsf T}SX = \\lambda\\|X\\|^2$ et $\\|X\\|^2 > 0$, donc $\\lambda \\ge 0$.\n\n$\\Leftarrow$ D'après le théorème spectral, il existe une base orthonormée $(X_1, \\dots, X_n)$ de vecteurs propres, associés à $\\lambda_1, \\dots, \\lambda_n \\ge 0$. Soit $X = \\sum x_iX_i$. Alors $SX = \\sum\\lambda_ix_iX_i$, et comme la base est orthonormée, $X^{\\mathsf T}SX = \\sum\\lambda_ix_i^2 \\ge 0$.",
+    "corrige": "$\\Rightarrow$ Supposons $S \\in S_n^+$. Soit $\\lambda$ une valeur propre de $S$ et $X \\neq 0$ un vecteur propre associé. Alors $0 \\le X^{\\mathsf T}SX = \\lambda\\|X\\|^2$ et $\\|X\\|^2 > 0$, donc $\\lambda \\ge 0$.\n\n$\\Leftarrow$ Supposons que toutes les valeurs propres de $S$ sont positives ou nulles. Comme $S$ est symétrique réelle, le théorème spectral donne une base orthonormée $(X_1, \\dots, X_n)$ de $\\mathbb R^n$ formée de vecteurs propres de $S$, associés à $\\lambda_1, \\dots, \\lambda_n \\ge 0$. Soit $X = \\sum x_iX_i$ une colonne quelconque. Alors $SX = \\sum\\lambda_ix_iX_i$, et comme la base est orthonormée, $X^{\\mathsf T}SX = \\sum\\lambda_ix_i^2 \\ge 0$.",
     "criteres": [
      "Le théorème utilisé est nommé",
      "La réciproque (ou l'autre inclusion) est traitée"
@@ -391,7 +391,7 @@
     "indices": [
      "$X^{\\mathsf T}M^{\\mathsf T}MX = \\|MX\\|^2$."
     ],
-    "corrige": "$(M^{\\mathsf T}M)^{\\mathsf T} = M^{\\mathsf T}M$ : la matrice est symétrique. Pour toute colonne $X$, $X^{\\mathsf T}M^{\\mathsf T}MX = (MX)^{\\mathsf T}(MX) = \\|MX\\|^2 \\ge 0$. Donc $M^{\\mathsf T}M \\in S_n^+$.\n\nElle est dans $S_n^{++}$ si et seulement si $\\|MX\\|^2 > 0$ pour tout $X \\neq 0$, c'est-à-dire $MX \\neq 0$ pour tout $X \\neq 0$, c'est-à-dire $\\ker M = \\{0\\}$. Comme $M$ est carrée, cela équivaut à : $M$ est inversible.",
+    "corrige": "On a $(M^{\\mathsf T}M)^{\\mathsf T} = M^{\\mathsf T}M$, donc cette matrice est symétrique. Pour toute colonne $X$, $X^{\\mathsf T}M^{\\mathsf T}MX = (MX)^{\\mathsf T}(MX) = \\|MX\\|^2 \\ge 0$. Donc $M^{\\mathsf T}M \\in S_n^+$.\n\nElle est dans $S_n^{++}$ si et seulement si $\\|MX\\|^2 > 0$ pour tout $X \\neq 0$. Cela signifie que $MX \\neq 0$ pour tout $X \\neq 0$, c'est-à-dire que $\\ker M = \\{0\\}$. Comme $M$ est carrée, cela équivaut à : $M$ est inversible.",
     "criteres": [
      "La symétrie de $M^{\\mathsf T}M$ est vérifiée",
      "Le calcul $\\|MX\\|^2$ apparaît"
@@ -403,7 +403,7 @@
     "indices": [
      "Diagonalise $S$ avec une matrice **orthogonale**, puis prends la racine de chaque valeur propre."
     ],
-    "corrige": "D'après le théorème spectral, $S = PDP^{\\mathsf T}$ avec $P$ orthogonale et $D = \\mathrm{diag}(\\lambda_1, \\dots, \\lambda_n)$, où $\\lambda_i \\ge 0$ d'après la question 1. Posons $\\Delta = \\mathrm{diag}(\\sqrt{\\lambda_1}, \\dots, \\sqrt{\\lambda_n})$ et $R = P\\Delta P^{\\mathsf T}$.\n\n$R$ est symétrique ($R^{\\mathsf T} = P\\Delta^{\\mathsf T}P^{\\mathsf T} = R$), ses valeurs propres $\\sqrt{\\lambda_i}$ sont positives, donc $R \\in S_n^+$. Enfin $R^2 = P\\Delta P^{\\mathsf T}P\\Delta P^{\\mathsf T} = P\\Delta^2P^{\\mathsf T} = S$.",
+    "corrige": "D'après le théorème spectral, $S = PDP^{\\mathsf T}$ avec $P$ orthogonale et $D = \\mathrm{diag}(\\lambda_1, \\dots, \\lambda_n)$, où $\\lambda_i \\ge 0$ d'après la question 1. Posons $\\Delta = \\mathrm{diag}(\\sqrt{\\lambda_1}, \\dots, \\sqrt{\\lambda_n})$ et $R = P\\Delta P^{\\mathsf T}$.\n\nLa matrice $R$ est symétrique, car $R^{\\mathsf T} = P\\Delta^{\\mathsf T}P^{\\mathsf T} = R$. Comme $P^{\\mathsf T} = P^{-1}$, $R$ est semblable à $\\Delta$ : ses valeurs propres sont les $\\sqrt{\\lambda_i}$, qui sont positives. Donc $R \\in S_n^+$ d'après la question 1. Enfin $R^2 = P\\Delta P^{\\mathsf T}P\\Delta P^{\\mathsf T} = P\\Delta^2P^{\\mathsf T} = S$.",
     "criteres": [
      "$P$ est orthogonale, ce qui garantit que $R$ est symétrique",
      "On vérifie que $R$ est positive, pas seulement que $R^2 = S$"
@@ -416,7 +416,7 @@
      "Soit $R \\in S_n^+$ avec $R^2 = S$. Compare $\\ker(R - \\mu I_n)$ et $\\ker(S - \\mu^2I_n)$.",
      "Si $\\mu_1, \\dots, \\mu_k$ sont les valeurs propres distinctes de $R$, les $\\mu_i^2$ sont distincts car $\\mu_i \\ge 0$. Compare les dimensions."
     ],
-    "corrige": "Soit $R \\in S_n^+$ telle que $R^2 = S$, et $\\mu_1, \\dots, \\mu_k$ ses valeurs propres distinctes. Elles sont positives, donc les $\\mu_i^2$ sont **deux à deux distincts**. Si $RX = \\mu_iX$, alors $SX = R^2X = \\mu_i^2X$ : ainsi $\\ker(R - \\mu_iI_n) \\subset \\ker(S - \\mu_i^2I_n)$.\n\n$R$ est symétrique réelle donc diagonalisable : la somme des dimensions des $\\ker(R - \\mu_iI_n)$ vaut $n$. Les $\\ker(S - \\mu_i^2I_n)$ sont en somme directe, donc la somme de leurs dimensions est au plus $n$. Les inclusions sont donc des égalités, et les $\\mu_i^2$ sont toutes les valeurs propres de $S$.\n\nAinsi, sur chaque sous-espace propre $\\ker(S - \\lambda I_n)$, $R$ agit comme la multiplication par $\\sqrt\\lambda$. Comme $\\mathbb R^n$ est la somme de ces sous-espaces, $R$ est entièrement déterminée par $S$.",
+    "corrige": "Soit $R \\in S_n^+$ telle que $R^2 = S$, et $\\mu_1, \\dots, \\mu_k$ ses valeurs propres distinctes. Elles sont positives d'après la question 1, donc les $\\mu_i^2$ sont **deux à deux distincts**. Si $RX = \\mu_iX$, alors $SX = R^2X = \\mu_i^2X$ : ainsi $\\ker(R - \\mu_iI_n) \\subset \\ker(S - \\mu_i^2I_n)$.\n\nLa matrice $R$ est symétrique réelle, donc diagonalisable : la somme des dimensions des $\\ker(R - \\mu_iI_n)$ vaut $n$. Les $\\ker(S - \\mu_i^2I_n)$ sont en somme directe, car les $\\mu_i^2$ sont distincts, donc la somme de leurs dimensions est au plus $n$. Comme chacun contient $\\ker(R - \\mu_iI_n)$, les dimensions sont égales deux à deux. Les inclusions sont donc des égalités, et $S$ n'a pas d'autre valeur propre que les $\\mu_i^2$.\n\nAinsi, sur chaque sous-espace propre $\\ker(S - \\lambda I_n)$, $R$ agit comme la multiplication par $\\sqrt\\lambda$. Comme $\\mathbb R^n$ est la somme de ces sous-espaces, $R$ est entièrement déterminée par $S$.",
     "criteres": [
      "On utilise que les $\\mu_i$ sont positifs pour que les carrés soient distincts",
      "L'égalité des noyaux est prouvée par les dimensions",
@@ -429,7 +429,7 @@
     "indices": [
      "Deux vecteurs propres se voient sans calcul : essaie $(1, 1)$ et $(1, -1)$."
     ],
-    "corrige": "$S\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} = 9\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$ et $S\\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}$. Donc $R = \\sqrt S$ a les mêmes vecteurs propres, avec les valeurs propres $3$ et $1$.\n\n$R = \\begin{pmatrix} a & b \\\\ b & a \\end{pmatrix}$ avec $a + b = 3$ et $a - b = 1$, soit $\\sqrt S = \\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}$. Vérification : son carré est bien $S$.",
+    "corrige": "Posons $U = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$ et $V = \\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}$. On calcule $SU = 9U$ et $SV = V$. La matrice $S$ est symétrique et ses valeurs propres $9$ et $1$ sont positives, donc $S \\in S_2^+$. D'après la question 4, $R = \\sqrt S$ vérifie $RU = 3U$ et $RV = V$.\n\nLa première colonne de $R$ est l'image de $\\frac12(U + V)$, c'est-à-dire $\\frac12(3U + V) = \\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$. La seconde est l'image de $\\frac12(U - V)$, c'est-à-dire $\\frac12(3U - V) = \\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$. Donc $\\sqrt S = \\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}$. On vérifie que son carré est bien $\\begin{pmatrix} 5 & 4 \\\\ 4 & 5 \\end{pmatrix} = S$.",
     "criteres": [
      "Les deux valeurs propres sont trouvées",
      "Le résultat est vérifié par le calcul du carré"
@@ -442,7 +442,7 @@
      "Analyse : si $A = OS$, que vaut $A^{\\mathsf T}A$ ?",
      "Synthèse : pose $S = \\sqrt{A^{\\mathsf T}A}$ et $O = AS^{-1}$, puis calcule $O^{\\mathsf T}O$."
     ],
-    "corrige": "**Analyse (unicité).** Si $A = OS$, alors $A^{\\mathsf T}A = S^{\\mathsf T}O^{\\mathsf T}OS = S^2$. Comme $S \\in S_n^+$, la question 4 impose $S = \\sqrt{A^{\\mathsf T}A}$. Cette matrice est inversible, donc $O = AS^{-1}$ est aussi déterminée.\n\n**Synthèse (existence).** $A$ est inversible, donc $A^{\\mathsf T}A \\in S_n^{++}$ (question 2). Posons $S = \\sqrt{A^{\\mathsf T}A}$. Ses valeurs propres sont les racines carrées de réels strictement positifs, donc $S \\in S_n^{++}$ et $S$ est inversible. Posons $O = AS^{-1}$. Alors\n$$O^{\\mathsf T}O = S^{-1}A^{\\mathsf T}AS^{-1} = S^{-1}S^2S^{-1} = I_n.$$\nDonc $O$ est orthogonale et $A = OS$.",
+    "corrige": "**Remarque préliminaire.** Le raisonnement de la question 1, avec des inégalités strictes, montre qu'une matrice symétrique réelle est dans $S_n^{++}$ si et seulement si toutes ses valeurs propres sont strictement positives. En particulier, une matrice de $S_n^{++}$ est inversible, car $0$ n'est pas valeur propre.\n\n**Analyse (unicité).** Supposons $A = OS$ avec $O$ orthogonale et $S \\in S_n^{++}$. Comme $S^{\\mathsf T} = S$ et $O^{\\mathsf T}O = I_n$, on a $A^{\\mathsf T}A = S^{\\mathsf T}O^{\\mathsf T}OS = S^2$. Comme $S \\in S_n^+$, la question 4 impose $S = \\sqrt{A^{\\mathsf T}A}$. La matrice $S$ est inversible, donc $O = AS^{-1}$ est aussi déterminée.\n\n**Synthèse (existence).** $A$ est inversible, donc $A^{\\mathsf T}A \\in S_n^{++}$ d'après la question 2. Posons $S = \\sqrt{A^{\\mathsf T}A}$. Cette matrice est symétrique et ses valeurs propres sont les racines carrées de celles de $A^{\\mathsf T}A$, qui sont strictement positives. Donc $S \\in S_n^{++}$ et $S$ est inversible. Posons $O = AS^{-1}$. Comme $S^{-1}$ est symétrique,\n$$O^{\\mathsf T}O = S^{-1}A^{\\mathsf T}AS^{-1} = S^{-1}S^2S^{-1} = I_n.$$\nDonc $O$ est orthogonale et $A = OS$.",
     "criteres": [
      "L'existence et l'unicité sont traitées séparément",
      "$S$ est inversible : c'est justifié avant d'écrire $S^{-1}$",
@@ -455,14 +455,14 @@
     "indices": [
      "$\\det O = \\pm1$ et $\\det S > 0$."
     ],
-    "corrige": "$\\det A = \\det O\\,\\det S$ avec $\\det O = \\pm1$. Comme $\\det S > 0$ (produit de valeurs propres strictement positives), $\\det S = |\\det A|$.\n\nSi $A$ est orthogonale, $A = A \\times I_n$ avec $A$ orthogonale et $I_n \\in S_n^{++}$. Par unicité, $O = A$ et $S = I_n$.",
+    "corrige": "On a $\\det A = \\det O\\,\\det S$. De plus $\\det O = \\pm1$, car $O^{\\mathsf T}O = I_n$ donne $(\\det O)^2 = 1$. Donc $|\\det A| = |\\det S|$. Comme $\\det S > 0$ (produit de valeurs propres strictement positives), $\\det S = |\\det A|$.\n\nSi $A$ est orthogonale, $A = A \\times I_n$ avec $A$ orthogonale et $I_n \\in S_n^{++}$. Par unicité, $O = A$ et $S = I_n$.",
     "criteres": [
      "Le signe de $\\det S$ est justifié",
      "L'unicité est invoquée pour conclure"
     ]
    }
   ],
-  "bilan": "Le **théorème spectral** est la clé : on diagonalise dans une base orthonormée, on agit sur les valeurs propres, on revient. Le schéma « analyse puis synthèse » donne unicité puis existence. L'analogie à retenir : $A = OS$ est l'écriture $z = e^{i\\theta}\\rho$ des matrices."
+  "bilan": "Le **théorème spectral** est la clé : on diagonalise dans une base orthonormée, on agit sur les valeurs propres, puis on revient à la base de départ. Dans le schéma « analyse puis synthèse », l'analyse donne l'unicité et la synthèse donne l'existence. Tu peux retenir une analogie : la décomposition $A = OS$ d'une matrice inversible ressemble à l'écriture $z = e^{i\\theta}\\rho$ d'un nombre complexe non nul."
  },
  {
   "id": "ordre-fini",
@@ -496,7 +496,7 @@
      "$X^m - 1$ annule $A$.",
      "La trace est un entier, et c'est la somme des deux valeurs propres."
     ],
-    "corrige": "Le polynôme $X^m - 1$ annule $A$ et il est scindé à racines simples dans $\\mathbb C$ : $A$ est diagonalisable dans $M_2(\\mathbb C)$. Ses valeurs propres $\\lambda, \\mu$ sont des racines $m$-ièmes de l'unité, donc de module $1$.\n\n$\\mathrm{tr}\\,A = \\lambda + \\mu$, donc $|\\mathrm{tr}\\,A| \\le |\\lambda| + |\\mu| = 2$. Comme $A$ est à coefficients entiers, $\\mathrm{tr}\\,A$ est un entier compris entre $-2$ et $2$.",
+    "corrige": "Le polynôme $X^m - 1$ annule $A$ et il est scindé à racines simples dans $\\mathbb C$ : $A$ est diagonalisable dans $M_2(\\mathbb C)$. Ses valeurs propres $\\lambda, \\mu$ sont des racines $m$-ièmes de l'unité, donc de module $1$.\n\nLa trace est la somme des valeurs propres : $\\mathrm{tr}\\,A = \\lambda + \\mu$, donc $|\\mathrm{tr}\\,A| \\le |\\lambda| + |\\mu| = 2$. Comme $A$ est à coefficients entiers, $\\mathrm{tr}\\,A$ est un entier compris entre $-2$ et $2$.",
     "criteres": [
      "« Scindé à racines simples » est écrit",
      "Le caractère entier de la trace est utilisé"
@@ -508,7 +508,7 @@
     "indices": [
      "Quand a-t-on $\\lambda + \\mu = 2$ avec $|\\lambda| = |\\mu| = 1$ ? Regarde les parties réelles."
     ],
-    "corrige": "Supposons $\\mathrm{tr}\\,A = 2$. Alors $\\mathrm{Re}\\,\\lambda + \\mathrm{Re}\\,\\mu = 2$, avec $\\mathrm{Re}\\,\\lambda \\le 1$ et $\\mathrm{Re}\\,\\mu \\le 1$. Donc $\\mathrm{Re}\\,\\lambda = \\mathrm{Re}\\,\\mu = 1$, et comme les modules valent $1$, $\\lambda = \\mu = 1$. La matrice $A$ est **diagonalisable** avec $1$ pour seule valeur propre, donc $A = I_2$.\n\nSi $\\mathrm{tr}\\,A = -2$, on applique ce résultat à $-A$, qui vérifie $(-A)^{2m} = I_2$ et a pour trace $2$ : $A = -I_2$.",
+    "corrige": "Supposons $\\mathrm{tr}\\,A = 2$. Alors $\\mathrm{Re}\\,\\lambda + \\mathrm{Re}\\,\\mu = 2$, avec $\\mathrm{Re}\\,\\lambda \\le 1$ et $\\mathrm{Re}\\,\\mu \\le 1$. Donc $\\mathrm{Re}\\,\\lambda = \\mathrm{Re}\\,\\mu = 1$, et comme les modules valent $1$, $\\lambda = \\mu = 1$. La matrice $A$ est **diagonalisable** avec $1$ pour seule valeur propre, donc $A = I_2$.\n\nSupposons $\\mathrm{tr}\\,A = -2$. La matrice $-A$ est à coefficients entiers, vérifie $(-A)^{2m} = I_2$, et a pour déterminant $1$ et pour trace $2$. On peut donc lui appliquer ce qui précède : $-A = I_2$, soit $A = -I_2$.",
     "criteres": [
      "La diagonalisabilité est utilisée pour conclure $A = I_2$",
      "Le cas $-2$ est traité"
@@ -521,7 +521,7 @@
      "Écris $\\chi_A = X^2 - (\\mathrm{tr}\\,A)X + 1$ et applique Cayley-Hamilton.",
      "$X^3 - 1 = (X - 1)(X^2 + X + 1)$ et $X^3 + 1 = (X + 1)(X^2 - X + 1)$."
     ],
-    "corrige": "D'après le théorème de Cayley-Hamilton, $A^2 - (\\mathrm{tr}\\,A)A + I_2 = 0$.\n- $\\mathrm{tr}\\,A = -1$ : $A^2 + A + I_2 = 0$, donc $A^3 - I_2 = (A - I_2)(A^2 + A + I_2) = 0$. L'ordre divise $3$, et $A \\neq I_2$ (sa trace n'est pas $2$) : l'ordre est $3$.\n- $\\mathrm{tr}\\,A = 0$ : $A^2 = -I_2 \\neq I_2$ et $A^4 = I_2$. L'ordre divise $4$ mais pas $2$ : l'ordre est $4$.\n- $\\mathrm{tr}\\,A = 1$ : $A^2 - A + I_2 = 0$, donc $A^3 + I_2 = 0$, soit $A^3 = -I_2$ et $A^6 = I_2$. L'ordre divise $6$. Il ne divise pas $3$ car $A^3 \\neq I_2$. Il ne vaut pas $2$ : $A^2 = I_2$ donnerait $A = A^2 + I_2 = 2I_2$, de trace $4$. L'ordre est $6$.",
+    "corrige": "Comme $\\det A = 1$, on a $\\chi_A = X^2 - (\\mathrm{tr}\\,A)X + 1$. D'après le théorème de Cayley-Hamilton, $A^2 - (\\mathrm{tr}\\,A)A + I_2 = 0$.\n- **Cas $\\mathrm{tr}\\,A = -1$.** On a $A^2 + A + I_2 = 0$, donc $A^3 - I_2 = (A - I_2)(A^2 + A + I_2) = 0$. L'ordre de $A$ divise $3$. Il ne vaut pas $1$, car $A \\neq I_2$ (la trace de $I_2$ est $2$). L'ordre est donc $3$.\n- **Cas $\\mathrm{tr}\\,A = 0$.** On a $A^2 = -I_2 \\neq I_2$ et $A^4 = I_2$. L'ordre de $A$ divise $4$ mais ne divise pas $2$ : il vaut $4$.\n- **Cas $\\mathrm{tr}\\,A = 1$.** On a $A^2 - A + I_2 = 0$, donc $A^3 + I_2 = (A + I_2)(A^2 - A + I_2) = 0$. Ainsi $A^3 = -I_2$ et $A^6 = I_2$, donc l'ordre de $A$ divise $6$. Il ne divise pas $3$, car $A^3 \\neq I_2$. Il ne vaut pas $2$, car $A^2 = I_2$ donnerait $A = A^2 + I_2 = 2I_2$, dont la trace est $4$. L'ordre est donc $6$.",
     "criteres": [
      "Le théorème utilisé est nommé",
      "On prouve que l'ordre est **exactement** $3$, $4$, $6$, pas seulement qu'il divise"
@@ -546,7 +546,7 @@
      "Rassemble les questions 3 à 5.",
      "Pour les exemples, cherche $\\begin{pmatrix} 0 & -1 \\\\ 1 & t \\end{pmatrix}$ : déterminant $1$, trace $t$."
     ],
-    "corrige": "Soit $A \\in GL_2(\\mathbb Z)$ d'ordre fini. D'après la question 1, $\\det A = \\pm1$. Les questions 3, 4 et 5 couvrent tous les cas : l'ordre est $1$, $2$, $3$, $4$ ou $6$.\n\nRéciproquement, chacun est atteint, par des matrices entières de déterminant $1$ :\n- ordre $1$ : $I_2$ ; ordre $2$ : $-I_2$ ;\n- ordre $3$ : $\\begin{pmatrix} 0 & -1 \\\\ 1 & -1 \\end{pmatrix}$ (trace $-1$) ;\n- ordre $4$ : $\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$ (trace $0$) ;\n- ordre $6$ : $\\begin{pmatrix} 0 & -1 \\\\ 1 & 1 \\end{pmatrix}$ (trace $1$).\n\nPour ces trois dernières, $\\chi_A = X^2 - tX + 1$ avec $t \\in \\{-1, 0, 1\\}$ : le calcul de la question 4, qui n'utilise que Cayley-Hamilton, montre qu'elles sont bien d'ordre fini, égal à $3$, $4$ et $6$.",
+    "corrige": "Soit $A \\in GL_2(\\mathbb Z)$ d'ordre fini. D'après la question 1, $\\det A = \\pm1$.\n- Si $\\det A = 1$, la question 2 donne $\\mathrm{tr}\\,A \\in \\{-2, -1, 0, 1, 2\\}$. D'après la question 3, l'ordre est $1$ ou $2$ si la trace vaut $\\pm2$. D'après la question 4, il est $3$, $4$ ou $6$ dans les autres cas.\n- Si $\\det A = -1$, alors $A^2 = I_2$ d'après la question 5, et $A \\neq I_2$ car $\\det I_2 = 1$. L'ordre est donc $2$.\n\nAinsi, l'ordre de $A$ est $1$, $2$, $3$, $4$ ou $6$.\n\nRéciproquement, chacun de ces ordres est atteint par une matrice entière de déterminant $1$ :\n- ordre $1$ : $I_2$ ; ordre $2$ : $-I_2$ ;\n- ordre $3$ : $\\begin{pmatrix} 0 & -1 \\\\ 1 & -1 \\end{pmatrix}$ (trace $-1$) ;\n- ordre $4$ : $\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$ (trace $0$) ;\n- ordre $6$ : $\\begin{pmatrix} 0 & -1 \\\\ 1 & 1 \\end{pmatrix}$ (trace $1$).\n\nPour les trois dernières, $\\chi_A = X^2 - tX + 1$ avec $t \\in \\{-1, 0, 1\\}$ : le calcul de la question 4, qui n'utilise que Cayley-Hamilton, montre qu'elles sont bien d'ordre fini, égal à $3$, $4$ et $6$.",
     "criteres": [
      "Tous les cas sont récapitulés",
      "Un exemple explicite est donné pour chaque ordre",
@@ -554,7 +554,7 @@
     ]
    }
   ],
-  "bilan": "Deux contraintes se rencontrent : les valeurs propres sont de **module 1** et la trace est un **entier**. Il ne reste que cinq valeurs possibles. C'est aussi pour cette raison qu'un pavage **périodique** du plan ne peut pas avoir de symétrie de rotation d'ordre $5$."
+  "bilan": "Deux contraintes se rencontrent : les valeurs propres sont de **module 1** et la trace est un **entier**. Il ne reste que cinq valeurs possibles pour la trace. C'est aussi pour cette raison qu'un pavage **périodique** du plan ne peut pas avoir de symétrie de rotation d'ordre $5$ : dans une base bien choisie, la matrice d'une telle rotation serait à coefficients entiers."
  },
  {
   "id": "sinus-itere",
@@ -576,7 +576,7 @@
      "Montre que l'intervalle $I = \\left]0, \\frac\\pi2\\right]$ est stable par $\\sin$.",
      "$\\sin x < x$ pour $x > 0$. La limite est un point fixe de $\\sin$."
     ],
-    "corrige": "Si $x \\in \\left]0, \\frac\\pi2\\right]$, alors $\\sin x \\in \\,]0, 1] \\subset \\left]0, \\frac\\pi2\\right]$. Par récurrence, $u_n \\in \\left]0, \\frac\\pi2\\right]$ pour tout $n$.\n\nPour $x \\in \\left]0, \\frac\\pi2\\right]$, on a $\\sin x < x$ : la fonction $x \\mapsto x - \\sin x$ est nulle en $0$ et strictement croissante sur $\\left[0, \\frac\\pi2\\right]$, car sa dérivée $1 - \\cos x$ est strictement positive sur $\\left]0, \\frac\\pi2\\right]$. Donc $u_{n+1} < u_n$ : la suite est strictement décroissante. Elle est minorée par $0$, donc elle converge vers un réel $\\ell \\in \\left[0, \\frac\\pi2\\right]$. Comme $\\sin$ est **continue**, $\\ell = \\sin\\ell$. Or $\\sin x < x$ si $x > 0$, donc $\\ell = 0$.",
+    "corrige": "Si $x \\in \\left]0, \\frac\\pi2\\right]$, alors $\\sin x \\in \\,]0, 1] \\subset \\left]0, \\frac\\pi2\\right]$. Or $u_0 \\in \\left]0, \\frac\\pi2\\right]$. Par récurrence, $u_n$ est bien défini et $u_n \\in \\left]0, \\frac\\pi2\\right]$ pour tout $n$.\n\nPour $x \\in \\left]0, \\frac\\pi2\\right]$, on a $\\sin x < x$. En effet, la fonction $x \\mapsto x - \\sin x$ est nulle en $0$ et strictement croissante sur $\\left[0, \\frac\\pi2\\right]$, car sa dérivée $1 - \\cos x$ est strictement positive sur $\\left]0, \\frac\\pi2\\right]$. Donc $u_{n+1} < u_n$ : la suite est strictement décroissante. Elle est minorée par $0$, donc elle converge vers un réel $\\ell \\in \\left[0, \\frac\\pi2\\right]$. Comme $\\sin$ est **continue**, on peut passer à la limite dans $u_{n+1} = \\sin(u_n)$, ce qui donne $\\ell = \\sin\\ell$. Or $\\sin x < x$ si $x > 0$, donc $\\ell = 0$.",
     "criteres": [
      "La stabilité de l'intervalle est prouvée en premier",
      "La continuité est invoquée pour passer à la limite"
@@ -588,7 +588,7 @@
     "indices": [
      "Rappelle-toi que $\\sin x \\sim x$ quand $x \\to 0$."
     ],
-    "corrige": "Comme $u_n \\to 0$ avec $u_n \\neq 0$, et $\\dfrac{\\sin x}x \\to 1$ quand $x \\to 0$, on obtient $\\dfrac{u_{n+1}}{u_n} = \\dfrac{\\sin u_n}{u_n} \\to 1$.",
+    "corrige": "Comme $u_n \\to 0$ avec $u_n \\neq 0$, et $\\dfrac{\\sin x}x \\to 1$ quand $x \\to 0$, on obtient $\\dfrac{u_{n+1}}{u_n} = \\dfrac{\\sin u_n}{u_n} \\to 1$, c'est-à-dire $u_{n+1} \\sim u_n$.",
     "criteres": [
      "On utilise $u_n \\to 0$",
      "On précise que $u_n \\neq 0$"
@@ -601,7 +601,7 @@
      "$\\sin x = x - \\frac{x^3}6 + o(x^3)$. Élève au carré.",
      "$\\frac1{1 - h} = 1 + h + o(h)$."
     ],
-    "corrige": "Au voisinage de $0$, $\\sin x = x - \\dfrac{x^3}6 + o(x^3)$, donc $\\sin^2x = x^2\\left(1 - \\dfrac{x^2}6 + o(x^2)\\right)^2 = x^2\\left(1 - \\dfrac{x^2}3 + o(x^2)\\right)$. Ainsi\n$$\\frac1{\\sin^2x} = \\frac1{x^2}\\left(1 + \\frac{x^2}3 + o(x^2)\\right) = \\frac1{x^2} + \\frac13 + o(1).$$\nD'où la limite annoncée.",
+    "corrige": "Au voisinage de $0$, $\\sin x = x - \\dfrac{x^3}6 + o(x^3)$, donc $\\sin^2x = x^2\\left(1 - \\dfrac{x^2}6 + o(x^2)\\right)^2 = x^2\\left(1 - \\dfrac{x^2}3 + o(x^2)\\right)$. Comme $\\frac1{1 - h} = 1 + h + o(h)$ quand $h \\to 0$, on obtient pour $x \\neq 0$\n$$\\frac1{\\sin^2x} = \\frac1{x^2}\\left(1 + \\frac{x^2}3 + o(x^2)\\right) = \\frac1{x^2} + \\frac13 + o(1).$$\nDonc $\\dfrac1{\\sin^2x} - \\dfrac1{x^2} = \\dfrac13 + o(1) \\to \\dfrac13$.",
     "criteres": [
      "L'ordre du développement est suffisant dès le départ",
      "Les $o(\\cdot)$ sont écrits à chaque ligne"
@@ -614,7 +614,7 @@
      "Ramène-toi à $\\ell = 0$. Fixe $\\varepsilon > 0$ et coupe la somme en deux.",
      "Le début de la somme est une constante, divisée par $n$."
     ],
-    "corrige": "Quitte à remplacer $v_n$ par $v_n - \\ell$, on suppose $\\ell = 0$. Soit $\\varepsilon > 0$. Il existe $N$ tel que $|v_k| \\le \\varepsilon$ pour tout $k \\ge N$. Pour $n > N$ :\n$$\\left|\\frac1n\\sum_{k=0}^{n-1}v_k\\right| \\le \\frac1n\\sum_{k=0}^{N-1}|v_k| + \\frac1n\\sum_{k=N}^{n-1}|v_k| \\le \\frac Cn + \\varepsilon, \\qquad C = \\sum_{k=0}^{N-1}|v_k|.$$\n$N$ est fixé, donc $C$ ne dépend pas de $n$, et $\\frac Cn \\le \\varepsilon$ pour $n$ assez grand. La moyenne est alors majorée par $2\\varepsilon$ en valeur absolue. D'où le résultat.",
+    "corrige": "La moyenne des $v_k - \\ell$ est égale à la moyenne des $v_k$ diminuée de $\\ell$. Quitte à remplacer $v_n$ par $v_n - \\ell$, on suppose donc $\\ell = 0$. Soit $\\varepsilon > 0$. Comme $v_n \\to 0$, il existe $N \\ge 1$ tel que $|v_k| \\le \\varepsilon$ pour tout $k \\ge N$. Pour $n > N$ :\n$$\\left|\\frac1n\\sum_{k=0}^{n-1}v_k\\right| \\le \\frac1n\\sum_{k=0}^{N-1}|v_k| + \\frac1n\\sum_{k=N}^{n-1}|v_k| \\le \\frac Cn + \\varepsilon, \\qquad C = \\sum_{k=0}^{N-1}|v_k|.$$\n$N$ est fixé, donc $C$ ne dépend pas de $n$, et $\\frac Cn \\le \\varepsilon$ pour $n$ assez grand. La moyenne est alors majorée par $2\\varepsilon$ en valeur absolue. Comme $\\varepsilon > 0$ est quelconque, elle tend vers $0$.",
     "criteres": [
      "« Soit $\\varepsilon > 0$ » est écrit, puis $N$ est choisi **en fonction de** $\\varepsilon$",
      "On dit que $C$ ne dépend pas de $n$"
@@ -627,7 +627,7 @@
      "Applique la question 3 à $x = u_k$, puis Cesàro à $v_k = \\frac1{u_{k+1}^2} - \\frac1{u_k^2}$.",
      "La somme est télescopique."
     ],
-    "corrige": "Comme $u_k \\to 0$, la question 3 donne $v_k = \\dfrac1{u_{k+1}^2} - \\dfrac1{u_k^2} \\to \\dfrac13$. D'après le lemme de Cesàro, $\\displaystyle\\frac1n\\sum_{k=0}^{n-1}v_k \\to \\frac13$. Or cette somme est télescopique :\n$$\\frac1n\\left(\\frac1{u_n^2} - \\frac1{u_0^2}\\right) \\to \\frac13.$$\nComme $\\dfrac1{nu_0^2} \\to 0$, on obtient $\\dfrac1{nu_n^2} \\to \\dfrac13$, donc $nu_n^2 \\to 3$. La suite étant positive, $\\sqrt n\\,u_n \\to \\sqrt3$, soit $u_n \\sim \\sqrt{\\dfrac3n}$.",
+    "corrige": "Comme $u_k \\to 0$ avec $u_k \\neq 0$, la question 3 appliquée à $x = u_k$ donne $v_k = \\dfrac1{u_{k+1}^2} - \\dfrac1{u_k^2} \\to \\dfrac13$. D'après le lemme de Cesàro, $\\displaystyle\\frac1n\\sum_{k=0}^{n-1}v_k \\to \\frac13$. Or cette somme est télescopique :\n$$\\frac1n\\left(\\frac1{u_n^2} - \\frac1{u_0^2}\\right) \\to \\frac13.$$\nComme $\\dfrac1{nu_0^2} \\to 0$, on obtient $\\dfrac1{nu_n^2} \\to \\dfrac13$, donc $nu_n^2 \\to 3$. La suite $(u_n)$ étant positive, on prend la racine carrée, qui est une fonction continue : $\\sqrt n\\,u_n \\to \\sqrt3$, soit $u_n \\sim \\sqrt{\\dfrac3n}$.",
     "criteres": [
      "La somme télescopique est écrite",
      "La positivité de $u_n$ est utilisée pour prendre la racine"
@@ -639,14 +639,14 @@
     "indices": [
      "Trouve un équivalent de $u_n^\\alpha$, puis compare à une série de Riemann."
     ],
-    "corrige": "On a $u_n^\\alpha \\sim \\dfrac{3^{\\alpha/2}}{n^{\\alpha/2}}$, et ces termes sont positifs. Par comparaison avec une série de Riemann, $\\sum u_n^\\alpha$ converge si et seulement si $\\dfrac\\alpha2 > 1$, c'est-à-dire $\\alpha > 2$.",
+    "corrige": "Soit $\\alpha \\in \\mathbb R$. D'après la question 5, $\\dfrac{u_n}{\\sqrt{3/n}} \\to 1$. En élevant à la puissance $\\alpha$, on obtient $u_n^\\alpha \\sim \\dfrac{3^{\\alpha/2}}{n^{\\alpha/2}}$. Ces termes sont positifs, donc $\\sum u_n^\\alpha$ est de même nature que la série de Riemann $\\sum\\dfrac1{n^{\\alpha/2}}$. Ainsi $\\sum u_n^\\alpha$ converge si et seulement si $\\dfrac\\alpha2 > 1$, c'est-à-dire $\\alpha > 2$.",
     "criteres": [
      "La positivité est mentionnée avant d'utiliser l'équivalent",
      "Une phrase de conclusion répond à la question posée"
     ]
    }
   ],
-  "bilan": "Méthode générale pour la vitesse de convergence quand $f'(\\ell) = 1$ : chercher un exposant $\\beta$ tel que $u_{n+1}^\\beta - u_n^\\beta$ ait une limite finie non nulle, puis appliquer le lemme de Cesàro. Ici, $\\beta = -2$ convient."
+  "bilan": "Voici une méthode qui marche souvent pour trouver la vitesse de convergence d'une suite $u_{n+1} = f(u_n)$ de limite $0$ quand $f'(0) = 1$. On cherche un exposant $\\beta$ tel que $u_{n+1}^\\beta - u_n^\\beta$ ait une limite finie non nulle, puis on applique le lemme de Cesàro. Ici, $\\beta = -2$ convient. Si la limite est un autre réel $\\ell$, on étudie de la même façon $|u_n - \\ell|$."
  },
  {
   "id": "wallis",
@@ -665,7 +665,7 @@
     "indices": [
      "$0 \\le \\sin t \\le 1$ sur $\\left[0, \\frac\\pi2\\right]$. Pour l'inégalité stricte, pense à la continuité."
     ],
-    "corrige": "Sur $\\left[0, \\frac\\pi2\\right]$, $0 \\le \\sin t \\le 1$, donc $\\sin^{n+1}t \\le \\sin^n t$. En intégrant, $W_{n+1} \\le W_n$.\n\nLa fonction $t \\mapsto \\sin^nt$ est continue, positive et non identiquement nulle sur ce segment : son intégrale est strictement positive.",
+    "corrige": "Sur $\\left[0, \\frac\\pi2\\right]$, $0 \\le \\sin t \\le 1$, donc $\\sin^{n+1}t \\le \\sin^n t$. En intégrant, $W_{n+1} \\le W_n$.\n\nLa fonction $t \\mapsto \\sin^nt$ est continue et positive sur ce segment, et elle n'est pas identiquement nulle, car elle vaut $1$ en $\\frac\\pi2$. Son intégrale est donc strictement positive : $W_n > 0$.",
     "criteres": [
      "La stricte positivité est justifiée par la continuité",
      "L'inégalité est écrite sur l'intervalle avant d'intégrer"
@@ -677,7 +677,7 @@
     "indices": [
      "Écris $\\sin^{n+2}t = \\sin^{n+1}t \\times \\sin t$ et intègre par parties."
     ],
-    "corrige": "Les fonctions $t \\mapsto \\sin^{n+1}t$ et $t \\mapsto -\\cos t$ sont de classe $\\mathcal C^1$ sur $\\left[0, \\frac\\pi2\\right]$. Par intégration par parties :\n$$W_{n+2} = \\Big[-\\cos t\\,\\sin^{n+1}t\\Big]_0^{\\pi/2} + (n + 1)\\int_0^{\\pi/2}\\cos^2t\\,\\sin^nt\\,\\mathrm dt.$$\nLe crochet est nul, et $\\cos^2t = 1 - \\sin^2t$ donne $W_{n+2} = (n + 1)(W_n - W_{n+2})$, d'où $(n + 2)W_{n+2} = (n + 1)W_n$.",
+    "corrige": "Les fonctions $t \\mapsto \\sin^{n+1}t$ et $t \\mapsto -\\cos t$ sont de classe $\\mathcal C^1$ sur $\\left[0, \\frac\\pi2\\right]$. Par intégration par parties :\n$$W_{n+2} = \\Big[-\\cos t\\,\\sin^{n+1}t\\Big]_0^{\\pi/2} + (n + 1)\\int_0^{\\pi/2}\\cos^2t\\,\\sin^nt\\,\\mathrm dt.$$\nLe crochet est nul, car $\\cos\\frac\\pi2 = 0$ et $\\sin^{n+1}0 = 0$. En remplaçant $\\cos^2t$ par $1 - \\sin^2t$, on obtient $W_{n+2} = (n + 1)(W_n - W_{n+2})$, d'où $(n + 2)W_{n+2} = (n + 1)W_n$.",
     "criteres": [
      "« De classe $\\mathcal C^1$ » est écrit avant l'intégration par parties",
      "Le crochet est évalué"
@@ -689,7 +689,7 @@
     "indices": [
      "Montre que cette quantité ne dépend pas de $n$."
     ],
-    "corrige": "Posons $p_n = (n + 1)W_{n+1}W_n$. D'après la question 2, $p_{n+1} = (n + 2)W_{n+2}W_{n+1} = (n + 1)W_nW_{n+1} = p_n$. La suite $(p_n)$ est constante, égale à $p_0 = W_1W_0 = 1 \\times \\dfrac\\pi2$.",
+    "corrige": "Posons $p_n = (n + 1)W_{n+1}W_n$. D'après la question 2, $p_{n+1} = (n + 2)W_{n+2}W_{n+1} = (n + 1)W_nW_{n+1} = p_n$. La suite $(p_n)$ est donc constante, égale à $p_0 = W_1W_0$. Or $W_0 = \\displaystyle\\int_0^{\\pi/2}\\mathrm dt = \\frac\\pi2$ et $W_1 = \\displaystyle\\int_0^{\\pi/2}\\sin t\\,\\mathrm dt = \\Big[-\\cos t\\Big]_0^{\\pi/2} = 1$. Donc $(n + 1)W_{n+1}W_n = \\dfrac\\pi2$ pour tout $n$.",
     "criteres": [
      "$W_0$ et $W_1$ sont calculés",
      "Une phrase de conclusion répond à la question posée"
@@ -701,7 +701,7 @@
     "indices": [
      "Encadre $\\dfrac{W_{n+1}}{W_n}$ entre $\\dfrac{W_{n+2}}{W_n}$ et $1$."
     ],
-    "corrige": "Par décroissance, $W_{n+2} \\le W_{n+1} \\le W_n$. En divisant par $W_n > 0$ : $\\dfrac{n + 1}{n + 2} \\le \\dfrac{W_{n+1}}{W_n} \\le 1$. Par encadrement, $W_{n+1} \\sim W_n$.\n\nDonc $\\dfrac\\pi2 = (n + 1)W_{n+1}W_n \\sim nW_n^2$, soit $W_n^2 \\sim \\dfrac\\pi{2n}$. Comme $W_n > 0$, $W_n \\sim \\sqrt{\\dfrac\\pi{2n}}$.",
+    "corrige": "Par décroissance, $W_{n+2} \\le W_{n+1} \\le W_n$. On divise par $W_n$, qui est strictement positif. Comme $\\dfrac{W_{n+2}}{W_n} = \\dfrac{n + 1}{n + 2}$ d'après la question 2, on obtient $\\dfrac{n + 1}{n + 2} \\le \\dfrac{W_{n+1}}{W_n} \\le 1$. Le membre de gauche tend vers $1$, donc par encadrement $\\dfrac{W_{n+1}}{W_n} \\to 1$, c'est-à-dire $W_{n+1} \\sim W_n$.\n\nComme $n + 1 \\sim n$, on en déduit $\\dfrac\\pi2 = (n + 1)W_{n+1}W_n \\sim nW_n^2$, soit $W_n^2 \\sim \\dfrac\\pi{2n}$. Comme $W_n > 0$, $W_n \\sim \\sqrt{\\dfrac\\pi{2n}}$.",
     "criteres": [
      "On divise par $W_n$ en rappelant qu'il est strictement positif",
      "L'encadrement est explicite"
@@ -713,7 +713,7 @@
     "indices": [
      "Effectue le changement de variable $x = \\sqrt n\\cos t$."
     ],
-    "corrige": "On pose $x = \\sqrt n\\cos t$. L'application $t \\mapsto \\sqrt n\\cos t$ est de classe $\\mathcal C^1$ sur $\\left[0, \\frac\\pi2\\right]$, avec $\\mathrm dx = -\\sqrt n\\sin t\\,\\mathrm dt$ ; $t = \\frac\\pi2$ donne $x = 0$ et $t = 0$ donne $x = \\sqrt n$. Donc\n$$\\int_0^{\\sqrt n}\\left(1 - \\frac{x^2}n\\right)^n\\mathrm dx = \\int_0^{\\pi/2}(1 - \\cos^2t)^n\\sqrt n\\sin t\\,\\mathrm dt = \\sqrt n\\int_0^{\\pi/2}\\sin^{2n+1}t\\,\\mathrm dt.$$",
+    "corrige": "On pose $x = \\sqrt n\\cos t$. L'application $t \\mapsto \\sqrt n\\cos t$ est de classe $\\mathcal C^1$ sur $\\left[0, \\frac\\pi2\\right]$, avec $\\mathrm dx = -\\sqrt n\\sin t\\,\\mathrm dt$. La borne $x = 0$ correspond à $t = \\frac\\pi2$, et la borne $x = \\sqrt n$ à $t = 0$. Le signe moins sert à remettre les bornes dans l'ordre croissant :\n$$\\int_0^{\\sqrt n}\\left(1 - \\frac{x^2}n\\right)^n\\mathrm dx = \\int_0^{\\pi/2}(1 - \\cos^2t)^n\\sqrt n\\sin t\\,\\mathrm dt = \\sqrt n\\int_0^{\\pi/2}\\sin^{2n+1}t\\,\\mathrm dt.$$\nOn a utilisé $(1 - \\cos^2t)^n\\sin t = \\sin^{2n+1}t$. La dernière intégrale est $W_{2n+1}$, d'où l'égalité demandée.",
     "criteres": [
      "Les bornes et le signe sont traités",
      "La fonction du changement de variable est de classe $\\mathcal C^1$"
@@ -726,7 +726,7 @@
      "Applique la convergence dominée à $f_n(x) = \\left(1 - \\frac{x^2}n\\right)^n$ si $x \\le \\sqrt n$, et $f_n(x) = 0$ sinon.",
      "Domination : $\\ln(1 - u) \\le -u$ pour $u \\in [0, 1[$."
     ],
-    "corrige": "Pour $n \\ge 1$, soit $f_n$ la fonction définie sur $[0, +\\infty[$ par $f_n(x) = \\left(1 - \\frac{x^2}n\\right)^n$ si $x \\le \\sqrt n$ et $f_n(x) = 0$ sinon. Elle est continue.\n- **Convergence simple.** Soit $x \\ge 0$. Pour $n > x^2$, $f_n(x) = \\exp\\left(n\\ln\\left(1 - \\frac{x^2}n\\right)\\right)$. Comme $n\\ln\\left(1 - \\frac{x^2}n\\right) \\to -x^2$, on a $f_n(x) \\to e^{-x^2}$, qui est continue.\n- **Domination.** Pour $u \\in [0, 1[$, $\\ln(1 - u) \\le -u$, donc $0 \\le f_n(x) \\le e^{-x^2}$ pour tous $n$ et $x$. La fonction $\\varphi : x \\mapsto e^{-x^2}$ ne dépend pas de $n$. Elle est intégrable sur $[0, +\\infty[$ : elle est continue et $x^2e^{-x^2} \\to 0$ en $+\\infty$.\n\nPar le théorème de convergence dominée, $\\displaystyle\\int_0^{+\\infty}e^{-x^2}\\,\\mathrm dx = \\lim_{n \\to \\infty}\\sqrt n\\,W_{2n+1}$. Or $\\sqrt n\\,W_{2n+1} \\sim \\sqrt n\\sqrt{\\dfrac\\pi{2(2n + 1)}} \\to \\sqrt{\\dfrac\\pi4} = \\dfrac{\\sqrt\\pi}2$.",
+    "corrige": "Pour $n \\ge 1$, soit $f_n$ la fonction définie sur $[0, +\\infty[$ par $f_n(x) = \\left(1 - \\frac{x^2}n\\right)^n$ si $x \\le \\sqrt n$ et $f_n(x) = 0$ sinon. Elle est continue, car $\\left(1 - \\frac{x^2}n\\right)^n$ s'annule en $x = \\sqrt n$.\n- **Convergence simple.** Soit $x \\ge 0$. Pour $n > x^2$, $f_n(x) = \\exp\\left(n\\ln\\left(1 - \\frac{x^2}n\\right)\\right)$. Comme $\\ln(1 + h) \\sim h$ quand $h \\to 0$, on a $n\\ln\\left(1 - \\frac{x^2}n\\right) \\to -x^2$, donc $f_n(x) \\to e^{-x^2}$. La fonction limite est continue.\n- **Domination.** Si $x < \\sqrt n$, on pose $u = \\frac{x^2}n \\in [0, 1[$. L'inégalité $\\ln(1 - u) \\le -u$ donne $n\\ln\\left(1 - \\frac{x^2}n\\right) \\le -x^2$, donc $0 \\le f_n(x) \\le e^{-x^2}$. Si $x \\ge \\sqrt n$, alors $f_n(x) = 0$ et cet encadrement reste vrai. La fonction $\\varphi : x \\mapsto e^{-x^2}$ ne dépend pas de $n$. Elle est intégrable sur $[0, +\\infty[$, car elle est continue et $x^2e^{-x^2} \\to 0$ en $+\\infty$, donc $\\varphi(x) = o\\left(\\frac1{x^2}\\right)$.\n\nD'après la question 5, $\\displaystyle\\int_0^{+\\infty}f_n = \\int_0^{\\sqrt n}\\left(1 - \\frac{x^2}n\\right)^n\\mathrm dx = \\sqrt n\\,W_{2n+1}$. Par le théorème de convergence dominée, $\\displaystyle\\int_0^{+\\infty}e^{-x^2}\\,\\mathrm dx = \\lim_{n \\to \\infty}\\sqrt n\\,W_{2n+1}$. D'après la question 4, $\\sqrt n\\,W_{2n+1} \\sim \\sqrt n\\sqrt{\\dfrac\\pi{2(2n + 1)}} \\to \\sqrt{\\dfrac\\pi4} = \\dfrac{\\sqrt\\pi}2$. L'intégrale vaut donc $\\dfrac{\\sqrt\\pi}2$.",
     "criteres": [
      "Le théorème utilisé est nommé",
      "La fonction dominante est donnée, indépendante du paramètre, et son intégrabilité est justifiée",
@@ -755,7 +755,7 @@
      "$f$ est paire : que valent les $b_n$ ?",
      "Pour calculer $a_n$ avec $n \\ge 1$, intègre deux fois par parties."
     ],
-    "corrige": "$f$ est paire, donc $b_n = 0$ pour tout $n \\ge 1$. Ensuite $a_0 = \\dfrac2\\pi\\displaystyle\\int_0^\\pi x^2\\,\\mathrm dx = \\dfrac{2\\pi^2}3$. Pour $n \\ge 1$, deux intégrations par parties donnent\n$$a_n = \\frac2\\pi\\int_0^\\pi x^2\\cos(nx)\\,\\mathrm dx = -\\frac4{\\pi n}\\int_0^\\pi x\\sin(nx)\\,\\mathrm dx = \\frac4{\\pi n^2}\\Big[x\\cos(nx)\\Big]_0^\\pi = \\frac{4(-1)^n}{n^2}.$$\n(Dans la dernière étape, l'intégrale restante $\\int_0^\\pi\\cos(nx)\\,\\mathrm dx$ est nulle.)",
+    "corrige": "La fonction $f$ est paire, donc $x \\mapsto f(x)\\sin(nx)$ est impaire et $b_n = 0$ pour tout $n \\ge 1$. De même, $x \\mapsto f(x)\\cos(nx)$ est paire, donc $a_n$ est le double de l'intégrale sur $[0, \\pi]$, divisé par $\\pi$. Ainsi $a_0 = \\dfrac2\\pi\\displaystyle\\int_0^\\pi x^2\\,\\mathrm dx = \\dfrac{2\\pi^2}3$. Pour $n \\ge 1$, deux intégrations par parties, avec des fonctions de classe $\\mathcal C^1$ sur $[0, \\pi]$, donnent\n$$a_n = \\frac2\\pi\\int_0^\\pi x^2\\cos(nx)\\,\\mathrm dx = -\\frac4{\\pi n}\\int_0^\\pi x\\sin(nx)\\,\\mathrm dx = \\frac4{\\pi n^2}\\Big[x\\cos(nx)\\Big]_0^\\pi = \\frac{4(-1)^n}{n^2}.$$\nDans la première étape, le crochet est nul, car $\\sin(n\\pi) = \\sin 0 = 0$. Dans la seconde, c'est l'intégrale restante $\\int_0^\\pi\\cos(nx)\\,\\mathrm dx$ qui est nulle. On conclut avec $\\cos(n\\pi) = (-1)^n$.",
     "criteres": [
      "La parité est utilisée",
      "Le cas $n = 0$ est traité à part"
@@ -767,7 +767,7 @@
     "indices": [
      "$f$ est-elle continue sur $\\mathbb R$ ? De classe $\\mathcal C^1$ par morceaux ?"
     ],
-    "corrige": "$f$ est continue sur $\\mathbb R$ : elle l'est sur $[-\\pi, \\pi]$ et $f(-\\pi) = f(\\pi)$, donc le raccord est continu. Elle est aussi de classe $\\mathcal C^1$ par morceaux. Sa série de Fourier converge donc **normalement** sur $\\mathbb R$, et sa somme est $f$. On retrouve la convergence normale directement : $\\left|\\dfrac{(-1)^n}{n^2}\\cos(nx)\\right| \\le \\dfrac1{n^2}$.\n\nComme le terme constant de la série est $\\dfrac{a_0}2 = \\dfrac{\\pi^2}3$, on obtient la formule.",
+    "corrige": "La fonction $f$ est continue sur $\\mathbb R$ : elle l'est sur $[-\\pi, \\pi]$ et $f(-\\pi) = f(\\pi)$, donc le raccord est continu. Elle est aussi de classe $\\mathcal C^1$ par morceaux, car elle coïncide avec un polynôme sur $[-\\pi, \\pi]$. D'après le théorème de convergence normale des séries de Fourier, sa série de Fourier converge donc **normalement** sur $\\mathbb R$, et sa somme est $f$.\n\nLe terme constant de la série est $\\dfrac{a_0}2 = \\dfrac{\\pi^2}3$, et $a_n = \\dfrac{4(-1)^n}{n^2}$, $b_n = 0$ pour $n \\ge 1$. On obtient donc la formule.\n\nOui, la convergence est normale. On le retrouve directement, car $\\left|\\dfrac{(-1)^n}{n^2}\\cos(nx)\\right| \\le \\dfrac1{n^2}$ pour tout $x$ et la série $\\sum\\frac1{n^2}$ converge.",
     "criteres": [
      "La continuité est vérifiée au raccord $\\pm\\pi$",
      "Les hypothèses du théorème cité sont vérifiées une par une",
@@ -780,7 +780,7 @@
     "indices": [
      "Évalue en $x = \\pi$ et en $x = 0$."
     ],
-    "corrige": "En $x = \\pi$ : $\\cos(n\\pi) = (-1)^n$, donc $\\pi^2 = \\dfrac{\\pi^2}3 + 4\\displaystyle\\sum_{n \\ge 1}\\frac1{n^2}$, soit $\\displaystyle\\sum_{n=1}^{+\\infty}\\frac1{n^2} = \\frac{\\pi^2}6$.\n\nEn $x = 0$ : $0 = \\dfrac{\\pi^2}3 + 4\\displaystyle\\sum_{n \\ge 1}\\frac{(-1)^n}{n^2}$, soit $\\displaystyle\\sum_{n=1}^{+\\infty}\\frac{(-1)^{n+1}}{n^2} = \\frac{\\pi^2}{12}$.",
+    "corrige": "On prend d'abord $x = \\pi$. Comme $\\cos(n\\pi) = (-1)^n$ et $(-1)^n(-1)^n = 1$, la formule donne $\\pi^2 = \\dfrac{\\pi^2}3 + 4\\displaystyle\\sum_{n \\ge 1}\\frac1{n^2}$, soit $\\displaystyle\\sum_{n=1}^{+\\infty}\\frac1{n^2} = \\frac{\\pi^2}6$.\n\nOn prend ensuite $x = 0$. Comme $\\cos 0 = 1$, la formule donne $0 = \\dfrac{\\pi^2}3 + 4\\displaystyle\\sum_{n \\ge 1}\\frac{(-1)^n}{n^2}$, soit $\\displaystyle\\sum_{n=1}^{+\\infty}\\frac{(-1)^{n+1}}{n^2} = \\frac{\\pi^2}{12}$.",
     "criteres": [
      "Le point choisi est annoncé",
      "Une phrase de conclusion répond à la question posée"
@@ -792,7 +792,7 @@
     "indices": [
      "La formule de Parseval s'écrit $\\displaystyle\\frac1{2\\pi}\\int_{-\\pi}^\\pi f^2 = \\frac{a_0^2}4 + \\frac12\\sum_{n \\ge 1}(a_n^2 + b_n^2)$."
     ],
-    "corrige": "$f$ est continue et $2\\pi$-périodique : la formule de Parseval s'applique. D'une part $\\dfrac1{2\\pi}\\displaystyle\\int_{-\\pi}^\\pi x^4\\,\\mathrm dx = \\dfrac{\\pi^4}5$. D'autre part $\\dfrac{a_0^2}4 = \\dfrac{\\pi^4}9$ et $\\dfrac12a_n^2 = \\dfrac8{n^4}$. Donc\n$$\\frac{\\pi^4}5 = \\frac{\\pi^4}9 + 8\\sum_{n=1}^{+\\infty}\\frac1{n^4}, \\qquad \\text{soit} \\qquad \\sum_{n=1}^{+\\infty}\\frac1{n^4} = \\frac18 \\times \\frac{4\\pi^4}{45} = \\frac{\\pi^4}{90}.$$",
+    "corrige": "$f$ est continue et $2\\pi$-périodique, donc la formule de Parseval s'applique : $\\displaystyle\\frac1{2\\pi}\\int_{-\\pi}^\\pi f^2 = \\frac{a_0^2}4 + \\frac12\\sum_{n \\ge 1}(a_n^2 + b_n^2)$. D'une part $\\dfrac1{2\\pi}\\displaystyle\\int_{-\\pi}^\\pi x^4\\,\\mathrm dx = \\dfrac{\\pi^4}5$. D'autre part $\\dfrac{a_0^2}4 = \\dfrac{\\pi^4}9$ et, pour $n \\ge 1$, $\\dfrac12(a_n^2 + b_n^2) = \\dfrac12a_n^2 = \\dfrac8{n^4}$. Donc\n$$\\frac{\\pi^4}5 = \\frac{\\pi^4}9 + 8\\sum_{n=1}^{+\\infty}\\frac1{n^4}, \\qquad \\text{soit} \\qquad \\sum_{n=1}^{+\\infty}\\frac1{n^4} = \\frac18 \\times \\frac{4\\pi^4}{45} = \\frac{\\pi^4}{90}.$$",
     "criteres": [
      "La formule de Parseval est écrite avec les bons coefficients",
      "Le théorème utilisé est nommé"
@@ -805,7 +805,7 @@
      "Exprime les coefficients $c_n(g')$ à l'aide de $c_n(g)$.",
      "Applique Parseval à $g$ **et** à $g'$. Que vaut $c_0(g)$ ?"
     ],
-    "corrige": "Notons $c_n(h) = \\displaystyle\\frac1{2\\pi}\\int_{-\\pi}^\\pi h(x)e^{-inx}\\,\\mathrm dx$. Comme $g$ est de classe $\\mathcal C^1$, une intégration par parties donne $c_n(g') = in\\,c_n(g)$ pour tout $n \\in \\mathbb Z$ : le crochet est nul par périodicité. De plus $c_0(g) = 0$ par hypothèse.\n\n$g$ et $g'$ sont continues et $2\\pi$-périodiques. Par Parseval :\n$$\\frac1{2\\pi}\\int_{-\\pi}^\\pi g'^2 = \\sum_{n \\in \\mathbb Z}n^2|c_n(g)|^2 \\ge \\sum_{n \\neq 0}|c_n(g)|^2 = \\frac1{2\\pi}\\int_{-\\pi}^\\pi g^2,$$\ncar $n^2 \\ge 1$ pour $n \\neq 0$ et $c_0(g) = 0$.",
+    "corrige": "Notons $c_n(h) = \\displaystyle\\frac1{2\\pi}\\int_{-\\pi}^\\pi h(x)e^{-inx}\\,\\mathrm dx$. Comme $g$ est de classe $\\mathcal C^1$, on peut intégrer par parties : pour tout $n \\in \\mathbb Z$,\n$$c_n(g') = \\frac1{2\\pi}\\Big[g(x)e^{-inx}\\Big]_{-\\pi}^\\pi + \\frac{in}{2\\pi}\\int_{-\\pi}^\\pi g(x)e^{-inx}\\,\\mathrm dx = in\\,c_n(g).$$\nLe crochet est nul, car $x \\mapsto g(x)e^{-inx}$ est $2\\pi$-périodique. De plus $c_0(g) = 0$, car l'intégrale de $g$ est nulle par hypothèse.\n\nLes fonctions $g$ et $g'$ sont continues et $2\\pi$-périodiques. On peut donc appliquer la formule de Parseval aux deux :\n$$\\frac1{2\\pi}\\int_{-\\pi}^\\pi g'^2 = \\sum_{n \\in \\mathbb Z}n^2|c_n(g)|^2 \\ge \\sum_{n \\neq 0}|c_n(g)|^2 = \\frac1{2\\pi}\\int_{-\\pi}^\\pi g^2,$$\ncar $n^2 \\ge 1$ pour $n \\neq 0$ et $c_0(g) = 0$.",
     "criteres": [
      "La relation $c_n(g') = in\\,c_n(g)$ est démontrée",
      "L'hypothèse d'intégrale nulle est utilisée explicitement",
@@ -818,7 +818,7 @@
     "indices": [
      "Il faut $(n^2 - 1)|c_n(g)|^2 = 0$ pour tout $n \\neq 0$."
     ],
-    "corrige": "La différence des deux membres est, à un facteur $2\\pi$ près, $\\displaystyle\\sum_{n \\neq 0}(n^2 - 1)|c_n(g)|^2$, somme de termes positifs. Elle est nulle si et seulement si $c_n(g) = 0$ pour tout $|n| \\ge 2$. Comme $g$ est de classe $\\mathcal C^1$, elle est somme de sa série de Fourier : $g(x) = c_1e^{ix} + c_{-1}e^{-ix}$, c'est-à-dire $g(x) = \\alpha\\cos x + \\beta\\sin x$ avec $\\alpha, \\beta \\in \\mathbb R$.\n\nRéciproquement, ces fonctions vérifient les hypothèses et donnent l'égalité, car $\\displaystyle\\int_{-\\pi}^\\pi g^2 = \\int_{-\\pi}^\\pi g'^2 = \\pi(\\alpha^2 + \\beta^2)$.",
+    "corrige": "La différence des deux membres est, à un facteur $2\\pi$ près, $\\displaystyle\\sum_{n \\neq 0}(n^2 - 1)|c_n(g)|^2$, qui est une somme de termes positifs. Elle est nulle si et seulement si tous ses termes le sont, c'est-à-dire si $c_n(g) = 0$ pour tout $|n| \\ge 2$. Supposons que ce soit le cas. Comme $g$ est continue et de classe $\\mathcal C^1$, elle est la somme de sa série de Fourier. Comme $c_0(g) = 0$, on a $g(x) = c_1e^{ix} + c_{-1}e^{-ix}$, en notant $c_n = c_n(g)$. Or $g$ est à valeurs réelles, donc $c_{-1} = \\overline{c_1}$, et $g(x) = \\alpha\\cos x + \\beta\\sin x$ avec $\\alpha = 2\\,\\mathrm{Re}\\,c_1$ et $\\beta = -2\\,\\mathrm{Im}\\,c_1$, qui sont réels.\n\nRéciproquement, soient $\\alpha, \\beta \\in \\mathbb R$ et $g(x) = \\alpha\\cos x + \\beta\\sin x$. Cette fonction est de classe $\\mathcal C^1$, $2\\pi$-périodique et d'intégrale nulle sur $[-\\pi, \\pi]$. Elle donne l'égalité, car $\\displaystyle\\int_{-\\pi}^\\pi g^2 = \\int_{-\\pi}^\\pi g'^2 = \\pi(\\alpha^2 + \\beta^2)$.",
     "criteres": [
      "On utilise que $g$ est égale à la somme de sa série de Fourier",
      "La réciproque (ou l'autre inclusion) est traitée"
@@ -845,7 +845,7 @@
     "indices": [
      "Quand on possède $k - 1$ vignettes différentes, quelle est la probabilité d'en obtenir une nouvelle ?"
     ],
-    "corrige": "On découpe les achats selon les moments où une vignette **nouvelle** apparaît : $T_n$ est la somme des durées de ces $n$ phases.\n\nPendant la phase $k$, on possède déjà $k - 1$ vignettes différentes. Chaque achat est un succès (vignette nouvelle) avec probabilité $\\dfrac{n - (k - 1)}n = p_k$, indépendamment des autres. $X_k$ est le rang du premier succès dans une suite d'épreuves de Bernoulli indépendantes de même paramètre $p_k$ : elle suit la loi géométrique de paramètre $p_k$. (Pour $k = 1$, $p_1 = 1$ et $X_1 = 1$.)",
+    "corrige": "On découpe les achats en $n$ phases : la phase $k$ se termine quand on obtient la $k$-ième vignette **nouvelle**, et elle compte $X_k$ achats. La collection est complète à la fin de la phase $n$, donc $T_n = X_1 + \\dots + X_n$.\n\nPendant la phase $k$, on possède déjà $k - 1$ vignettes différentes. Chaque achat est un succès (vignette nouvelle) avec probabilité $\\dfrac{n - (k - 1)}n = p_k$, indépendamment des autres. $X_k$ est le rang du premier succès dans une suite d'épreuves de Bernoulli indépendantes de même paramètre $p_k$ : elle suit donc la loi géométrique de paramètre $p_k$. Pour $k = 1$, on trouve $p_1 = 1$ et $X_1 = 1$, ce qui est normal : la première vignette est toujours nouvelle.",
     "criteres": [
      "« Rang du premier succès dans des épreuves **indépendantes** de même paramètre »",
      "La valeur de $p_k$ est justifiée"
@@ -857,7 +857,7 @@
     "indices": [
      "Dérive $\\displaystyle\\sum_{k \\ge 0}x^k = \\frac1{1 - x}$ sur $]-1, 1[$."
     ],
-    "corrige": "Si $p = 1$, $X = 1$ presque sûrement et le résultat est clair. Sinon, posons $x = 1 - p \\in \\,]0, 1[$. On a $\\mathbb P(X = k) = px^{k-1}$ pour $k \\ge 1$.\n\nLa série entière $\\displaystyle\\sum_{k \\ge 0}x^k = \\frac1{1 - x}$ a pour rayon de convergence $1$, et se dérive terme à terme sur $]-1, 1[$ : $\\displaystyle\\sum_{k \\ge 1}kx^{k-1} = \\frac1{(1 - x)^2}$, série à termes positifs convergente. Donc $X$ admet une espérance et\n$$\\mathbb E(X) = p\\sum_{k=1}^{+\\infty}kx^{k-1} = \\frac p{(1 - x)^2} = \\frac1p.$$",
+    "corrige": "Si $p = 1$, alors $X = 1$ presque sûrement, donc $\\mathbb E(X) = 1 = \\frac1p$. Sinon, posons $x = 1 - p \\in \\,]0, 1[$. On a $\\mathbb P(X = k) = px^{k-1}$ pour $k \\ge 1$.\n\nLa série entière $\\displaystyle\\sum_{k \\ge 0}x^k = \\frac1{1 - x}$ a pour rayon de convergence $1$, donc elle se dérive terme à terme sur $]-1, 1[$ : $\\displaystyle\\sum_{k \\ge 1}kx^{k-1} = \\frac1{(1 - x)^2}$. Ainsi la série $\\sum k\\,\\mathbb P(X = k)$, à termes positifs, converge. Donc $X$ admet une espérance et\n$$\\mathbb E(X) = p\\sum_{k=1}^{+\\infty}kx^{k-1} = \\frac p{(1 - x)^2} = \\frac1p.$$",
     "criteres": [
      "La dérivation terme à terme est justifiée par le rayon de convergence",
      "L'existence de l'espérance est mentionnée"
@@ -869,7 +869,7 @@
     "indices": [
      "Utilise la linéarité de l'espérance, puis le changement d'indice $j = n - k + 1$."
     ],
-    "corrige": "Par **linéarité** de l'espérance, $\\mathbb E(T_n) = \\displaystyle\\sum_{k=1}^n\\frac1{p_k} = \\sum_{k=1}^n\\frac n{n - k + 1} = n\\sum_{j=1}^n\\frac1j = nH_n$, avec $j = n - k + 1$.\n\nComme $H_n \\sim \\ln n$ (comparaison avec $\\int\\frac{\\mathrm dt}t$), $\\mathbb E(T_n) \\sim n\\ln n$.\n\nPour le dé, $n = 6$ : $6\\left(1 + \\frac12 + \\frac13 + \\frac14 + \\frac15 + \\frac16\\right) = 14{,}7$ lancers en moyenne.",
+    "corrige": "Chaque $X_k$ admet une espérance d'après la question 2. Par **linéarité** de l'espérance, $\\mathbb E(T_n) = \\displaystyle\\sum_{k=1}^n\\frac1{p_k} = \\sum_{k=1}^n\\frac n{n - k + 1} = n\\sum_{j=1}^n\\frac1j = nH_n$, avec $j = n - k + 1$.\n\nLa fonction $t \\mapsto \\frac1t$ est décroissante sur $[1, +\\infty[$. En la comparant à son intégrale sur chaque $[k, k + 1]$, on obtient $\\ln(n + 1) \\le H_n \\le 1 + \\ln n$, donc $H_n \\sim \\ln n$ et $\\mathbb E(T_n) \\sim n\\ln n$.\n\nPour le dé, les six faces jouent le rôle de $n = 6$ vignettes. Il faut en moyenne $6H_6 = 6\\left(1 + \\frac12 + \\frac13 + \\frac14 + \\frac15 + \\frac16\\right) = 14{,}7$ lancers.",
     "criteres": [
      "La linéarité est citée, et l'indépendance n'est pas invoquée à tort",
      "L'équivalent de $H_n$ est justifié"
@@ -882,7 +882,7 @@
      "Les variances s'ajoutent : quelle hypothèse le permet ?",
      "$\\dfrac{1 - p}{p^2} \\le \\dfrac1{p^2}$."
     ],
-    "corrige": "Les $X_k$ sont **indépendantes**, donc $\\mathbb V(T_n) = \\displaystyle\\sum_{k=1}^n\\mathbb V(X_k) = \\sum_{k=1}^n\\frac{1 - p_k}{p_k^2} \\le \\sum_{k=1}^n\\frac1{p_k^2}$. Avec $j = n - k + 1$ :\n$$\\mathbb V(T_n) \\le \\sum_{j=1}^n\\frac{n^2}{j^2} \\le n^2\\sum_{j=1}^{+\\infty}\\frac1{j^2} = \\frac{\\pi^2}6n^2.$$",
+    "corrige": "Les $X_k$ admettent une variance et sont **indépendantes**, donc leurs variances s'ajoutent : $\\mathbb V(T_n) = \\displaystyle\\sum_{k=1}^n\\mathbb V(X_k) = \\sum_{k=1}^n\\frac{1 - p_k}{p_k^2} \\le \\sum_{k=1}^n\\frac1{p_k^2}$. Avec $j = n - k + 1$ :\n$$\\mathbb V(T_n) \\le \\sum_{j=1}^n\\frac{n^2}{j^2} \\le n^2\\sum_{j=1}^{+\\infty}\\frac1{j^2} = \\frac{\\pi^2}6n^2.$$",
     "criteres": [
      "L'indépendance est invoquée pour sommer les variances",
      "Une phrase de conclusion répond à la question posée"
@@ -894,7 +894,7 @@
     "indices": [
      "L'inégalité de Bienaymé-Tchebychev s'écrit $\\mathbb P(|T_n - \\mathbb E(T_n)| \\ge a) \\le \\frac{\\mathbb V(T_n)}{a^2}$. Quelle valeur de $a$ faut-il choisir ?"
     ],
-    "corrige": "Soit $\\varepsilon > 0$. L'événement s'écrit $|T_n - \\mathbb E(T_n)| \\ge \\varepsilon nH_n$. $T_n$ admet une variance, donc l'inégalité de Bienaymé-Tchebychev donne\n$$\\mathbb P\\left(\\left|\\frac{T_n}{nH_n} - 1\\right| \\ge \\varepsilon\\right) \\le \\frac{\\mathbb V(T_n)}{\\varepsilon^2n^2H_n^2} \\le \\frac{\\pi^2}{6\\varepsilon^2H_n^2}.$$\nComme $H_n \\to +\\infty$, le majorant tend vers $0$. Donc $\\dfrac{T_n}{nH_n}$ converge en probabilité vers $1$ : pour une grande collection, le nombre d'achats est très probablement proche de sa moyenne $nH_n$, donc de l'ordre de $n\\ln n$.",
+    "corrige": "Soit $\\varepsilon > 0$. Comme $\\mathbb E(T_n) = nH_n > 0$, l'événement s'écrit aussi $|T_n - \\mathbb E(T_n)| \\ge \\varepsilon nH_n$. La variable $T_n$ admet une variance, majorée à la question 4. L'inégalité de Bienaymé-Tchebychev, avec $a = \\varepsilon nH_n$, donne\n$$\\mathbb P\\left(\\left|\\frac{T_n}{nH_n} - 1\\right| \\ge \\varepsilon\\right) \\le \\frac{\\mathbb V(T_n)}{\\varepsilon^2n^2H_n^2} \\le \\frac{\\pi^2}{6\\varepsilon^2H_n^2}.$$\nComme $H_n \\to +\\infty$, le majorant tend vers $0$. Donc $\\dfrac{T_n}{nH_n}$ converge en probabilité vers $1$ : pour une grande collection, le nombre d'achats est très probablement proche de sa moyenne $nH_n$, donc de l'ordre de $n\\ln n$.",
     "criteres": [
      "Le théorème utilisé est nommé",
      "L'événement est réécrit avant d'appliquer l'inégalité",
@@ -907,7 +907,7 @@
     "indices": [
      "$T_n > m$ signifie qu'au moins une vignette manque après $m$ achats."
     ],
-    "corrige": "Notons $A_i$ l'événement « la vignette $i$ n'est pas sortie lors des $m$ premiers achats ». Par indépendance des achats, $\\mathbb P(A_i) = \\left(1 - \\frac1n\\right)^m$. Or $\\{T_n > m\\} = \\displaystyle\\bigcup_{i=1}^nA_i$, donc par sous-additivité\n$$\\mathbb P(T_n > m) \\le \\sum_{i=1}^n\\mathbb P(A_i) = n\\left(1 - \\frac1n\\right)^m.$$\nEnfin $1 - u \\le e^{-u}$ pour tout réel $u$, d'où $\\left(1 - \\frac1n\\right)^m \\le e^{-m/n}$.",
+    "corrige": "Notons $A_i$ l'événement « la vignette $i$ n'est pas sortie lors des $m$ premiers achats ». Par indépendance des achats, $\\mathbb P(A_i) = \\left(1 - \\frac1n\\right)^m$. Or $\\{T_n > m\\} = \\displaystyle\\bigcup_{i=1}^nA_i$, donc par sous-additivité\n$$\\mathbb P(T_n > m) \\le \\sum_{i=1}^n\\mathbb P(A_i) = n\\left(1 - \\frac1n\\right)^m.$$\nEnfin, par convexité de l'exponentielle, $1 - u \\le e^{-u}$ pour tout réel $u$. Avec $u = \\frac1n$, on a $0 \\le 1 - \\frac1n \\le e^{-1/n}$. En élevant ces nombres positifs à la puissance $m$, on obtient $\\left(1 - \\frac1n\\right)^m \\le e^{-m/n}$, d'où la seconde inégalité.",
     "criteres": [
      "Les événements $A_i$ sont définis",
      "On écrit $\\le$ et non $=$ : les $A_i$ ne sont pas incompatibles"
@@ -959,7 +959,7 @@
     "indices": [
      "Où sert la complétude de $E$ ? Et le fait que $F$ est fermé ?"
     ],
-    "corrige": "$E$ est complet, donc $(x_n)$ converge vers un certain $\\ell \\in E$. $F$ est fermé et $x_n \\in F$ pour tout $n$, donc $\\ell \\in F$. L'application $f$ est lipschitzienne donc continue : en passant à la limite dans $x_{n+1} = f(x_n)$, on obtient $\\ell = f(\\ell)$. L'unicité vient de la question 1.\n\nEn faisant tendre $p$ vers $+\\infty$ dans la majoration précédente : $\\|x_n - \\ell\\| \\le \\dfrac{k^n}{1 - k}\\|x_1 - x_0\\|$.",
+    "corrige": "$E$ est complet, donc $(x_n)$ converge vers un certain $\\ell \\in E$. $F$ est fermé et $x_n \\in F$ pour tout $n$, donc $\\ell \\in F$. L'application $f$ est lipschitzienne, donc continue. En passant à la limite dans $x_{n+1} = f(x_n)$, on obtient $\\ell = f(\\ell)$. L'unicité vient de la question 1.\n\nOn fait enfin tendre $p$ vers $+\\infty$ dans la majoration de la question 2, à $n$ fixé. Comme la norme est continue, on obtient $\\|x_n - \\ell\\| \\le \\dfrac{k^n}{1 - k}\\|x_1 - x_0\\|$.",
     "criteres": [
      "« $E$ complet » donne la limite, « $F$ fermé » la place dans $F$",
      "La continuité de $f$ est mentionnée"
@@ -972,7 +972,7 @@
      "Pour l'exemple, essaie $f(x) = \\sqrt{x^2 + 1}$.",
      "Sur un compact, considère le minimum de $x \\mapsto \\|x - f(x)\\|$."
     ],
-    "corrige": "**Exemple.** Soit $f(x) = \\sqrt{x^2 + 1}$ sur $\\mathbb R$. $|f'(x)| = \\dfrac{|x|}{\\sqrt{x^2 + 1}} < 1$, donc par le théorème des accroissements finis, $|f(x) - f(y)| < |x - y|$ pour $x \\neq y$. Mais $f(x) > |x| \\ge x$ : il n'y a pas de point fixe.\n\n**Cas compact.** L'application $g : x \\mapsto \\|x - f(x)\\|$ est continue sur le compact non vide $F$ : elle atteint son minimum en un point $a$. Si $f(a) \\neq a$, alors $g(f(a)) = \\|f(a) - f(f(a))\\| < \\|a - f(a)\\| = g(a)$, ce qui contredit la minimalité. Donc $f(a) = a$. S'il y avait deux points fixes distincts $x$ et $y$, on aurait $\\|x - y\\| < \\|x - y\\|$ : absurde.",
+    "corrige": "**Exemple.** Soit $f(x) = \\sqrt{x^2 + 1}$ sur $\\mathbb R$. $|f'(x)| = \\dfrac{|x|}{\\sqrt{x^2 + 1}} < 1$, donc, par le théorème des accroissements finis appliqué à $f$ entre $x$ et $y$, $|f(x) - f(y)| < |x - y|$ pour $x \\neq y$. Mais $f(x) > \\sqrt{x^2} = |x| \\ge x$ pour tout réel $x$ : il n'y a pas de point fixe.\n\n**Cas compact.** L'hypothèse entraîne $\\|f(x) - f(y)\\| \\le \\|x - y\\|$ pour tous $x, y \\in F$, donc $f$ est continue. L'application $g : x \\mapsto \\|x - f(x)\\|$ est alors continue sur le compact non vide $F$, donc elle atteint son minimum en un point $a$. Si $f(a) \\neq a$, alors $g(f(a)) = \\|f(a) - f(f(a))\\| < \\|a - f(a)\\| = g(a)$, ce qui contredit la minimalité. Donc $f(a) = a$. S'il y avait deux points fixes distincts $x$ et $y$, on aurait $\\|x - y\\| < \\|x - y\\|$ : absurde.",
     "criteres": [
      "Le contre-exemple est vérifié (inégalité stricte et absence de point fixe)",
      "« Continue sur un compact non vide, donc atteint son minimum »"
@@ -984,7 +984,7 @@
     "indices": [
      "Quelle norme choisir sur $\\mathbb R^p$ pour que $x \\mapsto Ax + b$ soit contractante ?"
     ],
-    "corrige": "Munissons $\\mathbb R^p$ de $\\|x\\|_\\infty = \\max|x_i|$ : c'est un espace de dimension finie, donc complet. Soit $k = \\max_i\\sum_j|a_{ij}| < 1$ et $f(x) = Ax + b$. Pour $x, y \\in \\mathbb R^p$ et tout $i$ :\n$$\\left|\\sum_ja_{ij}(x_j - y_j)\\right| \\le \\sum_j|a_{ij}|\\,\\|x - y\\|_\\infty \\le k\\|x - y\\|_\\infty.$$\nDonc $\\|f(x) - f(y)\\|_\\infty \\le k\\|x - y\\|_\\infty$. Le théorème s'applique avec $F = E = \\mathbb R^p$ : il y a une unique solution.",
+    "corrige": "Munissons $\\mathbb R^p$ de $\\|x\\|_\\infty = \\max|x_i|$ : c'est un espace de dimension finie, donc complet. Soit $k = \\max_i\\sum_j|a_{ij}| < 1$ et $f(x) = Ax + b$. Pour $x, y \\in \\mathbb R^p$ et tout $i$ :\n$$\\left|\\sum_ja_{ij}(x_j - y_j)\\right| \\le \\sum_j|a_{ij}|\\,\\|x - y\\|_\\infty \\le k\\|x - y\\|_\\infty.$$\nDonc $\\|f(x) - f(y)\\|_\\infty \\le k\\|x - y\\|_\\infty$. Le théorème du point fixe démontré à la question 3 s'applique avec $F = E = \\mathbb R^p$, qui est fermé et non vide : $f$ a un unique point fixe. Or $x = Ax + b$ signifie exactement que $x$ est un point fixe de $f$, donc le système a une unique solution.",
     "criteres": [
      "La norme est choisie et annoncée",
      "Les hypothèses du théorème cité sont vérifiées une par une"
@@ -997,7 +997,7 @@
      "Travaille dans $\\mathcal C^0([0, 1])$ muni de $\\|\\cdot\\|_\\infty$.",
      "Pour la déterminer, dérive l'égalité."
     ],
-    "corrige": "$E = \\mathcal C^0([0, 1], \\mathbb R)$ muni de $\\|\\cdot\\|_\\infty$ est complet. Pour $y \\in E$, posons $\\Phi(y)(x) = 1 + \\frac12\\displaystyle\\int_0^x y(t)\\,\\mathrm dt$ ; $\\Phi(y)$ est continue. Pour $y, z \\in E$ et $x \\in [0, 1]$ :\n$$|\\Phi(y)(x) - \\Phi(z)(x)| \\le \\frac12\\int_0^x|y - z| \\le \\frac12\\|y - z\\|_\\infty.$$\n$\\Phi$ est donc contractante de rapport $\\frac12$, et a un unique point fixe.\n\nCe point fixe $y$ est de classe $\\mathcal C^1$ (primitive d'une fonction continue), $y' = \\frac12y$ et $y(0) = 1$. Donc $y(x) = e^{x/2}$.",
+    "corrige": "$E = \\mathcal C^0([0, 1], \\mathbb R)$ muni de $\\|\\cdot\\|_\\infty$ est complet. Pour $y \\in E$, posons $\\Phi(y)(x) = 1 + \\frac12\\displaystyle\\int_0^x y(t)\\,\\mathrm dt$. La fonction $\\Phi(y)$ est continue, et même dérivable, car $y$ est continue. Donc $\\Phi$ envoie $E$ dans $E$. Pour $y, z \\in E$ et $x \\in [0, 1]$ :\n$$|\\Phi(y)(x) - \\Phi(z)(x)| \\le \\frac12\\int_0^x|y - z| \\le \\frac12\\|y - z\\|_\\infty.$$\nOn a donc $\\|\\Phi(y) - \\Phi(z)\\|_\\infty \\le \\frac12\\|y - z\\|_\\infty$ : $\\Phi$ est contractante de rapport $\\frac12$. D'après la question 3, appliquée avec $F = E$, elle a un unique point fixe.\n\nCe point fixe $y$ vérifie $y(x) = 1 + \\frac12\\displaystyle\\int_0^x y(t)\\,\\mathrm dt$ avec $y$ continue. Il est donc de classe $\\mathcal C^1$. En dérivant, on trouve $y' = \\frac12y$, et en prenant $x = 0$, $y(0) = 1$. Donc $y(x) = e^{x/2}$.",
     "criteres": [
      "La complétude de $(\\mathcal C^0([0, 1]), \\|\\cdot\\|_\\infty)$ est mentionnée",
      "$\\Phi$ envoie bien $E$ dans $E$"
@@ -1023,7 +1023,7 @@
     "indices": [
      "Il n'y a pas de problème en $0$, car la fonction s'y prolonge par continuité. Pour $+\\infty$, intègre par parties sur $[1, A]$."
     ],
-    "corrige": "La fonction $t \\mapsto \\dfrac{\\sin t}t$, prolongée par $1$ en $0$, est continue sur $[0, +\\infty[$ : le seul problème est en $+\\infty$. Pour $A \\ge 1$, une intégration par parties donne\n$$\\int_1^A\\frac{\\sin t}t\\,\\mathrm dt = \\left[-\\frac{\\cos t}t\\right]_1^A - \\int_1^A\\frac{\\cos t}{t^2}\\,\\mathrm dt.$$\nLe crochet tend vers $\\cos1$. Et $\\left|\\dfrac{\\cos t}{t^2}\\right| \\le \\dfrac1{t^2}$, intégrable sur $[1, +\\infty[$, donc la dernière intégrale a une limite. L'intégrale $I$ converge.",
+    "corrige": "La fonction $t \\mapsto \\dfrac{\\sin t}t$, prolongée par $1$ en $0$, est continue sur $[0, +\\infty[$ : le seul problème est en $+\\infty$. Soit $A \\ge 1$. Les fonctions $t \\mapsto \\frac1t$ et $t \\mapsto -\\cos t$ sont de classe $\\mathcal C^1$ sur $[1, A]$, donc une intégration par parties donne\n$$\\int_1^A\\frac{\\sin t}t\\,\\mathrm dt = \\left[-\\frac{\\cos t}t\\right]_1^A - \\int_1^A\\frac{\\cos t}{t^2}\\,\\mathrm dt.$$\nQuand $A \\to +\\infty$, le crochet $\\cos1 - \\frac{\\cos A}A$ tend vers $\\cos1$. De plus $\\left|\\dfrac{\\cos t}{t^2}\\right| \\le \\dfrac1{t^2}$, et $t \\mapsto \\frac1{t^2}$ est intégrable sur $[1, +\\infty[$, donc la dernière intégrale a une limite finie. Ainsi $\\displaystyle\\int_1^A\\frac{\\sin t}t\\,\\mathrm dt$ a une limite finie, et l'intégrale $I$ converge.",
     "criteres": [
      "La continuité en $0$ est mentionnée",
      "On travaille sur $[1, A]$ avant de passer à la limite"
@@ -1035,7 +1035,7 @@
     "indices": [
      "$|\\sin t| \\le t$ pour $t \\ge 0$."
     ],
-    "corrige": "$F(0) = I$ existe d'après la question 1. Pour $x > 0$ et $t > 0$, $|\\sin t| \\le t$ donne $\\left|e^{-xt}\\dfrac{\\sin t}t\\right| \\le e^{-xt}$, intégrable sur $[0, +\\infty[$. Donc $F(x)$ existe et\n$$|F(x)| \\le \\int_0^{+\\infty}e^{-xt}\\,\\mathrm dt = \\frac1x \\underset{x \\to +\\infty}\\longrightarrow 0.$$",
+    "corrige": "$F(0) = I$ existe d'après la question 1. Soit $x > 0$. La fonction $t \\mapsto e^{-xt}\\dfrac{\\sin t}t$, prolongée en $0$, est continue sur $[0, +\\infty[$. Pour $t > 0$, l'inégalité $|\\sin t| \\le t$ donne $\\left|e^{-xt}\\dfrac{\\sin t}t\\right| \\le e^{-xt}$, et $t \\mapsto e^{-xt}$ est intégrable sur $[0, +\\infty[$ car $x > 0$. Donc $F(x)$ existe et\n$$|F(x)| \\le \\int_0^{+\\infty}e^{-xt}\\,\\mathrm dt = \\frac1x \\underset{x \\to +\\infty}\\longrightarrow 0.$$",
     "criteres": [
      "Le cas $x = 0$ est traité à part",
      "La majoration est explicite"
@@ -1048,7 +1048,7 @@
      "Utilise le théorème de dérivation sous le signe intégrale. Attention : la domination est impossible sur $]0, +\\infty[$ tout entier.",
      "Fixe $a > 0$ et travaille sur $[a, +\\infty[$."
     ],
-    "corrige": "Posons $h(x, t) = e^{-xt}\\dfrac{\\sin t}t$. Soit $a > 0$. On se place sur $[a, +\\infty[$.\n- Pour tout $x \\ge a$, $t \\mapsto h(x, t)$ est continue et intégrable sur $[0, +\\infty[$ (question 2).\n- $h$ admet une dérivée partielle $\\dfrac{\\partial h}{\\partial x}(x, t) = -e^{-xt}\\sin t$, continue par rapport à chacune des deux variables.\n- **Domination.** Pour $x \\ge a$ et $t \\ge 0$, $\\left|\\dfrac{\\partial h}{\\partial x}(x, t)\\right| \\le e^{-at}$, qui ne dépend pas de $x$ et est intégrable sur $[0, +\\infty[$ car $a > 0$.\n\nDonc $F$ est de classe $\\mathcal C^1$ sur $[a, +\\infty[$ pour tout $a > 0$, donc sur $]0, +\\infty[$, et $F'(x) = -\\displaystyle\\int_0^{+\\infty}e^{-xt}\\sin t\\,\\mathrm dt$.",
+    "corrige": "Posons $h(x, t) = e^{-xt}\\dfrac{\\sin t}t$, avec $h(x, 0) = 1$. Soit $a > 0$. On se place sur $[a, +\\infty[$ et on vérifie les hypothèses du théorème de dérivation sous le signe intégrale.\n- Pour tout $x \\ge a$, $t \\mapsto h(x, t)$ est continue et intégrable sur $[0, +\\infty[$ (question 2).\n- $h$ admet une dérivée partielle $\\dfrac{\\partial h}{\\partial x}(x, t) = -e^{-xt}\\sin t$, continue par rapport à chacune des deux variables.\n- **Domination.** Pour $x \\ge a$ et $t \\ge 0$, on a $\\left|\\dfrac{\\partial h}{\\partial x}(x, t)\\right| \\le e^{-xt} \\le e^{-at}$, car $|\\sin t| \\le 1$. La fonction $t \\mapsto e^{-at}$ ne dépend pas de $x$ et elle est intégrable sur $[0, +\\infty[$, car $a > 0$.\n\nD'après ce théorème, $F$ est de classe $\\mathcal C^1$ sur $[a, +\\infty[$ pour tout $a > 0$, donc sur $]0, +\\infty[$, et $F'(x) = -\\displaystyle\\int_0^{+\\infty}e^{-xt}\\sin t\\,\\mathrm dt$.",
     "criteres": [
      "On se place sur $[a, +\\infty[$ avec $a > 0$",
      "La fonction dominante est donnée, indépendante du paramètre, et son intégrabilité est justifiée",
@@ -1062,7 +1062,7 @@
      "$\\sin t = \\mathrm{Im}(e^{it})$.",
      "La constante d'intégration se trouve avec la limite en $+\\infty$."
     ],
-    "corrige": "Soit $x > 0$. Une primitive de $t \\mapsto e^{-(x - i)t}$ est $t \\mapsto -\\dfrac{e^{-(x - i)t}}{x - i}$, qui tend vers $0$ en $+\\infty$ car son module est $\\dfrac{e^{-xt}}{|x - i|}$. Donc $F'(x) = -\\mathrm{Im}\\displaystyle\\int_0^{+\\infty}e^{-(x - i)t}\\,\\mathrm dt = -\\mathrm{Im}\\,\\frac1{x - i} = -\\mathrm{Im}\\,\\frac{x + i}{x^2 + 1} = -\\frac1{1 + x^2}$.\n\nIl existe donc une constante $C$ telle que $F(x) = C - \\arctan x$ sur l'**intervalle** $]0, +\\infty[$. Quand $x \\to +\\infty$, $F(x) \\to 0$ et $\\arctan x \\to \\frac\\pi2$, donc $C = \\frac\\pi2$.",
+    "corrige": "Soit $x > 0$. On écrit $e^{-xt}\\sin t = \\mathrm{Im}\\left(e^{-(x - i)t}\\right)$. Une primitive de $t \\mapsto e^{-(x - i)t}$ est $t \\mapsto -\\dfrac{e^{-(x - i)t}}{x - i}$, qui tend vers $0$ en $+\\infty$, car son module est $\\dfrac{e^{-xt}}{|x - i|}$ et $x > 0$. Donc $\\displaystyle\\int_0^{+\\infty}e^{-(x - i)t}\\,\\mathrm dt = \\frac1{x - i} = \\frac{x + i}{x^2 + 1}$. En prenant la partie imaginaire, on obtient $F'(x) = -\\dfrac1{1 + x^2}$.\n\nIl existe donc une constante $C$ telle que $F(x) = C - \\arctan x$ sur l'**intervalle** $]0, +\\infty[$. Quand $x \\to +\\infty$, $F(x) \\to 0$ et $\\arctan x \\to \\frac\\pi2$, donc $C = \\frac\\pi2$.",
     "criteres": [
      "La constante est déterminée par la limite en $+\\infty$",
      "Le calcul de l'intégrale complexe est justifié ($x > 0$)"
@@ -1075,7 +1075,7 @@
      "$S$ est de classe $\\mathcal C^1$, $S'(t) = -\\frac{\\sin t}t$, et $S$ est bornée. Intègre par parties.",
      "Change de variable $v = xt$, puis applique la convergence dominée."
     ],
-    "corrige": "$S(t) = I - \\displaystyle\\int_0^t\\frac{\\sin u}u\\,\\mathrm du$ : $S$ est de classe $\\mathcal C^1$, $S'(t) = -\\dfrac{\\sin t}t$, $S(0) = I$ et $S(t) \\to 0$ en $+\\infty$. Étant continue avec une limite finie en $+\\infty$, elle est bornée : $|S| \\le M$. Pour $x > 0$, par intégration par parties :\n$$F(x) = \\Big[-e^{-xt}S(t)\\Big]_0^{+\\infty} - x\\int_0^{+\\infty}e^{-xt}S(t)\\,\\mathrm dt = I - x\\int_0^{+\\infty}e^{-xt}S(t)\\,\\mathrm dt.$$\nAvec $v = xt$, le dernier terme vaut $\\displaystyle\\int_0^{+\\infty}e^{-v}S\\left(\\frac vx\\right)\\mathrm dv$. Quand $x \\to 0^+$, pour chaque $v > 0$ fixé, $S\\left(\\frac vx\\right) \\to 0$. De plus $\\left|e^{-v}S\\left(\\frac vx\\right)\\right| \\le Me^{-v}$, intégrable et indépendante de $x$. Par convergence dominée, ce terme tend vers $0$. Donc $F(x) \\to I = F(0)$.",
+    "corrige": "On a $S(t) = I - \\displaystyle\\int_0^t\\frac{\\sin u}u\\,\\mathrm du$, et la fonction intégrée est continue. Donc $S$ est de classe $\\mathcal C^1$, avec $S'(t) = -\\dfrac{\\sin t}t$, $S(0) = I$ et $S(t) \\to 0$ en $+\\infty$. Comme $S$ est continue sur $[0, +\\infty[$ et a une limite finie en $+\\infty$, elle est bornée : il existe $M$ tel que $|S| \\le M$.\n\nSoit $x > 0$. On intègre par parties sur $[0, A]$, puis on fait tendre $A$ vers $+\\infty$. Le crochet a une limite, car $|e^{-xA}S(A)| \\le Me^{-xA} \\to 0$. La fonction $t \\mapsto e^{-xt}S(t)$ est intégrable, car elle est majorée en valeur absolue par $Me^{-xt}$. Donc\n$$F(x) = \\Big[-e^{-xt}S(t)\\Big]_0^{+\\infty} - x\\int_0^{+\\infty}e^{-xt}S(t)\\,\\mathrm dt = I - x\\int_0^{+\\infty}e^{-xt}S(t)\\,\\mathrm dt.$$\nLe changement de variable $v = xt$ donne $x\\displaystyle\\int_0^{+\\infty}e^{-xt}S(t)\\,\\mathrm dt = \\int_0^{+\\infty}e^{-v}S\\left(\\frac vx\\right)\\mathrm dv$. Montrons que cette intégrale tend vers $0$ quand $x \\to 0^+$, en appliquant le théorème de convergence dominée, dans sa version où le paramètre $x$ est réel.\n- **Convergence simple.** Pour chaque $v > 0$ fixé, $\\frac vx \\to +\\infty$ quand $x \\to 0^+$, donc $e^{-v}S\\left(\\frac vx\\right) \\to 0$.\n- **Domination.** On a $\\left|e^{-v}S\\left(\\frac vx\\right)\\right| \\le Me^{-v}$. Cette fonction de $v$ ne dépend pas de $x$ et elle est intégrable sur $]0, +\\infty[$.\n\nL'intégrale tend donc vers $0$, et $F(x) \\to I = F(0)$ quand $x \\to 0^+$ : $F$ est continue en $0$.",
     "criteres": [
      "On justifie que $S$ est bornée",
      "La fonction dominante est donnée, indépendante du paramètre, et son intégrabilité est justifiée"
@@ -1088,14 +1088,14 @@
      "Fais tendre $x$ vers $0$ dans la question 4.",
      "Pour la seconde, intègre par parties en dérivant $\\sin^2t$."
     ],
-    "corrige": "Par continuité en $0$ : $I = \\displaystyle\\lim_{x \\to 0^+}\\left(\\frac\\pi2 - \\arctan x\\right) = \\frac\\pi2$.\n\nLa seconde intégrale converge : la fonction est continue, prolongée en $0$, et majorée par $\\frac1{t^2}$ au voisinage de $+\\infty$. Par intégration par parties sur $[\\varepsilon, A]$, puis passage à la limite (le crochet $\\left[-\\frac{\\sin^2t}t\\right]$ tend vers $0$ aux deux bornes) :\n$$\\int_0^{+\\infty}\\frac{\\sin^2t}{t^2}\\,\\mathrm dt = \\int_0^{+\\infty}\\frac{2\\sin t\\cos t}t\\,\\mathrm dt = \\int_0^{+\\infty}\\frac{\\sin 2t}t\\,\\mathrm dt = \\int_0^{+\\infty}\\frac{\\sin u}u\\,\\mathrm du = \\frac\\pi2,$$\navec $u = 2t$.",
+    "corrige": "$F$ est continue en $0$ d'après la question 5, et $F(x) = \\frac\\pi2 - \\arctan x$ pour $x > 0$ d'après la question 4. Donc $I = F(0) = \\displaystyle\\lim_{x \\to 0^+}\\left(\\frac\\pi2 - \\arctan x\\right) = \\frac\\pi2$.\n\nLa seconde intégrale converge, car la fonction intégrée se prolonge par continuité en $0$, est positive et est majorée par $\\frac1{t^2}$ sur $[1, +\\infty[$. Soit $0 < \\varepsilon < A$. On intègre par parties sur $[\\varepsilon, A]$, en dérivant $\\sin^2t$ et en prenant $-\\frac1t$ comme primitive de $\\frac1{t^2}$. Le crochet est $\\left[-\\frac{\\sin^2t}t\\right]_\\varepsilon^A$. Il tend vers $0$, car $\\frac{\\sin^2A}A \\to 0$ quand $A \\to +\\infty$ et $\\frac{\\sin^2\\varepsilon}\\varepsilon \\sim \\varepsilon \\to 0$ quand $\\varepsilon \\to 0$. À la limite, on obtient\n$$\\int_0^{+\\infty}\\frac{\\sin^2t}{t^2}\\,\\mathrm dt = \\int_0^{+\\infty}\\frac{2\\sin t\\cos t}t\\,\\mathrm dt = \\int_0^{+\\infty}\\frac{\\sin 2t}t\\,\\mathrm dt = \\int_0^{+\\infty}\\frac{\\sin u}u\\,\\mathrm du = \\frac\\pi2.$$\nOn a utilisé $2\\sin t\\cos t = \\sin 2t$, puis le changement de variable $u = 2t$.",
     "criteres": [
      "Le crochet est étudié aux deux bornes",
      "Une phrase de conclusion répond à la question posée"
     ]
    }
   ],
-  "bilan": "Une intégrale à paramètre s'étudie toujours dans le même ordre : montrer qu'elle est définie, la dériver sous le signe intégrale **sur chaque $[a, +\\infty[$**, reconnaître une primitive, puis trouver la constante grâce à une limite. Le passage en $0$ demande un travail à part, car la domination y échoue : $\\frac{\\sin t}t$ n'est pas intégrable sur $[0, +\\infty[$."
+  "bilan": "Une intégrale à paramètre s'étudie toujours dans le même ordre : montrer qu'elle est définie, la dériver sous le signe intégrale **sur chaque $[a, +\\infty[$**, reconnaître une primitive, puis trouver la constante grâce à une limite. Le passage en $0$ demande un travail à part, car la domination y échoue : l'intégrale de $\\frac{\\sin t}t$ converge, mais celle de $\\left|\\frac{\\sin t}t\\right|$ diverge."
  },
  {
   "id": "zeta",
@@ -1128,7 +1128,7 @@
      "Montre que la série converge normalement sur $[a, +\\infty[$, pour tout $a > 1$.",
      "Si la convergence était uniforme sur $]1, +\\infty[$, que dirait le théorème de la double limite quand $x \\to 1^+$ ?"
     ],
-    "corrige": "Soit $a > 1$. Pour tout $x \\ge a$ et $n \\ge 1$, $0 \\le \\dfrac1{n^x} \\le \\dfrac1{n^a}$, terme général indépendant de $x$ d'une série convergente. La série converge donc normalement, donc uniformément, sur $[a, +\\infty[$. Chaque fonction $x \\mapsto n^{-x}$ est continue, donc $\\zeta$ est continue sur $[a, +\\infty[$. Ceci pour tout $a > 1$ : $\\zeta$ est continue sur $]1, +\\infty[$.\n\n**Non**, la convergence n'est pas uniforme sur $]1, +\\infty[$. Sinon, comme chaque terme $\\frac1{n^x}$ a pour limite $\\frac1n$ quand $x \\to 1^+$, le théorème de la double limite entraînerait la convergence de $\\sum\\frac1n$, ce qui est faux.",
+    "corrige": "Soit $a > 1$. Pour tout $x \\ge a$ et $n \\ge 1$, $0 \\le \\dfrac1{n^x} \\le \\dfrac1{n^a}$. Ce majorant ne dépend pas de $x$, et la série $\\sum\\frac1{n^a}$ converge car $a > 1$. La série converge donc normalement, donc uniformément, sur $[a, +\\infty[$. Chaque fonction $x \\mapsto n^{-x}$ est continue, donc $\\zeta$ est continue sur $[a, +\\infty[$. C'est vrai pour tout $a > 1$, donc $\\zeta$ est continue sur $]1, +\\infty[$.\n\n**Non**, la convergence n'est pas uniforme sur $]1, +\\infty[$. Sinon, comme chaque terme $\\frac1{n^x}$ a pour limite $\\frac1n$ quand $x \\to 1^+$, le théorème de la double limite entraînerait la convergence de $\\sum\\frac1n$, ce qui est faux.",
     "criteres": [
      "La convergence normale est établie sur $[a, +\\infty[$, pas sur $]1, +\\infty[$",
      "La continuité de chaque terme est mentionnée",
@@ -1142,7 +1142,7 @@
      "$\\dfrac{\\mathrm d}{\\mathrm dx}n^{-x} = -\\ln(n)\\,n^{-x}$.",
      "Pour la convergence de $\\sum\\frac{\\ln n}{n^a}$, compare à $\\frac1{n^b}$ avec $1 < b < a$."
     ],
-    "corrige": "Soit $a > 1$. Posons $f_n(x) = n^{-x}$ : elle est de classe $\\mathcal C^1$, et $f_n'(x) = -\\ln(n)\\,n^{-x}$.\n- $\\sum f_n$ converge simplement sur $[a, +\\infty[$.\n- Pour $x \\ge a$, $|f_n'(x)| \\le \\dfrac{\\ln n}{n^a}$. Soit $b$ tel que $1 < b < a$ : $\\dfrac{\\ln n}{n^a} = o\\left(\\dfrac1{n^b}\\right)$, donc $\\sum\\dfrac{\\ln n}{n^a}$ converge. La série $\\sum f_n'$ converge normalement sur $[a, +\\infty[$.\n\nPar le théorème de dérivation terme à terme, $\\zeta$ est de classe $\\mathcal C^1$ sur $[a, +\\infty[$ pour tout $a > 1$, donc sur $]1, +\\infty[$, et $\\zeta'(x) = -\\displaystyle\\sum_{n=2}^{+\\infty}\\frac{\\ln n}{n^x} < 0$. La fonction $\\zeta$ est strictement décroissante.",
+    "corrige": "Soit $a > 1$. Posons $f_n(x) = n^{-x}$ : elle est de classe $\\mathcal C^1$, et $f_n'(x) = -\\ln(n)\\,n^{-x}$.\n- La série $\\sum f_n$ converge simplement sur $[a, +\\infty[$, d'après la question 1.\n- Pour $x \\ge a$, $|f_n'(x)| \\le \\dfrac{\\ln n}{n^a}$, qui ne dépend pas de $x$. Soit $b$ tel que $1 < b < a$. Comme $\\dfrac{\\ln n}{n^{a-b}} \\to 0$, on a $\\dfrac{\\ln n}{n^a} = o\\left(\\dfrac1{n^b}\\right)$, donc $\\sum\\dfrac{\\ln n}{n^a}$ converge. La série $\\sum f_n'$ converge donc normalement sur $[a, +\\infty[$.\n\nPar le théorème de dérivation terme à terme, $\\zeta$ est de classe $\\mathcal C^1$ sur $[a, +\\infty[$ pour tout $a > 1$, donc sur $]1, +\\infty[$, et $\\zeta'(x) = -\\displaystyle\\sum_{n=2}^{+\\infty}\\frac{\\ln n}{n^x}$. Tous les termes de cette somme sont strictement positifs, donc $\\zeta'(x) < 0$ et la fonction $\\zeta$ est strictement décroissante sur $]1, +\\infty[$.",
     "criteres": [
      "C'est la série des **dérivées** dont on montre la convergence normale",
      "Les hypothèses du théorème cité sont vérifiées une par une",
@@ -1155,7 +1155,7 @@
     "indices": [
      "Chaque terme a une limite. Pour intervertir, il faut une convergence uniforme au voisinage de $+\\infty$."
     ],
-    "corrige": "La série converge normalement sur $[2, +\\infty[$ (question 2). Quand $x \\to +\\infty$, le terme $\\dfrac1{n^x}$ tend vers $1$ si $n = 1$ et vers $0$ si $n \\ge 2$. Par le théorème de la double limite, $\\zeta(x) \\to 1$.",
+    "corrige": "D'après la question 2, la série converge normalement, donc uniformément, sur $[2, +\\infty[$. Quand $x \\to +\\infty$, le terme $\\dfrac1{n^x}$ tend vers $1$ si $n = 1$ et vers $0$ si $n \\ge 2$. Par le théorème de la double limite, $\\zeta(x)$ tend vers la somme de ces limites, c'est-à-dire $1$.",
     "criteres": [
      "Le théorème utilisé est nommé",
      "Le terme $n = 1$ est traité à part"
@@ -1167,7 +1167,7 @@
     "indices": [
      "Compare la série à $\\displaystyle\\int_1^{+\\infty}\\frac{\\mathrm dt}{t^x}$."
     ],
-    "corrige": "Soit $x > 1$. La fonction $t \\mapsto t^{-x}$ est continue, positive et **décroissante** sur $[1, +\\infty[$. Donc $\\displaystyle\\int_n^{n+1}\\frac{\\mathrm dt}{t^x} \\le \\frac1{n^x}$ pour $n \\ge 1$, et $\\dfrac1{n^x} \\le \\displaystyle\\int_{n-1}^n\\frac{\\mathrm dt}{t^x}$ pour $n \\ge 2$. En sommant :\n$$\\int_1^{+\\infty}\\frac{\\mathrm dt}{t^x} \\le \\zeta(x) \\le 1 + \\int_1^{+\\infty}\\frac{\\mathrm dt}{t^x}, \\qquad \\int_1^{+\\infty}\\frac{\\mathrm dt}{t^x} = \\frac1{x - 1}.$$\nEn multipliant par $x - 1 > 0$ : $1 \\le (x - 1)\\zeta(x) \\le x$. Donc $(x - 1)\\zeta(x) \\to 1$ quand $x \\to 1^+$, soit $\\zeta(x) \\sim \\dfrac1{x - 1}$.",
+    "corrige": "Soit $x > 1$. La fonction $t \\mapsto t^{-x}$ est continue, positive et **décroissante** sur $[1, +\\infty[$. En l'encadrant sur chaque intervalle entre deux entiers consécutifs, on obtient $\\displaystyle\\int_n^{n+1}\\frac{\\mathrm dt}{t^x} \\le \\frac1{n^x}$ pour $n \\ge 1$, et $\\dfrac1{n^x} \\le \\displaystyle\\int_{n-1}^n\\frac{\\mathrm dt}{t^x}$ pour $n \\ge 2$. On somme la première inégalité sur $n \\ge 1$. On somme la seconde sur $n \\ge 2$, puis on ajoute le terme $n = 1$, qui vaut $1$ :\n$$\\int_1^{+\\infty}\\frac{\\mathrm dt}{t^x} \\le \\zeta(x) \\le 1 + \\int_1^{+\\infty}\\frac{\\mathrm dt}{t^x}, \\qquad \\int_1^{+\\infty}\\frac{\\mathrm dt}{t^x} = \\frac1{x - 1}.$$\nEn multipliant par $x - 1 > 0$ : $1 \\le (x - 1)\\zeta(x) \\le x$. Donc $(x - 1)\\zeta(x) \\to 1$ quand $x \\to 1^+$, soit $\\zeta(x) \\sim \\dfrac1{x - 1}$.",
     "criteres": [
      "La décroissance est invoquée",
      "Le terme $n = 1$ est isolé dans la majoration"
@@ -1180,7 +1180,7 @@
      "Le critère des séries alternées majore le reste par la valeur absolue du premier terme négligé.",
      "$\\zeta(x) - \\eta(x)$ ne garde que les termes pairs."
     ],
-    "corrige": "Soit $x > 0$. La suite $\\left(\\frac1{n^x}\\right)$ décroît vers $0$ : la série alternée converge, et son reste vérifie $|R_N(x)| \\le \\dfrac1{(N + 1)^x}$. Soit $a > 0$. Pour $x \\ge a$, $|R_N(x)| \\le \\dfrac1{(N + 1)^a}$, indépendant de $x$ et de limite nulle. La convergence est donc uniforme sur $[a, +\\infty[$, et $\\eta$ est continue sur $]0, +\\infty[$.\n\nPour $x > 1$, les séries convergent absolument et $\\zeta(x) - \\eta(x) = 2\\displaystyle\\sum_{k=1}^{+\\infty}\\frac1{(2k)^x} = 2^{1-x}\\zeta(x)$, d'où la formule.\n\nQuand $x \\to 1^+$ : $1 - 2^{1-x} = 1 - e^{-(x-1)\\ln2} \\sim (x - 1)\\ln2$ et $\\zeta(x) \\sim \\dfrac1{x - 1}$, donc $\\eta(x) \\to \\ln2$. Comme $\\eta$ est continue en $1$, $\\displaystyle\\sum_{n=1}^{+\\infty}\\frac{(-1)^{n-1}}n = \\eta(1) = \\ln2$.",
+    "corrige": "Soit $x > 0$. La suite $\\left(\\frac1{n^x}\\right)$ est positive, décroissante et tend vers $0$. D'après le critère des séries alternées, la série converge, donc $\\eta(x)$ est définie, et son reste vérifie $|R_N(x)| \\le \\dfrac1{(N + 1)^x}$. Soit $a > 0$. Pour $x \\ge a$, $|R_N(x)| \\le \\dfrac1{(N + 1)^a}$, indépendant de $x$ et de limite nulle. La convergence est donc uniforme sur $[a, +\\infty[$. Comme chaque terme est une fonction continue de $x$, $\\eta$ est continue sur $[a, +\\infty[$ pour tout $a > 0$, donc sur $]0, +\\infty[$.\n\nPour $x > 1$, les deux séries convergent absolument, donc on peut les soustraire et regrouper les termes. Les termes d'indice impair s'annulent et ceux d'indice pair doublent : $\\zeta(x) - \\eta(x) = 2\\displaystyle\\sum_{k=1}^{+\\infty}\\frac1{(2k)^x} = 2^{1-x}\\zeta(x)$. Donc $\\eta(x) = (1 - 2^{1-x})\\zeta(x)$.\n\nQuand $x \\to 1^+$, on a $1 - 2^{1-x} = 1 - e^{-(x-1)\\ln2} \\sim (x - 1)\\ln2$. D'après la question 5, $\\zeta(x) \\sim \\dfrac1{x - 1}$. Donc $\\eta(x) \\to \\ln2$. Comme $\\eta$ est continue en $1$, $\\displaystyle\\sum_{n=1}^{+\\infty}\\frac{(-1)^{n-1}}n = \\eta(1) = \\ln2$.",
     "criteres": [
      "L'uniformité vient de la majoration du reste, pas d'une convergence normale",
      "La continuité de $\\eta$ en $1$ est utilisée",

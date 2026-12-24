@@ -161,7 +161,9 @@ Un parcours s'écrit dans `tools/parcours/<id-chapitre>.mjs` avec les briques de
 - Blocs : `p` (texte courant), `def`, `thm` (affiché « À retenir »), `ex`, `att` (« Piège »), `met` (« Méthode »), `fig`, `labo('id')` (une animation de `labos.js`). Une suite « 1. … 2. … 3. … » sur une même ligne devient une liste d'étapes. Ligne vide = nouveau paragraphe, lignes « - » = liste.
 - **Repartir de bas** : le lecteur n'a pas vu le chapitre depuis dix ans. Rédiger en phrases complètes, donner l'idée intuitive avant la définition, un exemple chiffré après chaque résultat, et le contre-exemple classique. Ne pas compresser.
 - **Questions faisables de tête**, sans papier : comprendre, pas calculer. Chacune se résout avec l'étape juste au-dessus. `vf(énoncé, vrai/faux, explication)` ou `qcm(énoncé, [bonne, leurres…], explication)`, bonne réponse en premier.
-- L'explication dit pourquoi, et nomme le leurre tentant. En cas d'erreur, l'appli propose de relire l'étape.
+- L'explication dit pourquoi, et nomme le leurre tentant. **Désigner un choix par son contenu**, jamais par son rang (« le deuxième choix ») : l'appli mélange les choix.
+- **Style** : des phrases complètes, avec sujet et verbe, qu'on dirait à voix haute. Concis, mais sans étape sautée ni abréviation non expliquée. Pas de fragment du type « Faux : pas borné ».
+- En cas d'erreur, l'appli propose de relire l'étape.
 - Un nouveau niveau n'apparaît dans la mission du jour que s'il est inscrit dans `ETAPES` (`accueil.js`), avec une priorité A ou B.
 
 ## Problèmes à rédiger et kit de survie

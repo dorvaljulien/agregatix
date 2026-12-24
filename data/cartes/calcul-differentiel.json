@@ -3,31 +3,31 @@
     "id": "calcul-differentiel-vf-01", "ch": "calcul-differentiel", "type": "vf",
     "enonce": "Si $f : \\mathbb R^2 \\to \\mathbb R$ admet des dérivées partielles en tout point de $\\mathbb R^2$, alors $f$ est continue sur $\\mathbb R^2$.",
     "reponse": false,
-    "explication": "Contre-exemple : $f(x,y) = \\frac{xy}{x^2+y^2}$, $f(0,0) = 0$. Comme $f(x,0) = f(0,y) = 0$, les deux dérivées partielles en $(0,0)$ sont nulles ; ailleurs $f$ est une fraction rationnelle. Mais $f(t,t) = \\frac12$ pour $t \\ne 0$ : $f$ n'est pas continue en $(0,0)$. Avec des dérivées partielles **continues**, $f$ serait de classe $\\mathcal C^1$, donc continue."
+    "explication": "Prends $f(x,y) = \\frac{xy}{x^2+y^2}$ avec $f(0,0) = 0$. Comme $f(x,0) = f(0,y) = 0$, les deux dérivées partielles en $(0,0)$ sont nulles ; ailleurs, $f$ est une fraction rationnelle, donc elle admet aussi des dérivées partielles. Mais $f(t,t) = \\frac12$ pour tout $t \\ne 0$, alors que $f(0,0) = 0$ : $f$ n'est pas continue en $(0,0)$. Avec des dérivées partielles **continues**, $f$ serait de classe $\\mathcal C^1$, donc continue."
   },
   {
     "id": "calcul-differentiel-vf-02", "ch": "calcul-differentiel", "type": "vf",
     "enonce": "Soit $f : U \\to \\mathbb R^p$, $U$ ouvert de $\\mathbb R^n$, différentiable en $a \\in U$. Alors pour tout $v \\in \\mathbb R^n$, $f$ admet en $a$ une dérivée selon $v$, égale à $\\mathrm df(a)(v)$.",
     "reponse": true,
-    "explication": "Pour $t$ réel petit, $f(a+tv) = f(a) + t\\,\\mathrm df(a)(v) + o(t)$. En divisant par $t$, on obtient $\\frac{f(a+tv) - f(a)}{t} \\to \\mathrm df(a)(v)$. La réciproque est fausse."
+    "explication": "Pour $t$ réel petit, $f(a+tv) = f(a) + t\\,\\mathrm df(a)(v) + o(t)$. En divisant par $t$, on obtient $\\frac{f(a+tv) - f(a)}{t} \\to \\mathrm df(a)(v)$. La réciproque est fausse : une fonction peut avoir une dérivée selon tout vecteur sans être différentiable."
   },
   {
     "id": "calcul-differentiel-vf-03", "ch": "calcul-differentiel", "type": "vf",
     "enonce": "Soit $f : \\mathbb R^2 \\to \\mathbb R$ admettant en $(0,0)$ une dérivée selon tout vecteur $v$, et telle que $v \\mapsto D_v f(0,0)$ soit linéaire. Alors $f$ est différentiable en $(0,0)$.",
     "reponse": false,
-    "explication": "Contre-exemple : $f(x,y) = \\frac{x^3y}{x^6+y^2}$, $f(0,0) = 0$. Pour $v = (\\alpha, \\beta)$ avec $\\beta \\ne 0$, $\\frac{f(tv)}{t} = \\frac{t\\alpha^3\\beta}{t^4\\alpha^6 + \\beta^2} \\to 0$, et $f(t\\alpha, 0) = 0$ : toutes les dérivées directionnelles sont nulles, donc linéaires en $v$. Pourtant $f(x, x^3) = \\frac12$ : $f$ n'est même pas continue en $(0,0)$."
+    "explication": "Prends $f(x,y) = \\frac{x^3y}{x^6+y^2}$ avec $f(0,0) = 0$. Pour $v = (\\alpha, \\beta)$ avec $\\beta \\ne 0$, $\\frac{f(tv)}{t} = \\frac{t\\alpha^3\\beta}{t^4\\alpha^6 + \\beta^2} \\to 0$, et $f(t\\alpha, 0) = 0$ : toutes les dérivées directionnelles en $(0,0)$ sont nulles, donc elles dépendent linéairement de $v$. Pourtant $f(x, x^3) = \\frac12$ pour tout $x \\ne 0$ : $f$ n'est même pas continue en $(0,0)$."
   },
   {
     "id": "calcul-differentiel-vf-04", "ch": "calcul-differentiel", "type": "vf",
     "enonce": "Soit $U$ un ouvert convexe de $\\mathbb R^n$ et $f : U \\to \\mathbb R$ de classe $\\mathcal C^1$ telle que $\\|\\nabla f(x)\\| \\le k$ pour tout $x \\in U$ (norme euclidienne). Alors $|f(b) - f(a)| \\le k\\|b - a\\|$ pour tous $a, b \\in U$.",
     "reponse": true,
-    "explication": "Le segment $[a,b]$ est dans $U$. Avec $g(t) = f(a + t(b-a))$, on a $g'(t) = \\langle \\nabla f(a+t(b-a)), b-a \\rangle$, d'où $|g'(t)| \\le k\\|b-a\\|$ par Cauchy-Schwarz, puis l'inégalité des accroissements finis sur $[0,1]$. La convexité est essentielle."
+    "explication": "Comme $U$ est convexe, le segment $[a,b]$ est dans $U$. Avec $g(t) = f(a + t(b-a))$, on a $g'(t) = \\langle \\nabla f(a+t(b-a)), b-a \\rangle$, d'où $|g'(t)| \\le k\\|b-a\\|$ par Cauchy-Schwarz. L'inégalité des accroissements finis appliquée à $g$ sur $[0,1]$ donne le résultat. La convexité est essentielle : sans elle, le segment peut sortir de $U$."
   },
   {
     "id": "calcul-differentiel-vf-05", "ch": "calcul-differentiel", "type": "vf",
     "enonce": "Si $f : \\mathbb R^2 \\to \\mathbb R$ admet en tout point des dérivées partielles secondes $\\frac{\\partial^2 f}{\\partial x \\partial y}$ et $\\frac{\\partial^2 f}{\\partial y \\partial x}$, alors ces deux fonctions sont égales.",
     "reponse": false,
-    "explication": "Contre-exemple : $f(x,y) = \\frac{xy(x^2-y^2)}{x^2+y^2}$, $f(0,0) = 0$. On trouve $\\frac{\\partial f}{\\partial x}(0,y) = -y$ et $\\frac{\\partial f}{\\partial y}(x,0) = x$, donc $\\frac{\\partial^2 f}{\\partial y \\partial x}(0,0) = -1$ et $\\frac{\\partial^2 f}{\\partial x \\partial y}(0,0) = 1$. Le théorème de Schwarz exige que $f$ soit de classe $\\mathcal C^2$."
+    "explication": "Prends $f(x,y) = \\frac{xy(x^2-y^2)}{x^2+y^2}$ avec $f(0,0) = 0$. On trouve $\\frac{\\partial f}{\\partial x}(0,y) = -y$ et $\\frac{\\partial f}{\\partial y}(x,0) = x$, donc $\\frac{\\partial^2 f}{\\partial y \\partial x}(0,0) = -1$ et $\\frac{\\partial^2 f}{\\partial x \\partial y}(0,0) = 1$. Le théorème de Schwarz donne l'égalité quand $f$ est de classe $\\mathcal C^2$, ce qui n'est pas le cas ici."
   },
   {
     "id": "calcul-differentiel-vf-06", "ch": "calcul-differentiel", "type": "vf",
@@ -39,13 +39,13 @@
     "id": "calcul-differentiel-vf-07", "ch": "calcul-differentiel", "type": "vf",
     "enonce": "Soit $U$ un ouvert **connexe** de $\\mathbb R^2$ et $f : U \\to \\mathbb R$ de classe $\\mathcal C^1$ telle que $\\frac{\\partial f}{\\partial x} = 0$ sur $U$. Alors $f(x,y)$ ne dépend que de $y$ : si $(x_1, y)$ et $(x_2, y)$ sont dans $U$, $f(x_1,y) = f(x_2,y)$.",
     "reponse": false,
-    "explication": "Contre-exemple : $U = \\mathbb R^2$ privé de la demi-droite $\\{(0,y),\\ y \\ge 0\\}$, connexe, et $f(x,y) = y^2$ si $x > 0$ et $y > 0$, $f(x,y) = 0$ sinon. $f$ est $\\mathcal C^1$ sur $U$ et $\\frac{\\partial f}{\\partial x} = 0$, mais $f(1,1) = 1 \\ne f(-1,1) = 0$. Le résultat est vrai si les sections horizontales de $U$ sont des intervalles, par exemple si $U$ est convexe."
+    "explication": "Prends pour $U$ le plan privé de la demi-droite $\\{(0,y),\\ y \\ge 0\\}$, qui est connexe, et pose $f(x,y) = y^2$ si $x > 0$ et $y > 0$, $f(x,y) = 0$ sinon. La fonction $f$ est $\\mathcal C^1$ sur $U$ et $\\frac{\\partial f}{\\partial x} = 0$, mais $f(1,1) = 1 \\ne f(-1,1) = 0$. Le résultat est vrai si les sections horizontales de $U$ sont des intervalles, par exemple si $U$ est convexe."
   },
   {
     "id": "calcul-differentiel-vf-08", "ch": "calcul-differentiel", "type": "vf",
     "enonce": "Soit $f : \\mathbb R^2 \\to \\mathbb R$ de classe $\\mathcal C^2$ et $a$ un point critique de $f$. Avec $r = \\frac{\\partial^2 f}{\\partial x^2}(a)$, $s = \\frac{\\partial^2 f}{\\partial x \\partial y}(a)$, $t = \\frac{\\partial^2 f}{\\partial y^2}(a)$, si $rt - s^2 = 0$, alors $f$ n'a pas d'extremum local en $a$.",
     "reponse": false,
-    "explication": "Si $rt - s^2 = 0$, on ne peut pas conclure à l'ordre 2. Contre-exemple : $f(x,y) = x^4 + y^4$ a $r = s = t = 0$ en $(0,0)$, et y admet un minimum strict. Avec $x^4 - y^4$ ou $-x^4 - y^4$, on obtient un point col ou un maximum."
+    "explication": "Si $rt - s^2 = 0$, on ne peut pas conclure à l'ordre 2. Par exemple, $f(x,y) = x^4 + y^4$ vérifie $r = s = t = 0$ en $(0,0)$, et elle y admet pourtant un minimum strict. Avec les mêmes $r, s, t$ nuls, $x^4 - y^4$ présente un point col et $-x^4 - y^4$ un maximum."
   },
   {
     "id": "calcul-differentiel-vf-09", "ch": "calcul-differentiel", "type": "vf",
@@ -57,31 +57,31 @@
     "id": "calcul-differentiel-vf-10", "ch": "calcul-differentiel", "type": "vf",
     "enonce": "Soit $D$ le disque unité fermé de $\\mathbb R^2$ et $f : \\mathbb R^2 \\to \\mathbb R$ de classe $\\mathcal C^1$. Si la restriction de $f$ à $D$ atteint son maximum en $a \\in D$, alors $\\nabla f(a) = 0$.",
     "reponse": false,
-    "explication": "La condition $\\nabla f(a) = 0$ n'est nécessaire qu'en un point **intérieur**. Contre-exemple : $f(x,y) = x$ atteint son maximum sur $D$ en $(1,0)$, où $\\nabla f = (1,0)$. Sur un compact, il faut toujours étudier le bord à part."
+    "explication": "La condition $\\nabla f(a) = 0$ n'est nécessaire qu'en un point **intérieur**. Par exemple, $f(x,y) = x$ atteint son maximum sur $D$ en $(1,0)$, où $\\nabla f = (1,0)$. Sur un compact, il faut toujours étudier le bord à part."
   },
   {
     "id": "calcul-differentiel-vf-11", "ch": "calcul-differentiel", "type": "vf",
     "enonce": "Soit $f : \\mathbb R^2 \\to \\mathbb R^2$ de classe $\\mathcal C^1$ dont la matrice jacobienne est inversible en tout point. Alors $f$ est injective.",
     "reponse": false,
-    "explication": "Contre-exemple : $f(x,y) = (e^x\\cos y,\\ e^x \\sin y)$, de jacobien $e^{2x} \\ne 0$, mais $f(0,0) = f(0,2\\pi)$. L'inversion locale donne seulement une injectivité **locale**."
+    "explication": "Prends $f(x,y) = (e^x\\cos y,\\ e^x \\sin y)$. Son jacobien vaut $e^{2x} \\ne 0$ en tout point, mais $f(0,0) = f(0,2\\pi)$. Le théorème d'inversion locale donne seulement une injectivité **locale**."
   },
   {
     "id": "calcul-differentiel-vf-12", "ch": "calcul-differentiel", "type": "vf",
     "enonce": "Soit $U$ un ouvert de $\\mathbb R^n$ et $f : U \\to \\mathbb R^n$ injective, de classe $\\mathcal C^1$, de différentielle inversible en tout point. Alors $f(U)$ est ouvert et $f$ est un $\\mathcal C^1$-difféomorphisme de $U$ sur $f(U)$.",
     "reponse": true,
-    "explication": "C'est la caractérisation du programme. L'inversion locale montre que $f(U)$ est ouvert et que la réciproque, qui existe par injectivité, coïncide au voisinage de chaque point avec une réciproque locale de classe $\\mathcal C^1$."
+    "explication": "C'est la caractérisation des difféomorphismes qui figure au programme. Comme la différentielle est inversible en tout point, le théorème d'inversion locale s'applique partout : il montre que $f(U)$ est ouvert et que la réciproque, qui existe par injectivité, coïncide au voisinage de chaque point avec une réciproque locale de classe $\\mathcal C^1$."
   },
   {
     "id": "calcul-differentiel-vf-13", "ch": "calcul-differentiel", "type": "vf",
     "enonce": "L'application $x \\mapsto x^3$ est un $\\mathcal C^1$-difféomorphisme de $\\mathbb R$ sur $\\mathbb R$.",
     "reponse": false,
-    "explication": "C'est une bijection de classe $\\mathcal C^1$, mais sa réciproque $y \\mapsto y^{1/3}$ n'est pas dérivable en $0$. On le voit sans calcul : si $g \\circ f = \\mathrm{id}$ avec $g$ dérivable, alors $g'(0) f'(0) = 1$, impossible car $f'(0) = 0$."
+    "explication": "C'est une bijection de classe $\\mathcal C^1$, mais sa réciproque $y \\mapsto y^{1/3}$ n'est pas dérivable en $0$. On le voit sans calcul : si la réciproque $g$ était dérivable en $0$, on aurait $g'(0) f'(0) = 1$ en dérivant $g \\circ f = \\mathrm{id}$, ce qui est impossible car $f'(0) = 0$."
   },
   {
     "id": "calcul-differentiel-vf-14", "ch": "calcul-differentiel", "type": "vf",
     "enonce": "La fonction $f : (x,y) \\mapsto |xy|$ est différentiable en $(0,0)$.",
     "reponse": true,
-    "explication": "On a $|xy| \\le \\frac{x^2+y^2}{2}$, donc $f(h) = o(\\|h\\|)$ : $f$ est différentiable en $(0,0)$, de différentielle nulle. En revanche, elle n'est pas différentiable en $(1,0)$ : $y \\mapsto |y|$ n'y est pas dérivable."
+    "explication": "On a $|xy| \\le \\frac{x^2+y^2}{2}$, donc $|f(h)| \\le \\frac12\\|h\\|^2 = o(\\|h\\|)$ : $f$ est différentiable en $(0,0)$, de différentielle nulle. En revanche, elle n'est pas différentiable en $(1,0)$, car $f(1,y) = |y|$ n'est pas dérivable en $y = 0$."
   },
   {
     "id": "calcul-differentiel-qcm-01", "ch": "calcul-differentiel", "type": "qcm",
@@ -93,7 +93,7 @@
       "elle admet en tout point de $U$ une dérivée selon tout vecteur"
     ],
     "bonne": 0,
-    "explication": "C'est le théorème central du chapitre. $f(x,y) = x^2\\sin\\frac1x$ (prolongée par $0$) est différentiable partout sans être $\\mathcal C^1$. $\\frac{xy}{\\sqrt{x^2+y^2}}$ est continue, a des dérivées partielles, mais n'est pas différentiable en $(0,0)$. $\\frac{x^3y}{x^6+y^2}$ a des dérivées directionnelles partout sans être continue."
+    "explication": "C'est le théorème central du chapitre. Chacun des autres choix a son contre-exemple. La fonction $x^2\\sin\\frac1x$ (prolongée par $0$ en $x = 0$) est différentiable partout sans être $\\mathcal C^1$. La fonction $\\frac{xy}{\\sqrt{x^2+y^2}}$, nulle en $(0,0)$, est continue et a des dérivées partielles partout, mais elle n'est pas différentiable en $(0,0)$. Enfin $\\frac{x^3y}{x^6+y^2}$, nulle en $(0,0)$, a une dérivée selon tout vecteur en tout point sans être continue."
   },
   {
     "id": "calcul-differentiel-qcm-02", "ch": "calcul-differentiel", "type": "qcm",
@@ -105,7 +105,7 @@
       "$-r\\sin\\theta\\,\\frac{\\partial f}{\\partial x}(r,\\theta) + r\\cos\\theta\\,\\frac{\\partial f}{\\partial y}(r,\\theta)$"
     ],
     "bonne": 0,
-    "explication": "Règle de la chaîne : $\\frac{\\partial g}{\\partial \\theta} = \\frac{\\partial f}{\\partial x}(M)\\frac{\\partial x}{\\partial \\theta} + \\frac{\\partial f}{\\partial y}(M)\\frac{\\partial y}{\\partial \\theta}$, avec $\\frac{\\partial x}{\\partial\\theta} = -r\\sin\\theta$ et $\\frac{\\partial y}{\\partial\\theta} = r\\cos\\theta$. Le troisième choix est $\\frac{\\partial g}{\\partial r}$. Le dernier évalue les dérivées de $f$ au mauvais point."
+    "explication": "La règle de la chaîne donne $\\frac{\\partial g}{\\partial \\theta} = \\frac{\\partial f}{\\partial x}(M)\\frac{\\partial x}{\\partial \\theta} + \\frac{\\partial f}{\\partial y}(M)\\frac{\\partial y}{\\partial \\theta}$, avec $\\frac{\\partial x}{\\partial\\theta} = -r\\sin\\theta$ et $\\frac{\\partial y}{\\partial\\theta} = r\\cos\\theta$. Les leurres oublient le facteur $r$, donnent $\\frac{\\partial g}{\\partial r}$ à la place, ou évaluent les dérivées de $f$ au mauvais point."
   },
   {
     "id": "calcul-differentiel-qcm-03", "ch": "calcul-differentiel", "type": "qcm",
@@ -117,7 +117,7 @@
       "un point où l'ordre 2 ne permet pas de conclure"
     ],
     "bonne": 0,
-    "explication": "$r = 2$, $s = 3$, $t = 2$, donc $rt - s^2 = -5 < 0$ : point col. Concrètement, $f(x,0) = x^2 > 0$ et $f(x,-x) = -x^2 < 0$. Les coefficients positifs de $x^2$ et $y^2$ ne suffisent pas : le terme croisé l'emporte."
+    "explication": "On a $r = 2$, $s = 3$ et $t = 2$, donc $rt - s^2 = -5 < 0$ : c'est un point col. Concrètement, $f(x,0) = x^2 > 0$ et $f(x,-x) = -x^2 < 0$ pour $x \\ne 0$. Les coefficients positifs de $x^2$ et $y^2$ ne suffisent pas : le terme croisé l'emporte."
   },
   {
     "id": "calcul-differentiel-qcm-04", "ch": "calcul-differentiel", "type": "qcm",
@@ -129,7 +129,7 @@
       "tel que $f$ soit de classe $\\mathcal C^\\infty$ au voisinage de $a$"
     ],
     "bonne": 0,
-    "explication": "L'injectivité locale ne suffit pas : $x \\mapsto x^3$ en $0$ a une réciproque non dérivable. Des dérivées partielles non nulles non plus : $f(x,y) = (x+y,\\ x+y)$ a pour image une droite, qui n'est pas ouverte. La régularité seule ne sert à rien : pensez à une fonction constante."
+    "explication": "L'injectivité locale ne suffit pas : $x \\mapsto x^3$ est injective, mais sa réciproque n'est pas dérivable en $0$. Des dérivées partielles toutes non nulles ne suffisent pas non plus : $f(x,y) = (x+y,\\ x+y)$ a pour image une droite, qui n'est pas ouverte. La régularité seule ne suffit pas davantage : pense à une fonction constante."
   },
   {
     "id": "calcul-differentiel-qcm-05", "ch": "calcul-differentiel", "type": "qcm",
@@ -141,7 +141,7 @@
       "$\\frac{\\partial f}{\\partial y}(a,b) = 0$"
     ],
     "bonne": 0,
-    "explication": "On exprime $y$ en fonction de $x$ : c'est la dérivée par rapport à $y$ qui doit être non nulle, et alors $\\varphi'(a) = -\\frac{\\partial_x f(a,b)}{\\partial_y f(a,b)}$. Les trois leurres tombent avec $f(x,y) = x - y^2$ en $(0,0)$ : l'ensemble $\\{x = y^2\\}$ n'est pas un graphe au-dessus de l'axe des $x$."
+    "explication": "On exprime $y$ en fonction de $x$ : c'est la dérivée par rapport à $y$ qui doit être non nulle, et alors $\\varphi'(a) = -\\frac{\\partial_x f(a,b)}{\\partial_y f(a,b)}$. La fonction $f(x,y) = x - y^2$ en $(0,0)$ vérifie les trois autres conditions, et pourtant l'ensemble $\\{x = y^2\\}$ n'est pas un graphe au-dessus de l'axe des $x$ : à chaque $x > 0$ correspondent deux valeurs de $y$."
   },
   {
     "id": "calcul-differentiel-qcm-06", "ch": "calcul-differentiel", "type": "qcm",
@@ -153,7 +153,7 @@
       "$z = f(a,b) + \\frac{\\partial f}{\\partial x}(a,b)(y-b) + \\frac{\\partial f}{\\partial y}(a,b)(x-a)$"
     ],
     "bonne": 0,
-    "explication": "C'est le développement limité à l'ordre 1 de $f$ en $(a,b)$, dont on garde la partie affine. Le deuxième choix ne passe pas par le point de contact en général. Le troisième est, dans le plan, la tangente à la ligne de niveau de $f$ passant par $(a,b)$ (si $\\nabla f(a,b) \\ne 0$) : ce n'est pas un plan tangent au graphe."
+    "explication": "C'est le développement limité à l'ordre 1 de $f$ en $(a,b)$, dont on garde la partie affine. Avec $x$ et $y$ à la place de $x - a$ et $y - b$, le plan ne passe pas, en général, par le point de contact. L'équation sans $z$ est celle, dans le plan, de la tangente à la ligne de niveau de $f$ passant par $(a,b)$ (si $\\nabla f(a,b) \\ne 0$) : ce n'est pas un plan tangent au graphe."
   },
   {
     "id": "calcul-differentiel-qcm-07", "ch": "calcul-differentiel", "type": "qcm",
@@ -165,7 +165,7 @@
       "$\\sqrt{17}$"
     ],
     "bonne": 0,
-    "explication": "$f$ est $\\mathcal C^1$, donc $D_v f(a) = \\langle \\nabla f(a), v\\rangle$ avec $\\nabla f(1,2) = (2xy, x^2) = (4, 1)$ : $12 + 4 = 16$. Avec cette définition, on ne normalise pas $v$ ($\\frac{16}{5}$). $19$ vient d'un gradient écrit à l'envers, $\\sqrt{17} = \\|\\nabla f(1,2)\\|$ est la pente maximale pour un vecteur unitaire."
+    "explication": "La fonction $f$ est $\\mathcal C^1$, donc $D_v f(a) = \\langle \\nabla f(a), v\\rangle$ et $\\nabla f(x,y) = (2xy, x^2)$, soit $\\nabla f(1,2) = (4, 1)$. On obtient $4 \\times 3 + 1 \\times 4 = 16$. Avec cette définition, on ne normalise pas $v$ : c'est ce qui donnerait $\\frac{16}{5}$. La valeur $19$ vient d'un gradient écrit à l'envers, et $\\sqrt{17} = \\|\\nabla f(1,2)\\|$ est la plus grande dérivée possible selon un vecteur unitaire."
   },
   {
     "id": "calcul-differentiel-qcm-08", "ch": "calcul-differentiel", "type": "qcm",
@@ -177,7 +177,7 @@
       "connexe et borné"
     ],
     "bonne": 0,
-    "explication": "La preuve intègre $\\mathrm df$ le long du segment $[a,b]$, qui doit être dans $U$. Contre-exemple pour les trois leurres : la couronne $1 < \\|x\\| < 2$ de $\\mathbb R^2$ privée de $]-2,-1[ \\times \\{0\\}$, connexe et bornée, et $f = \\theta$ l'angle polaire dans $]-\\pi, \\pi[$. On a $\\|\\nabla \\theta\\| = \\frac1r \\le 1$, mais $\\theta$ saute de près de $2\\pi$ entre deux points voisins de part et d'autre de la fente."
+    "explication": "La preuve intègre $\\mathrm df$ le long du segment $[a,b]$, qui doit être dans $U$. Un même contre-exemple élimine les trois autres choix. On prend la couronne $1 < \\|x\\| < 2$ de $\\mathbb R^2$ privée de $]-2,-1[ \\times \\{0\\}$, qui est connexe et bornée, et pour $f$ l'angle polaire $\\theta \\in \\, ]-\\pi, \\pi[$. On a $\\|\\nabla \\theta\\| = \\frac1r \\le 1$, mais $\\theta$ saute de près de $2\\pi$ entre deux points voisins de part et d'autre de la fente."
   },
   {
     "id": "calcul-differentiel-err-01", "ch": "calcul-differentiel", "type": "erreur",
@@ -189,7 +189,7 @@
       "C'est le seul minimum local de $f$ sur $\\mathbb R^2$, donc $f$ admet en $(1,1)$ un minimum global, égal à $-1$."
     ],
     "fausse": 3,
-    "explication": "Un minimum local, même unique, n'est pas global en général. Ici $f(x, 0) = x^3 \\to -\\infty$ quand $x \\to -\\infty$ : $f$ n'a pas de minimum global. Pour conclure à un extremum global, il faut un argument supplémentaire : compacité, coercivité, inégalité directe."
+    "explication": "Un minimum local, même unique, n'est pas global en général. Ici $f(x, 0) = x^3 \\to -\\infty$ quand $x \\to -\\infty$ : $f$ n'a pas de minimum global. Pour conclure à un extremum global, il faut un argument supplémentaire, par exemple la compacité du domaine, le fait que $f$ tende vers $+\\infty$ à l'infini, ou une inégalité directe."
   },
   {
     "id": "calcul-differentiel-err-02", "ch": "calcul-differentiel", "type": "erreur",
@@ -201,7 +201,7 @@
       "Or $g'(c) = 0$, donc $f(b) = f(a)$."
     ],
     "fausse": 2,
-    "explication": "L'égalité des accroissements finis est fausse pour une fonction à valeurs dans $\\mathbb R^p$, $p \\ge 2$ : avec $g(t) = (\\cos 2\\pi t, \\sin 2\\pi t)$, $g(1) - g(0) = 0$ alors que $g'$ ne s'annule jamais. On répare en raisonnant coordonnée par coordonnée, ou avec l'inégalité des accroissements finis. Le résultat, lui, est juste."
+    "explication": "L'égalité des accroissements finis est fausse pour une fonction à valeurs dans $\\mathbb R^p$, $p \\ge 2$. Par exemple, avec $g(t) = (\\cos 2\\pi t, \\sin 2\\pi t)$, on a $g(1) - g(0) = 0$ alors que $g'$ ne s'annule jamais. On répare en raisonnant coordonnée par coordonnée, ou avec l'inégalité des accroissements finis. Le résultat, lui, est juste."
   },
   {
     "id": "calcul-differentiel-err-03", "ch": "calcul-differentiel", "type": "erreur",
@@ -212,7 +212,7 @@
       "Donc $f(x,y) \\to 0$ quand $(x,y) \\to (0,0)$ : $f$ est continue en $(0,0)$."
     ],
     "fausse": 2,
-    "explication": "Une limite à $\\theta$ fixé ne porte que sur les droites passant par l'origine. Il faut une majoration **uniforme en $\\theta$** par une quantité qui tend vers $0$. Ici c'est impossible : sur la parabole $y = x^2$, $f(x, x^2) = \\frac12$. La fonction n'est pas continue en $(0,0)$."
+    "explication": "Une limite à $\\theta$ fixé ne porte que sur les droites passant par l'origine. Il faut une majoration **uniforme en $\\theta$** par une quantité qui tend vers $0$. Ici c'est impossible : sur la parabole $y = x^2$, on a $f(x, x^2) = \\frac12$ pour tout $x \\ne 0$. La fonction n'est pas continue en $(0,0)$."
   },
   {
     "id": "calcul-differentiel-err-04", "ch": "calcul-differentiel", "type": "erreur",
@@ -223,7 +223,7 @@
       "Par la règle de la chaîne, $J_{g\\circ f}(1,1) = J_g(1,1)\\,J_f(1,1) = \\begin{pmatrix} 2 & -2 \\end{pmatrix}\\begin{pmatrix} 1 & 1 \\\\ 1 & 1 \\end{pmatrix} = \\begin{pmatrix} 0 & 0 \\end{pmatrix}$."
     ],
     "fausse": 2,
-    "explication": "La différentielle de $g$ s'évalue au point $f(a)$, pas en $a$ : $J_{g\\circ f}(a) = J_g(f(a))\\,J_f(a)$. Ici $f(1,1) = (2,1)$ et $J_g(2,1) = (4, -2)$, d'où $J_{g\\circ f}(1,1) = (2, 2)$. Vérification : $g \\circ f(x,y) = x^2 + y^2$."
+    "explication": "La différentielle de $g$ s'évalue au point $f(a)$, pas en $a$ : $J_{g\\circ f}(a) = J_g(f(a))\\,J_f(a)$. Ici $f(1,1) = (2,1)$ et $J_g(2,1) = (4, -2)$, d'où $J_{g\\circ f}(1,1) = (2, 2)$. On vérifie en calculant directement $g \\circ f(x,y) = (x+y)^2 - 2xy = x^2 + y^2$, dont le gradient en $(1,1)$ est bien $(2,2)$."
   },
   {
     "id": "calcul-differentiel-err-05", "ch": "calcul-differentiel", "type": "erreur",
@@ -235,7 +235,7 @@
       "Une fonction de classe $\\mathcal C^1$ sur $\\mathbb R^2$ dont une dérivée partielle est nulle est constante : les solutions sont les fonctions constantes."
     ],
     "fausse": 3,
-    "explication": "$\\frac{\\partial g}{\\partial v} = 0$ sur le convexe $\\mathbb R^2$ dit seulement que $g(u,v)$ ne dépend que de $u$ : $g(u,v) = h(u)$ avec $h$ de classe $\\mathcal C^1$. Les solutions sont les $f(x,y) = h(x+y)$, $h \\in \\mathcal C^1(\\mathbb R, \\mathbb R)$, par exemple $f(x,y) = x + y$."
+    "explication": "L'égalité $\\frac{\\partial g}{\\partial v} = 0$ sur le convexe $\\mathbb R^2$ dit seulement que $g(u,v)$ ne dépend que de $u$ : $g(u,v) = h(u)$ avec $h$ de classe $\\mathcal C^1$. Les solutions sont les $f(x,y) = h(x+y)$, $h \\in \\mathcal C^1(\\mathbb R, \\mathbb R)$, par exemple $f(x,y) = x + y$."
   },
   {
     "id": "calcul-differentiel-err-06", "ch": "calcul-differentiel", "type": "erreur",
@@ -257,13 +257,13 @@
         "titre": "Majorer $|f(h)|$ par $o(\\|h\\|)$",
         "info": "$f$ est différentiable en $a$, de différentielle $L$ linéaire, si et seulement si $f(a+h) - f(a) - L(h) = o(\\|h\\|)$. Le seul candidat possible pour $L$ est l'application de matrice $\\left(\\frac{\\partial f}{\\partial x}(a), \\frac{\\partial f}{\\partial y}(a)\\right)$.",
         "verdict": "bon",
-        "retour": "Les dérivées partielles en $(0,0)$ sont nulles, et $\\frac{x^2}{x^2+y^2} \\le 1$ donne $0 \\le f(x,y) \\le y^2 \\le \\|(x,y)\\|^2$."
+        "retour": "Les dérivées partielles en $(0,0)$ sont nulles, donc le seul candidat est $L = 0$. L'inégalité $\\frac{x^2}{x^2+y^2} \\le 1$ donne ensuite $0 \\le f(x,y) \\le y^2 \\le \\|(x,y)\\|^2$, qui est bien un $o(\\|(x,y)\\|)$."
       },
       {
         "titre": "Montrer que les dérivées partielles sont continues en $(0,0)$",
         "info": "Une fonction définie sur un ouvert est de classe $\\mathcal C^1$, donc différentiable, si et seulement si ses dérivées partielles existent et sont continues sur cet ouvert.",
         "verdict": "possible",
-        "retour": "Ça marche : $\\frac{\\partial f}{\\partial x} = \\frac{2xy^4}{(x^2+y^2)^2}$ est majorée par $2|x|$. Mais c'est plus de calculs, pour un résultat plus fort que demandé."
+        "retour": "Ça marche : $\\frac{\\partial f}{\\partial x} = \\frac{2xy^4}{(x^2+y^2)^2}$ est majorée en valeur absolue par $2|x|$, et de même en $y$. Mais il y a plus de calculs, pour un résultat plus fort que demandé."
       },
       {
         "titre": "Calculer les dérivées partielles en $(0,0)$",
@@ -278,7 +278,7 @@
         "retour": "Des informations droite par droite ne contrôlent pas $f$ uniformément : une fonction peut avoir toutes ses dérivées directionnelles sans être continue."
       }
     ],
-    "direction": "Les dérivées partielles en $(0,0)$ sont nulles. Pour $(x,y) \\ne (0,0)$, $0 \\le f(x,y) \\le y^2 \\le x^2 + y^2$, donc $f(h) = o(\\|h\\|)$ : $f$ est différentiable en $(0,0)$ et $\\mathrm df(0,0) = 0$."
+    "direction": "Les dérivées partielles en $(0,0)$ sont nulles. Pour $(x,y) \\ne (0,0)$, on a $0 \\le f(x,y) \\le y^2 \\le x^2 + y^2$, donc $f(h) = o(\\|h\\|)$ : $f$ est différentiable en $(0,0)$ et $\\mathrm df(0,0) = 0$."
   },
   {
     "id": "calcul-differentiel-piste-02", "ch": "calcul-differentiel", "type": "piste",
@@ -309,7 +309,7 @@
         "retour": "Il concerne l'ordre 2 et suppose déjà la régularité. D'ailleurs, cette fonction est l'exemple classique où les dérivées croisées diffèrent en $(0,0)$."
       }
     ],
-    "direction": "Pour $(x,y) \\ne 0$, $\\frac{\\partial f}{\\partial x} = \\frac{y(x^4 + 4x^2y^2 - y^4)}{(x^2+y^2)^2}$, majorée en valeur absolue par $2|y|$. En $(0,0)$, $f(x,0) = 0$ donne $\\frac{\\partial f}{\\partial x}(0,0) = 0$. Donc $\\frac{\\partial f}{\\partial x}$ est continue. Même chose pour $\\frac{\\partial f}{\\partial y}$, par l'antisymétrie $f(y,x) = -f(x,y)$."
+    "direction": "Pour $(x,y) \\ne (0,0)$, on calcule $\\frac{\\partial f}{\\partial x} = \\frac{y(x^4 + 4x^2y^2 - y^4)}{(x^2+y^2)^2}$, qui est majorée en valeur absolue par $2|y|$. En $(0,0)$, l'égalité $f(x,0) = 0$ donne $\\frac{\\partial f}{\\partial x}(0,0) = 0$. La majoration montre alors que $\\frac{\\partial f}{\\partial x}$ tend vers $0$ en $(0,0)$, donc qu'elle y est continue. L'antisymétrie $f(y,x) = -f(x,y)$ donne le même résultat pour $\\frac{\\partial f}{\\partial y}$."
   },
   {
     "id": "calcul-differentiel-piste-03", "ch": "calcul-differentiel", "type": "piste",
@@ -319,11 +319,11 @@
         "titre": "Signe de $f$ le long de courbes bien choisies",
         "info": "Si $f(a) = 0$ et si $f$ prend des valeurs $> 0$ et des valeurs $< 0$ dans tout voisinage de $a$, alors $a$ n'est pas un extremum local.",
         "verdict": "bon",
-        "retour": "La partie quadratique $-2(x-y)^2$ s'annule sur la droite $y = x$ : c'est là qu'il faut regarder, et le comparer à une autre direction."
+        "retour": "La partie quadratique $-2(x-y)^2$ s'annule sur la droite $y = x$ : c'est là qu'il faut regarder le signe de $f$, puis le comparer à celui dans une autre direction."
       },
       {
         "titre": "Critère $rt - s^2$",
-        "info": "En un point critique d'une fonction $\\mathcal C^2$ : si $rt - s^2 > 0$, extremum local strict (minimum si $r > 0$, maximum si $r < 0$) ; si $rt - s^2 < 0$, point col ; si $rt - s^2 = 0$, on ne peut pas conclure.",
+        "info": "En un point critique d'une fonction $\\mathcal C^2$ : si $rt - s^2 > 0$, c'est un extremum local strict (un minimum si $r > 0$, un maximum si $r < 0$) ; si $rt - s^2 < 0$, c'est un point col ; si $rt - s^2 = 0$, on ne peut pas conclure.",
         "verdict": "impasse",
         "retour": "Ici $r = t = -4$ et $s = 4$, donc $rt - s^2 = 0$ : le critère est muet."
       },
@@ -331,7 +331,7 @@
         "titre": "Hessienne négative, donc maximum local",
         "info": "Taylor-Young à l'ordre 2 : $f(a+h) = f(a) + \\mathrm df(a)(h) + \\frac12 q_a(h) + o(\\|h\\|^2)$, où $q_a$ est la forme quadratique hessienne.",
         "verdict": "impasse",
-        "retour": "La hessienne est négative mais dégénérée : le reste $o(\\|h\\|^2)$ décide dans la direction où $q_a$ s'annule. Le raisonnement ne vaut que pour une hessienne définie négative."
+        "retour": "La hessienne est négative mais dégénérée : dans la direction où $q_a$ s'annule, c'est le reste $o(\\|h\\|^2)$ qui décide du signe. Le raisonnement ne vaut que pour une hessienne définie négative."
       },
       {
         "titre": "Changement de variables $u = x - y$, $v = x + y$",
@@ -340,7 +340,7 @@
         "retour": "On obtient $\\frac18(u^4 + 6u^2v^2 + v^4) - 2u^2$ : la conclusion est la même, après un calcul plus long."
       }
     ],
-    "direction": "$f(0,0) = 0$, $f(x,x) = 2x^4 > 0$ pour $x \\ne 0$ et $f(x,0) = x^4 - 2x^2 < 0$ pour $0 < |x| < \\sqrt2$. Dans tout voisinage de $(0,0)$, $f$ prend les deux signes : ce n'est pas un extremum local."
+    "direction": "On a $f(0,0) = 0$, puis $f(x,x) = 2x^4 > 0$ pour $x \\ne 0$ et $f(x,0) = x^4 - 2x^2 < 0$ pour $0 < |x| < \\sqrt2$. Dans tout voisinage de $(0,0)$, $f$ prend les deux signes : ce n'est pas un extremum local."
   },
   {
     "id": "calcul-differentiel-piste-04", "ch": "calcul-differentiel", "type": "piste",
@@ -371,7 +371,7 @@
         "retour": "$T$ n'est pas ouvert et $f$ n'a pas de maximum sur $\\mathbb R^2$ : rien ne justifie que le maximum sur $T$ soit en un point critique, ni lequel."
       }
     ],
-    "direction": "$f$ est continue sur le compact $T$, nulle sur le bord, positive à l'intérieur. À l'intérieur, $\\nabla f = 0$ donne $1 - 2x - y = 0$ et $1 - x - 2y = 0$, soit $x = y = \\frac13$. Le maximum vaut $f\\left(\\frac13, \\frac13\\right) = \\frac1{27}$."
+    "direction": "La fonction $f$ est continue sur le compact $T$, donc elle y atteint son maximum. Elle est nulle sur le bord et strictement positive à l'intérieur : le maximum est atteint à l'intérieur, en un point critique. Comme $x$ et $y$ y sont non nuls, $\\nabla f = 0$ donne $1 - 2x - y = 0$ et $1 - x - 2y = 0$, soit $x = y = \\frac13$. Le maximum vaut $f\\left(\\frac13, \\frac13\\right) = \\frac1{27}$."
   },
   {
     "id": "calcul-differentiel-piste-05", "ch": "calcul-differentiel", "type": "piste",
@@ -381,19 +381,19 @@
         "titre": "Théorème d'inversion locale",
         "info": "Si $f : U \\to \\mathbb R^n$ est de classe $\\mathcal C^1$ sur un ouvert $U$ de $\\mathbb R^n$ et si $\\mathrm df(a)$ est inversible, alors il existe un voisinage ouvert $V$ de $a$ tel que $f(V)$ soit ouvert et $f|_V$ soit un $\\mathcal C^1$-difféomorphisme sur $f(V)$.",
         "verdict": "bon",
-        "retour": "$f$ est polynomiale et sa jacobienne en $(0,0)$ est l'identité."
+        "retour": "$f$ est polynomiale, donc $\\mathcal C^1$, et sa matrice jacobienne en $(0,0)$ est l'identité."
       },
       {
         "titre": "Montrer que $f$ est injective sur $\\mathbb R^2$",
         "info": "Une fonction injective de classe $\\mathcal C^1$ sur un ouvert, de différentielle partout inversible, est un $\\mathcal C^1$-difféomorphisme sur son image, qui est ouverte.",
         "verdict": "impasse",
-        "retour": "$f$ n'est pas injective sur $\\mathbb R^2$ : $f(-1,-1) = (0,0) = f(0,0)$. Et sa jacobienne s'annule par exemple en $\\left(\\frac12, \\frac12\\right)$."
+        "retour": "$f$ n'est pas injective sur $\\mathbb R^2$ : $f(-1,-1) = (0,0) = f(0,0)$. De plus, son jacobien $1 - 4xy$ s'annule, par exemple en $\\left(\\frac12, \\frac12\\right)$."
       },
       {
         "titre": "Résoudre explicitement $f(x,y) = (u,v)$",
         "info": "Exprimer $(x,y)$ en fonction de $(u,v)$ donne la réciproque, dont on étudie ensuite la régularité.",
         "verdict": "impasse",
-        "retour": "En éliminant $x$, on tombe sur une équation de degré 4 en $y$ : pas de formule exploitable."
+        "retour": "En éliminant $x$, on tombe sur une équation de degré 4 en $y$, qui ne donne pas de formule exploitable."
       },
       {
         "titre": "Injectivité sur une petite boule, puis caractérisation globale",
@@ -402,7 +402,7 @@
         "retour": "Sur une petite boule, $g = f - \\mathrm{id}$ est $\\frac12$-lipschitzienne, d'où l'injectivité de $f$. Ça aboutit, mais c'est refaire une partie de la preuve de l'inversion locale."
       }
     ],
-    "direction": "$f$ est de classe $\\mathcal C^1$ et $J_f(x,y) = \\begin{pmatrix} 1 & 2y \\\\ 2x & 1 \\end{pmatrix}$, donc $J_f(0,0) = I_2$ est inversible. Le théorème d'inversion locale donne directement $V$."
+    "direction": "La fonction $f$ est de classe $\\mathcal C^1$ et $J_f(x,y) = \\begin{pmatrix} 1 & 2y \\\\ 2x & 1 \\end{pmatrix}$, donc $J_f(0,0) = I_2$ est inversible. Le théorème d'inversion locale donne directement $V$."
   },
   {
     "id": "calcul-differentiel-piste-06", "ch": "calcul-differentiel", "type": "piste",
@@ -418,7 +418,7 @@
         "titre": "Résoudre l'équation en $y$",
         "info": "Isoler $y$ dans l'équation donne $\\varphi$ explicitement, et on la dérive.",
         "verdict": "impasse",
-        "retour": "$y$ apparaît à la fois en facteur et dans une exponentielle : pas de résolution explicite."
+        "retour": "$y$ apparaît à la fois en facteur et dans une exponentielle : on ne sait pas résoudre explicitement."
       },
       {
         "titre": "Inversion locale appliquée à $F$",
@@ -433,7 +433,7 @@
         "retour": "Cela donne bien $\\varphi'(0)$, mais suppose l'existence et la dérivabilité de $\\varphi$, qui sont précisément à démontrer."
       }
     ],
-    "direction": "$F$ est $\\mathcal C^1$, $F(0,0) = 0$, $\\frac{\\partial F}{\\partial y}(0,0) = 1 \\ne 0$ : le théorème des fonctions implicites donne $\\varphi$. Avec $\\frac{\\partial F}{\\partial x}(0,0) = 1$, on obtient $\\varphi'(0) = -1$."
+    "direction": "La fonction $F(x,y) = xe^y + ye^x$ est $\\mathcal C^1$, avec $F(0,0) = 0$ et $\\frac{\\partial F}{\\partial y}(0,0) = 1 \\ne 0$ : le théorème des fonctions implicites donne $\\varphi$. Comme $\\frac{\\partial F}{\\partial x}(0,0) = 1$, on obtient $\\varphi'(0) = -\\frac{\\partial_x F(0,0)}{\\partial_y F(0,0)} = -1$."
   },
   {
     "id": "calcul-differentiel-piste-07", "ch": "calcul-differentiel", "type": "piste",
@@ -453,7 +453,7 @@
       },
       {
         "titre": "Séparation des variables $f(x,y) = A(x)B(y)$",
-        "info": "On cherche des solutions produits : l'équation donne $\\frac{A'(x)}{A(x)} = -2\\frac{B'(y)}{B(y)}$, constante.",
+        "info": "On cherche des solutions produits : là où $A$ et $B$ ne s'annulent pas, l'équation donne $\\frac{A'(x)}{A(x)} = -2\\frac{B'(y)}{B(y)}$. Le membre de gauche ne dépend que de $x$ et celui de droite que de $y$, donc ils sont constants.",
         "verdict": "impasse",
         "retour": "On trouve des solutions particulières, comme $e^{\\lambda(y - 2x)}$, mais pas toutes : $(y-2x)^2$ est solution sans être un produit $A(x)B(y)$, et rien ne permet d'atteindre un $h(y-2x)$ quelconque."
       },
@@ -464,7 +464,7 @@
         "retour": "Il décrit les lignes de niveau d'une fonction donnée, il ne résout pas une équation aux dérivées partielles."
       }
     ],
-    "direction": "Avec $f(x,y) = g(x, y - 2x)$, on obtient $\\frac{\\partial f}{\\partial x} + 2\\frac{\\partial f}{\\partial y} = \\frac{\\partial g}{\\partial u}$. Sur le convexe $\\mathbb R^2$, $g(u,v) = h(v)$, d'où $f(x,y) = h(y - 2x)$ avec $h \\in \\mathcal C^1(\\mathbb R, \\mathbb R)$ quelconque, et réciproquement."
+    "direction": "Avec $f(x,y) = g(x, y - 2x)$, on obtient $\\frac{\\partial f}{\\partial x} + 2\\frac{\\partial f}{\\partial y} = \\frac{\\partial g}{\\partial u}$. L'équation dit donc que $\\frac{\\partial g}{\\partial u} = 0$ sur le convexe $\\mathbb R^2$, c'est-à-dire que $g(u,v) = h(v)$ ne dépend que de $v$. Les solutions sont les $f(x,y) = h(y - 2x)$ avec $h \\in \\mathcal C^1(\\mathbb R, \\mathbb R)$ quelconque, et l'on vérifie qu'elles conviennent toutes."
   },
   {
     "id": "calcul-differentiel-piste-08", "ch": "calcul-differentiel", "type": "piste",
@@ -486,7 +486,7 @@
         "titre": "Dériver $t \\mapsto f(tx, ty)$ pour $t > 0$",
         "info": "Règle de la chaîne : $\\frac{\\mathrm d}{\\mathrm dt} f(tx,ty) = x\\frac{\\partial f}{\\partial x}(tx,ty) + y\\frac{\\partial f}{\\partial y}(tx,ty)$.",
         "verdict": "bon",
-        "retour": "Cette dérivée vaut $\\frac1t$ fois le membre de gauche de l'équation en $(tx,ty)$, donc elle est nulle : $f(tx,ty) = f(x,y)$."
+        "retour": "Cette dérivée vaut $\\frac1t$ fois le membre de gauche de l'équation en $(tx,ty)$, donc elle est nulle : $f(tx,ty) = f(x,y)$. En prenant $t = \\frac1x$, on obtient $f(x,y) = f\\left(1, \\frac yx\\right)$."
       },
       {
         "titre": "Changement de variables $u = x + y$, $v = x - y$",
@@ -495,7 +495,7 @@
         "retour": "Les coefficients $x$ et $y$ ne sont pas constants : l'équation obtenue n'est pas plus simple."
       }
     ],
-    "direction": "Par l'une des trois routes, $f$ est constante sur chaque demi-droite issue de l'origine : $f(x,y) = h\\left(\\frac yx\\right)$ avec $h \\in \\mathcal C^1(\\mathbb R, \\mathbb R)$, et réciproquement ces fonctions conviennent."
+    "direction": "Chacune des trois premières pistes montre que $f$ est constante sur chaque demi-droite issue de l'origine et contenue dans $U$. Donc $f(x,y) = h\\left(\\frac yx\\right)$ avec $h \\in \\mathcal C^1(\\mathbb R, \\mathbb R)$, et réciproquement ces fonctions conviennent."
   },
   {
     "id": "calcul-differentiel-piste-09", "ch": "calcul-differentiel", "type": "piste",
@@ -526,7 +526,7 @@
         "retour": "$f$ est de classe $\\mathcal C^1$ (c'est admis dans l'énoncé) : cette route ne peut pas aboutir."
       }
     ],
-    "direction": "$\\frac{\\partial f}{\\partial x}(0,y) = \\lim_{x\\to0} \\frac{f(x,y)}{x} = -y$ et $\\frac{\\partial f}{\\partial y}(x,0) = x$. Donc $\\frac{\\partial^2 f}{\\partial y \\partial x}(0,0) = -1 \\ne 1 = \\frac{\\partial^2 f}{\\partial x \\partial y}(0,0)$. Par Schwarz, $f$ n'est pas $\\mathcal C^2$."
+    "direction": "Comme $f$ est nulle sur les axes, $\\frac{\\partial f}{\\partial x}(0,y) = \\lim_{x\\to0} \\frac{f(x,y)}{x} = -y$, et de même $\\frac{\\partial f}{\\partial y}(x,0) = x$. En dérivant une seconde fois, $\\frac{\\partial^2 f}{\\partial y \\partial x}(0,0) = -1 \\ne 1 = \\frac{\\partial^2 f}{\\partial x \\partial y}(0,0)$. Si $f$ était $\\mathcal C^2$, ces deux nombres seraient égaux d'après le théorème de Schwarz : $f$ n'est donc pas $\\mathcal C^2$."
   },
   {
     "id": "calcul-differentiel-piste-10", "ch": "calcul-differentiel", "type": "piste",
@@ -540,7 +540,7 @@
       },
       {
         "titre": "Formule du laplacien en coordonnées polaires",
-        "info": "$\\Delta f = \\frac{\\partial^2 g}{\\partial r^2} + \\frac1r\\frac{\\partial g}{\\partial r} + \\frac{1}{r^2}\\frac{\\partial^2 g}{\\partial\\theta^2}$ avec $g(r,\\theta) = f(r\\cos\\theta, r\\sin\\theta)$. Formule hors programme, à redémontrer.",
+        "info": "$\\Delta f = \\frac{\\partial^2 g}{\\partial r^2} + \\frac1r\\frac{\\partial g}{\\partial r} + \\frac{1}{r^2}\\frac{\\partial^2 g}{\\partial\\theta^2}$ avec $g(r,\\theta) = f(r\\cos\\theta, r\\sin\\theta)$. Cette formule est hors programme : il faut la redémontrer.",
         "verdict": "possible",
         "retour": "Avec $g$ indépendante de $\\theta$, on conclut tout de suite, mais la formule doit être établie, ce qui est plus long que le calcul direct."
       },
@@ -554,10 +554,10 @@
         "titre": "Formule de Taylor-Young à l'ordre 2",
         "info": "Pour $f$ de classe $\\mathcal C^2$ : $f(a+h) = f(a) + \\mathrm df(a)(h) + \\frac12 q_a(h) + o(\\|h\\|^2)$.",
         "verdict": "impasse",
-        "retour": "C'est un résultat local en un point, il ne fournit pas d'équation sur $\\varphi$."
+        "retour": "C'est un résultat local en un point : il ne fournit pas d'équation sur $\\varphi$."
       }
     ],
-    "direction": "$\\frac{\\partial f}{\\partial x} = \\varphi'(r)\\frac xr$, puis $\\frac{\\partial^2 f}{\\partial x^2} = \\varphi''(r)\\frac{x^2}{r^2} + \\varphi'(r)\\frac{y^2}{r^3}$. En sommant, $\\varphi'' + \\frac1r \\varphi' = 0$, soit $(r\\varphi')' = 0$. Donc $\\varphi(r) = a\\ln r + b$ et $f(x,y) = \\frac a2 \\ln(x^2+y^2) + b$."
+    "direction": "La règle de la chaîne donne $\\frac{\\partial f}{\\partial x} = \\varphi'(r)\\frac xr$, puis $\\frac{\\partial^2 f}{\\partial x^2} = \\varphi''(r)\\frac{x^2}{r^2} + \\varphi'(r)\\frac{y^2}{r^3}$. La dérivée seconde en $y$ s'obtient en échangeant $x$ et $y$. Comme $x^2 + y^2 = r^2$, la somme donne $\\varphi'' + \\frac1r \\varphi' = 0$, soit $(r\\varphi')' = 0$ après multiplication par $r$. Donc $r\\varphi'(r) = a$ est constant, $\\varphi(r) = a\\ln r + b$ et $f(x,y) = \\frac a2 \\ln(x^2+y^2) + b$."
   },
   {
     "id": "calcul-differentiel-piste-11", "ch": "calcul-differentiel", "type": "piste",
@@ -619,33 +619,33 @@
         "retour": "Cette formule n'est valable que pour $x > 0$ : elle ne couvre ni $x \\le 0$ ni les angles hors de $\\left]-\\frac\\pi2, \\frac\\pi2\\right[$."
       }
     ],
-    "direction": "$\\Phi$ est $\\mathcal C^1$, de jacobien $r > 0$. Tout point de $\\Omega$ s'écrit de façon unique $(r\\cos\\theta, r\\sin\\theta)$ avec $r > 0$ et $\\theta \\in \\, ]-\\pi, \\pi[$ : $\\Phi$ est injective d'image $\\Omega$. La caractérisation des difféomorphismes conclut."
+    "direction": "L'application $\\Phi$ est $\\mathcal C^1$ et son jacobien vaut $r > 0$, donc sa différentielle est inversible en tout point. Tout point de $\\Omega$ s'écrit de façon unique $(r\\cos\\theta, r\\sin\\theta)$ avec $r > 0$ et $\\theta \\in \\, ]-\\pi, \\pi[$ : $\\Phi$ est injective d'image $\\Omega$. La caractérisation des difféomorphismes (première piste) permet de conclure."
   },
   {
     "id": "calcul-differentiel-cours-01", "ch": "calcul-differentiel", "type": "cours",
     "titre": "Différentiabilité : la chaîne des implications",
-    "enonce": "$f$ est différentiable en $a$ si $f(a + h) = f(a) + \\mathrm df_a(h) + o(\\|h\\|)$ avec $\\mathrm df_a$ linéaire. Classe $\\mathcal C^1$ (dérivées partielles continues) $\\Rightarrow$ différentiable $\\Rightarrow$ continue et dérivable selon tout vecteur. **Aucune réciproque.** Méthode en un point délicat : majorer avec $|x|, |y| \\le \\|(x, y)\\|$, ou tester des chemins $y = \\lambda x$ pour nier la continuité.",
+    "enonce": "$f$ est différentiable en $a$ si $f(a + h) = f(a) + \\mathrm df_a(h) + o(\\|h\\|)$ avec $\\mathrm df_a$ linéaire. Une fonction de classe $\\mathcal C^1$ (à dérivées partielles continues) est différentiable. Une fonction différentiable en $a$ est continue en $a$ et y admet une dérivée selon tout vecteur. **Les réciproques sont toutes fausses.** En un point délicat, on majore à l'aide de $|x|, |y| \\le \\|(x, y)\\|$ pour prouver la continuité, ou on teste des chemins comme $y = \\lambda x$ ou $y = x^2$ pour la nier.",
     "question": "Soit $f(x, y) = \\frac{xy}{x^2 + y^2}$ si $(x, y) \\neq (0, 0)$ et $f(0, 0) = 0$. En $(0, 0)$, la fonction $f$ :",
     "choix": ["admet des dérivées partielles, mais n'est pas continue","est continue, mais n'est pas différentiable","est différentiable","n'admet pas de dérivées partielles"],
     "bonne": 0,
-    "explication": "$f(x, 0) = f(0, y) = 0$ : les deux dérivées partielles en $(0, 0)$ existent et sont nulles. Mais $f(x, x) = \\frac12$ ne tend pas vers $f(0, 0) = 0$ : $f$ n'est pas continue, donc pas différentiable."
+    "explication": "On a $f(x, 0) = f(0, y) = 0$, donc les deux dérivées partielles en $(0, 0)$ existent et sont nulles. Mais, pour $x \\ne 0$, $f(x, x) = \\frac12$ ne tend pas vers $f(0, 0) = 0$ : $f$ n'est pas continue, donc pas différentiable."
   },
   {
     "id": "calcul-differentiel-cours-02", "ch": "calcul-differentiel", "type": "cours",
     "titre": "Règle de la chaîne",
-    "enonce": "$\\mathrm d(g \\circ f)_a = \\mathrm dg_{f(a)} \\circ \\mathrm df_a$ : les matrices jacobiennes se multiplient. Cas courant : pour $\\varphi(t) = f(x(t), y(t))$, $\\varphi'(t) = \\frac{\\partial f}{\\partial x}x'(t) + \\frac{\\partial f}{\\partial y}y'(t) = \\langle\\nabla f(\\gamma(t)), \\gamma'(t)\\rangle$. Conséquence : le gradient est orthogonal aux lignes de niveau.",
+    "enonce": "On a $\\mathrm d(g \\circ f)_a = \\mathrm dg_{f(a)} \\circ \\mathrm df_a$ : les matrices jacobiennes se multiplient. Dans le cas courant où $\\varphi(t) = f(\\gamma(t))$ avec $\\gamma(t) = (x(t), y(t))$, on obtient $\\varphi'(t) = \\frac{\\partial f}{\\partial x}x'(t) + \\frac{\\partial f}{\\partial y}y'(t) = \\langle\\nabla f(\\gamma(t)), \\gamma'(t)\\rangle$. En conséquence, le gradient est orthogonal aux lignes de niveau : le long d'une telle ligne, $\\varphi$ est constante, donc $\\varphi' = 0$.",
     "question": "Soit $f$ de classe $\\mathcal C^1$ sur $\\mathbb R^2$ et $g(r, \\theta) = f(r\\cos\\theta, r\\sin\\theta)$. Alors $\\frac{\\partial g}{\\partial\\theta}$ vaut (dérivées de $f$ prises en $(r\\cos\\theta, r\\sin\\theta)$) :",
     "choix": ["$-r\\sin\\theta\\,\\frac{\\partial f}{\\partial x} + r\\cos\\theta\\,\\frac{\\partial f}{\\partial y}$","$\\cos\\theta\\,\\frac{\\partial f}{\\partial x} + \\sin\\theta\\,\\frac{\\partial f}{\\partial y}$","$r\\sin\\theta\\,\\frac{\\partial f}{\\partial x} - r\\cos\\theta\\,\\frac{\\partial f}{\\partial y}$","$-\\sin\\theta\\,\\frac{\\partial f}{\\partial x} + \\cos\\theta\\,\\frac{\\partial f}{\\partial y}$"],
     "bonne": 0,
-    "explication": "On dérive $x = r\\cos\\theta$ et $y = r\\sin\\theta$ par rapport à $\\theta$ : $-r\\sin\\theta$ et $r\\cos\\theta$. Le deuxième choix est $\\frac{\\partial g}{\\partial r}$ ; le dernier oublie le facteur $r$."
+    "explication": "On dérive $x = r\\cos\\theta$ et $y = r\\sin\\theta$ par rapport à $\\theta$, ce qui donne $-r\\sin\\theta$ et $r\\cos\\theta$. L'expression qui commence par $\\cos\\theta$ est $\\frac{\\partial g}{\\partial r}$, et celle qui commence par $-\\sin\\theta$ oublie le facteur $r$."
   },
   {
     "id": "calcul-differentiel-cours-03", "ch": "calcul-differentiel", "type": "cours",
     "titre": "Extrema : points critiques et dérivées secondes",
-    "enonce": "Sur un **ouvert**, un extremum local d'une fonction différentiable est un point critique. Pour $f$ de classe $\\mathcal C^2$ sur un ouvert de $\\mathbb R^2$, avec $r, s, t$ les dérivées secondes au point critique : si $rt - s^2 > 0$, extremum local (minimum si $r > 0$, maximum si $r < 0$) ; si $rt - s^2 < 0$, point col ; si $rt - s^2 = 0$, on ne peut pas conclure. Sur un compact, étudier aussi le bord.",
+    "enonce": "Sur un **ouvert**, un extremum local d'une fonction différentiable est un point critique. Pour $f$ de classe $\\mathcal C^2$ sur un ouvert de $\\mathbb R^2$, avec $r, s, t$ les dérivées secondes au point critique : si $rt - s^2 > 0$, c'est un extremum local (un minimum si $r > 0$, un maximum si $r < 0$) ; si $rt - s^2 < 0$, c'est un point col ; si $rt - s^2 = 0$, on ne peut pas conclure. Sur un compact, il faut aussi étudier le bord.",
     "question": "Soit $f(x, y) = x^3 + y^3 - 3xy$. Le point critique $(1, 1)$ est :",
     "choix": ["un minimum local, qui n'est pas global","un minimum global","un point col","un maximum local"],
     "bonne": 0,
-    "explication": "En $(1, 1)$ : $r = t = 6$ et $s = -3$, donc $rt - s^2 = 27 > 0$ avec $r > 0$ : minimum local. Il n'est pas global puisque $f(x, 0) = x^3 \\to -\\infty$. L'autre point critique, $(0, 0)$, est un col."
+    "explication": "En $(1, 1)$, on a $r = t = 6$ et $s = -3$, donc $rt - s^2 = 27 > 0$ avec $r > 0$ : c'est un minimum local. Il n'est pas global, puisque $f(x, 0) = x^3 \\to -\\infty$ quand $x \\to -\\infty$. L'autre point critique, $(0, 0)$, est un col."
   }
 ]

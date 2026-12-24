@@ -21,7 +21,7 @@
     "id": "fonctions-vf-04", "ch": "fonctions", "type": "vf",
     "enonce": "Si $f$ est continue sur $[0, +\\infty[$ et admet une limite finie en $+\\infty$, alors $f$ est uniformément continue sur $[0, +\\infty[$.",
     "reponse": true,
-    "explication": "Soit $\\varepsilon > 0$ et $A$ tel que $|f(x) - \\ell| \\le \\frac\\varepsilon2$ pour $x \\ge A$. Par Heine sur $[0, A+1]$, on obtient $\\delta \\le 1$. Si $|x - y| \\le \\delta$, soit $x, y \\ge A$, soit $x$ et $y$ sont tous deux dans $[0, A+1]$ : dans les deux cas $|f(x) - f(y)| \\le \\varepsilon$."
+    "explication": "Soit $\\varepsilon > 0$, $\\ell$ la limite de $f$, et $A$ tel que $|f(x) - \\ell| \\le \\frac\\varepsilon2$ pour $x \\ge A$. Le théorème de Heine sur $[0, A+1]$ fournit un $\\delta$, que l'on choisit $\\le 1$. Si $|x - y| \\le \\delta$, alors soit $x$ et $y$ sont tous deux $\\ge A$ et l'inégalité triangulaire conclut, soit ils sont tous deux dans $[0, A+1]$ et Heine conclut : dans les deux cas, $|f(x) - f(y)| \\le \\varepsilon$."
   },
   {
     "id": "fonctions-vf-05", "ch": "fonctions", "type": "vf",
@@ -45,13 +45,13 @@
     "id": "fonctions-vf-08", "ch": "fonctions", "type": "vf",
     "enonce": "Soit $f$ dérivable sur un intervalle $I$, avec $f' \\ge 0$ sur $I$ et $f'$ nulle seulement en un nombre fini de points. Alors $f$ est strictement croissante sur $I$.",
     "reponse": true,
-    "explication": "$f$ est croissante. Si $f(a) = f(b)$ avec $a < b$, la croissance force $f$ à être constante sur $[a, b]$, donc $f' = 0$ en une infinité de points : contradiction. Le même argument vaut si les zéros de $f'$ ne contiennent aucun intervalle : ainsi $x \\mapsto x - \\sin x$, dont la dérivée s'annule en tous les $2k\\pi$, est strictement croissante sur $\\mathbb R$."
+    "explication": "Comme $f' \\ge 0$, $f$ est croissante. Si $f(a) = f(b)$ avec $a < b$, la croissance force $f$ à être constante sur $[a, b]$, donc $f' = 0$ en une infinité de points, ce qui contredit l'hypothèse. Le même argument vaut si les zéros de $f'$ ne contiennent aucun intervalle : ainsi $x \\mapsto x - \\sin x$, dont la dérivée s'annule en tous les $2k\\pi$, est strictement croissante sur $\\mathbb R$."
   },
   {
     "id": "fonctions-vf-09", "ch": "fonctions", "type": "vf",
     "enonce": "Si $f$ est dérivable sur $[1, +\\infty[$ et admet une limite finie en $+\\infty$, alors $f'(x) \\to 0$ quand $x \\to +\\infty$.",
     "reponse": false,
-    "explication": "Contre-exemple : $f(x) = \\frac{\\sin(x^2)}{x} \\to 0$, mais $f'(x) = 2\\cos(x^2) - \\frac{\\sin(x^2)}{x^2}$ n'a pas de limite. C'est vrai si l'on sait que $f'$ admet une limite $\\ell$ : les accroissements finis sur $[x, x+1]$ imposent alors $\\ell = 0$."
+    "explication": "Contre-exemple : $f(x) = \\frac{\\sin(x^2)}{x}$ tend vers $0$, mais $f'(x) = 2\\cos(x^2) - \\frac{\\sin(x^2)}{x^2}$ n'a pas de limite. L'énoncé devient vrai si l'on sait que $f'$ admet une limite $\\ell$ : par les accroissements finis, $f(x+1) - f(x) = f'(c_x)$ avec $c_x \\ge x$, et le passage à la limite donne $0 = \\ell$."
   },
   {
     "id": "fonctions-vf-10", "ch": "fonctions", "type": "vf",
@@ -75,13 +75,13 @@
     "id": "fonctions-vf-13", "ch": "fonctions", "type": "vf",
     "enonce": "Si $f$ admet un développement limité à l'ordre $2$ en $0$, alors $f$ est deux fois dérivable en $0$.",
     "reponse": false,
-    "explication": "Vrai à l'ordre $1$ (DL d'ordre 1 équivaut à dérivable), faux au-delà. Contre-exemple : $f(x) = x^3\\sin\\frac1x$, $f(0) = 0$, vérifie $f(x) = o(x^2)$. Mais $f'(0) = 0$ et $\\frac{f'(x)}{x} = 3x\\sin\\frac1x - \\cos\\frac1x$ n'a pas de limite en $0$ : $f'$ n'est pas dérivable en $0$."
+    "explication": "C'est vrai à l'ordre $1$, où avoir un développement limité équivaut à être dérivable, mais c'est faux au-delà. Contre-exemple : $f(x) = x^3\\sin\\frac1x$, $f(0) = 0$, vérifie $f(x) = o(x^2)$. Mais $f'(0) = 0$ et $\\frac{f'(x)}{x} = 3x\\sin\\frac1x - \\cos\\frac1x$ n'a pas de limite en $0$ : $f'$ n'est pas dérivable en $0$."
   },
   {
     "id": "fonctions-vf-14", "ch": "fonctions", "type": "vf",
     "enonce": "Soit $f : \\mathbb R \\to \\mathbb R$ telle que $f(x + y) = f(x) + f(y)$ pour tous $x, y$, continue en $0$. Alors il existe $a \\in \\mathbb R$ tel que $f(x) = ax$ pour tout $x$.",
     "reponse": true,
-    "explication": "$f(x + h) - f(x) = f(h) \\to f(0) = 0$, donc $f$ est continue partout. On montre $f(r) = r f(1)$ pour tout $r \\in \\mathbb Q$, puis on conclut par densité de $\\mathbb Q$ dans $\\mathbb R$ et continuité, avec $a = f(1)$."
+    "explication": "L'équation donne $f(0) = 2f(0)$, donc $f(0) = 0$. Alors $f(x + h) - f(x) = f(h) \\to f(0) = 0$ quand $h \\to 0$, donc $f$ est continue partout. On montre $f(r) = r f(1)$ pour tout $r \\in \\mathbb Q$, puis on conclut par densité de $\\mathbb Q$ dans $\\mathbb R$ et continuité, avec $a = f(1)$."
   },
   {
     "id": "fonctions-qcm-01", "ch": "fonctions", "type": "qcm",
@@ -93,7 +93,7 @@
       "à valeurs réelles, continue sur $[a, b]$ et dérivable sur $]a, b[$ sauf en un point"
     ],
     "bonne": 0,
-    "explication": "Pour $f(t) = e^{it}$ sur $[0, 2\\pi]$, $f(2\\pi) - f(0) = 0$ alors que $|f'| = 1$ : seule l'**inégalité** passe aux fonctions complexes. Sans continuité aux bornes, $f = 0$ sur $[0, 1[$ et $f(1) = 1$ échoue. Avec un point de non-dérivabilité, $|x|$ sur $[-1, 2]$ échoue : le taux vaut $\\frac13$, et $f' = \\pm 1$."
+    "explication": "Pour $f(t) = e^{it}$ sur $[0, 2\\pi]$, $f(2\\pi) - f(0) = 0$ alors que $|f'| = 1$ : seule l'**inégalité** passe aux fonctions complexes. Sans continuité aux bornes, la formule échoue pour $f = 0$ sur $[0, 1[$ et $f(1) = 1$. Avec un point de non-dérivabilité, elle échoue pour $f(x) = |x|$ sur $[-1, 2]$ : le taux d'accroissement vaut $\\frac13$, alors que $f'$ ne prend que les valeurs $\\pm 1$."
   },
   {
     "id": "fonctions-qcm-02", "ch": "fonctions", "type": "qcm",
@@ -105,7 +105,7 @@
       "si et seulement si $f'$ est continue en $a$"
     ],
     "bonne": 0,
-    "explication": "Si $f^{-1}$ est dérivable en $b$, dériver $f^{-1} \\circ f = \\mathrm{id}$ en $a$ donne $(f^{-1})'(b)\\, f'(a) = 1$, donc $f'(a) \\ne 0$. Contre-exemple au « toujours » : $f(x) = x^3$, de classe $\\mathcal C^1$, dont la réciproque $x \\mapsto x^{1/3}$ (prolongée aux négatifs) n'est pas dérivable en $0$."
+    "explication": "Si $f^{-1}$ est dérivable en $b$, dériver $f^{-1} \\circ f = \\mathrm{id}$ en $a$ donne $(f^{-1})'(b)\\, f'(a) = 1$, donc $f'(a) \\ne 0$. Réciproquement, si $f'(a) \\ne 0$, on inverse le taux d'accroissement de $f$ et on passe à la limite, car $f^{-1}$ est continue. Contre-exemple au « toujours » : $f(x) = x^3$, de classe $\\mathcal C^1$, dont la réciproque $x \\mapsto x^{1/3}$ (prolongée aux négatifs) n'est pas dérivable en $0$."
   },
   {
     "id": "fonctions-qcm-03", "ch": "fonctions", "type": "qcm",
@@ -129,7 +129,7 @@
       "$\\left(x^2 + 2x + 2\\right)e^x$"
     ],
     "bonne": 0,
-    "explication": "Formule de Leibniz : $(fg)^{(n)} = \\sum_{k} \\binom nk f^{(k)} g^{(n-k)}$, avec $f = x^2$ dont seules les dérivées d'ordre $0, 1, 2$ sont non nulles. On obtient $x^2 + n \\cdot 2x + \\binom n2 \\cdot 2$. Oublier le facteur $2$ de $(x^2)''$ donne le troisième choix."
+    "explication": "La formule de Leibniz donne $(fg)^{(n)} = \\sum_{k} \\binom nk f^{(k)} g^{(n-k)}$. Ici $f = x^2$ n'a que ses dérivées d'ordre $0, 1, 2$ non nulles, et toutes les dérivées de $g = e^x$ valent $e^x$. Le facteur de $e^x$ est donc $x^2 + n \\cdot 2x + \\binom n2 \\cdot 2$. Si l'on oublie le facteur $2$ de $(x^2)''$, on trouve $\\frac{n(n-1)}2$ au lieu de $n(n-1)$."
   },
   {
     "id": "fonctions-qcm-05", "ch": "fonctions", "type": "qcm",
@@ -153,7 +153,7 @@
       "$1 + x + \\frac{x^2}{2} + \\frac{x^3}{3} + o(x^3)$"
     ],
     "bonne": 0,
-    "explication": "Avec $u = \\sin x = x - \\frac{x^3}{6} + o(x^3)$ : $e^u = 1 + u + \\frac{u^2}{2} + \\frac{u^3}{6} + o(u^3)$, et $u^2 = x^2 + o(x^3)$, $u^3 = x^3 + o(x^3)$. Le $-\\frac{x^3}{6}$ de $u$ et le $\\frac{x^3}{6}$ de $\\frac{u^3}{6}$ se compensent."
+    "explication": "On pose $u = \\sin x = x - \\frac{x^3}{6} + o(x^3)$ dans $e^u = 1 + u + \\frac{u^2}{2} + \\frac{u^3}{6} + o(u^3)$, avec $u^2 = x^2 + o(x^3)$ et $u^3 = x^3 + o(x^3)$. Le $-\\frac{x^3}{6}$ de $u$ et le $\\frac{x^3}{6}$ de $\\frac{u^3}{6}$ se compensent."
   },
   {
     "id": "fonctions-qcm-07", "ch": "fonctions", "type": "qcm",
@@ -165,7 +165,7 @@
       "$f(I)$ est un intervalle, et $f^{-1}$ est de monotonie contraire à celle de $f$"
     ],
     "bonne": 0,
-    "explication": "$f(I)$ est un intervalle par le théorème des valeurs intermédiaires, mais pas forcément un segment ($f = \\mathrm{id}$ sur $\\mathbb R$). La réciproque n'est pas toujours dérivable : $x \\mapsto x^3$ a une réciproque non dérivable en $0$, car $f'(0) = 0$."
+    "explication": "$f(I)$ est un intervalle par le théorème des valeurs intermédiaires, mais ce n'est pas toujours un segment : pour $f = \\mathrm{id}$ sur $\\mathbb R$, $f(I) = \\mathbb R$. La réciproque n'est pas toujours dérivable : $x \\mapsto x^3$ a une réciproque non dérivable en $0$, car $f'(0) = 0$."
   },
   {
     "id": "fonctions-qcm-08", "ch": "fonctions", "type": "qcm",
@@ -223,7 +223,7 @@
       "On a $g(1) = \\frac\\pi4 + \\frac\\pi4 = \\frac\\pi2$."
     ],
     "fausse": 2,
-    "explication": "Une dérivée nulle donne une fonction constante sur un **intervalle**, et $\\mathbb R^*$ n'en est pas un. $g$ est constante sur $]0, +\\infty[$ et sur $]-\\infty, 0[$ séparément : $g(-1) = -\\frac\\pi2$. La formule n'est vraie que pour $x > 0$."
+    "explication": "Une dérivée nulle donne une fonction constante sur un **intervalle**, et $\\mathbb R^*$ n'en est pas un. $g$ est constante sur $]0, +\\infty[$ et sur $]-\\infty, 0[$ séparément, avec des valeurs différentes : $g(-1) = -\\frac\\pi2$. La formule n'est vraie que pour $x > 0$."
   },
   {
     "id": "fonctions-err-05", "ch": "fonctions", "type": "erreur",
@@ -235,7 +235,7 @@
       "En un point critique, une dérivée seconde positive ou nulle donne un minimum local : $f$ admet un minimum local en $0$."
     ],
     "fausse": 3,
-    "explication": "La condition suffisante est $f''(a) > 0$, stricte. Si $f''(a) = 0$, on ne peut rien conclure à l'ordre 2. Ici $f(x) = -\\frac{x^3}{6} + o(x^3)$ change de signe en $0$ : pas d'extremum. D'ailleurs $f' \\le 0$, donc $f$ est décroissante."
+    "explication": "La condition suffisante de minimum local est $f''(a) > 0$, avec une inégalité stricte. Si $f''(a) = 0$, on ne peut rien conclure à l'ordre 2. Ici $f(x) = -\\frac{x^3}{6} + o(x^3)$ change de signe en $0$, où $f(0) = 0$ : il n'y a donc pas d'extremum. D'ailleurs $f' \\le 0$, donc $f$ est décroissante."
   },
   {
     "id": "fonctions-err-06", "ch": "fonctions", "type": "erreur",
@@ -257,7 +257,7 @@
         "titre": "Théorème de la bijection",
         "info": "Une fonction continue et strictement monotone sur un intervalle $I$ réalise une bijection de $I$ sur l'intervalle $f(I)$.",
         "verdict": "bon",
-        "retour": "$g_n(x) = x^n + x - 1$ est continue et strictement croissante sur $[0, 1]$, avec $g_n(0) = -1$ et $g_n(1) = 1$ : existence et unicité d'un coup."
+        "retour": "$g_n(x) = x^n + x - 1$ est continue et strictement croissante sur $[0, 1]$, avec $g_n(0) = -1$ et $g_n(1) = 1$ : on obtient l'existence et l'unicité d'un coup."
       },
       {
         "titre": "Théorème des valeurs intermédiaires seul",
@@ -278,7 +278,7 @@
         "retour": "Savoir que $g_n$ a un minimum et un maximum ne dit rien sur l'annulation de $g_n$."
       }
     ],
-    "direction": "On pose $g_n(x) = x^n + x - 1$, continue et strictement croissante sur $[0, 1]$ (somme d'une fonction croissante et d'une strictement croissante). Elle réalise une bijection de $[0, 1]$ sur $[-1, 1]$, qui contient $0$ : d'où un unique $x_n$, et même $x_n \\in ]0, 1[$."
+    "direction": "On pose $g_n(x) = x^n + x - 1$, continue et strictement croissante sur $[0, 1]$ (somme d'une fonction croissante et d'une strictement croissante). Elle réalise une bijection de $[0, 1]$ sur $[-1, 1]$, qui contient $0$. L'équation a donc une unique solution $x_n$, et $x_n \\in ]0, 1[$ car $g_n$ ne s'annule ni en $0$ ni en $1$."
   },
   {
     "id": "fonctions-piste-02", "ch": "fonctions", "type": "piste",
@@ -300,7 +300,7 @@
         "titre": "Égalité des accroissements finis",
         "info": "Si $f$ est continue sur $[a, b]$ et dérivable sur $]a, b[$, il existe $c \\in ]a, b[$ tel que $f(b) - f(a) = (b - a)f'(c)$.",
         "verdict": "impasse",
-        "retour": "Même obstacle : pas de dérivabilité, et la conclusion porte sur $f'$, pas sur $f$."
+        "retour": "L'obstacle est le même : $f$ n'est pas supposée dérivable, et la conclusion porte sur $f'$, pas sur $f$."
       },
       {
         "titre": "Théorème des bornes atteintes",
@@ -340,7 +340,7 @@
         "retour": "Elle donne une borne en $M_1 \\min(x - a, b - x)$, qui porte sur $f'$ et pas sur $f''$."
       }
     ],
-    "direction": "Avec la fonction auxiliaire : $\\varphi$ s'annule en $a < x_0 < b$, donc par Rolle deux fois il existe $\\xi$ avec $\\varphi''(\\xi) = 0$, soit $f''(\\xi) = 2K$. Alors $|K| \\le \\frac{M_2}{2}$ et $|f(x_0)| = |K|(x_0 - a)(b - x_0)$ donne le résultat."
+    "direction": "On utilise la fonction auxiliaire $\\varphi(t) = f(t) - K(t-a)(t-b)$. Elle s'annule en $a < x_0 < b$, donc en appliquant Rolle deux fois on trouve $\\xi$ avec $\\varphi''(\\xi) = 0$. Or $\\varphi'' = f'' - 2K$, donc $f''(\\xi) = 2K$ et $|K| \\le \\frac{M_2}{2}$. Comme $\\varphi(x_0) = 0$, on a $|f(x_0)| = |K|(x_0 - a)(b - x_0)$, ce qui donne le résultat. En $a$ et en $b$, l'inégalité est évidente."
   },
   {
     "id": "fonctions-piste-04", "ch": "fonctions", "type": "piste",
@@ -356,7 +356,7 @@
         "titre": "Formule de Taylor avec reste intégral",
         "info": "$f(x) = \\sum_{k=0}^n \\frac{f^{(k)}(0)}{k!}x^k + \\int_0^x \\frac{(x - t)^n}{n!} f^{(n+1)}(t)\\,\\mathrm dt$ pour $f$ de classe $\\mathcal C^{n+1}$.",
         "verdict": "bon",
-        "retour": "On majore l'intégrale exactement comme dans Taylor-Lagrange : même route, écrite à la main."
+        "retour": "On majore l'intégrale exactement comme dans Taylor-Lagrange : c'est la même route, écrite à la main."
       },
       {
         "titre": "Formule de Taylor-Young",
@@ -387,7 +387,7 @@
         "titre": "Étudier les variations de $x \\mapsto \\frac{\\sin x}{x}$",
         "info": "Une fonction dérivable sur un intervalle, de dérivée négative, est décroissante.",
         "verdict": "possible",
-        "retour": "La dérivée est du signe de $x\\cos x - \\sin x$, qu'il faut à son tour étudier. Ça aboutit, mais en deux étapes."
+        "retour": "La dérivée est du signe de $x\\cos x - \\sin x$, qu'il faut à son tour étudier. Cette piste aboutit, mais en deux étapes."
       },
       {
         "titre": "Minoration de Taylor : $\\sin x \\ge x - \\frac{x^3}{6}$",
@@ -399,7 +399,7 @@
         "titre": "Inégalité des accroissements finis",
         "info": "Si $|f'| \\le M$ sur un intervalle, alors $|f(x) - f(y)| \\le M|x - y|$.",
         "verdict": "impasse",
-        "retour": "Avec $|\\cos| \\le 1$, on obtient $\\sin x \\le x$ : une majoration, pas la minoration voulue."
+        "retour": "Avec $|\\cos| \\le 1$, on obtient $\\sin x \\le x$ : c'est une majoration, pas la minoration voulue."
       }
     ],
     "direction": "$\\sin$ est concave sur $\\left[0, \\frac\\pi2\\right]$ car $\\sin'' = -\\sin \\le 0$. Sa courbe est donc au-dessus de la corde joignant $(0, 0)$ à $\\left(\\frac\\pi2, 1\\right)$, d'équation $y = \\frac2\\pi x$. C'est l'inégalité de Jordan."
@@ -430,10 +430,10 @@
         "titre": "Règle de L'Hospital",
         "info": "Hors programme, à redémontrer avant usage. Si $f$ et $g$ sont continues en $a$, dérivables près de $a$ sauf peut-être en $a$, avec $f(a) = g(a) = 0$, $g' \\ne 0$ près de $a$ sauf en $a$ et $\\frac{f'}{g'} \\to \\ell$ en $a$, alors $\\frac fg \\to \\ell$ en $a$.",
         "verdict": "possible",
-        "retour": "Sur $\\frac{x^2 - \\sin^2 x}{x^2 \\sin^2 x}$, il faut l'appliquer quatre fois : lourd, source d'erreurs, et hors programme, donc à redémontrer sur la copie."
+        "retour": "Sur $\\frac{x^2 - \\sin^2 x}{x^2 \\sin^2 x}$, il faut l'appliquer quatre fois. C'est lourd et source d'erreurs, et la règle est hors programme, donc à redémontrer sur la copie."
       }
     ],
-    "direction": "$\\sin^2 x = x^2 - \\frac{x^4}{3} + o(x^4)$, donc $x^2 - \\sin^2 x = \\frac{x^4}{3} + o(x^4)$ et $x^2\\sin^2 x \\sim x^4$. La limite vaut $\\frac13$."
+    "direction": "En élevant au carré $\\sin x = x - \\frac{x^3}6 + o(x^3)$, on obtient $\\sin^2 x = x^2 - \\frac{x^4}{3} + o(x^4)$. Le numérateur $x^2 - \\sin^2 x$ est donc équivalent à $\\frac{x^4}{3}$, et le dénominateur $x^2\\sin^2 x$ à $x^4$. La limite vaut $\\frac13$."
   },
   {
     "id": "fonctions-piste-07", "ch": "fonctions", "type": "piste",
@@ -464,7 +464,7 @@
         "retour": "La domination $|f(t)\\sin(nt)| \\le |f(t)|$ est là, mais $\\sin(nt)$ ne converge pas simplement : le théorème ne s'applique pas."
       }
     ],
-    "direction": "Soit $\\varepsilon > 0$ et $\\varphi$ en escalier avec $|f - \\varphi| \\le \\varepsilon$. Alors $\\left|\\int_a^b (f - \\varphi)(t)\\sin(nt)\\,\\mathrm dt\\right| \\le (b - a)\\varepsilon$, et $\\int_a^b \\varphi(t)\\sin(nt)\\,\\mathrm dt$ est une somme finie de termes $\\frac{c_k}{n}\\left(\\cos(n a_k) - \\cos(n a_{k+1})\\right)$, qui tend vers $0$."
+    "direction": "Soit $\\varepsilon > 0$ et $\\varphi$ en escalier avec $|f - \\varphi| \\le \\varepsilon$. Alors $\\left|\\int_a^b (f - \\varphi)(t)\\sin(nt)\\,\\mathrm dt\\right| \\le (b - a)\\varepsilon$, et $\\int_a^b \\varphi(t)\\sin(nt)\\,\\mathrm dt$ est une somme finie de termes $\\frac{c_k}{n}\\left(\\cos(n a_k) - \\cos(n a_{k+1})\\right)$, donc elle tend vers $0$. Pour $n$ assez grand, l'intégrale de départ est ainsi majorée en valeur absolue par $(b - a)\\varepsilon + \\varepsilon$, ce qui prouve la limite."
   },
   {
     "id": "fonctions-piste-08", "ch": "fonctions", "type": "piste",
@@ -495,7 +495,7 @@
         "retour": "On trouve que les solutions polynomiales sont les $x \\mapsto ax$, mais rien ne dit qu'il n'y en a pas d'autres."
       }
     ],
-    "direction": "$f(0) = 0$, puis $f(nx) = n f(x)$ pour $n \\in \\mathbb N$, $f(-x) = -f(x)$, et $f\\!\\left(\\frac pq\\right) = \\frac pq f(1)$. Les fonctions continues $f$ et $x \\mapsto f(1)x$ coïncident sur $\\mathbb Q$, dense, donc partout. Réciproquement, les $x \\mapsto ax$ conviennent."
+    "direction": "L'équation donne $f(0) = 0$, puis $f(nx) = n f(x)$ pour $n \\in \\mathbb N$ et $f(-x) = -f(x)$. On en déduit $f\\!\\left(\\frac pq\\right) = \\frac pq f(1)$, car $q\\,f\\!\\left(\\frac pq\\right) = f(p) = p f(1)$. Les fonctions continues $f$ et $x \\mapsto f(1)x$ coïncident sur $\\mathbb Q$, qui est dense dans $\\mathbb R$, donc elles sont égales. Réciproquement, les $x \\mapsto ax$ conviennent."
   },
   {
     "id": "fonctions-piste-09", "ch": "fonctions", "type": "piste",
@@ -526,7 +526,7 @@
         "retour": "Il n'y a pas de somme d'arctangentes ici, et le membre de droite fait intervenir $\\mathrm{Arcsin}$."
       }
     ],
-    "direction": "$\\frac{\\mathrm d}{\\mathrm dx}\\mathrm{Arctan}(\\mathrm{sh}\\, x) = \\frac{\\mathrm{ch}\\, x}{1 + \\mathrm{sh}^2 x} = \\frac{1}{\\mathrm{ch}\\, x}$, et $\\frac{\\mathrm d}{\\mathrm dx}\\mathrm{Arcsin}(\\mathrm{th}\\, x) = \\frac{1/\\mathrm{ch}^2 x}{\\sqrt{1 - \\mathrm{th}^2 x}} = \\frac{1}{\\mathrm{ch}\\, x}$. La différence est constante sur $\\mathbb R$ et nulle en $0$."
+    "direction": "On dérive les deux membres : $\\frac{\\mathrm d}{\\mathrm dx}\\mathrm{Arctan}(\\mathrm{sh}\\, x) = \\frac{\\mathrm{ch}\\, x}{1 + \\mathrm{sh}^2 x} = \\frac{1}{\\mathrm{ch}\\, x}$, et $\\frac{\\mathrm d}{\\mathrm dx}\\mathrm{Arcsin}(\\mathrm{th}\\, x) = \\frac{1/\\mathrm{ch}^2 x}{\\sqrt{1 - \\mathrm{th}^2 x}} = \\frac{1}{\\mathrm{ch}\\, x}$. La différence est constante sur l'intervalle $\\mathbb R$ et nulle en $0$, donc elle est nulle partout."
   },
   {
     "id": "fonctions-piste-10", "ch": "fonctions", "type": "piste",
@@ -542,7 +542,7 @@
         "titre": "Orthogonalité",
         "info": "Par $n$ intégrations par parties, $\\int_{-1}^1 L_n(t) Q(t)\\,\\mathrm dt = 0$ pour tout polynôme $Q$ de degré $< n$.",
         "verdict": "possible",
-        "retour": "En prenant pour $Q$ le produit des $(X - x_i)$ sur les racines où $L_n$ change de signe, on conclut. Ça marche, mais c'est plus long."
+        "retour": "En prenant pour $Q$ le produit des $(X - x_i)$ sur les racines où $L_n$ change de signe, on conclut. Cette piste marche, mais elle est plus longue."
       },
       {
         "titre": "Théorème des valeurs intermédiaires",
@@ -557,7 +557,7 @@
         "retour": "On obtient les coefficients de $L_n$, mais ils ne disent rien de visible sur ses racines."
       }
     ],
-    "direction": "Par récurrence sur $k \\in [\\![0, n-1]\\!]$ : $P^{(k)}$ s'annule en $-1$, en $1$ (formule de Leibniz) et en $k$ points distincts de $]-1, 1[$. Rolle donne $k + 1$ zéros distincts de $P^{(k+1)}$ dans $]-1, 1[$. Pour $k + 1 = n$, $L_n$ est de degré $n$ : ce sont toutes ses racines."
+    "direction": "On pose $P = (X^2 - 1)^n$. On montre par récurrence, pour $k \\in [\\![0, n-1]\\!]$, que $P^{(k)}$ s'annule en $-1$, en $1$ (formule de Leibniz) et en $k$ points distincts de $]-1, 1[$. Le théorème de Rolle, appliqué entre ces $k + 2$ zéros, donne $k + 1$ zéros distincts de $P^{(k+1)}$ dans $]-1, 1[$. Pour $k + 1 = n$, on obtient $n$ racines de $L_n$, qui est de degré $n$ : ce sont donc toutes ses racines."
   },
   {
     "id": "fonctions-piste-11", "ch": "fonctions", "type": "piste",
@@ -573,7 +573,7 @@
         "titre": "Récurrence avec le taux d'accroissement en $0$",
         "info": "$g$ est dérivable en $a$ si et seulement si $\\frac{g(x) - g(a)}{x - a}$ admet une limite finie quand $x \\to a$.",
         "verdict": "bon",
-        "retour": "Si $f^{(n)}(0) = 0$, le taux vaut $\\frac1x P_n\\!\\left(\\frac1x\\right)e^{-1/x^2} \\to 0$ : même calcul de croissances comparées."
+        "retour": "Si $f^{(n)}(0) = 0$, le taux vaut $\\frac1x P_n\\!\\left(\\frac1x\\right)e^{-1/x^2} \\to 0$, par le même calcul de croissances comparées."
       },
       {
         "titre": "Composition de fonctions de classe $\\mathcal C^\\infty$",
@@ -585,7 +585,7 @@
         "titre": "Développements limités en $0$",
         "info": "Pour tout $n$, $f(x) = o(x^n)$ quand $x \\to 0$ : $f$ admet en $0$ un développement limité nul à tout ordre.",
         "verdict": "impasse",
-        "retour": "Un DL d'ordre $n \\ge 2$ n'entraîne pas la dérivabilité $n$ fois : il ne prouve rien sur $f^{(n)}$."
+        "retour": "Un développement limité d'ordre $n \\ge 2$ n'entraîne pas la dérivabilité $n$ fois : il ne prouve rien sur $f^{(n)}$."
       }
     ],
     "direction": "Sur $\\mathbb R^*$, $f$ est $\\mathcal C^\\infty$ et une récurrence donne $f^{(n)}(x) = P_n\\!\\left(\\frac1x\\right)e^{-1/x^2}$. Par croissances comparées, $f^{(n)}(x) \\to 0$ en $0$. Le théorème de la limite de la dérivée, appliqué de proche en proche, donne $f^{(n)}(0) = 0$ et la continuité de chaque $f^{(n)}$ en $0$."
@@ -604,7 +604,7 @@
         "titre": "Récurrence « à la Cauchy »",
         "info": "On prouve le cas $n = 2$, puis tous les $n = 2^p$, puis on redescend vers un $n$ quelconque en complétant la liste par la moyenne.",
         "verdict": "possible",
-        "retour": "Démonstration classique et élémentaire, mais nettement plus longue."
+        "retour": "C'est une démonstration classique et élémentaire, mais nettement plus longue."
       },
       {
         "titre": "Inégalité de Cauchy-Schwarz",
@@ -619,30 +619,30 @@
         "retour": "Appliquée à $\\ln$ entre chaque $x_i$ et la moyenne $m$, elle ne majore que les écarts $|\\ln x_i - \\ln m|$ : le signe est perdu et la somme ne se compare plus à $0$. Il faudrait l'inégalité $\\ln t \\le t - 1$, qui relève de la concavité."
       }
     ],
-    "direction": "$\\ln$ est concave sur $]0, +\\infty[$. Jensen avec les poids $\\frac1n$ donne $\\frac1n \\sum \\ln x_i \\le \\ln\\!\\left(\\frac1n \\sum x_i\\right)$. On compose par $\\exp$, croissante. Il faut vérifier que les poids sont positifs de somme $1$ : le jury le rappelle."
+    "direction": "La fonction $\\ln$ est concave sur $]0, +\\infty[$. L'inégalité de Jensen, avec les poids $\\frac1n$, donne $\\frac1n \\sum \\ln x_i \\le \\ln\\!\\left(\\frac1n \\sum x_i\\right)$. On compose par $\\exp$, qui est croissante, et on obtient l'inégalité. Il faut vérifier que les poids sont positifs de somme $1$ : le jury le rappelle."
   },
   {
     "id": "fonctions-cours-01", "ch": "fonctions", "type": "cours",
     "titre": "Accroissements finis",
-    "enonce": "Égalité (fonction à valeurs **réelles**, continue sur $[a, b]$, dérivable sur $]a, b[$) : il existe $c \\in ]a, b[$ tel que $f(b) - f(a) = f'(c)(b - a)$. Inégalité (valable aussi à valeurs vectorielles) : si $\\|f'\\| \\le M$, alors $\\|f(b) - f(a)\\| \\le M|b - a|$. Limite de la dérivée : si $f$ est continue sur $I$, dérivable sur $I \\setminus \\{a\\}$ et si $f'(x) \\to \\ell$ en $a$, alors $f$ est dérivable en $a$ et $f'(a) = \\ell$.",
+    "enonce": "**Égalité** : si $f$, à valeurs **réelles**, est continue sur $[a, b]$ et dérivable sur $]a, b[$, il existe $c \\in ]a, b[$ tel que $f(b) - f(a) = f'(c)(b - a)$. **Inégalité**, valable aussi pour des fonctions à valeurs vectorielles : si $\\|f'\\| \\le M$, alors $\\|f(b) - f(a)\\| \\le M|b - a|$. **Limite de la dérivée** : si $f$ est continue sur $I$, dérivable sur $I \\setminus \\{a\\}$ et si $f'(x) \\to \\ell$ en $a$, alors $f$ est dérivable en $a$ et $f'(a) = \\ell$.",
     "question": "La plus petite constante $k$ telle que $|\\arctan x - \\arctan y| \\le k|x - y|$ pour tous réels $x, y$ est :",
     "choix": ["$k = 1$","$k = \\frac\\pi2$","$k = \\frac12$","il n'existe pas de telle constante"],
     "bonne": 0,
-    "explication": "$|\\arctan'(t)| = \\frac{1}{1 + t^2} \\le 1$, donc $k = 1$ convient par l'inégalité des accroissements finis. On ne peut pas faire mieux : $\\frac{\\arctan x}{x} \\to 1$ quand $x \\to 0$."
+    "explication": "$|\\arctan'(t)| = \\frac{1}{1 + t^2} \\le 1$, donc $k = 1$ convient par l'inégalité des accroissements finis. On ne peut pas faire mieux : en prenant $y = 0$, $\\frac{\\arctan x}{x} \\to 1$ quand $x \\to 0$."
   },
   {
     "id": "fonctions-cours-02", "ch": "fonctions", "type": "cours",
     "titre": "Les trois formules de Taylor",
-    "enonce": "**Taylor-Young** ($f$ $n$ fois dérivable en $a$) : résultat local, pour les limites et les développements limités. **Reste intégral** ($f$ de classe $\\mathcal C^{n+1}$) : $f(b) = \\displaystyle\\sum_{k=0}^n\\frac{f^{(k)}(a)}{k!}(b-a)^k + \\int_a^b\\frac{(b-t)^n}{n!}f^{(n+1)}(t)\\,\\mathrm dt$, résultat global et exact. **Taylor-Lagrange** : le reste est majoré par $\\frac{M|b-a|^{n+1}}{(n+1)!}$. Pour une inégalité valable sur tout un intervalle, jamais Taylor-Young.",
+    "enonce": "**Taylor-Young** ($f$ $n$ fois dérivable en $a$) est un résultat local, qui sert aux limites et aux développements limités. La formule avec **reste intégral** ($f$ de classe $\\mathcal C^{n+1}$) est globale et exacte : $f(b) = \\displaystyle\\sum_{k=0}^n\\frac{f^{(k)}(a)}{k!}(b-a)^k + \\int_a^b\\frac{(b-t)^n}{n!}f^{(n+1)}(t)\\,\\mathrm dt$. L'inégalité de **Taylor-Lagrange** s'en déduit : si $|f^{(n+1)}| \\le M$ entre $a$ et $b$, le reste est majoré en valeur absolue par $\\frac{M|b-a|^{n+1}}{(n+1)!}$. Pour une inégalité valable sur tout un intervalle, on n'utilise jamais Taylor-Young.",
     "question": "Quel encadrement est vrai pour tout $x \\ge 0$ ?",
     "choix": ["$x - \\frac{x^3}{6} \\le \\sin x \\le x$","$x \\le \\sin x \\le x + \\frac{x^3}{6}$","$x - \\frac{x^2}{2} \\le \\sin x \\le x - \\frac{x^3}{6}$","$1 - \\frac{x^2}{2} \\le \\sin x \\le x$"],
     "bonne": 0,
-    "explication": "Taylor-Lagrange à l'ordre $2$ en $0$ : $|\\sin x - x| \\le \\frac{x^3}{6}$ pour $x \\ge 0$, d'où la minoration ; et $\\sin x \\le x$ s'obtient en intégrant $\\cos t \\le 1$ sur $[0, x]$. Le deuxième choix inverse l'inégalité, le troisième a une majoration fausse près de $0$ (le terme suivant est $+\\frac{x^5}{120}$), le dernier est faux en $x = 0$."
+    "explication": "L'inégalité de Taylor-Lagrange à l'ordre $2$ en $0$ donne $|\\sin x - x| \\le \\frac{x^3}{6}$ pour $x \\ge 0$, d'où la minoration. La majoration $\\sin x \\le x$ s'obtient en intégrant $\\cos t \\le 1$ sur $[0, x]$. La majoration par $x - \\frac{x^3}{6}$ est fausse près de $0$, car le terme suivant du développement est $+\\frac{x^5}{120}$. La minoration par $1 - \\frac{x^2}{2}$ est fausse en $x = 0$, où elle donnerait $1 \\le 0$."
   },
   {
     "id": "fonctions-cours-03", "ch": "fonctions", "type": "cours",
     "titre": "Convexité",
-    "enonce": "Une fonction convexe sur un intervalle a son graphe **sous ses cordes** et, si elle est dérivable, **au-dessus de ses tangentes**. Dérivable : convexe si et seulement si $f'$ est croissante ; deux fois dérivable : si et seulement si $f'' \\ge 0$. Jensen : $f\\left(\\sum\\lambda_ix_i\\right) \\le \\sum\\lambda_if(x_i)$ pour des $\\lambda_i \\ge 0$ de somme $1$. Beaucoup d'inégalités classiques sont une tangente ou une corde.",
+    "enonce": "Une fonction convexe sur un intervalle a son graphe **sous ses cordes** et, si elle est dérivable, **au-dessus de ses tangentes**. Si $f$ est dérivable, elle est convexe si et seulement si $f'$ est croissante. Si elle est deux fois dérivable, elle est convexe si et seulement si $f'' \\ge 0$. Inégalité de Jensen, pour $f$ convexe : $f\\left(\\sum\\lambda_ix_i\\right) \\le \\sum\\lambda_if(x_i)$ pour des $\\lambda_i \\ge 0$ de somme $1$. Beaucoup d'inégalités classiques expriment la position d'une courbe par rapport à une tangente ou à une corde.",
     "figure": {"x":[-2.2,1.7],"y":[-0.6,3.9],"h":0.8,"legende":"$\\exp$ est convexe : sous sa corde, au-dessus de sa tangente.","el":[{"t":"f","e":"exp(x)"},{"t":"droite","a":[0,1],"b":[1,2],"c":"m","tirets":true},{"t":"seg","a":[-1.5,0.2231],"b":[1.2,3.3201],"c":"b"},{"t":"pt","p":[0,1],"c":"m"},{"t":"pt","p":[-1.5,0.2231],"c":"b"},{"t":"pt","p":[1.2,3.3201],"c":"b"}]},
     "question": "Quel encadrement est vrai pour tout $x \\in \\left[0, \\frac\\pi2\\right]$ ?",
     "choix": ["$\\frac2\\pi x \\le \\sin x \\le x$","$\\sin x \\le \\frac2\\pi x \\le x$","$\\frac x2 \\le \\sin x \\le \\frac2\\pi x$","$x \\le \\sin x \\le \\frac\\pi2 x$"],

@@ -3,7 +3,7 @@
     "id": "probabilites-vf-01", "ch": "probabilites", "type": "vf",
     "enonce": "La réunion de deux tribus sur un même ensemble $\\Omega$ est une tribu sur $\\Omega$.",
     "reponse": false,
-    "explication": "Contre-exemple : $\\Omega = \\{1, 2, 3\\}$, $\\mathcal T_1 = \\{\\emptyset, \\{1\\}, \\{2, 3\\}, \\Omega\\}$ et $\\mathcal T_2 = \\{\\emptyset, \\{2\\}, \\{1, 3\\}, \\Omega\\}$. La réunion contient $\\{1\\}$ et $\\{2\\}$ mais pas $\\{1, 2\\}$. En revanche, une intersection de tribus est toujours une tribu."
+    "explication": "Voici un contre-exemple : $\\Omega = \\{1, 2, 3\\}$, $\\mathcal T_1 = \\{\\emptyset, \\{1\\}, \\{2, 3\\}, \\Omega\\}$ et $\\mathcal T_2 = \\{\\emptyset, \\{2\\}, \\{1, 3\\}, \\Omega\\}$. La réunion contient $\\{1\\}$ et $\\{2\\}$, mais pas $\\{1, 2\\}$ : elle n'est pas stable par réunion. En revanche, une intersection de tribus est toujours une tribu."
   },
   {
     "id": "probabilites-vf-02", "ch": "probabilites", "type": "vf",
@@ -15,7 +15,7 @@
     "id": "probabilites-vf-03", "ch": "probabilites", "type": "vf",
     "enonce": "Soit $(A_i)_{i \\in I}$ une famille quelconque d'événements de probabilité nulle, dont la réunion $\\bigcup_{i \\in I} A_i$ est un événement. Alors cette réunion est de probabilité nulle.",
     "reponse": false,
-    "explication": "Faux en général pour $I$ non dénombrable. Soit $X$ une variable de loi uniforme sur $[0, 1]$, à valeurs dans $[0, 1]$. Chaque $\\{X = x\\}$ est de probabilité nulle (loi à densité), mais $\\bigcup_{x \\in [0,1]} \\{X = x\\} = \\Omega$ est de probabilité $1$. C'est vrai pour $I$ dénombrable, par sous-additivité."
+    "explication": "L'énoncé est faux en général quand $I$ n'est pas dénombrable. Soit $X$ une variable de loi uniforme sur $[0, 1]$, à valeurs dans $[0, 1]$. Chaque $\\{X = x\\}$ est de probabilité nulle, car $X$ a une densité, mais $\\bigcup_{x \\in [0,1]} \\{X = x\\} = \\Omega$ est de probabilité $1$. Il devient vrai si $I$ est dénombrable, par sous-additivité."
   },
   {
     "id": "probabilites-vf-04", "ch": "probabilites", "type": "vf",
@@ -27,7 +27,7 @@
     "id": "probabilites-vf-05", "ch": "probabilites", "type": "vf",
     "enonce": "Trois événements $A$, $B$, $C$ deux à deux indépendants sont mutuellement indépendants.",
     "reponse": false,
-    "explication": "On lance deux fois une pièce équilibrée. $A$ : « pile au premier lancer », $B$ : « pile au second », $C$ : « les deux résultats sont égaux ». Chacun est de probabilité $\\frac12$, chaque intersection de deux d'entre eux est de probabilité $\\frac14$, mais $P(A \\cap B \\cap C) = \\frac14 \\ne \\frac18$."
+    "explication": "On lance deux fois une pièce équilibrée. $A$ : « pile au premier lancer », $B$ : « pile au second », $C$ : « les deux résultats sont égaux ». Chacun est de probabilité $\\frac12$, chaque intersection de deux d'entre eux est de probabilité $\\frac14$, ce qui donne l'indépendance deux à deux. Mais $P(A \\cap B \\cap C) = \\frac14 \\ne \\frac18$."
   },
   {
     "id": "probabilites-vf-06", "ch": "probabilites", "type": "vf",
@@ -39,13 +39,13 @@
     "id": "probabilites-vf-07", "ch": "probabilites", "type": "vf",
     "enonce": "Deux événements incompatibles, tous deux de probabilité non nulle, sont indépendants.",
     "reponse": false,
-    "explication": "C'est même toujours faux : $P(A \\cap B) = 0$ alors que $P(A)P(B) > 0$. Exemple : un lancer de dé équilibré, $A = \\{1\\}$ et $B = \\{2\\}$. Incompatibilité et indépendance sont deux notions sans rapport, souvent confondues."
+    "explication": "C'est même toujours faux : $P(A \\cap B) = 0$ alors que $P(A)P(B) > 0$. Par exemple, pour un lancer de dé équilibré, prenons $A = \\{1\\}$ et $B = \\{2\\}$ : si $A$ se produit, on sait que $B$ ne s'est pas produit. Incompatibilité et indépendance sont deux notions différentes, souvent confondues."
   },
   {
     "id": "probabilites-vf-08", "ch": "probabilites", "type": "vf",
     "enonce": "Soient $X$ et $Y$ deux variables aléatoires discrètes admettant un moment d'ordre $2$. Si $\\mathrm{Cov}(X, Y) = 0$, alors $X$ et $Y$ sont indépendantes.",
     "reponse": false,
-    "explication": "Seule la réciproque est vraie. Contre-exemple : $X$ uniforme sur $\\{-1, 0, 1\\}$ et $Y = X^2$. On a $E(X) = 0$ et $E(XY) = E(X^3) = 0$, donc $\\mathrm{Cov}(X, Y) = 0$. Mais $P(X = 0, Y = 1) = 0 \\ne P(X = 0)P(Y = 1) = \\frac13 \\cdot \\frac23$."
+    "explication": "Seule la réciproque est vraie. Comme contre-exemple, prenons $X$ uniforme sur $\\{-1, 0, 1\\}$ et $Y = X^2$. On a $E(X) = 0$ et $E(XY) = E(X^3) = 0$, donc $\\mathrm{Cov}(X, Y) = 0$. Mais $P(X = 0, Y = 1) = 0 \\ne P(X = 0)P(Y = 1) = \\frac13 \\cdot \\frac23$."
   },
   {
     "id": "probabilites-vf-09", "ch": "probabilites", "type": "vf",
@@ -99,7 +99,7 @@
       "une famille d'événements mutuellement indépendants, tous de probabilité non nulle"
     ],
     "bonne": 0,
-    "explication": "Il faut à la fois l'incompatibilité deux à deux et la réunion égale à $\\Omega$. Incompatibles seulement : avec $n = 1$, $P(B_1) = \\frac12$ et $A = \\Omega$, la formule donne $\\frac12$. Réunion égale à $\\Omega$ seulement, ou indépendance : $B_1 = B_2 = \\Omega$ donne $2P(A)$."
+    "explication": "Il faut à la fois des événements deux à deux incompatibles et une réunion égale à $\\Omega$. L'incompatibilité seule ne suffit pas : avec $n = 1$, $P(B_1) = \\frac12$ et $A = \\Omega$, le membre de droite vaut $\\frac12$ au lieu de $1$. Une réunion égale à $\\Omega$ ne suffit pas non plus, et l'indépendance non plus : avec $n = 2$ et $B_1 = B_2 = \\Omega$, le membre de droite vaut $2P(A)$."
   },
   {
     "id": "probabilites-qcm-02", "ch": "probabilites", "type": "qcm",
@@ -111,7 +111,7 @@
       "$0{,}0099$"
     ],
     "bonne": 0,
-    "explication": "Probabilités totales : $P(T) = 0{,}01 \\times 0{,}99 + 0{,}99 \\times 0{,}02 = 0{,}0297$. Bayes : $P(M \\mid T) = \\frac{0{,}0099}{0{,}0297} = \\frac13$. Le leurre $0{,}99$ confond $P(M \\mid T)$ et $P(T \\mid M)$ ; $0{,}0099$ est $P(M \\cap T)$."
+    "explication": "La formule des probabilités totales donne $P(T) = 0{,}01 \\times 0{,}99 + 0{,}99 \\times 0{,}02 = 0{,}0297$. Ensuite, la formule de Bayes donne $P(M \\mid T) = \\frac{0{,}0099}{0{,}0297} = \\frac13$. Le leurre $0{,}99$ confond $P(M \\mid T)$ et $P(T \\mid M)$, et le leurre $0{,}0099$ est $P(M \\cap T)$."
   },
   {
     "id": "probabilites-qcm-03", "ch": "probabilites", "type": "qcm",
@@ -135,7 +135,7 @@
       "$\\binom{m}{k}\\binom{N}{n-k} \\big/ \\binom{N}{n}$"
     ],
     "bonne": 0,
-    "explication": "Loi hypergéométrique : les $\\binom Nn$ tirages sont équiprobables, et on choisit $k$ blanches parmi $m$ et $n - k$ autres parmi $N - m$ (avec la convention $\\binom ab = 0$ hors de $0 \\le b \\le a$). La loi binomiale correspond aux tirages avec remise."
+    "explication": "C'est la loi hypergéométrique. Les $\\binom Nn$ tirages sont équiprobables, et l'on obtient $k$ boules blanches en choisissant $k$ blanches parmi $m$ et $n - k$ autres parmi $N - m$ (avec la convention $\\binom ab = 0$ hors de $0 \\le b \\le a$). La loi binomiale correspond aux tirages avec remise."
   },
   {
     "id": "probabilites-qcm-05", "ch": "probabilites", "type": "qcm",
@@ -147,7 +147,7 @@
       "$G_X(1) = 1$"
     ],
     "bonne": 0,
-    "explication": "Un rayon $> 1$ est suffisant mais pas nécessaire : si $P(X = k) = \\frac{c}{k^3}$ pour $k \\ge 1$, $X$ a une espérance et le rayon vaut $1$. Continuité sur $[-1, 1]$ et $G_X(1) = 1$ sont toujours vraies (convergence normale), même sans espérance."
+    "explication": "Un rayon strictement supérieur à $1$ est suffisant, mais pas nécessaire : si $P(X = k) = \\frac{c}{k^3}$ pour $k \\ge 1$, $X$ a une espérance et le rayon vaut $1$. La continuité sur $[-1, 1]$ et l'égalité $G_X(1) = 1$ sont toujours vraies, même sans espérance, car la série converge normalement sur $[-1, 1]$."
   },
   {
     "id": "probabilites-qcm-06", "ch": "probabilites", "type": "qcm",
@@ -183,7 +183,7 @@
       "$X$ et $Y$ ont la même loi"
     ],
     "bonne": 0,
-    "explication": "C'est le cas d'égalité de Cauchy-Schwarz : $V(Y - tX)$, polynôme en $t$, s'annule. Indépendantes donne $\\rho = 0$. $P(Y = X) = 1$ est suffisant mais pas nécessaire ($Y = -X$ donne $\\rho = -1$). Deux variables indépendantes de même loi ont $\\rho = 0$."
+    "explication": "C'est le cas d'égalité de Cauchy-Schwarz : $|\\rho| = 1$ signifie que le trinôme $t \\mapsto V(Y - tX) \\ge 0$ a un discriminant nul, donc qu'il s'annule en un certain $a$. Alors $Y - aX$ est constante presque sûrement, et $a \\ne 0$ car $V(Y) \\ne 0$. Des variables indépendantes ont $\\rho = 0$, même si elles ont la même loi. L'égalité $P(Y = X) = 1$ est suffisante, mais pas nécessaire : $Y = -X$ donne $\\rho = -1$."
   },
   {
     "id": "probabilites-qcm-09", "ch": "probabilites", "type": "qcm",
@@ -217,7 +217,7 @@
       "Donc $E\\left(\\frac{1}{X+1}\\right) = \\frac{1}{E(X+1)} = \\frac{1}{\\lambda + 1}$."
     ],
     "fausse": 2,
-    "explication": "L'espérance est linéaire, elle ne commute pas avec $x \\mapsto \\frac1x$. Le théorème de transfert donne $E\\left(\\frac1{X+1}\\right) = \\sum_{k \\ge 0} \\frac{e^{-\\lambda}\\lambda^k}{(k+1)!} = \\frac{1 - e^{-\\lambda}}{\\lambda}$, qui diffère de $\\frac1{\\lambda+1}$."
+    "explication": "L'espérance est linéaire, mais elle ne commute pas avec $x \\mapsto \\frac1x$. Le théorème de transfert donne $E\\left(\\frac1{X+1}\\right) = \\sum_{k \\ge 0} \\frac{e^{-\\lambda}\\lambda^k}{(k+1)!} = \\frac{1 - e^{-\\lambda}}{\\lambda}$, qui diffère de $\\frac1{\\lambda+1}$ : par exemple, pour $\\lambda = 1$, on trouve $1 - e^{-1} \\approx 0{,}63$ au lieu de $0{,}5$."
   },
   {
     "id": "probabilites-err-03", "ch": "probabilites", "type": "erreur",
@@ -228,7 +228,7 @@
       "Pour $y \\in [0, 1[$, $F_Y(y) = P(X^2 \\le y) = P(X \\le \\sqrt y) = \\frac{1 + \\sqrt y}{2}$."
     ],
     "fausse": 2,
-    "explication": "$X^2 \\le y$ équivaut à $-\\sqrt y \\le X \\le \\sqrt y$, pas à $X \\le \\sqrt y$ : $X$ prend des valeurs négatives. On trouve $F_Y(y) = \\sqrt y$. Indice de l'erreur : la formule de la copie donnerait $F_Y(0) = \\frac12$, alors que $P(Y \\le 0) = P(X = 0) = 0$."
+    "explication": "L'inégalité $X^2 \\le y$ équivaut à $-\\sqrt y \\le X \\le \\sqrt y$, et pas à $X \\le \\sqrt y$, car $X$ prend aussi des valeurs négatives. On trouve $F_Y(y) = \\frac{2\\sqrt y}2 = \\sqrt y$. Un contrôle simple révèle l'erreur : la formule de la copie donnerait $F_Y(0) = \\frac12$, alors que $P(Y \\le 0) = P(X = 0) = 0$."
   },
   {
     "id": "probabilites-err-04", "ch": "probabilites", "type": "erreur",
@@ -274,7 +274,7 @@
       "Les $A_i$ étant mutuellement indépendants, $P(A_1 \\cup \\dots \\cup A_n) = \\sum_{i=1}^n P(A_i) = \\frac n6$."
     ],
     "fausse": 3,
-    "explication": "L'additivité demande des événements **incompatibles**, pas indépendants (pour $n = 7$, on trouverait une probabilité $> 1$). L'indépendance sert au complémentaire : $P\\left(\\overline{A_1} \\cap \\dots \\cap \\overline{A_n}\\right) = \\left(\\frac56\\right)^n$, donc la probabilité cherchée vaut $1 - \\left(\\frac56\\right)^n$."
+    "explication": "L'additivité demande des événements **incompatibles**, pas indépendants. D'ailleurs, pour $n = 7$, la copie trouverait une probabilité supérieure à $1$. L'indépendance sert au complémentaire : $P\\left(\\overline{A_1} \\cap \\dots \\cap \\overline{A_n}\\right) = \\left(\\frac56\\right)^n$, donc la probabilité cherchée vaut $1 - \\left(\\frac56\\right)^n$."
   },
   {
     "id": "probabilites-piste-01", "ch": "probabilites", "type": "piste",
@@ -305,7 +305,7 @@
         "retour": "C'est le résultat analogue pour les lois à densité ; ici $X$ est discrète et c'est la réciproque qui est demandée."
       }
     ],
-    "direction": "Avec $u_n = P(X > n)$ : $u_0 = 1$ et $u_{m+n} = u_m u_n$, donc $u_n = q^n$ où $q = u_1$. On a $q > 0$ par hypothèse, et $q < 1$ car $u_n \\to P(\\emptyset) = 0$ (continuité décroissante). Alors $P(X = n) = q^{n-1}(1 - q)$ : loi géométrique de paramètre $1 - q$."
+    "direction": "Avec $u_n = P(X > n)$, on a $u_0 = 1$ et $u_{m+n} = u_m u_n$, donc $u_n = q^n$ où $q = u_1$. On a $q > 0$ par hypothèse, et $q < 1$ car $u_n \\to P(\\emptyset) = 0$ par continuité décroissante. Alors $P(X = n) = u_{n-1} - u_n = q^{n-1}(1 - q)$ pour $n \\ge 1$ : $X$ suit la loi géométrique de paramètre $1 - q$."
   },
   {
     "id": "probabilites-piste-02", "ch": "probabilites", "type": "piste",
@@ -315,7 +315,7 @@
         "titre": "Somme de variables de Bernoulli indépendantes",
         "info": "Si $X_1, \\dots, X_n$ sont indépendantes de loi de Bernoulli de paramètre $p$, leur somme suit $\\mathcal B(n, p)$. Espérance et variance ne dépendent que de la loi.",
         "verdict": "bon",
-        "retour": "Linéarité de l'espérance, puis variance d'une somme de variables indépendantes : deux lignes."
+        "retour": "On utilise la linéarité de l'espérance, puis la variance d'une somme de variables indépendantes : deux lignes suffisent."
       },
       {
         "titre": "Fonction génératrice",
@@ -333,10 +333,10 @@
         "titre": "Inégalité de Bienaymé-Tchebychev",
         "info": "Si $X$ admet une variance, $P(|X - E(X)| \\ge \\varepsilon) \\le \\frac{V(X)}{\\varepsilon^2}$ pour tout $\\varepsilon > 0$.",
         "verdict": "impasse",
-        "retour": "Elle utilise la variance, elle ne la calcule pas."
+        "retour": "Elle utilise la variance, mais elle ne la calcule pas."
       }
     ],
-    "direction": "$X$ a même loi que $X_1 + \\dots + X_n$ avec les $X_i$ indépendantes de loi de Bernoulli de paramètre $p$. Donc $E(X) = np$, et par indépendance $V(X) = \\sum V(X_i) = np(1-p)$."
+    "direction": "$X$ a même loi que $X_1 + \\dots + X_n$, où les $X_i$ sont indépendantes de loi de Bernoulli de paramètre $p$. Donc $E(X) = np$ par linéarité et, par indépendance, $V(X) = \\sum V(X_i) = np(1-p)$."
   },
   {
     "id": "probabilites-piste-03", "ch": "probabilites", "type": "piste",
@@ -364,10 +364,10 @@
         "titre": "Fonction génératrice",
         "info": "Pour $|t| < 1$, $\\sum_{n \\ge 0} P(X > n)\\,t^n = \\frac{1 - G_X(t)}{1 - t}$, et si $X$ admet une espérance, $E(X) = G_X'(1)$.",
         "verdict": "possible",
-        "retour": "On conclut en faisant tendre $t$ vers $1$, mais il faut justifier ce passage à la limite des deux côtés : plus long que l'interversion directe."
+        "retour": "On conclut en faisant tendre $t$ vers $1$, mais il faut justifier ce passage à la limite des deux côtés : c'est plus long que l'interversion directe."
       }
     ],
-    "direction": "$\\sum_{n \\ge 1} P(X \\ge n) = \\sum_{n \\ge 1} \\sum_{k \\ge n} P(X = k) = \\sum_{k \\ge 1} \\sum_{n=1}^{k} P(X = k) = \\sum_{k \\ge 1} k\\,P(X = k) = E(X)$, l'interversion étant licite car tous les termes sont positifs."
+    "direction": "On écrit $P(X \\ge n) = \\sum_{k \\ge n} P(X = k)$. Alors $\\sum_{n \\ge 1} P(X \\ge n) = \\sum_{n \\ge 1} \\sum_{k \\ge n} P(X = k) = \\sum_{k \\ge 1} \\sum_{n=1}^{k} P(X = k) = \\sum_{k \\ge 1} k\\,P(X = k) = E(X)$. L'interversion des deux sommes est permise, car tous les termes sont positifs."
   },
   {
     "id": "probabilites-piste-04", "ch": "probabilites", "type": "piste",
@@ -429,7 +429,7 @@
         "retour": "C'est un résultat asymptotique, et dans le mauvais sens : ici on part de lois de Poisson et le résultat est exact."
       }
     ],
-    "direction": "$X + Y$ suit la loi de Poisson de paramètre $\\lambda + \\mu$. Pour $0 \\le k \\le n$, $P(X = k \\mid X + Y = n) = \\frac{P(X=k)P(Y=n-k)}{P(X+Y=n)} = \\binom nk \\left(\\frac{\\lambda}{\\lambda+\\mu}\\right)^k \\left(\\frac{\\mu}{\\lambda+\\mu}\\right)^{n-k}$ : loi binomiale $\\mathcal B\\left(n, \\frac{\\lambda}{\\lambda+\\mu}\\right)$."
+    "direction": "Par indépendance, $X + Y$ suit la loi de Poisson de paramètre $\\lambda + \\mu$. Pour $0 \\le k \\le n$, $P(X = k \\mid X + Y = n) = \\frac{P(X=k)P(Y=n-k)}{P(X+Y=n)} = \\binom nk \\left(\\frac{\\lambda}{\\lambda+\\mu}\\right)^k \\left(\\frac{\\mu}{\\lambda+\\mu}\\right)^{n-k}$ . C'est la loi binomiale $\\mathcal B\\left(n, \\frac{\\lambda}{\\lambda+\\mu}\\right)$."
   },
   {
     "id": "probabilites-piste-06", "ch": "probabilites", "type": "piste",
@@ -445,7 +445,7 @@
         "titre": "Fonction génératrice",
         "info": "Pour $X$, $Y$ indépendantes à valeurs dans $\\mathbb N$, $G_{X+Y} = G_X G_Y$, et la fonction génératrice caractérise la loi.",
         "verdict": "bon",
-        "retour": "$G_S(t) = \\frac{p^2t^2}{(1 - (1-p)t)^2}$, qu'on développe en série entière pour lire les $P(S = n)$."
+        "retour": "On obtient $G_S(t) = \\frac{p^2t^2}{(1 - (1-p)t)^2}$, qu'on développe en série entière pour lire les $P(S = n)$."
       },
       {
         "titre": "Calculer $E(S)$ et $V(S)$",
@@ -460,7 +460,7 @@
         "retour": "La loi géométrique n'est pas stable par somme : $S \\ge 2$ presque sûrement, ce n'est pas une loi géométrique sur $\\mathbb N^*$."
       }
     ],
-    "direction": "Pour $n \\ge 2$, $P(S = n) = \\sum_{k=1}^{n-1} (1-p)^{k-1}p\\,(1-p)^{n-k-1}p = (n-1)\\,p^2(1-p)^{n-2}$, et $P(S = n) = 0$ pour $n \\le 1$."
+    "direction": "Pour $n \\ge 2$, la formule de convolution donne $P(S = n) = \\sum_{k=1}^{n-1} (1-p)^{k-1}p\\,(1-p)^{n-k-1}p$. Les $n - 1$ termes valent tous $p^2(1-p)^{n-2}$, donc $P(S = n) = (n-1)\\,p^2(1-p)^{n-2}$. Enfin $P(S = n) = 0$ pour $n \\le 1$, puisque $S \\ge 2$."
   },
   {
     "id": "probabilites-piste-07", "ch": "probabilites", "type": "piste",
@@ -491,7 +491,7 @@
         "retour": "L'intégrale intérieure fait apparaître la fonction de répartition de la loi normale, qui n'a pas d'expression élémentaire : on reste bloqué."
       }
     ],
-    "direction": "$P(X^2+Y^2 \\le r^2) = \\frac1{2\\pi}\\int_0^{2\\pi}\\int_0^r e^{-\\rho^2/2}\\rho\\,\\mathrm d\\rho\\,\\mathrm d\\theta = 1 - e^{-r^2/2}$. Autrement dit, $X^2 + Y^2$ suit la loi exponentielle de densité $\\frac12 e^{-x/2}$ sur $[0, +\\infty[$."
+    "direction": "En coordonnées polaires, $P(X^2+Y^2 \\le r^2) = \\frac1{2\\pi}\\int_0^{2\\pi}\\int_0^r e^{-\\rho^2/2}\\rho\\,\\mathrm d\\rho\\,\\mathrm d\\theta = 1 - e^{-r^2/2}$. Autrement dit, $X^2 + Y^2$ suit la loi exponentielle de densité $\\frac12 e^{-x/2}$ sur $[0, +\\infty[$."
   },
   {
     "id": "probabilites-piste-08", "ch": "probabilites", "type": "piste",
@@ -501,19 +501,19 @@
         "titre": "Bilinéarité de la covariance",
         "info": "La covariance est bilinéaire et symétrique, $\\mathrm{Cov}(X, X) = V(X)$, et $\\mathrm{Cov}(X, Y) = 0$ si $X$ et $Y$ sont indépendantes.",
         "verdict": "bon",
-        "retour": "$\\mathrm{Cov}(X, S) = V(X) + \\mathrm{Cov}(X, Y) = V(X)$, sans calculer aucune loi."
+        "retour": "On obtient $\\mathrm{Cov}(X, S) = V(X) + \\mathrm{Cov}(X, Y) = V(X)$, sans calculer aucune loi."
       },
       {
         "titre": "Loi du couple $(X, S)$ puis $E(XS)$",
         "info": "Pour un couple discret, $E(XS) = \\sum_{(x, s)} xs\\,P(X = x, S = s)$, et $\\mathrm{Cov}(X, S) = E(XS) - E(X)E(S)$.",
         "verdict": "possible",
-        "retour": "Juste, mais il faut manipuler les $36$ issues : long et propice aux erreurs de calcul."
+        "retour": "C'est juste, mais il faut manipuler les $36$ issues : c'est long et propice aux erreurs de calcul."
       },
       {
         "titre": "Inégalité de Cauchy-Schwarz",
         "info": "$|\\mathrm{Cov}(X, S)| \\le \\sigma(X)\\,\\sigma(S)$, c'est-à-dire $|\\rho| \\le 1$.",
         "verdict": "impasse",
-        "retour": "Elle borne $\\rho$, elle ne le calcule pas."
+        "retour": "Elle borne $\\rho$, mais elle ne le calcule pas."
       },
       {
         "titre": "Indépendance de $X$ et $S$",
@@ -522,7 +522,7 @@
         "retour": "$X$ et $S$ ne sont pas indépendantes : $P(X = 1, S = 12) = 0 \\ne P(X=1)P(S=12)$."
       }
     ],
-    "direction": "$\\mathrm{Cov}(X, S) = V(X)$ et $V(S) = 2V(X)$ par indépendance, avec $V(X) = \\frac{35}{12} \\ne 0$. Donc $\\rho(X, S) = \\frac{V(X)}{\\sqrt{V(X)}\\sqrt{2V(X)}} = \\frac{1}{\\sqrt 2}$."
+    "direction": "Par bilinéarité et indépendance, $\\mathrm{Cov}(X, S) = V(X)$. Les deux dés étant indépendants et de même loi, $V(S) = 2V(X)$, avec $V(X) = \\frac{35}{12} \\ne 0$. Donc $\\rho(X, S) = \\frac{V(X)}{\\sqrt{V(X)}\\sqrt{2V(X)}} = \\frac{1}{\\sqrt 2}$."
   },
   {
     "id": "probabilites-piste-09", "ch": "probabilites", "type": "piste",
@@ -553,7 +553,7 @@
         "retour": "L'égalité est vraie ici, mais seulement parce que $P(B_1) = P(B_2)$, ce qui demande de calculer $P(B_2)$ : on refait alors la première méthode."
       }
     ],
-    "direction": "$P(B_2) = \\frac12 \\cdot \\frac23 + \\frac12 \\cdot \\frac13 = \\frac12$ par probabilités totales. Bayes : $P(B_1 \\mid B_2) = \\frac{\\frac23 \\cdot \\frac12}{\\frac12} = \\frac23$."
+    "direction": "La formule des probabilités totales donne $P(B_2) = \\frac12 \\cdot \\frac23 + \\frac12 \\cdot \\frac13 = \\frac12$. La formule de Bayes donne ensuite $P(B_1 \\mid B_2) = \\frac{\\frac23 \\cdot \\frac12}{\\frac12} = \\frac23$."
   },
   {
     "id": "probabilites-piste-10", "ch": "probabilites", "type": "piste",
@@ -584,7 +584,7 @@
         "retour": "Elle réécrit une probabilité d'intersection sans rien dire des complémentaires, et ses hypothèses de non-nullité ne sont pas garanties."
       }
     ],
-    "direction": "Pour $I \\subset \\{2, \\dots, n\\}$, posons $D = \\bigcap_{i \\in I} A_i$. Alors $P(\\overline{A_1} \\cap D) = P(D) - P(A_1 \\cap D) = (1 - P(A_1))\\prod_{i \\in I} P(A_i)$. Donc $\\overline{A_1}, A_2, \\dots, A_n$ sont mutuellement indépendants, et on recommence avec chaque indice."
+    "direction": "Pour $I \\subset \\{2, \\dots, n\\}$, posons $D = \\bigcap_{i \\in I} A_i$. Alors $P(\\overline{A_1} \\cap D) = P(D) - P(A_1 \\cap D) = (1 - P(A_1))\\prod_{i \\in I} P(A_i)$. Donc $\\overline{A_1}, A_2, \\dots, A_n$ sont mutuellement indépendants. On recommence avec $A_2$, puis avec chacun des indices suivants."
   },
   {
     "id": "probabilites-piste-11", "ch": "probabilites", "type": "piste",
@@ -615,7 +615,7 @@
         "retour": "C'est un résultat asymptotique, alors qu'on demande ici une loi exacte, pour $p$ fixé."
       }
     ],
-    "direction": "Pour $k \\in \\mathbb N$, $P(X = k) = \\sum_{n \\ge k} e^{-\\lambda}\\frac{\\lambda^n}{n!}\\binom nk p^k(1-p)^{n-k} = e^{-\\lambda}\\frac{(\\lambda p)^k}{k!}\\sum_{j \\ge 0}\\frac{(\\lambda(1-p))^j}{j!} = e^{-\\lambda p}\\frac{(\\lambda p)^k}{k!}$ : $X$ suit la loi de Poisson de paramètre $\\lambda p$."
+    "direction": "Pour $k \\in \\mathbb N$, les probabilités totales donnent $P(X = k) = \\sum_{n \\ge k} e^{-\\lambda}\\frac{\\lambda^n}{n!}\\binom nk p^k(1-p)^{n-k}$. On simplifie $\\frac{1}{n!}\\binom nk = \\frac1{k!\\,(n-k)!}$ et on pose $j = n - k$ : $P(X = k) = e^{-\\lambda}\\frac{(\\lambda p)^k}{k!}\\sum_{j \\ge 0}\\frac{(\\lambda(1-p))^j}{j!} = e^{-\\lambda p}\\frac{(\\lambda p)^k}{k!}$. Donc $X$ suit la loi de Poisson de paramètre $\\lambda p$."
   },
   {
     "id": "probabilites-piste-12", "ch": "probabilites", "type": "piste",
@@ -631,7 +631,7 @@
         "titre": "Représenter $X$ comme $\\tan\\Theta$",
         "info": "Si $\\Theta$ suit la loi uniforme sur $\\left]-\\frac\\pi2, \\frac\\pi2\\right[$, alors $\\tan\\Theta$ suit la loi de Cauchy.",
         "verdict": "possible",
-        "retour": "Élégant, mais il faut d'abord établir ce résultat, puis travailler sur $\\frac1{\\tan\\Theta}$ et sa loi, ce qui revient à un calcul de même nature."
+        "retour": "C'est élégant, mais il faut d'abord établir ce résultat, puis travailler sur $\\frac1{\\tan\\Theta}$ et sa loi, ce qui revient à un calcul de même nature."
       },
       {
         "titre": "Calculer $E(Y)$",
@@ -646,7 +646,7 @@
         "retour": "Il manque le facteur $\\frac1{y^2}$ du changement de variable : la fonction $y \\mapsto \\frac{y^2}{\\pi(1+y^2)}$ obtenue n'est même pas intégrable."
       }
     ],
-    "direction": "Pour $y > 0$, $\\{Y \\le y\\} = \\{X < 0\\} \\cup \\{X \\ge \\frac1y\\}$ à un événement négligeable près, d'où $F_Y(y) = 1 - \\frac1\\pi\\arctan\\frac1y = \\frac12 + \\frac1\\pi\\arctan y$. Même résultat pour $y < 0$ avec $\\{\\frac1y \\le X < 0\\}$. Donc $F_Y = F_X$."
+    "direction": "Pour $y > 0$, $\\{Y \\le y\\} = \\{X < 0\\} \\cup \\{X \\ge \\frac1y\\}$ à un événement négligeable près, d'où $F_Y(y) = 1 - \\frac1\\pi\\arctan\\frac1y = \\frac12 + \\frac1\\pi\\arctan y$. On trouve le même résultat pour $y < 0$, car alors $\\{Y \\le y\\} = \\{\\frac1y \\le X < 0\\}$, et pour $y = 0$ par continuité à droite de $F_Y$. Donc $F_Y = F_X$."
   },
   {
     "id": "probabilites-piste-13", "ch": "probabilites", "type": "piste",
@@ -674,15 +674,15 @@
         "titre": "Inégalité de Bienaymé-Tchebychev",
         "info": "Si $X$ admet une variance, $P(|X - E(X)| \\ge \\varepsilon) \\le \\frac{V(X)}{\\varepsilon^2}$ pour tout $\\varepsilon > 0$.",
         "verdict": "impasse",
-        "retour": "Elle exploite une variance connue, elle ne la calcule pas."
+        "retour": "Elle exploite une variance connue, mais elle ne la calcule pas."
       }
     ],
-    "direction": "$P(\\sigma(i) = i) = \\frac1n$ donne $E(X) = 1$. Pour $i \\ne j$, $P(\\sigma(i) = i, \\sigma(j) = j) = \\frac{1}{n(n-1)}$, d'où $\\mathrm{Cov}(X_i, X_j) = \\frac{1}{n^2(n-1)}$. Alors $V(X) = n \\cdot \\frac1n\\left(1 - \\frac1n\\right) + n(n-1) \\cdot \\frac{1}{n^2(n-1)} = 1$."
+    "direction": "Notons $X_i$ l'indicatrice de $\\{\\sigma(i) = i\\}$. Comme $P(\\sigma(i) = i) = \\frac1n$, la linéarité donne $E(X) = 1$. Pour $i \\ne j$, $P(\\sigma(i) = i, \\sigma(j) = j) = \\frac{1}{n(n-1)}$, d'où $\\mathrm{Cov}(X_i, X_j) = \\frac{1}{n^2(n-1)}$. Alors $V(X) = n \\cdot \\frac1n\\left(1 - \\frac1n\\right) + n(n-1) \\cdot \\frac{1}{n^2(n-1)} = 1$."
   },
   {
     "id": "probabilites-cours-01", "ch": "probabilites", "type": "cours",
     "titre": "Espérance et variance",
-    "enonce": "L'espérance est linéaire, **sans hypothèse d'indépendance**. $V(X) = E(X^2) - E(X)^2$ et $V(aX + b) = a^2V(X)$. $V(X + Y) = V(X) + V(Y) + 2\\,\\mathrm{Cov}(X, Y)$ ; si $X$ et $Y$ sont indépendantes, $E(XY) = E(X)E(Y)$ et les variances s'ajoutent. Une covariance nulle n'implique pas l'indépendance. **Méthode** : écrire un comptage comme somme d'indicatrices.",
+    "enonce": "L'espérance est linéaire, **sans hypothèse d'indépendance**. $V(X) = E(X^2) - E(X)^2$ et $V(aX + b) = a^2V(X)$. $V(X + Y) = V(X) + V(Y) + 2\\,\\mathrm{Cov}(X, Y)$ ; si $X$ et $Y$ sont indépendantes, $E(XY) = E(X)E(Y)$ et les variances s'ajoutent. Une covariance nulle n'implique pas l'indépendance. **Méthode** : pour compter des objets, écris leur nombre comme une somme d'indicatrices.",
     "question": "On glisse au hasard $n$ lettres dans $n$ enveloppes déjà adressées, une par enveloppe. Le nombre moyen de lettres dans la bonne enveloppe est :",
     "choix": ["$1$","$\\frac1n$","$\\frac n2$","$1 - \\frac1e$"],
     "bonne": 0,
@@ -691,19 +691,19 @@
   {
     "id": "probabilites-cours-02", "ch": "probabilites", "type": "cours",
     "titre": "Lois usuelles",
-    "enonce": "Binomiale $\\mathcal B(n, p)$ : $E = np$, $V = np(1 - p)$. Géométrique $\\mathcal G(p)$ sur $\\mathbb N^*$ : $P(X = k) = p(1 - p)^{k-1}$, $E = \\frac1p$, $V = \\frac{1 - p}{p^2}$, loi sans mémoire. Poisson $\\mathcal P(\\lambda)$ : $E = V = \\lambda$. Fonction génératrice $G_X(t) = E(t^X)$ : $G_{X+Y} = G_XG_Y$ si $X$ et $Y$ sont indépendantes ; ainsi $\\mathcal P(\\lambda) + \\mathcal P(\\mu) = \\mathcal P(\\lambda + \\mu)$.",
+    "enonce": "La loi binomiale $\\mathcal B(n, p)$ a pour espérance $np$ et pour variance $np(1 - p)$. La loi géométrique $\\mathcal G(p)$ sur $\\mathbb N^*$, donnée par $P(X = k) = p(1 - p)^{k-1}$, a pour espérance $\\frac1p$ et pour variance $\\frac{1 - p}{p^2}$ ; elle est sans mémoire. La loi de Poisson $\\mathcal P(\\lambda)$ a pour espérance et pour variance $\\lambda$. La fonction génératrice est $G_X(t) = E(t^X)$. Si $X$ et $Y$ sont indépendantes, $G_{X+Y} = G_XG_Y$ ; ainsi, la somme de deux variables indépendantes de lois $\\mathcal P(\\lambda)$ et $\\mathcal P(\\mu)$ suit la loi $\\mathcal P(\\lambda + \\mu)$.",
     "question": "Soient $X \\sim \\mathcal P(\\lambda)$ et $Y \\sim \\mathcal P(\\mu)$ indépendantes. La loi de $X$ sachant $X + Y = n$ est :",
     "choix": ["$\\mathcal B\\left(n, \\frac{\\lambda}{\\lambda + \\mu}\\right)$","$\\mathcal P(\\lambda)$","la loi uniforme sur $\\{0, \\dots, n\\}$","$\\mathcal B\\left(n, \\frac{\\mu}{\\lambda + \\mu}\\right)$"],
     "bonne": 0,
-    "explication": "$P(X = k \\mid X + Y = n) = \\frac{P(X = k)P(Y = n - k)}{P(X + Y = n)}$ avec $X + Y \\sim \\mathcal P(\\lambda + \\mu)$ : après simplification, $\\binom nk\\left(\\frac{\\lambda}{\\lambda+\\mu}\\right)^k\\left(\\frac{\\mu}{\\lambda+\\mu}\\right)^{n-k}$."
+    "explication": "Par définition et par indépendance, $P(X = k \\mid X + Y = n) = \\frac{P(X = k)P(Y = n - k)}{P(X + Y = n)}$. Comme $X + Y$ suit la loi $\\mathcal P(\\lambda + \\mu)$, on obtient après simplification $\\binom nk\\left(\\frac{\\lambda}{\\lambda+\\mu}\\right)^k\\left(\\frac{\\mu}{\\lambda+\\mu}\\right)^{n-k}$."
   },
   {
     "id": "probabilites-cours-03", "ch": "probabilites", "type": "cours",
     "titre": "Probabilités totales et formule de Bayes",
-    "enonce": "Pour un système complet d'événements $(A_i)$ de probabilités non nulles : $P(B) = \\sum P(B \\mid A_i)P(A_i)$, et $P(A_i \\mid B) = \\dfrac{P(B \\mid A_i)P(A_i)}{P(B)}$. Ne pas confondre $P(A \\mid B)$ et $P(B \\mid A)$. Indépendance mutuelle $\\Rightarrow$ indépendance deux à deux, sans réciproque.",
+    "enonce": "Soit $(A_i)$ un système complet d'événements de probabilités non nulles. Les probabilités totales donnent $P(B) = \\sum P(B \\mid A_i)P(A_i)$ et, si $P(B) > 0$, la formule de Bayes donne $P(A_i \\mid B) = \\dfrac{P(B \\mid A_i)P(A_i)}{P(B)}$. Il ne faut pas confondre $P(A \\mid B)$ et $P(B \\mid A)$. L'indépendance mutuelle entraîne l'indépendance deux à deux, mais la réciproque est fausse.",
     "question": "Une maladie touche $1\\,\\%$ d'une population. Un test est positif chez $99\\,\\%$ des malades et chez $5\\,\\%$ des non-malades. La probabilité d'être malade sachant que le test est positif est proche de :",
     "choix": ["$17\\,\\%$","$99\\,\\%$","$95\\,\\%$","$50\\,\\%$"],
     "bonne": 0,
-    "explication": "$P(T) = 0{,}01 \\times 0{,}99 + 0{,}99 \\times 0{,}05 = 0{,}0594$, donc $P(M \\mid T) = \\frac{0{,}0099}{0{,}0594} = \\frac16$. Les faux positifs, issus d'une population saine très nombreuse, dominent."
+    "explication": "Les probabilités totales donnent $P(T) = 0{,}01 \\times 0{,}99 + 0{,}99 \\times 0{,}05 = 0{,}0594$. Donc $P(M \\mid T) = \\frac{0{,}0099}{0{,}0594} = \\frac16 \\approx 17\\,\\%$. La plupart des tests positifs sont de faux positifs, car les personnes saines sont très nombreuses."
   }
 ]

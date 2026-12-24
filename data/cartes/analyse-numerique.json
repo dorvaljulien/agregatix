@@ -3,67 +3,67 @@
     "id": "analyse-numerique-vf-01", "ch": "analyse-numerique", "type": "vf",
     "enonce": "La méthode du point milieu, $\\int_a^b f \\approx (b-a)\\,f\\!\\left(\\frac{a+b}2\\right)$, est exacte pour tout polynôme de degré au plus $2$.",
     "reponse": false,
-    "explication": "Elle est exacte seulement jusqu'au degré $1$. Contre-exemple : sur $[0, 1]$, $\\int_0^1 x^2\\,\\mathrm dx = \\frac13$ alors que la formule donne $\\frac14$."
+    "explication": "Elle est exacte seulement jusqu'au degré $1$. Voici un contre-exemple : sur $[0, 1]$, on a $\\int_0^1 x^2\\,\\mathrm dx = \\frac13$ alors que la formule donne $\\frac14$."
   },
   {
     "id": "analyse-numerique-vf-02", "ch": "analyse-numerique", "type": "vf",
     "enonce": "La méthode de Simpson, $\\int_a^b f \\approx \\frac{b-a}6\\left(f(a) + 4f\\!\\left(\\frac{a+b}2\\right) + f(b)\\right)$, est exacte pour tout polynôme de degré au plus $3$.",
     "reponse": true,
-    "explication": "Elle est construite pour être exacte sur $1, X, X^2$. Pour $(X - m)^3$ avec $m = \\frac{a+b}2$, les deux membres sont nuls par imparité autour de $m$. Elle n'est pas exacte pour $(X-m)^4$."
+    "explication": "Elle est construite pour être exacte sur $1, X, X^2$. Pour $(X - m)^3$ avec $m = \\frac{a+b}2$, les deux membres sont nuls par imparité autour de $m$. Par linéarité, elle est donc exacte sur $\\mathbb R_3[X]$. Elle n'est pas exacte pour $(X-m)^4$."
   },
   {
     "id": "analyse-numerique-vf-03", "ch": "analyse-numerique", "type": "vf",
     "enonce": "Soit $f$ convexe et continue sur $[a, b]$, $M$ et $T$ les valeurs données par les méthodes du point milieu et des trapèzes (simples) sur $[a, b]$. Alors $M \\le \\int_a^b f \\le T$.",
     "reponse": true,
-    "explication": "La corde est au-dessus du graphe, d'où $\\int_a^b f \\le T$. Pour le point milieu, $f(m - t) + f(m + t) \\ge 2f(m)$ par convexité ; on intègre en $t$ sur $[0, \\frac{b-a}2]$."
+    "explication": "Une fonction convexe est sous sa corde, d'où $\\int_a^b f \\le T$. Pour le point milieu $m = \\frac{a+b}2$, la convexité donne $f(m - t) + f(m + t) \\ge 2f(m)$. On intègre en $t$ sur $[0, \\frac{b-a}2]$ : le membre de gauche donne $\\int_a^b f$ et celui de droite $(b-a)f(m) = M$."
   },
   {
     "id": "analyse-numerique-vf-04", "ch": "analyse-numerique", "type": "vf",
     "enonce": "Soit $f$ continue sur $[a, b]$ avec $f(a) < 0 < f(b)$, admettant un unique zéro $\\ell$. Si $c_n$ désigne le milieu de l'intervalle obtenu à l'étape $n$ de la dichotomie, alors $|c_{n+1} - \\ell| \\le \\frac12 |c_n - \\ell|$ pour tout $n$.",
     "reponse": false,
-    "explication": "C'est la **longueur** de l'intervalle qui est divisée par $2$, pas l'erreur. Contre-exemple : $f(x) = x - \\ell$ sur $[0, 1]$ avec $\\ell = 0{,}501$. On a $c_0 = 0{,}5$, erreur $0{,}001$, puis $c_1 = 0{,}75$, erreur $0{,}249$. Ce qui est vrai : $|c_n - \\ell| \\le \\frac{b-a}{2^{n+1}}$."
+    "explication": "C'est la **longueur** de l'intervalle qui est divisée par $2$, pas l'erreur. Comme contre-exemple, prenons $f(x) = x - \\ell$ sur $[0, 1]$ avec $\\ell = 0{,}501$. On a $c_0 = 0{,}5$, avec une erreur de $0{,}001$, puis $c_1 = 0{,}75$, avec une erreur de $0{,}249$. Ce qui est vrai, c'est que $|c_n - \\ell| \\le \\frac{b-a}{2^{n+1}}$."
   },
   {
     "id": "analyse-numerique-vf-05", "ch": "analyse-numerique", "type": "vf",
     "enonce": "Soit $f$ de classe $\\mathcal C^2$ sur un intervalle ouvert contenant $\\ell$, avec $f(\\ell) = 0$ et $f'(\\ell) \\ne 0$. Il existe $\\delta > 0$ et $C > 0$ tels que, pour tout $x_0 \\in [\\ell - \\delta, \\ell + \\delta]$, la suite de Newton issue de $x_0$ est bien définie, converge vers $\\ell$ et vérifie $|x_{n+1} - \\ell| \\le C|x_n - \\ell|^2$.",
     "reponse": true,
-    "explication": "Taylor-Lagrange en $x_n$ donne $0 = f(x_n) + (\\ell - x_n)f'(x_n) + \\frac12(\\ell - x_n)^2 f''(c_n)$, d'où $x_{n+1} - \\ell = \\frac{f''(c_n)}{2f'(x_n)}(x_n - \\ell)^2$. On prend $\\delta$ tel que $f'$ ne s'annule pas et $C\\delta < 1$, avec $C = \\frac{\\max |f''|}{2\\min |f'|}$ sur $[\\ell - \\delta, \\ell + \\delta]$."
+    "explication": "La formule de Taylor-Lagrange en $x_n$ donne $0 = f(x_n) + (\\ell - x_n)f'(x_n) + \\frac12(\\ell - x_n)^2 f''(c_n)$, où $c_n$ est entre $\\ell$ et $x_n$. On divise par $f'(x_n)$ et on obtient $x_{n+1} - \\ell = \\frac{f''(c_n)}{2f'(x_n)}(x_n - \\ell)^2$. On prend $\\delta$ tel que $f'$ ne s'annule pas sur $J = [\\ell - \\delta, \\ell + \\delta]$ et tel que $C\\delta < 1$, où $C > 0$ majore $\\frac{\\max |f''|}{2\\min |f'|}$ sur $J$. Alors $|x_{n+1} - \\ell| \\le C\\delta\\,|x_n - \\ell|$ : la suite reste dans $J$ et converge vers $\\ell$."
   },
   {
     "id": "analyse-numerique-vf-06", "ch": "analyse-numerique", "type": "vf",
     "enonce": "Soit $f : \\mathbb R \\to \\mathbb R$ de classe $\\mathcal C^\\infty$, strictement croissante, s'annulant en un unique point $\\ell$. Alors pour tout $x_0 \\in \\mathbb R$, la suite de Newton issue de $x_0$ converge vers $\\ell$.",
     "reponse": false,
-    "explication": "La convergence de Newton n'est que locale. Contre-exemple : $f = \\arctan$ et $x_0 = 2$. On trouve $x_1 \\approx -3{,}54$, $x_2 \\approx 13{,}95$, $x_3 \\approx -279$ : la suite diverge. La convergence est globale si, par exemple, $f$ est convexe sur $[\\ell, x_0]$ avec $f(x_0) > 0$."
+    "explication": "La convergence de Newton n'est que locale. Comme contre-exemple, prenons $f = \\arctan$ et $x_0 = 2$. On trouve $x_1 \\approx -3{,}54$, $x_2 \\approx 13{,}95$, $x_3 \\approx -279$ : la suite diverge. La convergence est globale si, par exemple, $f$ est convexe sur $[\\ell, x_0]$ avec $f(x_0) > 0$."
   },
   {
     "id": "analyse-numerique-vf-07", "ch": "analyse-numerique", "type": "vf",
     "enonce": "Pour $f(x) = x^2$, la suite de Newton issue de $x_0 \\ne 0$ converge vers $0$ de façon quadratique.",
     "reponse": false,
-    "explication": "Ici $x_{n+1} = x_n - \\frac{x_n^2}{2x_n} = \\frac{x_n}2$ : convergence seulement linéaire, de rapport $\\frac12$. La racine est double ($f'(0) = 0$), et la convergence quadratique exige une racine simple."
+    "explication": "Ici $x_{n+1} = x_n - \\frac{x_n^2}{2x_n} = \\frac{x_n}2$ . La convergence est donc seulement linéaire, de rapport $\\frac12$. La racine est double, puisque $f'(0) = 0$, et la convergence quadratique exige une racine simple."
   },
   {
     "id": "analyse-numerique-vf-08", "ch": "analyse-numerique", "type": "vf",
     "enonce": "Soit $g$ de classe $\\mathcal C^1$ sur un segment $[a, b]$, avec $g([a, b]) \\subset [a, b]$ et $|g'(x)| < 1$ pour tout $x \\in [a, b]$. Alors pour tout $x_0 \\in [a, b]$, la suite définie par $x_{n+1} = g(x_n)$ converge vers l'unique point fixe de $g$.",
     "reponse": true,
-    "explication": "$|g'|$ est continue sur le segment, donc atteint son maximum $k < 1$. Par l'inégalité des accroissements finis, $g$ est $k$-lipschitzienne : c'est une contraction de l'intervalle fermé $[a, b]$, et $|x_n - \\ell| \\le k^n |x_0 - \\ell|$."
+    "explication": "La fonction $|g'|$ est continue sur un segment, donc elle atteint son maximum $k$, et $k < 1$. Par l'inégalité des accroissements finis, $g$ est $k$-lipschitzienne . C'est une contraction du fermé $[a, b]$ dans lui-même : par le théorème du point fixe, elle a un unique point fixe $\\ell$, et $|x_n - \\ell| \\le k^n |x_0 - \\ell|$."
   },
   {
     "id": "analyse-numerique-vf-09", "ch": "analyse-numerique", "type": "vf",
     "enonce": "Soit $g$ de classe $\\mathcal C^1$ sur $[0, +\\infty[$, avec $g([0, +\\infty[) \\subset [0, +\\infty[$ et $|g'(x)| < 1$ pour tout $x \\ge 0$. Alors $g$ admet un point fixe.",
     "reponse": false,
-    "explication": "Sans segment, $\\sup |g'|$ peut valoir $1$. Contre-exemple : $g(x) = x + e^{-x}$. On a $g' (x) = 1 - e^{-x} \\in [0, 1[$, mais $g(x) - x = e^{-x} > 0$ : aucun point fixe, et les itérées tendent vers $+\\infty$. Il faut une constante $k < 1$ uniforme."
+    "explication": "Sans segment, $\\sup |g'|$ peut valoir $1$. Comme contre-exemple, prenons $g(x) = x + e^{-x}$. On a $g'(x) = 1 - e^{-x} \\in [0, 1[$, mais $g(x) - x = e^{-x} > 0$. Donc $g$ n'a aucun point fixe, et ses itérées tendent vers $+\\infty$. Pour conclure, il faudrait une même constante $k < 1$ qui majore $|g'|$ partout."
   },
   {
     "id": "analyse-numerique-vf-10", "ch": "analyse-numerique", "type": "vf",
     "enonce": "Soit $\\lambda > 0$. La méthode d'Euler explicite de pas $h > \\frac2\\lambda$, appliquée à $x' = -\\lambda x$ avec $x(0) = 1$, produit une suite $(x_k)$ non bornée, alors que la solution exacte tend vers $0$.",
     "reponse": true,
-    "explication": "Le schéma donne $x_{k+1} = x_k - h\\lambda x_k$, donc $x_k = (1 - \\lambda h)^k$. Si $h > \\frac2\\lambda$, alors $1 - \\lambda h < -1$ et $|x_k| \\to +\\infty$. La convergence de la méthode est un résultat quand $h \\to 0$, pas pour un pas fixé."
+    "explication": "Le schéma donne $x_{k+1} = x_k - h\\lambda x_k$, donc $x_k = (1 - \\lambda h)^k$. Si $h > \\frac2\\lambda$, alors $1 - \\lambda h < -1$ et $|x_k| \\to +\\infty$. Le théorème de convergence de la méthode concerne $h \\to 0$ sur un intervalle fixé : il ne dit rien pour un pas fixé."
   },
   {
     "id": "analyse-numerique-vf-11", "ch": "analyse-numerique", "type": "vf",
     "enonce": "Si $u_n = \\ell + \\frac an + O\\!\\left(\\frac1{n^2}\\right)$, alors la suite $v_n = 2u_{2n} - u_n$ vérifie $v_n = \\ell + O\\!\\left(\\frac1{n^2}\\right)$.",
     "reponse": true,
-    "explication": "C'est l'idée de Richardson : $2\\left(\\ell + \\frac a{2n}\\right) - \\left(\\ell + \\frac an\\right) = \\ell$, le terme en $\\frac1n$ disparaît, et il reste $2\\,O\\!\\left(\\frac1{4n^2}\\right) + O\\!\\left(\\frac1{n^2}\\right) = O\\!\\left(\\frac1{n^2}\\right)$."
+    "explication": "C'est l'idée de Richardson. On calcule $2\\left(\\ell + \\frac a{2n}\\right) - \\left(\\ell + \\frac an\\right) = \\ell$ : le terme en $\\frac1n$ disparaît. Il reste seulement $2\\,O\\!\\left(\\frac1{4n^2}\\right) + O\\!\\left(\\frac1{n^2}\\right) = O\\!\\left(\\frac1{n^2}\\right)$."
   },
   {
     "id": "analyse-numerique-qcm-01", "ch": "analyse-numerique", "type": "qcm",
@@ -75,7 +75,7 @@
       "$\\frac{(b-a)h^4}{2880} M_4$"
     ],
     "bonne": 0,
-    "explication": "Sur un sous-intervalle, l'erreur est majorée par $\\frac{h^3}{12}M_2$ ; on somme $n$ fois, et $nh = b - a$. Le $\\frac1{24}$ est la constante du point milieu. Pour $f(x) = x^2$ sur $[0, 1]$ et $n = 2$, l'erreur vaut exactement $\\frac1{24}$, ce qui réfute $\\frac{(b-a)h^2}{24} M_2$ et $\\frac{h^3}{12} M_2$, qui valent $\\frac1{48}$ ; le leurre en $M_4$ est réfuté par $f(x) = x^2$ dès $n = 1$, puisque $M_4 = 0$."
+    "explication": "Sur un sous-intervalle, l'erreur est majorée par $\\frac{h^3}{12}M_2$ . On additionne ces $n$ majorations et on utilise $nh = b - a$. La constante $\\frac1{24}$ est celle du point milieu. Pour $f(x) = x^2$ sur $[0, 1]$ et $n = 2$, l'erreur vaut exactement $\\frac1{24}$, ce qui réfute $\\frac{(b-a)h^2}{24} M_2$ et $\\frac{h^3}{12} M_2$, qui valent alors $\\frac1{48}$. Le leurre en $M_4$, qui est la majoration de Simpson, est réfuté par la même fonction : il donnerait une erreur nulle, puisque $M_4 = 0$."
   },
   {
     "id": "analyse-numerique-qcm-02", "ch": "analyse-numerique", "type": "qcm",
@@ -87,7 +87,7 @@
       "$\\frac{1 + \\sqrt5}2$"
     ],
     "bonne": 0,
-    "explication": "On a $x_{n+1} - \\ell \\sim \\frac{f''(\\ell)}{2f'(\\ell)}(x_n - \\ell)^2$, de coefficient non nul. L'ordre $1$ de rapport $\\frac12$ est celui d'une racine double ; l'ordre $3$ n'apparaît que si $f''(\\ell) = 0$ ; le nombre d'or est l'ordre de la méthode de la sécante."
+    "explication": "On a $x_{n+1} - \\ell \\sim \\frac{f''(\\ell)}{2f'(\\ell)}(x_n - \\ell)^2$. Le coefficient n'est pas nul, donc l'ordre est exactement $2$. L'ordre $1$ de rapport $\\frac12$ est celui d'une racine double ; l'ordre $3$ n'apparaît que si $f''(\\ell) = 0$ ; le nombre d'or est celui de la méthode de la sécante."
   },
   {
     "id": "analyse-numerique-qcm-03", "ch": "analyse-numerique", "type": "qcm",
@@ -99,7 +99,7 @@
       "$g'(\\ell) \\ne 1$"
     ],
     "bonne": 0,
-    "explication": "Par continuité, $|g'| \\le k < 1$ près de $\\ell$, et $g$ y est contractante. Les leurres : $g(x) = -2x$ ($g'(0) = -2$) réfute « $g'(\\ell) < 1$ » et « $g'(\\ell) \\ne 1$ » ; $g(x) = x + x^3$ ($g'(0) = 1$) réfute « $|g'(\\ell)| \\le 1$ », car pour $x_0 > 0$ la suite croît."
+    "explication": "Par continuité, $|g'| \\le k < 1$ près de $\\ell$, et $g$ y est contractante. Voyons les leurres, avec $\\ell = 0$. La fonction $g(x) = -2x$ vérifie $g'(0) = -2$ et réfute « $g'(\\ell) < 1$ » et « $g'(\\ell) \\ne 1$ », car $|x_n| = 2^n|x_0|$. La fonction $g(x) = x + x^3$ vérifie $g'(0) = 1$ et réfute « $|g'(\\ell)| \\le 1$ », car pour $x_0 > 0$ la suite croît et s'éloigne de $0$."
   },
   {
     "id": "analyse-numerique-qcm-04", "ch": "analyse-numerique", "type": "qcm",
@@ -123,7 +123,7 @@
       "$\\frac{16T(h/2) - T(h)}{15}$"
     ],
     "bonne": 0,
-    "explication": "$T(h/2) = I + \\frac{c_1h^2}4 + O(h^4)$, donc $4T(h/2) - T(h) = 3I + O(h^4)$. La combinaison $2T(h/2) - T(h)$ élimine un terme en $h$, pas en $h^2$ ; celle en $16$ et $15$ élimine le terme en $h^4$ et sert à l'étape suivante de Romberg. Appliquée aux trapèzes, la bonne combinaison redonne Simpson."
+    "explication": "On a $T(h/2) = I + \\frac{c_1h^2}4 + O(h^4)$, donc $4T(h/2) - T(h) = 3I + O(h^4)$, et il reste à diviser par $3$. La combinaison $2T(h/2) - T(h)$ élimine un terme en $h$, pas en $h^2$ ; la combinaison $\\frac{16T(h/2) - T(h)}{15}$ élimine le terme en $h^4$ et sert à l'étape suivante de Romberg. Appliquée aux trapèzes, la bonne combinaison redonne Simpson."
   },
   {
     "id": "analyse-numerique-qcm-06", "ch": "analyse-numerique", "type": "qcm",
@@ -135,7 +135,7 @@
       "$\\frac{1}{2N}$"
     ],
     "bonne": 0,
-    "explication": "$N \\ln\\!\\left(1 + \\frac1N\\right) = 1 - \\frac1{2N} + O\\!\\left(\\frac1{N^2}\\right)$, donc $x_N = e\\left(1 - \\frac1{2N} + O\\!\\left(\\frac1{N^2}\\right)\\right)$. L'erreur globale est d'ordre $h$ : la méthode d'Euler est d'ordre $1$. Le $h^2$ est l'ordre de l'erreur locale, commise sur un seul pas."
+    "explication": "Un développement limité donne $N \\ln\\!\\left(1 + \\frac1N\\right) = 1 - \\frac1{2N} + O\\!\\left(\\frac1{N^2}\\right)$; en prenant l'exponentielle, $x_N = e\\left(1 - \\frac1{2N} + O\\!\\left(\\frac1{N^2}\\right)\\right)$. L'erreur globale est donc équivalente à $\\frac e{2N}$, d'ordre $h$ : la méthode d'Euler est d'ordre $1$. Le $h^2$ est l'ordre de l'erreur locale, commise sur un seul pas."
   },
   {
     "id": "analyse-numerique-err-01", "ch": "analyse-numerique", "type": "erreur",
@@ -147,7 +147,7 @@
       "Donc $g$ est contractante sur le fermé $[0, +\\infty[$, et le théorème du point fixe assure la convergence de $(x_n)$."
     ],
     "fausse": 3,
-    "explication": "Contractante signifie $k$-lipschitzienne avec une constante $k < 1$ fixe. Ici $\\sup g' = 1$ : aucune telle constante. D'ailleurs $(x_n)$ est croissante et ne peut converger, car une limite $\\ell$ vérifierait $e^{-\\ell} = 0$ : $x_n \\to +\\infty$."
+    "explication": "Une application contractante est $k$-lipschitzienne avec une constante $k < 1$ **fixe**. Ici $\\sup g' = 1$, donc une telle constante n'existe pas. D'ailleurs $(x_n)$ est croissante et ne peut pas converger, car sa limite $\\ell$ vérifierait $g(\\ell) = \\ell$, donc $e^{-\\ell} = 0$. Ainsi $x_n \\to +\\infty$."
   },
   {
     "id": "analyse-numerique-err-02", "ch": "analyse-numerique", "type": "erreur",
@@ -183,7 +183,7 @@
       "Comme $f'(-2) = 9 \\ne 0$, pour $x_0$ assez proche de $-2$, la suite converge vers $-2$ de façon quadratique."
     ],
     "fausse": 2,
-    "explication": "Le théorème de convergence quadratique exige une racine simple. Or $f'(1) = 0$ : $1$ est racine double. La suite converge encore vers $1$, mais linéairement : $x_{n+1} - 1 \\sim \\frac12 (x_n - 1)$."
+    "explication": "Le théorème de convergence quadratique exige une racine simple. Or $f'(1) = 0$, car $1$ est racine double. La suite converge encore vers $1$, mais linéairement : $x_{n+1} - 1 \\sim \\frac12 (x_n - 1)$."
   },
   {
     "id": "analyse-numerique-err-05", "ch": "analyse-numerique", "type": "erreur",
@@ -195,7 +195,7 @@
       "Mais le reste est aussi majoré par son premier terme $\\frac1{(n+1)^2}$, donc $n = 31$ suffit."
     ],
     "fausse": 3,
-    "explication": "La majoration du reste par son premier terme vaut pour une série alternée vérifiant le critère spécial, pas pour une série à termes positifs. Ici $S - S_n \\ge \\int_{n+1}^{+\\infty} \\frac{\\mathrm dt}{t^2} = \\frac1{n+1}$ : il faut au moins $n \\ge 999$, et $n = 1000$ suffit par la ligne précédente. On peut aussi accélérer en ajoutant à $S_n$ un équivalent du reste."
+    "explication": "La majoration du reste par son premier terme vaut pour une série alternée vérifiant le critère spécial, pas pour une série à termes positifs. Ici $S - S_n \\ge \\int_{n+1}^{+\\infty} \\frac{\\mathrm dt}{t^2} = \\frac1{n+1}$ : il faut au moins $n \\ge 999$, et $n = 1000$ suffit par la ligne précédente. On peut aussi accélérer la convergence en ajoutant à $S_n$ un équivalent du reste, par exemple $\\frac1n$."
   },
   {
     "id": "analyse-numerique-piste-01", "ch": "analyse-numerique", "type": "piste",
@@ -217,7 +217,7 @@
         "titre": "Sous-suites $(x_{2n})$ et $(x_{2n+1})$",
         "info": "Si $g$ est décroissante sur un intervalle stable, $g \\circ g$ est croissante, et les suites $(x_{2n})$ et $(x_{2n+1})$ sont monotones.",
         "verdict": "possible",
-        "retour": "On obtient la convergence, mais il faut encore montrer que les deux limites coïncident, et l'on n'a aucune vitesse."
+        "retour": "On obtient la convergence, mais il faut encore montrer que les deux limites coïncident, et l'on n'obtient aucune vitesse."
       },
       {
         "titre": "Dichotomie sur $x \\mapsto x - \\cos x$",
@@ -226,7 +226,7 @@
         "retour": "Elle approche bien $\\ell$, mais par une autre suite : elle ne dit rien de $(x_n)$."
       }
     ],
-    "direction": "$x_1 \\in [-1, 1]$, donc $x_2 \\in [\\cos 1, 1] \\subset [0, 1]$. Le segment $[0, 1]$ est stable par $\\cos$ et $|\\cos'| \\le \\sin 1 < 1$ sur ce segment. D'où un unique point fixe $\\ell$ et $|x_n - \\ell| \\le (\\sin 1)^{n-2}$ pour $n \\ge 2$."
+    "direction": "On a $x_1 \\in [-1, 1]$, donc $x_2 \\in [\\cos 1, 1] \\subset [0, 1]$. Le segment $[0, 1]$ est stable par $\\cos$, et $|\\cos'| = |\\sin| \\le \\sin 1 < 1$ sur ce segment. L'inégalité des accroissements finis montre que $\\cos$ y est contractante : elle a un unique point fixe $\\ell$ dans $[0, 1]$. De plus $|x_n - \\ell| \\le (\\sin 1)^{n-2}|x_2 - \\ell| \\le (\\sin 1)^{n-2}$ pour $n \\ge 2$."
   },
   {
     "id": "analyse-numerique-piste-02", "ch": "analyse-numerique", "type": "piste",
@@ -254,10 +254,10 @@
         "titre": "Dichotomie sur $x \\mapsto x^2 - 2$",
         "info": "Si $f$ est continue sur $[a, b]$ et $f(a)f(b) < 0$, la dichotomie encadre un zéro de $f$ à $\\frac{b-a}{2^n}$ près.",
         "verdict": "impasse",
-        "retour": "C'est une autre suite, et une vitesse bien plus lente : rien sur $(u_n)$."
+        "retour": "Elle construit une autre suite, dont la vitesse est bien plus lente : elle ne dit rien de $(u_n)$."
       }
     ],
-    "direction": "On montre par récurrence $u_n > 0$, puis $u_{n+1} - \\sqrt2 = \\frac{(u_n - \\sqrt2)^2}{2u_n} \\ge 0$, donc $u_n \\ge \\sqrt2$ et $e_{n+1} \\le \\frac{e_n^2}{2\\sqrt2}$ avec $e_n = u_n - \\sqrt2$. En posant $\\varepsilon_n = \\frac{e_n}{2\\sqrt2}$, on a $\\varepsilon_{n+1} \\le \\varepsilon_n^2$, donc $\\varepsilon_n \\le \\varepsilon_0^{2^n}$ et $\\varepsilon_0 = q$."
+    "direction": "On montre par récurrence que $u_n > 0$. L'identité $u_{n+1} - \\sqrt2 = \\frac{(u_n - \\sqrt2)^2}{2u_n} \\ge 0$ et $u_0 = 2$ donnent $u_n \\ge \\sqrt2$ pour tout $n$. En posant $e_n = u_n - \\sqrt2$, on a donc $e_{n+1} \\le \\frac{e_n^2}{2\\sqrt2}$. Posons alors $\\varepsilon_n = \\frac{e_n}{2\\sqrt2}$ : on obtient $\\varepsilon_{n+1} \\le \\varepsilon_n^2$, donc $\\varepsilon_n \\le \\varepsilon_0^{2^n}$. Or $\\varepsilon_0 = \\frac{2 - \\sqrt2}{2\\sqrt2} = \\frac{\\sqrt2 - 1}2 = q$, ce qui conclut."
   },
   {
     "id": "analyse-numerique-piste-03", "ch": "analyse-numerique", "type": "piste",
@@ -267,13 +267,13 @@
         "titre": "Extrapolation de Richardson",
         "info": "Si $u_n = \\ell + \\frac{a}{n^p} + O\\!\\left(\\frac1{n^q}\\right)$ avec $q > p$, la combinaison $\\frac{2^p u_{2n} - u_n}{2^p - 1}$ élimine le terme en $\\frac1{n^p}$.",
         "verdict": "bon",
-        "retour": "Il suffit de connaître la forme du développement de $u_n$ : erreur en $\\frac1{n^2}$, puis en $\\frac1{n^4}$."
+        "retour": "Il suffit de connaître la forme du développement de $u_n$ : l'erreur contient un terme en $\\frac1{n^2}$, puis un terme en $\\frac1{n^4}$."
       },
       {
         "titre": "Développement limité de $\\sin$ en $0$",
         "info": "$\\sin x = x - \\frac{x^3}6 + \\frac{x^5}{120} + O(x^7)$.",
         "verdict": "possible",
-        "retour": "Indispensable pour obtenir $u_n = \\pi - \\frac{\\pi^3}{6n^2} + O\\!\\left(\\frac1{n^4}\\right)$, mais il ne construit pas la suite à lui seul."
+        "retour": "Il est indispensable pour obtenir $u_n = \\pi - \\frac{\\pi^3}{6n^2} + O\\!\\left(\\frac1{n^4}\\right)$, mais il ne construit pas la suite à lui seul."
       },
       {
         "titre": "Moyenne $\\frac{u_n + u_{2n}}2$",
@@ -288,7 +288,7 @@
         "retour": "L'erreur est seulement divisée par $4$ : elle reste d'ordre $\\frac1{n^2}$."
       }
     ],
-    "direction": "Le développement limité donne $u_n = \\pi - \\frac{\\pi^3}{6n^2} + O\\!\\left(\\frac1{n^4}\\right)$. Avec $p = 2$, on pose $v_n = \\frac{4u_{2n} - u_n}3$ : les termes en $\\frac1{n^2}$ s'annulent et $v_n = \\pi + O\\!\\left(\\frac1{n^4}\\right)$."
+    "direction": "Le développement limité donne $u_n = \\pi - \\frac{\\pi^3}{6n^2} + O\\!\\left(\\frac1{n^4}\\right)$. Avec $p = 2$ et $q = 4$, on pose $v_n = \\frac{4u_{2n} - u_n}3$ : les termes en $\\frac1{n^2}$ s'annulent et $v_n = \\pi + O\\!\\left(\\frac1{n^4}\\right)$."
   },
   {
     "id": "analyse-numerique-piste-04", "ch": "analyse-numerique", "type": "piste",
@@ -319,7 +319,7 @@
         "retour": "Avec une calculatrice, on peut calculer $T_n$ pour un $n$ candidat et le comparer à $\\frac\\pi4$ : cela vérifie ce $n$ par tâtonnement numérique, sans dire a priori lequel choisir."
       }
     ],
-    "direction": "$f''(x) = \\frac{6x^2 - 2}{(1+x^2)^3}$ et $|f''| \\le 2$ sur $[0, 1]$ (maximum en $0$). Donc $|I - T_n| \\le \\frac{1}{6n^2}$, et $n \\ge 41$ suffit puisque $6 \\times 41^2 > 10^4$."
+    "direction": "On calcule $f''(x) = \\frac{6x^2 - 2}{(1+x^2)^3}$. Si $x^2 \\le \\frac13$, alors $|6x^2 - 2| \\le 2$, donc $|f''(x)| \\le 2$. Si $\\frac13 \\le x^2 \\le 1$, alors $|f''(x)| \\le \\frac4{(4/3)^3} < 2$. Ainsi $|f''| \\le 2$ sur $[0, 1]$. Donc $|I - T_n| \\le \\frac{2}{12n^2} = \\frac{1}{6n^2}$, et $n = 41$ convient puisque $6 \\times 41^2 = 10\\,086 > 10^4$."
   },
   {
     "id": "analyse-numerique-piste-05", "ch": "analyse-numerique", "type": "piste",
@@ -341,7 +341,7 @@
         "titre": "Majorer le reste par son premier terme",
         "info": "Si $(a_k)$ décroît vers $0$, le reste de la série alternée $\\sum (-1)^k a_k$ est majoré en valeur absolue par son premier terme.",
         "verdict": "impasse",
-        "retour": "La série est à termes positifs : ce résultat ne s'applique pas, et le reste est bien plus grand que $\\frac1{(n+1)^3}$."
+        "retour": "La série est à termes positifs : ce résultat ne s'applique pas. D'ailleurs, d'après la comparaison avec l'intégrale, le reste est bien plus grand que $\\frac1{(n+1)^3}$."
       },
       {
         "titre": "Règle de d'Alembert",
@@ -350,7 +350,7 @@
         "retour": "Ici le quotient tend vers $1$ : aucune majoration géométrique n'est possible."
       }
     ],
-    "direction": "Par le télescopage, $S - S_n \\le \\frac1{2n(n+1)} \\le 10^{-3}$ dès que $n(n+1) \\ge 500$, donc $n = 22$ convient. Par l'intégrale, $\\frac1{2n^2} \\le 10^{-3}$ donne $n = 23$."
+    "direction": "Par le télescopage, $S - S_n \\le \\frac1{2n(n+1)}$. Ce majorant est inférieur à $10^{-3}$ dès que $n(n+1) \\ge 500$, donc $n = 22$ convient, car $22 \\times 23 = 506$. Avec l'intégrale, il faut $\\frac1{2n^2} \\le 10^{-3}$, c'est-à-dire $n^2 \\ge 500$, et l'on trouve $n = 23$. Enfin $S - S_n \\ge 0$, car les termes sont positifs."
   },
   {
     "id": "analyse-numerique-piste-06", "ch": "analyse-numerique", "type": "piste",
@@ -378,10 +378,10 @@
         "titre": "Sommation des équivalents sur les restes",
         "info": "Si $u_k \\sim v_k$ avec $v_k > 0$ et $\\sum v_k$ convergente, alors $\\sum_{k > n} u_k \\sim \\sum_{k > n} v_k$.",
         "verdict": "possible",
-        "retour": "Inapplicable tel quel, le terme général alterne. En regroupant les termes deux par deux, $|R_{2m}| = \\sum_{i > m} \\frac1{(2i-1)2i}$ avec $\\frac1{(2i-1)2i} \\sim \\frac1{4i^2}$ : cela aboutit, mais il faut traiter à part $n$ pair et $n$ impair."
+        "retour": "Ce théorème ne s'applique pas tel quel, car le terme général change de signe. En regroupant les termes deux par deux, $|R_{2m}| = \\sum_{i > m} \\frac1{(2i-1)2i}$ avec $\\frac1{(2i-1)2i} \\sim \\frac1{4i^2}$ : cela aboutit, mais il faut traiter à part $n$ pair et $n$ impair."
       }
     ],
-    "direction": "$R_n = (-1)^{n+1} J_n$ avec $J_n = \\int_0^1 \\frac{x^n}{1+x}\\,\\mathrm dx$. Une intégration par parties donne $J_n = \\frac1{2(n+1)} + \\frac1{n+1}\\int_0^1 \\frac{x^{n+1}}{(1+x)^2}\\,\\mathrm dx = \\frac1{2n} + o\\!\\left(\\frac1n\\right)$. Donc $R_n \\sim \\frac{(-1)^{n+1}}{2n}$. Variante : $|R_n| + |R_{n+1}| = \\frac1{n+1}$ et la décroissance de $(|R_n|)$ donnent le même résultat par encadrement."
+    "direction": "On a $R_n = (-1)^{n+1} J_n$ avec $J_n = \\int_0^1 \\frac{x^n}{1+x}\\,\\mathrm dx$. Une intégration par parties donne $J_n = \\frac1{2(n+1)} + \\frac1{n+1}\\int_0^1 \\frac{x^{n+1}}{(1+x)^2}\\,\\mathrm dx$. La dernière intégrale est majorée par $\\int_0^1 x^{n+1}\\,\\mathrm dx = \\frac1{n+2}$, donc $J_n = \\frac1{2n} + o\\!\\left(\\frac1n\\right)$. Donc $R_n \\sim \\frac{(-1)^{n+1}}{2n}$. On peut aussi utiliser $|R_n| + |R_{n+1}| = \\frac1{n+1}$ et la décroissance de $(|R_n|)$ : l'encadrement donne le même résultat."
   },
   {
     "id": "analyse-numerique-piste-07", "ch": "analyse-numerique", "type": "piste",
@@ -412,7 +412,7 @@
         "retour": "Elle approche $\\ell$ par une autre suite : la question porte sur la suite de Newton."
       }
     ],
-    "direction": "Par récurrence, $x_n \\in [\\ell, b]$ : si $x_n > \\ell$, alors $f(x_n) > 0$ et $f'(x_n) > 0$, donc $x_{n+1} < x_n$ ; la tangente en $x_n$ est sous le graphe et s'annule en $x_{n+1}$, donc $f(x_{n+1}) \\ge 0$, soit $x_{n+1} \\ge \\ell$. La suite décroît et est minorée par $\\ell$ ; sa limite $L$ vérifie $f(L) = 0$ par continuité, donc $L = \\ell$."
+    "direction": "On montre par récurrence que $x_n \\in [\\ell, b]$. Si $x_n = \\ell$, la suite est stationnaire. Si $x_n > \\ell$, alors $f(x_n) > 0$ et $f'(x_n) > 0$, donc $x_{n+1} < x_n$. De plus, $f$ est convexe, donc au-dessus de sa tangente en $x_n$, qui s'annule en $x_{n+1}$. Si l'on avait $x_{n+1} < \\ell$, cette tangente, qui est croissante, serait strictement positive en $\\ell$, alors que $f(\\ell) = 0$ : c'est impossible. Donc $x_{n+1} \\ge \\ell$. La suite décroît et est minorée par $\\ell$, donc elle converge vers un réel $L \\in [\\ell, b]$. En passant à la limite dans la relation de récurrence, on obtient $f(L) = 0$, donc $L = \\ell$."
   },
   {
     "id": "analyse-numerique-piste-08", "ch": "analyse-numerique", "type": "piste",
@@ -443,7 +443,7 @@
         "retour": "On peut l'utiliser en interpolant le schéma par une fonction affine par morceaux, mais c'est plus lourd que la version discrète, directe ici."
       }
     ],
-    "direction": "Taylor-Lagrange donne $x(t_{k+1}) = x(t_k) + h f(t_k, x(t_k)) + \\tau_k$ avec $|\\tau_k| \\le \\frac{Mh^2}2$. En soustrayant le schéma, $e_{k+1} \\le (1 + hL)e_k + \\frac{Mh^2}2$. D'où $e_k \\le \\frac{Mh}{2L}\\left((1+hL)^k - 1\\right) \\le \\frac{Mh}{2L}\\left(e^{LT} - 1\\right)$ : la méthode est d'ordre $1$."
+    "direction": "La formule de Taylor-Lagrange donne $x(t_{k+1}) = x(t_k) + h f(t_k, x(t_k)) + \\tau_k$ avec $|\\tau_k| \\le \\frac{Mh^2}2$. On soustrait le schéma et on utilise que $f$ est $L$-lipschitzienne en $x$ : $e_{k+1} \\le (1 + hL)e_k + \\frac{Mh^2}2$. Comme $e_0 = 0$, une récurrence donne $e_k \\le \\frac{Mh}{2L}\\left((1+hL)^k - 1\\right)$. Or $(1 + hL)^k \\le e^{khL} \\le e^{LT}$ pour $k \\le N$, d'où $e_k \\le \\frac{Mh}{2L}\\left(e^{LT} - 1\\right)$. L'erreur est en $O(h)$ : la méthode est d'ordre $1$."
   },
   {
     "id": "analyse-numerique-piste-09", "ch": "analyse-numerique", "type": "piste",
@@ -474,7 +474,7 @@
         "retour": "Il donne $x_{n+1} - x_n \\sim -\\frac{x_n^3}{6}$, information indispensable mais qui ne suffit pas seule à conclure."
       }
     ],
-    "direction": "$\\frac1{x_{n+1}^2} - \\frac1{x_n^2} = \\frac{x_n^2 - \\sin^2 x_n}{x_n^2 \\sin^2 x_n} \\to \\frac13$. En sommant ces équivalents (cas divergent), $\\frac1{x_n^2} - \\frac1{x_0^2} \\sim \\frac n3$, donc $x_n \\sim \\sqrt{\\frac3n}$ : convergence lente, en $n^{-1/2}$."
+    "direction": "On a $\\frac1{x_{n+1}^2} - \\frac1{x_n^2} = \\frac{x_n^2 - \\sin^2 x_n}{x_n^2 \\sin^2 x_n}$. Comme $x_n \\to 0$, le numérateur est équivalent à $\\frac{x_n^4}3$ et le dénominateur à $x_n^4$, donc cette différence tend vers $\\frac13$. On somme ces équivalents, dans le cas d'une série divergente : $\\frac1{x_n^2} - \\frac1{x_0^2} \\sim \\frac n3$. Comme $x_n > 0$, on en déduit $x_n \\sim \\sqrt{\\frac3n}$. La convergence est lente, en $n^{-1/2}$."
   },
   {
     "id": "analyse-numerique-piste-10", "ch": "analyse-numerique", "type": "piste",
@@ -484,7 +484,7 @@
         "titre": "Tester sur la base $1, X, X^2$",
         "info": "Les deux membres sont des formes linéaires sur $\\mathbb R_n[X]$ : elles coïncident si et seulement si elles coïncident sur une base.",
         "verdict": "bon",
-        "retour": "On obtient un système $3 \\times 3$ immédiat ; pour $\\mathbb R_3[X]$, il suffit de tester en plus $X^3$."
+        "retour": "On obtient un système $3 \\times 3$ facile à résoudre. Pour $\\mathbb R_3[X]$, il suffit de tester en plus $X^3$."
       },
       {
         "titre": "Combinaison du point milieu et des trapèzes",
@@ -505,35 +505,35 @@
         "retour": "Elle sert à majorer l'erreur une fois la formule connue, pas à déterminer les coefficients."
       }
     ],
-    "direction": "Avec $1$, $X$, $X^2$ : $\\alpha + \\beta + \\gamma = 2$, $\\gamma - \\alpha = 0$, $\\alpha + \\gamma = \\frac23$, d'où $\\alpha = \\gamma = \\frac13$ et $\\beta = \\frac43$. Pour $X^3$, les deux membres sont nuls par imparité. La formule n'est pas exacte pour $X^4$ : $\\frac25 \\ne \\frac23$."
+    "direction": "En testant la formule sur $1$, $X$ et $X^2$, on obtient $\\alpha + \\beta + \\gamma = 2$, $\\gamma - \\alpha = 0$ et $\\alpha + \\gamma = \\frac23$, d'où $\\alpha = \\gamma = \\frac13$ et $\\beta = \\frac43$. Pour $X^3$, les deux membres sont nuls par imparité, donc la formule est exacte sur $\\mathbb R_3[X]$ par linéarité. Elle n'est pas exacte pour $X^4$ : l'intégrale vaut $\\frac25$ et la formule donne $\\frac23$."
   },
   {
     "id": "analyse-numerique-cours-01", "ch": "analyse-numerique", "type": "cours",
     "titre": "Point fixe et méthode de Newton",
-    "enonce": "Si $g$ envoie un intervalle fermé $I$ dans lui-même et est $k$-lipschitzienne avec $k < 1$, elle a un unique point fixe $\\ell$ et $|u_n - \\ell| \\le k^n|u_0 - \\ell|$. **Newton** pour résoudre $f(x) = 0$ : $x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$, abscisse où la tangente en $x_n$ coupe l'axe. Si $f$ est $\\mathcal C^2$ et $f'(\\ell) \\neq 0$, la convergence est quadratique près de $\\ell$ : $|x_{n+1} - \\ell| \\le C|x_n - \\ell|^2$.",
+    "enonce": "Si $g$ envoie un intervalle fermé $I$ dans lui-même et est $k$-lipschitzienne avec $k < 1$, elle a un unique point fixe $\\ell$ et $|u_n - \\ell| \\le k^n|u_0 - \\ell|$. **Méthode de Newton** : pour résoudre $f(x) = 0$, on pose $x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$, qui est l'abscisse du point où la tangente en $x_n$ coupe l'axe. Si $f$ est $\\mathcal C^2$ et $f'(\\ell) \\neq 0$, la convergence est quadratique près de $\\ell$ : $|x_{n+1} - \\ell| \\le C|x_n - \\ell|^2$.",
     "figure": {"x":[-0.3,2.8],"y":[-2.4,4.2],"h":0.85,"unites":false,"legende":"Chaque tangente donne l'itéré suivant.","el":[{"t":"f","e":"x*x-2","de":0.2,"a":2.6},{"t":"seg","a":[2.4,0],"b":[2.4,3.76],"c":"d","tirets":true},{"t":"seg","a":[2.4,3.76],"b":[1.6167,0],"c":"m"},{"t":"seg","a":[1.6167,0],"b":[1.6167,0.6136],"c":"d","tirets":true},{"t":"seg","a":[1.6167,0.6136],"b":[1.4269,0],"c":"m"},{"t":"pt","p":[2.4,0],"n":"x₀","pos":"s","c":"m"},{"t":"pt","p":[1.6167,0],"n":"x₁","pos":"se","c":"m"},{"t":"pt","p":[1.4269,0],"n":"x₂","pos":"so","c":"m"}]},
     "question": "Appliquée à $f(x) = x^2 - 2$, la méthode de Newton donne la récurrence :",
     "choix": ["$x_{n+1} = \\frac12\\left(x_n + \\frac{2}{x_n}\\right)$","$x_{n+1} = x_n - \\frac{x_n^2 - 2}{2}$","$x_{n+1} = \\frac{2}{x_n}$","$x_{n+1} = x_n + \\frac{x_n^2 - 2}{2x_n}$"],
     "bonne": 0,
-    "explication": "$x_n - \\frac{x_n^2 - 2}{2x_n} = \\frac{x_n}2 + \\frac1{x_n}$ : c'est l'algorithme de Héron pour $\\sqrt2$. À chaque étape le nombre de décimales exactes double à peu près."
+    "explication": "Comme $f'(x) = 2x$, on calcule $x_n - \\frac{x_n^2 - 2}{2x_n} = \\frac{x_n}2 + \\frac1{x_n}$. C'est l'algorithme de Héron pour $\\sqrt2$. À chaque étape le nombre de décimales exactes double à peu près."
   },
   {
     "id": "analyse-numerique-cours-02", "ch": "analyse-numerique", "type": "cours",
     "titre": "Interpolation de Lagrange",
-    "enonce": "Pour $x_0, \\dots, x_n$ deux à deux distincts, il existe un unique $P \\in \\mathbb R_n[X]$ tel que $P(x_i) = f(x_i)$ pour tout $i$. Si $f$ est de classe $\\mathcal C^{n+1}$ : $f(x) - P(x) = \\frac{f^{(n+1)}(\\xi)}{(n+1)!}\\displaystyle\\prod_{i=0}^n(x - x_i)$. Augmenter le nombre de points équirépartis ne garantit pas la convergence (phénomène de Runge).",
+    "enonce": "Pour $x_0, \\dots, x_n$ deux à deux distincts, il existe un unique $P \\in \\mathbb R_n[X]$ tel que $P(x_i) = f(x_i)$ pour tout $i$. Si $f$ est de classe $\\mathcal C^{n+1}$ sur un intervalle qui contient les $x_i$ et $x$, il existe $\\xi$ dans cet intervalle tel que $f(x) - P(x) = \\frac{f^{(n+1)}(\\xi)}{(n+1)!}\\displaystyle\\prod_{i=0}^n(x - x_i)$. Augmenter le nombre de points équirépartis ne garantit pas la convergence (phénomène de Runge).",
     "question": "Le polynôme de degré $\\le 2$ qui prend les valeurs $1$, $0$, $1$ en $-1$, $0$, $1$ est :",
     "choix": ["$X^2$","$1 - X^2$","$\\frac{X^2 + X}{2}$","$2X^2 - 1$"],
     "bonne": 0,
-    "explication": "$X^2$ convient et l'interpolant est unique dans $\\mathbb R_2[X]$ : inutile de calculer les polynômes de Lagrange. C'est aussi l'interpolant de $|x|$ en ces trois points."
+    "explication": "Le polynôme $X^2$ convient, et l'interpolant est unique dans $\\mathbb R_2[X]$ : il est donc inutile de calculer les polynômes de Lagrange. C'est aussi l'interpolant de $|x|$ en ces trois points."
   },
   {
     "id": "analyse-numerique-cours-03", "ch": "analyse-numerique", "type": "cours",
     "titre": "Calcul approché d'intégrales",
-    "enonce": "Sur $[a, b]$ découpé en $n$ pas, avec $M_k = \\sup|f^{(k)}|$ : rectangles à gauche, erreur $\\le \\frac{M_1(b-a)^2}{2n}$ ; trapèzes, $\\le \\frac{M_2(b-a)^3}{12n^2}$ ; point milieu, $\\le \\frac{M_2(b-a)^3}{24n^2}$ ; Simpson, en $O\\left(\\frac1{n^4}\\right)$. Une méthode est d'ordre $p$ si elle est exacte sur $\\mathbb R_p[X]$.",
+    "enonce": "On découpe $[a, b]$ en $n$ pas égaux et on note $M_k = \\sup|f^{(k)}|$. L'erreur des rectangles à gauche est au plus $\\frac{M_1(b-a)^2}{2n}$, celle des trapèzes au plus $\\frac{M_2(b-a)^3}{12n^2}$ et celle du point milieu au plus $\\frac{M_2(b-a)^3}{24n^2}$. Celle de Simpson est en $O\\left(\\frac1{n^4}\\right)$ si $f$ est de classe $\\mathcal C^4$. Une méthode est d'ordre $p$ si elle est exacte sur $\\mathbb R_p[X]$, mais pas sur $\\mathbb R_{p+1}[X]$.",
     "figure": {"x":[-0.4,4.5],"y":[-0.3,2.2],"unites":false,"legende":"Méthode des trapèzes : la courbe est remplacée par ses cordes.","el":[{"t":"poly","pts":[[0,0],[0,1.2],[1,1.778],[1,0]],"plein":true,"c":"m"},{"t":"poly","pts":[[1,0],[1,1.778],[2,1.509],[2,0]],"plein":true,"c":"m"},{"t":"poly","pts":[[2,0],[2,1.509],[3,0.787],[3,0]],"plein":true,"c":"m"},{"t":"poly","pts":[[3,0],[3,0.787],[4,0.67],[4,0]],"plein":true,"c":"m"},{"t":"f","e":"1.2+0.6*sin(1.3*x)","de":0,"a":4}]},
     "question": "Pour une fonction **convexe** sur $[a, b]$, la méthode des trapèzes donne une valeur :",
     "choix": ["supérieure ou égale à l'intégrale","inférieure ou égale à l'intégrale","toujours égale à l'intégrale","dont on ne peut pas prévoir la position par rapport à l'intégrale"],
     "bonne": 0,
-    "explication": "Sur chaque pas, le trapèze est limité par une corde, et une fonction convexe est sous ses cordes : les trapèzes surestiment. À l'inverse, le point milieu sous-estime (tangente au milieu)."
+    "explication": "Sur chaque pas, le trapèze est limité par une corde, et une fonction convexe est sous ses cordes : les trapèzes surestiment l'intégrale. À l'inverse, le point milieu la sous-estime, car une fonction convexe est au-dessus de sa tangente au milieu."
   }
 ]

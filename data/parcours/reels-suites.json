@@ -43,7 +43,7 @@
        "type": "vf",
        "enonce": "Une suite bornée est convergente.",
        "reponse": false,
-       "explication": "$(-1)^n$ est bornée et diverge. C'est la réciproque qui est vraie : convergente entraîne bornée."
+       "explication": "La suite $((-1)^n)$ est bornée et diverge. C'est la réciproque qui est vraie : toute suite convergente est bornée."
       },
       {
        "type": "vf",
@@ -61,7 +61,7 @@
         "tend vers $+\\infty$"
        ],
        "bonne": 0,
-       "explication": "Elle reste entre $-1$ et $2$. Ses termes pairs tendent vers $1$ et ses termes impairs vers $-1$ : pas de limite."
+       "explication": "Elle reste entre $-1$ et $2$. Ses termes pairs tendent vers $1$ et ses termes impairs vers $-1$ : elle n'a donc pas de limite."
       }
      ]
     },
@@ -99,7 +99,7 @@
         "$1$"
        ],
        "bonne": 0,
-       "explication": "$\\frac{2^n}{3^n} = \\left(\\frac23\\right)^n \\to 0$, et $\\frac{n^{10}}{3^n} \\to 0$ par croissances comparées."
+       "explication": "On sépare la fraction en deux : $\\frac{2^n}{3^n} = \\left(\\frac23\\right)^n \\to 0$, et $\\frac{n^{10}}{3^n} \\to 0$ par croissances comparées."
       },
       {
        "type": "qcm",
@@ -117,7 +117,7 @@
        "type": "vf",
        "enonce": "$\\left(1 + \\frac1n\\right)^n \\to 1$, puisque $1 + \\frac1n \\to 1$.",
        "reponse": false,
-       "explication": "C'est la forme indéterminée $1^\\infty$. $n\\ln\\left(1 + \\frac1n\\right) \\to 1$, donc la limite est $e^1 = e$."
+       "explication": "C'est la forme indéterminée $1^\\infty$. On passe au logarithme : $n\\ln\\left(1 + \\frac1n\\right) \\to 1$, donc la limite est $e^1 = e$."
       },
       {
        "type": "qcm",
@@ -179,7 +179,7 @@
        "type": "vf",
        "enonce": "Si $u_n \\ge \\sqrt n$ pour tout $n \\ge 1$, alors $u_n \\to +\\infty$.",
        "reponse": true,
-       "explication": "$\\sqrt n \\to +\\infty$, et $u_n$ reste au-dessus."
+       "explication": "On sait que $\\sqrt n \\to +\\infty$, et $u_n$ reste au-dessus de $\\sqrt n$ : on conclut par comparaison."
       }
      ]
     }
@@ -241,7 +241,7 @@
         "$\\frac12$"
        ],
        "bonne": 0,
-       "explication": "$0$ minore l'ensemble, et $\\frac1n \\to 0$ : on ne peut pas trouver de minorant plus grand. $0$ n'est pas atteint."
+       "explication": "$0$ minore l'ensemble, et $\\frac1n \\to 0$ : on ne peut pas trouver de minorant plus grand. Cette borne n'est pas atteinte, car $\\frac1n > 0$ pour tout $n$."
       }
      ]
     },
@@ -273,7 +273,7 @@
       },
       {
        "k": "att",
-       "t": "Majorée ne suffit pas sans monotonie, et monotone ne suffit pas sans borne. Et une suite croissante majorée par $2$ ne tend pas forcément vers $2$ : seulement vers un nombre inférieur ou égal à $2$."
+       "t": "Une suite majorée mais non monotone peut diverger, et une suite monotone mais non bornée diverge : il faut les deux hypothèses. De plus, une suite croissante majorée par $2$ ne tend pas forcément vers $2$ : elle tend vers un nombre inférieur ou égal à $2$."
       }
      ],
      "quiz": [
@@ -281,13 +281,13 @@
        "type": "vf",
        "enonce": "Une suite croissante et majorée par $5$ converge vers $5$.",
        "reponse": false,
-       "explication": "Elle converge, mais vers un réel $\\le 5$. Exemple : $1 - \\frac1n$ est croissante, majorée par $5$, et tend vers $1$."
+       "explication": "Elle converge, mais vers un réel $\\le 5$. Par exemple, la suite $1 - \\frac1n$ est croissante, majorée par $5$, et tend vers $1$."
       },
       {
        "type": "vf",
        "enonce": "Une suite décroissante de réels positifs converge.",
        "reponse": true,
-       "explication": "Elle est décroissante et minorée par $0$."
+       "explication": "Elle est décroissante et minorée par $0$ : le théorème de la limite monotone s'applique."
       },
       {
        "type": "qcm",
@@ -299,7 +299,7 @@
         "$(u_n)$ tend vers $+\\infty$"
        ],
        "bonne": 0,
-       "explication": "Ce sont exactement des suites adjacentes. Le théorème donne la convergence et la limite commune, sans hypothèse de borne : elle découle de $u_1 \\le u_n \\le v_n \\le v_1$."
+       "explication": "Ce sont exactement des suites adjacentes. Le théorème donne la convergence et la limite commune. Il n'y a pas besoin de supposer les suites bornées : cela découle de $u_1 \\le u_n \\le v_n \\le v_1$."
       }
      ]
     },
@@ -348,7 +348,7 @@
         "tend vers $+\\infty$"
        ],
        "bonne": 0,
-       "explication": "$\\cos(2n\\pi) = 1$ et $\\cos\\left((2n + 1)\\frac\\pi2\\right) = 0$ : deux sous-suites de limites différentes."
+       "explication": "On a $\\cos(2n\\pi) = 1$ et $\\cos\\left((2n + 1)\\frac\\pi2\\right) = 0$ : ces deux sous-suites ont des limites différentes, donc la suite diverge."
       },
       {
        "type": "vf",
@@ -388,7 +388,7 @@
       },
       {
        "k": "att",
-       "t": "Ce résultat ne prouve pas la convergence. Il dit seulement : « si la suite converge, c'est vers un point fixe ». Il sert à identifier la limite, ou à prouver une divergence quand $f$ n'a aucun point fixe."
+       "t": "Ce résultat ne prouve pas la convergence. Il dit seulement : « si la suite converge, c'est vers un point fixe ». Il sert à identifier la limite, ou à prouver une divergence quand $f$ est continue sur un intervalle stable **fermé** où elle n'a aucun point fixe."
       },
       {
        "k": "ex",
@@ -437,11 +437,11 @@
       {
        "k": "met",
        "titre": "Plan type quand $f$ est croissante",
-       "t": "- Trouver un intervalle stable $I$ qui contient $u_0$.\n- Comparer $u_0$ et $u_1$ (ou étudier le signe de $f(x) - x$) pour obtenir le sens de variation.\n- Si $I$ est borné, la suite est monotone et bornée : elle converge.\n- Sa limite est un point fixe de $f$ dans $I$. S'il n'y en a qu'un, c'est fini."
+       "t": "- Trouver un intervalle stable $I$ qui contient $u_0$.\n- Comparer $u_0$ et $u_1$ (ou étudier le signe de $f(x) - x$) pour obtenir le sens de variation.\n- Si $I$ est borné, la suite est monotone et bornée : elle converge.\n- Si de plus $I$ est fermé et $f$ continue, la limite est dans $I$ et c'est un point fixe de $f$. S'il n'y en a qu'un, c'est fini."
       },
       {
        "k": "ex",
-       "t": "Pour $u_{n+1} = \\sqrt{2 + u_n}$ et $u_0 = 0$ : $f$ est croissante, $[0, 2]$ est stable, et $u_1 = \\sqrt2 > u_0$. La suite est croissante, majorée par $2$, donc converge, vers le seul point fixe $2$."
+       "t": "Pour $u_{n+1} = \\sqrt{2 + u_n}$ et $u_0 = 0$ : $f$ est croissante, $[0, 2]$ est stable, et $u_1 = \\sqrt2 > u_0$. La suite est croissante et majorée par $2$, donc elle converge, et sa limite est le seul point fixe de $[0, 2]$, qui est $2$."
       },
       {
        "k": "fig",
@@ -634,7 +634,7 @@
         "converge vers $1$"
        ],
        "bonne": 0,
-       "explication": "$f(x) = \\frac x2 + 1$ est croissante et laisse $[0, 2]$ stable. $u_1 = 1 > u_0$ : la suite croît. Le seul point fixe vérifie $\\ell = \\frac\\ell2 + 1$, soit $\\ell = 2$."
+       "explication": "$f(x) = \\frac x2 + 1$ est croissante et laisse $[0, 2]$ stable. Comme $u_1 = 1 > u_0$, la suite est croissante ; elle est majorée par $2$, donc elle converge. Le seul point fixe vérifie $\\ell = \\frac\\ell2 + 1$, soit $\\ell = 2$."
       },
       {
        "type": "vf",
@@ -652,7 +652,7 @@
         "n'est pas monotone"
        ],
        "bonne": 0,
-       "explication": "$u_1 = 6 < u_0$ : la suite décroît. L'intervalle $[2, +\\infty[$ est stable, donc elle est minorée par $2$ ; elle converge vers le point fixe $2$."
+       "explication": "La fonction $x \\mapsto \\frac x2 + 1$ est croissante et $u_1 = 6 < u_0$, donc la suite est décroissante. L'intervalle $[2, +\\infty[$ est stable, donc elle est minorée par $2$ ; elle converge vers le point fixe $2$."
       }
      ]
     },
@@ -700,7 +700,7 @@
        "type": "vf",
        "enonce": "Pour $f(x) = 3x$ et $u_0 = 0{,}001$, la suite $u_{n+1} = f(u_n)$ converge vers le point fixe $0$.",
        "reponse": false,
-       "explication": "$u_n = 3^n \\times 0{,}001 \\to +\\infty$. Ici $|f'(0)| = 3 > 1$ : le point fixe $0$ est répulsif."
+       "explication": "On a $u_n = 3^n \\times 0{,}001$, qui tend vers $+\\infty$. Ici $|f'(0)| = 3 > 1$ : le point fixe $0$ est répulsif."
       }
      ]
     }
@@ -738,7 +738,7 @@
        "type": "vf",
        "enonce": "$n + \\sqrt n \\sim n$.",
        "reponse": true,
-       "explication": "$\\frac{n + \\sqrt n}{n} = 1 + \\frac{1}{\\sqrt n} \\to 1$."
+       "explication": "Le quotient vaut $\\frac{n + \\sqrt n}{n} = 1 + \\frac{1}{\\sqrt n}$, et il tend vers $1$."
       },
       {
        "type": "vf",
@@ -756,7 +756,7 @@
         "$n = O(\\ln n)$"
        ],
        "bonne": 0,
-       "explication": "Croissances comparées : une exponentielle de base $> 1$ l'emporte sur toute puissance. Et $\\frac{e^{2n}}{e^n} = e^n \\to +\\infty$."
+       "explication": "Par croissances comparées, $2^n$ l'emporte sur toute puissance de $n$, et $n$ l'emporte sur $\\ln n$. Enfin, $\\frac{e^{2n}}{e^n} = e^n$ tend vers $+\\infty$, et non vers $1$."
       }
      ]
     },
@@ -766,7 +766,7 @@
       {
        "k": "thm",
        "titre": "Équivalents en $0$",
-       "t": "À appliquer avec $x = u_n$, quand $u_n \\to 0$ : $$\\sin x \\sim x, \\quad \\ln(1 + x) \\sim x, \\quad e^x - 1 \\sim x, \\quad \\tan x \\sim x,$$ $$1 - \\cos x \\sim \\frac{x^2}{2}, \\qquad (1 + x)^\\alpha - 1 \\sim \\alpha x.$$ Ils viennent tous du développement limité à l'ordre $1$ (à l'ordre $2$ pour le cosinus)."
+       "t": "À appliquer avec $x = u_n$, quand $u_n \\to 0$ : $$\\sin x \\sim x, \\quad \\ln(1 + x) \\sim x, \\quad e^x - 1 \\sim x, \\quad \\tan x \\sim x,$$ $$1 - \\cos x \\sim \\frac{x^2}{2}, \\qquad (1 + x)^\\alpha - 1 \\sim \\alpha x \\quad (\\alpha \\ne 0).$$ Ils viennent tous du développement limité à l'ordre $1$ (à l'ordre $2$ pour le cosinus)."
       },
       {
        "k": "thm",
@@ -794,7 +794,7 @@
         "$\\frac{1}{n^2}$"
        ],
        "bonne": 0,
-       "explication": "$e^x - 1 \\sim x$ avec $x = \\frac1n \\to 0$."
+       "explication": "On applique $e^x - 1 \\sim x$ avec $x = \\frac1n$, qui tend bien vers $0$."
       },
       {
        "type": "qcm",
@@ -848,7 +848,7 @@
        "type": "vf",
        "enonce": "Comme $n^2 + n \\sim n^2$ et $-n^2 \\sim -n^2$, on a $(n^2 + n) - n^2 \\sim 0$.",
        "reponse": false,
-       "explication": "On n'additionne pas les équivalents. Ici, $(n^2 + n) - n^2 = n$."
+       "explication": "On n'additionne pas les équivalents. Ici, la somme $(n^2 + n) - n^2$ vaut $n$, qui tend vers $+\\infty$."
       },
       {
        "type": "qcm",
@@ -860,7 +860,7 @@
         "$+\\infty$"
        ],
        "bonne": 0,
-       "explication": "$\\sqrt{n^2 + n} - n = n\\left(\\sqrt{1 + \\frac1n} - 1\\right) \\sim n \\cdot \\frac{1}{2n} = \\frac12$."
+       "explication": "On met $n$ en facteur, puis on utilise $(1 + x)^{1/2} - 1 \\sim \\frac x2$ : $\\sqrt{n^2 + n} - n = n\\left(\\sqrt{1 + \\frac1n} - 1\\right) \\sim n \\cdot \\frac{1}{2n} = \\frac12$."
       },
       {
        "type": "vf",

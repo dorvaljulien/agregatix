@@ -15,19 +15,19 @@
     "id": "reduction-vf-03", "ch": "reduction", "type": "vf",
     "enonce": "Soit $A \\in M_n(\\mathbb R)$ telle que $A^3 = A$. Alors $A$ est diagonalisable dans $M_n(\\mathbb R)$.",
     "reponse": true,
-    "explication": "Le polynôme $X^3 - X = X(X-1)(X+1)$ annule $A$ et il est scindé à racines simples sur $\\mathbb R$."
+    "explication": "Le polynôme $X^3 - X = X(X-1)(X+1)$ annule $A$ et il est scindé à racines simples sur $\\mathbb R$, ce qui suffit pour que $A$ soit diagonalisable sur $\\mathbb R$."
   },
   {
     "id": "reduction-vf-04", "ch": "reduction", "type": "vf",
     "enonce": "La somme de deux matrices diagonalisables de $M_n(\\mathbb R)$ est diagonalisable.",
     "reponse": false,
-    "explication": "Contre-exemple : $\\begin{pmatrix} 1 & 1 \\\\ 0 & 0 \\end{pmatrix}$ (deux valeurs propres distinctes) et $\\begin{pmatrix} -1 & 0 \\\\ 0 & 0 \\end{pmatrix}$ sont diagonalisables, mais leur somme $\\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ est nilpotente non nulle. Le résultat devient vrai si les deux matrices commutent."
+    "explication": "Contre-exemple : $\\begin{pmatrix} 1 & 1 \\\\ 0 & 0 \\end{pmatrix}$ est diagonalisable car elle a deux valeurs propres distinctes, et $\\begin{pmatrix} -1 & 0 \\\\ 0 & 0 \\end{pmatrix}$ est diagonale. Mais leur somme $\\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ est nilpotente et non nulle, donc non diagonalisable. Le résultat devient vrai si les deux matrices commutent."
   },
   {
     "id": "reduction-vf-05", "ch": "reduction", "type": "vf",
     "enonce": "Soit $u$ un endomorphisme diagonalisable de $E$ et $F$ un sous-espace stable par $u$. Alors l'endomorphisme induit par $u$ sur $F$ est diagonalisable.",
     "reponse": true,
-    "explication": "Un polynôme scindé à racines simples qui annule $u$ annule aussi l'endomorphisme induit sur $F$."
+    "explication": "Un polynôme scindé à racines simples qui annule $u$ annule aussi l'endomorphisme induit sur $F$, qui est donc diagonalisable."
   },
   {
     "id": "reduction-vf-06", "ch": "reduction", "type": "vf",
@@ -39,7 +39,7 @@
     "id": "reduction-vf-07", "ch": "reduction", "type": "vf",
     "enonce": "Toute matrice de $M_n(\\mathbb R)$ est trigonalisable dans $M_n(\\mathbb R)$.",
     "reponse": false,
-    "explication": "Il faut que le polynôme caractéristique soit scindé sur $\\mathbb R$. Contre-exemple : $\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$, de polynôme caractéristique $X^2 + 1$. C'est vrai en revanche dans $M_n(\\mathbb C)$."
+    "explication": "Il faut que le polynôme caractéristique soit scindé sur $\\mathbb R$. Contre-exemple : $\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$, de polynôme caractéristique $X^2 + 1$, sans racine réelle. En revanche, toute matrice de $M_n(\\mathbb C)$ est trigonalisable dans $M_n(\\mathbb C)$."
   },
   {
     "id": "reduction-vf-08", "ch": "reduction", "type": "vf",
@@ -51,7 +51,7 @@
     "id": "reduction-vf-09", "ch": "reduction", "type": "vf",
     "enonce": "Deux endomorphismes diagonalisables qui commutent sont diagonalisables dans une même base.",
     "reponse": true,
-    "explication": "Chaque sous-espace propre de $u$ est stable par $v$, et l'endomorphisme induit par $v$ y est diagonalisable. On recolle des bases de vecteurs propres de ces induits."
+    "explication": "Notons $u$ et $v$ ces endomorphismes. Chaque sous-espace propre de $u$ est stable par $v$, car $u$ et $v$ commutent, et l'endomorphisme que $v$ y induit est diagonalisable. On réunit alors des bases de vecteurs propres de $v$ choisies dans chacun de ces sous-espaces, dont $E$ est la somme directe."
   },
   {
     "id": "reduction-vf-10", "ch": "reduction", "type": "vf",
@@ -69,7 +69,7 @@
       "unitaire de degré $n$"
     ],
     "bonne": 0,
-    "explication": "Scindé seul caractérise la trigonalisabilité. Et tout endomorphisme admet un annulateur unitaire de degré $n$ : son polynôme caractéristique (Cayley-Hamilton)."
+    "explication": "Avoir un annulateur scindé, sans plus, caractérise la trigonalisabilité. Un annulateur irréductible ne suffit pas non plus : sur $\\mathbb R$, $X^2 + 1$ annule la rotation d'angle $\\frac\\pi2$, qui n'a pas de valeur propre réelle. Enfin, tout endomorphisme admet un annulateur unitaire de degré $n$ : son polynôme caractéristique (Cayley-Hamilton)."
   },
   {
     "id": "reduction-qcm-02", "ch": "reduction", "type": "qcm",
@@ -81,7 +81,7 @@
       "irréductibles sur $K$"
     ],
     "bonne": 0,
-    "explication": "La preuve repose sur une relation de Bézout $AP + BQ = 1$. « Sans racine commune dans $K$ » ne suffit pas : sur $\\mathbb R$, $P = Q = X^2 + 1$ n'ont aucune racine, et pourtant ils ne sont pas premiers entre eux."
+    "explication": "La preuve repose sur une relation de Bézout $AP + BQ = 1$. « Sans racine commune dans $K$ » ne suffit pas : sur $\\mathbb R$, les polynômes $P = Q = X^2 + 1$ n'ont aucune racine, et pourtant ils ne sont pas premiers entre eux. Cet exemple exclut aussi « irréductibles », et $P = Q = X$ exclut « scindés »."
   },
   {
     "id": "reduction-qcm-03", "ch": "reduction", "type": "qcm",
@@ -93,7 +93,7 @@
       "annule $u$"
     ],
     "bonne": 0,
-    "explication": "Scindé à racines simples est une condition suffisante de diagonalisabilité, donc trop forte ici. Avoir une racine ne suffit pas dès la dimension 3. Enfin, le polynôme caractéristique annule toujours $u$ (Cayley-Hamilton)."
+    "explication": "« Scindé à racines simples » est une condition suffisante de diagonalisabilité, donc trop forte ici : la matrice $I_2$ est déjà triangulaire et son polynôme $(X - 1)^2$ a une racine double. Avoir une racine ne suffit pas dès la dimension 3. Enfin, le polynôme caractéristique annule toujours $u$ (Cayley-Hamilton)."
   },
   {
     "id": "reduction-qcm-04", "ch": "reduction", "type": "qcm",
@@ -105,7 +105,7 @@
       "$\\ker d \\cap \\ker n = \\{0\\}$"
     ],
     "bonne": 0,
-    "explication": "Si l'on oublie la commutation, l'unicité est perdue. Par exemple, $\\begin{pmatrix} 1 & 1 \\\\ 0 & 2 \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 0 & 2 \\end{pmatrix} + \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ n'est **pas** la décomposition de Dunford : les deux termes ne commutent pas. La matrice de gauche est diagonalisable, donc $d = u$ et $n = 0$."
+    "explication": "Si l'on oublie la commutation, l'unicité est perdue. Par exemple, $\\begin{pmatrix} 1 & 1 \\\\ 0 & 2 \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 0 & 2 \\end{pmatrix} + \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ n'est **pas** la décomposition de Dunford : les deux termes ne commutent pas. La matrice de gauche est diagonalisable, car ses valeurs propres $1$ et $2$ sont distinctes. Sa décomposition de Dunford est donc $d = u$ et $n = 0$."
   },
   {
     "id": "reduction-qcm-05", "ch": "reduction", "type": "qcm",
@@ -141,7 +141,7 @@
       "Donc $v(x)$ est colinéaire à $x$, et $x$ est un vecteur propre de $v$."
     ],
     "fausse": 3,
-    "explication": "On a seulement montré que $E_\\lambda(u)$ est stable par $v$. La conclusion ne vaut que si $E_\\lambda(u)$ est une droite. Contre-exemple : $u = \\mathrm{id}$ commute avec tout $v$, et tout vecteur non nul est propre pour $u$."
+    "explication": "On a seulement montré que $E_\\lambda(u)$ est stable par $v$. La conclusion ne vaut que si $E_\\lambda(u)$ est une droite. Contre-exemple : $u = \\mathrm{id}$ commute avec tout $v$, et tout vecteur non nul est propre pour $u$, alors qu'il ne l'est pas en général pour $v$."
   },
   {
     "id": "reduction-err-03", "ch": "reduction", "type": "erreur",
@@ -168,7 +168,7 @@
         "titre": "Calculer le polynôme caractéristique",
         "info": "$\\chi_A(X) = \\det(X I_n - A)$. $A$ est diagonalisable si et seulement si $\\chi_A$ est scindé et si chaque sous-espace propre a pour dimension la multiplicité de sa valeur propre.",
         "verdict": "impasse",
-        "retour": "On ne connaît pas les coefficients de $A$ : impossible de calculer $\\chi_A$ ou les dimensions des sous-espaces propres."
+        "retour": "On ne connaît pas les coefficients de $A$, donc on ne peut calculer ni $\\chi_A$ ni les dimensions des sous-espaces propres."
       },
       {
         "titre": "Théorème de Cayley-Hamilton",
@@ -183,7 +183,7 @@
         "retour": "On obtient que les valeurs propres sont des racines $p$-ièmes de l'unité, mais rien sur les coefficients au-dessus de la diagonale."
       }
     ],
-    "direction": "$X^p - 1$ annule $A$. Il est scindé sur $\\mathbb C$ et ses racines, les $p$ racines $p$-ièmes de l'unité, sont simples (il est premier avec sa dérivée $pX^{p-1}$). Donc $A$ est diagonalisable."
+    "direction": "Le polynôme $X^p - 1$ annule $A$. Il est scindé sur $\\mathbb C$ et ses racines, les $p$ racines $p$-ièmes de l'unité, sont simples (il est premier avec sa dérivée $pX^{p-1}$). Donc $A$ est diagonalisable."
   },
   {
     "id": "reduction-piste-02", "ch": "reduction", "type": "piste",
@@ -214,7 +214,7 @@
         "retour": "Il relie le rang au noyau, mais ne dit rien sur la parité. Il faut une information de structure sur $A$."
       }
     ],
-    "direction": "Sur $F = \\ker(A^2 + I_n)$, l'endomorphisme induit $B$ vérifie $B^2 = -\\mathrm{id}_F$, donc $(\\det B)^2 = (-1)^{\\dim F}$ : $\\dim F$ est paire. Comme $\\mathbb R^n = \\ker A \\oplus F$, le rang de $A$ vaut $\\dim F$."
+    "direction": "Sur $F = \\ker(A^2 + I_n)$, l'endomorphisme induit $B$ vérifie $B^2 = -\\mathrm{id}_F$, donc $(\\det B)^2 = (-1)^{\\dim F}$. Comme $\\det B$ est réel, ce carré est positif, donc $\\dim F$ est paire. Or $\\mathbb R^n = \\ker A \\oplus F$ par le lemme des noyaux, donc $\\mathrm{rg}\\,A = n - \\dim \\ker A = \\dim F$ par le théorème du rang."
   },
   {
     "id": "reduction-piste-03", "ch": "reduction", "type": "piste",
@@ -224,13 +224,13 @@
         "titre": "Division euclidienne de $X^n$ par un polynôme annulateur",
         "info": "Si $P(A) = 0$ et $X^n = PQ_n + R_n$ avec $\\deg R_n < \\deg P$, alors $A^n = R_n(A)$. On trouve $R_n$ en évaluant aux racines de $P$ (et en dérivant pour une racine multiple).",
         "verdict": "bon",
-        "retour": "Avec $P = \\chi_A$, le reste est de degré au plus 2 : trois coefficients à déterminer."
+        "retour": "Avec $P = \\chi_A$, le reste est de degré au plus 2, donc il y a trois coefficients à déterminer."
       },
       {
         "titre": "Décomposition de Dunford et formule du binôme",
         "info": "Si $A = D + N$ avec $D$ diagonalisable, $N$ nilpotente et $DN = ND$, alors $A^n = \\sum_k \\binom nk D^{n-k} N^k$, somme qui s'arrête dès que $N^k = 0$.",
         "verdict": "bon",
-        "retour": "Ici $N^2 = 0$, donc $A^n = D^n + n D^{n-1} N$. Il faut toutefois déterminer $D$ et $N$."
+        "retour": "Ici $N^2 = 0$, car le plus grand sous-espace caractéristique est de dimension $2$. Donc $A^n = D^n + n D^{n-1} N$ pour $n \\ge 1$. Il faut toutefois déterminer $D$ et $N$."
       },
       {
         "titre": "Diagonaliser : $A^n = P D^n P^{-1}$",
@@ -242,10 +242,10 @@
         "titre": "Calculer $A^2$, $A^3$, conjecturer puis démontrer par récurrence",
         "info": "Méthode élémentaire : calculer les premières puissances, deviner une formule pour $A^n$, la prouver par récurrence.",
         "verdict": "possible",
-        "retour": "Faisable sur une matrice explicite, mais long et risqué : la formule contient à la fois $2^n$ et $n$, difficile à deviner."
+        "retour": "C'est faisable sur une matrice explicite, mais long et risqué : la formule contient à la fois $2^n$ et $n$, donc elle est difficile à deviner."
       }
     ],
-    "direction": "On écrit $X^n = (X-1)^2(X-2)Q_n + a_nX^2 + b_nX + c_n$. On évalue en $2$, en $1$, puis on dérive et on évalue en $1$ : trois équations pour $a_n, b_n, c_n$. Par Cayley-Hamilton, $A^n = a_nA^2 + b_nA + c_nI_3$."
+    "direction": "On écrit $X^n = (X-1)^2(X-2)Q_n + a_nX^2 + b_nX + c_n$. On évalue en $2$, en $1$, puis on dérive et on évalue en $1$, ce qui est utile car $1$ est racine double. On obtient trois équations qui déterminent $a_n, b_n, c_n$. Par Cayley-Hamilton, $A^n = a_nA^2 + b_nA + c_nI_3$."
   },
   {
     "id": "reduction-piste-04", "ch": "reduction", "type": "piste",
@@ -255,7 +255,7 @@
         "titre": "Stabilité d'un sous-espace propre de $u$ par $v$",
         "info": "Si $u$ et $v$ commutent, tout sous-espace propre de $u$ est stable par $v$. Et sur $\\mathbb C$, tout endomorphisme d'un espace de dimension finie non nulle possède une valeur propre.",
         "verdict": "bon",
-        "retour": "On applique deux fois l'existence d'une valeur propre : à $u$, puis à l'induit de $v$."
+        "retour": "On applique deux fois l'existence d'une valeur propre : à $u$, puis à l'endomorphisme que $v$ induit sur un sous-espace propre de $u$."
       },
       {
         "titre": "Diagonalisation simultanée",
@@ -267,7 +267,7 @@
         "titre": "Comparer les polynômes caractéristiques de $u \\circ v$ et $v \\circ u$",
         "info": "Pour tous endomorphismes $u, v$ en dimension finie, $u \\circ v$ et $v \\circ u$ ont le même polynôme caractéristique.",
         "verdict": "impasse",
-        "retour": "Ici $u \\circ v = v \\circ u$ : l'égalité des polynômes caractéristiques n'apporte aucune information."
+        "retour": "Ici $u \\circ v = v \\circ u$, donc l'égalité des polynômes caractéristiques est évidente et n'apporte aucune information."
       },
       {
         "titre": "Étudier les valeurs propres de $u + v$",
@@ -276,7 +276,7 @@
         "retour": "Un vecteur propre de la somme n'a aucune raison d'être propre pour chacun."
       }
     ],
-    "direction": "$u$ a une valeur propre $\\lambda$ (corps $\\mathbb C$). $F = E_\\lambda(u)$ est non nul et stable par $v$. L'induit de $v$ sur $F$ a lui-même un vecteur propre $x \\in F$ : $x$ est propre pour $v$ et pour $u$."
+    "direction": "Comme le corps est $\\mathbb C$, $u$ a une valeur propre $\\lambda$. Le sous-espace $F = E_\\lambda(u)$ est non nul, et il est stable par $v$ parce que $u$ et $v$ commutent. L'endomorphisme que $v$ induit sur $F$ a donc, lui aussi, un vecteur propre $x \\in F$. Ce vecteur $x$ est propre pour $v$, et pour $u$ puisqu'il est dans $E_\\lambda(u)$."
   },
   {
     "id": "reduction-piste-05", "ch": "reduction", "type": "piste",
@@ -298,7 +298,7 @@
         "titre": "Série génératrice",
         "info": "On pose $S(x) = \\sum u_n x^n$. La récurrence se traduit par une équation sur $S$, qui est alors une fraction rationnelle ; on la décompose en éléments simples puis on développe.",
         "verdict": "possible",
-        "retour": "Ça aboutit, mais c'est plus long, et il faut justifier un rayon de convergence non nul."
+        "retour": "Cette voie aboutit, mais elle est plus longue, et il faut justifier un rayon de convergence non nul."
       },
       {
         "titre": "Récurrence forte sur $n$",
@@ -307,16 +307,16 @@
         "retour": "Une récurrence démontre une formule déjà connue : elle ne permet pas de la trouver."
       }
     ],
-    "direction": "$X^3 - 2X^2 - X + 2 = (X-1)(X+1)(X-2)$. Donc $u_n = a + b(-1)^n + c\\,2^n$, où $a, b, c$ se calculent en résolvant le système donné par $u_0, u_1, u_2$."
+    "direction": "L'équation caractéristique se factorise : $X^3 - 2X^2 - X + 2 = (X-1)(X+1)(X-2)$. Ses racines $1$, $-1$ et $2$ sont distinctes, donc $u_n = a + b(-1)^n + c\\,2^n$, où $a, b, c$ se calculent en résolvant le système donné par $u_0, u_1, u_2$."
   },
   {
     "id": "reduction-cours-01", "ch": "reduction", "type": "cours",
     "titre": "Critères de diagonalisabilité",
-    "enonce": "$u$ est diagonalisable si et seulement si $\\chi_u$ est scindé et, pour chaque valeur propre $\\lambda$, $\\dim E_\\lambda$ égale la multiplicité $m(\\lambda)$ ; si et seulement si $u$ annule un polynôme scindé à racines simples. Condition suffisante : $n$ valeurs propres distinctes. On a toujours $1 \\le \\dim E_\\lambda \\le m(\\lambda)$.",
+    "enonce": "$u$ est diagonalisable si et seulement si $\\chi_u$ est scindé et, pour chaque valeur propre $\\lambda$, $\\dim E_\\lambda$ égale la multiplicité $m(\\lambda)$. Autre critère : $u$ est diagonalisable si et seulement s'il existe un polynôme scindé à racines simples qui annule $u$. Il suffit que $u$ ait $n$ valeurs propres distinctes, où $n$ est la dimension de l'espace. On a toujours $1 \\le \\dim E_\\lambda \\le m(\\lambda)$.",
     "question": "La matrice $A = \\begin{pmatrix} 2 & 1 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & 3 \\end{pmatrix}$ :",
     "choix": ["n'est pas diagonalisable : $\\dim E_2 = 1$ alors que $2$ est valeur propre double","est diagonalisable, car $\\chi_A$ est scindé","est diagonalisable, car elle est triangulaire","est diagonalisable sur $\\mathbb C$ mais pas sur $\\mathbb R$"],
     "bonne": 0,
-    "explication": "$\\chi_A = (X - 2)^2(X - 3)$ est scindé, mais $A - 2I_3$ est de rang $2$, donc $\\dim E_2 = 1 < 2$. Scindé donne seulement trigonalisable. Passer à $\\mathbb C$ ne change rien : les dimensions des sous-espaces propres sont les mêmes."
+    "explication": "$\\chi_A = (X - 2)^2(X - 3)$ est scindé, mais $A - 2I_3$ est de rang $2$, donc $\\dim E_2 = 1 < 2$. Un polynôme caractéristique scindé assure seulement que la matrice est trigonalisable. Passer à $\\mathbb C$ ne change rien : les dimensions des sous-espaces propres sont les mêmes."
   },
   {
     "id": "reduction-cours-02", "ch": "reduction", "type": "cours",
@@ -334,6 +334,6 @@
     "question": "Soit $A \\in M_2(\\mathbb R)$ avec $\\mathrm{tr}\\,A = 5$ et $\\det A = 6$. Alors $\\mathrm{tr}(A^2)$ vaut :",
     "choix": ["$13$","$25$","$36$","$11$"],
     "bonne": 0,
-    "explication": "$\\chi_A = X^2 - 5X + 6$ a pour racines $2$ et $3$ : les valeurs propres de $A^2$ sont $4$ et $9$, de somme $13$. Ou bien, par Cayley-Hamilton, $A^2 = 5A - 6I_2$ donc $\\mathrm{tr}(A^2) = 25 - 12$."
+    "explication": "$\\chi_A = X^2 - 5X + 6$ a pour racines $2$ et $3$ : les valeurs propres de $A^2$ sont $4$ et $9$, de somme $13$. Ou bien, par Cayley-Hamilton, $A^2 = 5A - 6I_2$ donc $\\mathrm{tr}(A^2) = 5 \\times 5 - 6 \\times 2 = 13$."
   }
 ]

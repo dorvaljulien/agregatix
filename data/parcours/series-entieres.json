@@ -52,7 +52,7 @@
        "type": "vf",
        "enonce": "Si $\\sum a_nz_0^n$ converge sans converger absolument, alors $R = |z_0|$.",
        "reponse": true,
-       "explication": "Si $|z_0| < R$, il y aurait convergence absolue ; si $|z_0| > R$, divergence."
+       "explication": "Si l'on avait $|z_0| < R$, la série convergerait absolument en $z_0$. Si l'on avait $|z_0| > R$, elle y divergerait. Il ne reste que $|z_0| = R$."
       }
      ]
     },
@@ -66,7 +66,7 @@
       },
       {
        "k": "att",
-       "t": "D'Alembert demande $a_n \\neq 0$. Pour une série lacunaire comme $\\sum 2^nz^{2n}$, applique la règle au terme complet : $\\left|\\dfrac{2^{n+1}z^{2n+2}}{2^nz^{2n}}\\right| = 2|z|^2 < 1$, donc $R = \\dfrac1{\\sqrt2}$."
+       "t": "D'Alembert demande $a_n \\neq 0$. Pour une série lacunaire comme $\\sum 2^nz^{2n}$, applique la règle au terme complet : $\\left|\\dfrac{2^{n+1}z^{2n+2}}{2^nz^{2n}}\\right| = 2|z|^2$. La série converge si $2|z|^2 < 1$ et diverge si $2|z|^2 > 1$, donc $R = \\dfrac1{\\sqrt2}$."
       },
       {
        "k": "thm",
@@ -75,7 +75,7 @@
       },
       {
        "k": "ex",
-       "t": "$a_n = \\cos n$ : la suite est bornée, donc $R \\ge 1$ ; $(\\cos n)$ ne tend pas vers $0$, donc la série diverge en $1$ et $R \\le 1$. Conclusion : $R = 1$. On n'a eu besoin de calculer aucun quotient."
+       "t": "Prenons $a_n = \\cos n$. La suite est bornée, donc $R \\ge 1$. Elle ne tend pas vers $0$ : sinon $\\cos(2n) = 2\\cos^2n - 1$ tendrait vers $-1$, alors que c'est une suite extraite. La série diverge donc en $1$, et $R \\le 1$. Finalement $R = 1$, sans calculer aucun quotient."
       }
      ],
      "quiz": [
@@ -101,7 +101,7 @@
         "$5$"
        ],
        "bonne": 0,
-       "explication": "$2^n + 3^n \\sim 3^n$, de rayon $\\frac13$. C'est le plus petit rayon qui l'emporte."
+       "explication": "On a $2^n + 3^n \\sim 3^n$, et la série $\\sum3^nz^n$ a pour rayon $\\frac13$. C'est le plus petit rayon qui l'emporte."
       },
       {
        "type": "vf",
@@ -144,19 +144,19 @@
         "$\\frac12$"
        ],
        "bonne": 0,
-       "explication": "$\\displaystyle\\sum_{n \\ge 1}nx^{n-1} = \\frac1{(1 - x)^2}$ en $x = \\frac12$."
+       "explication": "On prend $x = \\frac12$ dans $\\displaystyle\\sum_{n \\ge 1}nx^{n-1} = \\frac1{(1 - x)^2}$, et on trouve $\\dfrac1{1/4} = 4$."
       },
       {
        "type": "vf",
        "enonce": "Si $\\displaystyle\\sum a_nx^n = \\sum b_nx^n$ sur $]-r, r[$ avec $r > 0$, alors $a_n = b_n$ pour tout $n$.",
        "reponse": true,
-       "explication": "Les coefficients s'obtiennent par les dérivées en $0$. C'est ce qui permet d'identifier dans une équation différentielle."
+       "explication": "Les coefficients s'obtiennent par les dérivées en $0$. C'est ce qui permet d'identifier les coefficients dans une équation différentielle."
       },
       {
        "type": "vf",
        "enonce": "La somme d'une série entière est continue sur le disque fermé de rayon $R$.",
        "reponse": false,
-       "explication": "Elle n'y est même pas toujours définie : $\\sum x^n$ en $1$. Seul le disque ouvert est garanti."
+       "explication": "Elle n'y est même pas toujours définie : par exemple, $\\sum x^n$ diverge en $1$. La continuité n'est garantie que sur le disque ouvert."
       }
      ]
     }
@@ -185,7 +185,7 @@
       },
       {
        "k": "att",
-       "t": "Être de classe $\\mathcal C^\\infty$ ne suffit pas. $f(x) = e^{-1/x^2}$, $f(0) = 0$, a toutes ses dérivées nulles en $0$ : sa série de Taylor est nulle, mais pas $f$."
+       "t": "Être de classe $\\mathcal C^\\infty$ ne suffit pas. La fonction définie par $f(x) = e^{-1/x^2}$ pour $x \\neq 0$ et $f(0) = 0$ a toutes ses dérivées nulles en $0$ : sa série de Taylor est nulle, mais $f$ ne l'est pas."
       }
      ],
      "quiz": [
@@ -205,7 +205,7 @@
        "type": "vf",
        "enonce": "Une fonction de classe $\\mathcal C^\\infty$ sur $\\mathbb R$ est égale à sa série de Taylor près de $0$.",
        "reponse": false,
-       "explication": "$e^{-1/x^2}$ est le contre-exemple. Il faut que le reste de Taylor tende vers $0$."
+       "explication": "La fonction $e^{-1/x^2}$, prolongée par $0$ en $0$, est un contre-exemple. Pour avoir l'égalité, il faut que le reste de Taylor tende vers $0$."
       },
       {
        "type": "qcm",
@@ -231,11 +231,11 @@
       },
       {
        "k": "ex",
-       "t": "$f(x) = \\dfrac1{(1 - x)(2 - x)} = \\dfrac1{1 - x} - \\dfrac1{2 - x} = \\displaystyle\\sum_{n \\ge 0}\\left(1 - \\frac1{2^{n+1}}\\right)x^n$, avec $R = 1$ : c'est la distance de $0$ au pôle le plus proche."
+       "t": "On décompose $f(x) = \\dfrac1{(1 - x)(2 - x)} = \\dfrac1{1 - x} - \\dfrac1{2 - x}$. Or $\\dfrac1{2 - x} = \\dfrac12 \\times \\dfrac1{1 - x/2} = \\displaystyle\\sum_{n \\ge 0}\\frac{x^n}{2^{n+1}}$ pour $|x| < 2$. Donc $f(x) = \\displaystyle\\sum_{n \\ge 0}\\left(1 - \\frac1{2^{n+1}}\\right)x^n$. Les deux rayons, $1$ et $2$, sont différents, donc $R = 1$ : c'est la distance de $0$ au pôle le plus proche."
       },
       {
        "k": "ex",
-       "t": "Trouver $y$ telle que $y' = 2xy$, $y(0) = 1$. On pose $y = \\sum a_nx^n$. Alors $y' = \\sum na_nx^{n-1}$ et $2xy = \\sum2a_nx^{n+1}$. On identifie le terme constant : $a_1 = 0$. On identifie ensuite les coefficients de $x^{n+1}$ : $(n + 2)a_{n+2} = 2a_n$. Les coefficients d'indice impair sont donc tous nuls. Comme $a_0 = 1$, ceux d'indice pair vérifient $a_{2p} = \\dfrac{a_{2p-2}}p$, d'où $a_{2p} = \\dfrac1{p!}$. On reconnaît $y = \\displaystyle\\sum\\frac{x^{2p}}{p!} = e^{x^2}$.",
+       "t": "Trouver $y$ telle que $y' = 2xy$, $y(0) = 1$. On pose $y = \\sum a_nx^n$. Alors $y' = \\sum na_nx^{n-1}$ et $2xy = \\sum2a_nx^{n+1}$. On identifie le terme constant : $a_1 = 0$. On identifie ensuite les coefficients de $x^{n+1}$ : $(n + 2)a_{n+2} = 2a_n$. Les coefficients d'indice impair sont donc tous nuls. Comme $a_0 = 1$, ceux d'indice pair vérifient $a_{2p} = \\dfrac{a_{2p-2}}p$, d'où $a_{2p} = \\dfrac1{p!}$. On reconnaît $y = \\displaystyle\\sum\\frac{x^{2p}}{p!} = e^{x^2}$, série de rayon infini.",
        "titre": "La méthode de l'équation différentielle"
       },
       {
@@ -254,7 +254,7 @@
         "$6$"
        ],
        "bonne": 0,
-       "explication": "Le pôle le plus proche de $0$ est $2$."
+       "explication": "Les pôles sont $2$ et $-3$. Le rayon est la distance de $0$ au plus proche, c'est-à-dire $2$."
       },
       {
        "type": "qcm",
@@ -266,13 +266,13 @@
         "$(n + 1)a_{n+1} = -a_n$"
        ],
        "bonne": 0,
-       "explication": "$y'' = \\displaystyle\\sum_{n \\ge 0}(n + 2)(n + 1)a_{n+2}x^n$. On retrouve $\\cos$ et $\\sin$."
+       "explication": "On a $y'' = \\displaystyle\\sum_{n \\ge 0}(n + 2)(n + 1)a_{n+2}x^n$, et on identifie avec les coefficients de $-y$. Cette récurrence redonne $\\cos$ et $\\sin$."
       },
       {
        "type": "vf",
        "enonce": "Le coefficient de $x^n$ dans $\\dfrac{e^x}{1 - x}$ est $\\displaystyle\\sum_{k=0}^n\\frac1{k!}$.",
        "reponse": true,
-       "explication": "Produit de Cauchy avec $\\sum x^n$, dont tous les coefficients valent $1$ : on obtient les sommes partielles."
+       "explication": "On fait le produit de Cauchy de $\\sum\\frac{x^n}{n!}$ par $\\sum x^n$. Comme tous les coefficients de $\\sum x^n$ valent $1$, on obtient les sommes partielles de $\\sum\\frac1{k!}$."
       }
      ]
     }

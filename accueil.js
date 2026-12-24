@@ -21,7 +21,7 @@ const ETAPES = [
   { titre: 'Les théorèmes qui rapportent', but: 'Polynômes annulateurs, intégrales, séries : les outils que l\'on cite.', el: [
     N('reduction-n4'), N('integration-n3'), Lb('domination'), N('integration-n4'), N('integration-n5'), Pb('annulateurs'), Lb('serie-integrale'), N('series-n1'), N('series-n2'), Lb('determinant'), N('determinants-dualite-n1'), Pb('sinus-itere'), N('series-n3', 'B'), N('integration-n1', 'B'), N('integration-n2', 'B'), N('determinants-dualite-n2', 'B'), Lb('riemann', 'B')] },
   { titre: 'La géométrie des espaces', but: 'Produit scalaire, théorème spectral, topologie.', el: [
-    N('quadratique-euclidien-n1'), Lb('projection'), N('quadratique-euclidien-n2'), Pb('moindres-carres'), Lb('normes'), N('topologie-n2'), N('topologie-n4'), N('quadratique-euclidien-n3'), Lb('quadratique'), N('quadratique-euclidien-n4'), Pb('wallis'), N('topologie-n1', 'B'), N('topologie-n3', 'B'), Lb('convexite', 'B'), Lb('accroissements-finis', 'B'), Pb('point-fixe', 'B')] },
+    N('quadratique-euclidien-n1'), Lb('projection'), N('quadratique-euclidien-n2'), Pb('moindres-carres'), Lb('normes'), N('topologie-n2'), N('topologie-n4'), N('quadratique-euclidien-n3'), Lb('quadratique'), N('quadratique-euclidien-n4'), Pb('wallis'), N('calcul-differentiel-n1', 'B'), N('geometrie-affine-euclidienne-n1', 'B'), N('topologie-n1', 'B'), N('topologie-n3', 'B'), Lb('convexite', 'B'), Lb('accroissements-finis', 'B'), Pb('point-fixe', 'B')] },
   { titre: 'Les convergences', but: 'Suites et séries de fonctions, Fourier, polynômes.', el: [
     Lb('convergence-uniforme'), N('suites-series-fonctions-n1'), N('suites-series-fonctions-n2'), N('suites-series-fonctions-n3'), N('anneaux-polynomes-n2'), N('fourier-n1'), Lb('fourier'), N('fourier-n2'), Pb('fourier-wirtinger'), N('anneaux-polynomes-n4'), Lb('lagrange'), Lb('taylor', 'B'), N('series-entieres-n1', 'B'), N('series-entieres-n2', 'B'), N('fonctions-n4', 'B'), N('anneaux-polynomes-n1', 'B'), N('anneaux-polynomes-n3', 'B')] },
   { titre: 'Arithmétique, groupes, probabilités', but: 'Des points accessibles dans les premières questions.', el: [
@@ -203,7 +203,7 @@ const conseilDuJour = a => KIT.cartes[a * 7 % KIT.cartes.length];
 function carteReprise() {
   const vues = Object.keys(etat.cartes).length, niv = Object.values(etat.parcours).filter(s => s.e).length;
   return `<section class="reprise"><h2>Tout est repris</h2><p>Agrégatix a changé, pas ta progression : <b>${vues} carte${vues > 1 ? 's' : ''}</b> déjà vue${vues > 1 ? 's' : ''}, <b>${niv} niveau${niv > 1 ? 'x' : ''}</b> de cours validé${niv > 1 ? 's' : ''}, <b>${etat.xp} XP</b>. Ce que tu as validé est déjà coché dans le parcours.</p>
-    <p>Désormais, ouvre l'appli et suis la mission du jour. Vérifie la date des écrits sur ta convocation, dans les réglages ⚙.</p><button class="gros calme" data-a="vu-reprise">C'est parti</button></section>`;
+    <p>Désormais, ouvre l'appli et suis la mission du jour. Les écrits sont annoncés les 27 et 28 janvier 2027 sur le calendrier officiel. Ta convocation te donnera le lieu.</p><button class="gros calme" data-a="vu-reprise">C'est parti</button></section>`;
 }
 
 /* ---------- Écran « Parcours » ---------- */

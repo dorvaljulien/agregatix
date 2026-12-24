@@ -38,7 +38,7 @@
        "type": "vf",
        "enonce": "Si $u_n \\to 0$, alors $\\sum u_n$ converge.",
        "reponse": false,
-       "explication": "$\\sum\\frac1n$ diverge. La condition $u_n \\to 0$ est nécessaire, pas suffisante."
+       "explication": "La série $\\sum\\frac1n$ diverge, alors que $\\frac1n \\to 0$. La condition $u_n \\to 0$ est nécessaire, mais elle n'est pas suffisante."
       },
       {
        "type": "qcm",
@@ -98,19 +98,19 @@
         "a une nature qu'on ne peut pas déterminer"
        ],
        "bonne": 0,
-       "explication": "$\\dfrac{n + 1}{n^3 + 2} \\sim \\dfrac1{n^2}$, avec des termes positifs."
+       "explication": "$\\dfrac{n + 1}{n^3 + 2} \\sim \\dfrac1{n^2}$ et les termes sont positifs : la série est de même nature que $\\sum\\frac1{n^2}$, qui converge."
       },
       {
        "type": "vf",
        "enonce": "$\\displaystyle\\sum\\left(1 - \\cos\\frac1n\\right)$ converge.",
        "reponse": true,
-       "explication": "$1 - \\cos x \\sim \\dfrac{x^2}2$ en $0$, donc le terme général est équivalent à $\\dfrac1{2n^2}$."
+       "explication": "$1 - \\cos x \\sim \\dfrac{x^2}2$ en $0$, donc le terme général est équivalent à $\\dfrac1{2n^2}$. Il est positif, et on conclut avec les séries de Riemann."
       },
       {
        "type": "vf",
        "enonce": "$\\displaystyle\\sum\\frac1{n^{1 + 1/n}}$ converge, car l'exposant est strictement plus grand que $1$.",
        "reponse": false,
-       "explication": "L'exposant dépend de $n$ : ce n'est pas une série de Riemann. $n^{1/n} = e^{\\frac{\\ln n}n} \\to 1$, donc le terme général est équivalent à $\\frac1n$ : la série diverge."
+       "explication": "L'exposant dépend de $n$ : ce n'est pas une série de Riemann. Comme $n^{1/n} = e^{\\frac{\\ln n}n} \\to 1$, le terme général est équivalent à $\\frac1n$ : la série diverge."
       }
      ]
     },
@@ -125,7 +125,7 @@
       {
        "k": "met",
        "titre": "Quand l'utiliser",
-       "t": "Quand le terme contient des factorielles ou des puissances $a^n$, qui se simplifient dans le quotient. Pour une fraction rationnelle en $n$, le quotient tend toujours vers $1$ : la règle est alors inutile."
+       "t": "On l'utilise quand le terme contient des factorielles ou des puissances $a^n$, qui se simplifient dans le quotient. Pour une fraction rationnelle en $n$, le quotient tend toujours vers $1$ : la règle est alors inutile."
       },
       {
        "k": "ex",
@@ -143,7 +143,7 @@
         "$0$, donc converge"
        ],
        "bonne": 0,
-       "explication": "$\\dfrac{u_{n+1}}{u_n} = \\left(\\dfrac n{n + 1}\\right)^n = \\dfrac1{(1 + 1/n)^n} \\to \\dfrac1e < 1$."
+       "explication": "Après simplification par $n!$ et par $n + 1$, on trouve $\\dfrac{u_{n+1}}{u_n} = \\left(\\dfrac n{n + 1}\\right)^n = \\dfrac1{(1 + 1/n)^n}$, qui tend vers $\\dfrac1e < 1$."
       },
       {
        "type": "vf",
@@ -155,7 +155,7 @@
        "type": "vf",
        "enonce": "La règle de d'Alembert permet de traiter $\\sum\\frac1{n^2}$.",
        "reponse": false,
-       "explication": "Le quotient tend vers $1$. On utilise les séries de Riemann."
+       "explication": "Le quotient tend vers $1$ : la règle ne dit rien. On utilise les séries de Riemann."
       }
      ]
     }
@@ -198,13 +198,13 @@
        "type": "vf",
        "enonce": "Si $\\sum u_n$ converge, alors $\\sum u_n^2$ converge.",
        "reponse": false,
-       "explication": "$u_n = \\dfrac{(-1)^n}{\\sqrt n}$ : la série converge (alternée), mais $u_n^2 = \\frac1n$. C'est vrai si les termes sont positifs, car alors $u_n^2 \\le u_n$ à partir d'un certain rang."
+       "explication": "Pour $u_n = \\dfrac{(-1)^n}{\\sqrt n}$, la série $\\sum u_n$ converge (série alternée), mais $u_n^2 = \\frac1n$, dont la série diverge. L'énoncé est vrai si les termes sont positifs, car alors $u_n^2 \\le u_n$ à partir d'un certain rang."
       },
       {
        "type": "vf",
        "enonce": "Si $\\sum u_n$ converge absolument, alors $\\sum u_n^2$ converge.",
        "reponse": true,
-       "explication": "$u_n \\to 0$, donc $u_n^2 \\le |u_n|$ à partir d'un certain rang."
+       "explication": "Comme $u_n \\to 0$, on a $|u_n| \\le 1$, donc $u_n^2 \\le |u_n|$, à partir d'un certain rang. On conclut par comparaison."
       }
      ]
     },
@@ -226,12 +226,12 @@
       },
       {
        "k": "att",
-       "t": "La décroissance est indispensable. Pour $u_n = \\dfrac{(-1)^n}{\\sqrt n + (-1)^n}$ ($n \\ge 2$), on a $u_n \\sim \\dfrac{(-1)^n}{\\sqrt n}$, série convergente, et pourtant $\\sum u_n$ **diverge**. Les équivalents ne marchent pas quand le signe change !"
+       "t": "La décroissance est indispensable. Pour $u_n = \\dfrac{(-1)^n}{\\sqrt n + (-1)^n}$ ($n \\ge 2$), on a $u_n \\sim \\dfrac{(-1)^n}{\\sqrt n}$, terme général d'une série convergente, et pourtant $\\sum u_n$ **diverge**. Les équivalents ne marchent pas quand le signe change !"
       },
       {
        "k": "met",
        "titre": "Quand le critère échoue : développer",
-       "t": "$\\dfrac{(-1)^n}{\\sqrt n + (-1)^n} = \\dfrac{(-1)^n}{\\sqrt n} \\times \\dfrac1{1 + \\frac{(-1)^n}{\\sqrt n}} = \\dfrac{(-1)^n}{\\sqrt n} - \\dfrac1n + O\\left(\\dfrac1{n^{3/2}}\\right)$. Le premier terme donne une série convergente (critère des séries alternées), le deuxième une série divergente, le troisième une série absolument convergente. La série des $u_n$ **diverge** donc."
+       "t": "On met $\\sqrt n$ en facteur au dénominateur, puis on développe $\\frac1{1+x} = 1 - x + O(x^2)$ : $\\dfrac{(-1)^n}{\\sqrt n + (-1)^n} = \\dfrac{(-1)^n}{\\sqrt n} \\times \\dfrac1{1 + \\frac{(-1)^n}{\\sqrt n}} = \\dfrac{(-1)^n}{\\sqrt n} - \\dfrac1n + O\\left(\\dfrac1{n^{3/2}}\\right)$. Le premier terme donne une série convergente (critère des séries alternées), le deuxième une série divergente, le troisième une série absolument convergente. La série des $u_n$ **diverge** donc."
       }
      ],
      "quiz": [
@@ -245,7 +245,7 @@
         "grossièrement divergente"
        ],
        "bonne": 0,
-       "explication": "$\\frac1{\\sqrt n}$ décroît vers $0$ : la série converge. Mais $\\sum\\frac1{\\sqrt n}$ diverge ($\\alpha = \\frac12$)."
+       "explication": "$\\frac1{\\sqrt n}$ décroît vers $0$ : la série converge. Mais $\\sum\\frac1{\\sqrt n}$ diverge : c'est une série de Riemann avec $\\alpha = \\frac12 \\le 1$."
       },
       {
        "type": "vf",
@@ -255,7 +255,7 @@
       },
       {
        "type": "qcm",
-       "enonce": "Pour $S = \\displaystyle\\sum_{n=1}^{+\\infty}\\frac{(-1)^{n-1}}{n^2}$, combien de termes garantissent une erreur d'au plus $10^{-2}$ avec la majoration du reste ?",
+       "enonce": "Pour $S = \\displaystyle\\sum_{n=1}^{+\\infty}\\frac{(-1)^{n-1}}{n^2}$, quel est le plus petit nombre de termes pour lequel la majoration du reste garantit une erreur d'au plus $10^{-2}$ ?",
        "choix": [
         "$9$",
         "$99$",
@@ -263,7 +263,7 @@
         "$3$"
        ],
        "bonne": 0,
-       "explication": "$|R_n| \\le \\dfrac1{(n+1)^2} \\le \\dfrac1{100}$ dès que $n + 1 \\ge 10$."
+       "explication": "$|R_n| \\le \\dfrac1{(n+1)^2} \\le \\dfrac1{100}$ dès que $n + 1 \\ge 10$, donc à partir de $n = 9$."
       }
      ]
     }
@@ -306,13 +306,13 @@
         "$\\dfrac{n^{1-\\alpha}}\\alpha$"
        ],
        "bonne": 0,
-       "explication": "C'est l'ordre de grandeur de $\\displaystyle\\int_1^n\\frac{\\mathrm dt}{t^\\alpha} = \\frac{n^{1-\\alpha} - 1}{1 - \\alpha}$."
+       "explication": "L'encadrement montre que la somme diffère d'au plus $1$ de $\\displaystyle\\int_1^n\\frac{\\mathrm dt}{t^\\alpha} = \\frac{n^{1-\\alpha} - 1}{1 - \\alpha}$. Cette intégrale tend vers $+\\infty$, donc la somme lui est équivalente."
       },
       {
        "type": "vf",
        "enonce": "$\\displaystyle\\sum_{n \\ge 2}\\frac1{n\\ln n}$ converge.",
        "reponse": false,
-       "explication": "$\\displaystyle\\int_2^x\\frac{\\mathrm dt}{t\\ln t} = \\ln(\\ln x) - \\ln(\\ln2) \\to +\\infty$."
+       "explication": "La fonction $t \\mapsto \\frac1{t\\ln t}$ est positive et décroissante sur $[2, +\\infty[$, et $\\displaystyle\\int_2^x\\frac{\\mathrm dt}{t\\ln t} = \\ln(\\ln x) - \\ln(\\ln2) \\to +\\infty$ : la série diverge comme l'intégrale."
       },
       {
        "type": "qcm",
@@ -324,7 +324,7 @@
         "$\\dfrac2n$"
        ],
        "bonne": 0,
-       "explication": "$\\displaystyle\\int_n^{+\\infty}\\frac{\\mathrm dt}{t^2} = \\frac1n$. Le leurre $\\frac1{n^2}$ confond le reste et son premier terme."
+       "explication": "En sommant l'encadrement, on trouve que le reste est compris entre $\\displaystyle\\int_{n+1}^{+\\infty}\\frac{\\mathrm dt}{t^2} = \\frac1{n+1}$ et $\\displaystyle\\int_n^{+\\infty}\\frac{\\mathrm dt}{t^2} = \\frac1n$. Le leurre $\\frac1{n^2}$ confond le reste et son premier terme."
       }
      ]
     },
@@ -355,7 +355,7 @@
        "type": "vf",
        "enonce": "Si $u_n \\sim \\frac1n$, alors $\\displaystyle\\sum_{k=1}^nu_k \\sim \\ln n$.",
        "reponse": true,
-       "explication": "$\\frac1n \\ge 0$ et $\\sum\\frac1n$ diverge : les sommes partielles sont équivalentes, et $H_n \\sim \\ln n$."
+       "explication": "Comme $\\frac1n \\ge 0$ et que $\\sum\\frac1n$ diverge, les sommes partielles sont équivalentes : $\\sum_{k=1}^nu_k \\sim H_n$. Or $H_n \\sim \\ln n$."
       },
       {
        "type": "vf",
@@ -373,7 +373,7 @@
         "$\\displaystyle\\sum_{n \\ge 0}2x^n$"
        ],
        "bonne": 0,
-       "explication": "$c_n = \\displaystyle\\sum_{k=0}^nx^kx^{n-k} = (n + 1)x^n$."
+       "explication": "Le terme général du produit est $c_n = \\displaystyle\\sum_{k=0}^nx^kx^{n-k} = (n + 1)x^n$, car la somme compte $n + 1$ termes égaux à $x^n$."
       }
      ]
     }

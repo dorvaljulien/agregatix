@@ -3,19 +3,19 @@
     "id": "espaces-vectoriels-vf-01", "ch": "espaces-vectoriels", "type": "vf",
     "enonce": "Soient $F$, $G$, $H$ trois sous-espaces d'un $K$-espace vectoriel $E$ tels que $F \\cap G = F \\cap H = G \\cap H = \\{0\\}$. Alors la somme $F + G + H$ est directe.",
     "reponse": false,
-    "explication": "Contre-exemple : dans $\\mathbb R^2$, les droites $\\mathrm{Vect}(e_1)$, $\\mathrm{Vect}(e_2)$, $\\mathrm{Vect}(e_1 + e_2)$ se coupent deux à deux en $\\{0\\}$, mais $e_1 + e_2 - (e_1 + e_2) = 0$. Le bon critère : $F \\cap G = \\{0\\}$ **et** $(F + G) \\cap H = \\{0\\}$."
+    "explication": "Contre-exemple : dans $\\mathbb R^2$, les droites $\\mathrm{Vect}(e_1)$, $\\mathrm{Vect}(e_2)$, $\\mathrm{Vect}(e_1 + e_2)$ se coupent deux à deux en $\\{0\\}$. Pourtant, l'égalité $e_1 + e_2 - (e_1 + e_2) = 0$ décompose $0$ avec des termes non nuls, donc la somme n'est pas directe. Le bon critère demande $F \\cap G = \\{0\\}$ **et** $(F + G) \\cap H = \\{0\\}$."
   },
   {
     "id": "espaces-vectoriels-vf-02", "ch": "espaces-vectoriels", "type": "vf",
     "enonce": "Soient $F$, $G$, $H$ trois sous-espaces d'un espace $E$ de dimension finie. La somme $F + G + H$ est directe si et seulement si $\\dim(F + G + H) = \\dim F + \\dim G + \\dim H$.",
     "reponse": true,
-    "explication": "L'application $(x, y, z) \\mapsto x + y + z$ de $F \\times G \\times H$ sur $F + G + H$ est linéaire et surjective. La somme est directe si et seulement si elle est injective, c'est-à-dire, par le théorème du rang, si et seulement si les deux espaces ont la même dimension."
+    "explication": "L'application $(x, y, z) \\mapsto x + y + z$ de $F \\times G \\times H$ sur $F + G + H$ est linéaire et surjective. La somme est directe si et seulement si elle est injective, c'est-à-dire, par le théorème du rang, si et seulement si $F \\times G \\times H$ et $F + G + H$ ont la même dimension. Or $\\dim(F \\times G \\times H) = \\dim F + \\dim G + \\dim H$."
   },
   {
     "id": "espaces-vectoriels-vf-03", "ch": "espaces-vectoriels", "type": "vf",
     "enonce": "Pour tout endomorphisme $u$ d'un espace $E$ de dimension finie, $E = \\ker u \\oplus \\mathrm{Im}\\, u$.",
     "reponse": false,
-    "explication": "Le théorème du rang donne la bonne somme des dimensions, pas l'intersection nulle. Contre-exemple : $u$ de matrice $\\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ dans $\\mathbb R^2$ vérifie $\\ker u = \\mathrm{Im}\\, u = \\mathrm{Vect}(e_1)$. C'est vrai si $\\ker u \\cap \\mathrm{Im}\\, u = \\{0\\}$, par exemple pour un projecteur."
+    "explication": "Le théorème du rang donne la bonne somme des dimensions, pas l'intersection nulle. Contre-exemple : $u$ de matrice $\\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ dans $\\mathbb R^2$ vérifie $\\ker u = \\mathrm{Im}\\, u = \\mathrm{Vect}(e_1)$. L'égalité devient vraie si l'on suppose $\\ker u \\cap \\mathrm{Im}\\, u = \\{0\\}$, par exemple pour un projecteur."
   },
   {
     "id": "espaces-vectoriels-vf-04", "ch": "espaces-vectoriels", "type": "vf",
@@ -39,7 +39,7 @@
     "id": "espaces-vectoriels-vf-07", "ch": "espaces-vectoriels", "type": "vf",
     "enonce": "Soit $E$ un $K$-espace vectoriel et $u \\in \\mathcal L(E)$ injectif. Alors $u$ est surjectif.",
     "reponse": false,
-    "explication": "C'est faux en dimension infinie. Contre-exemple : sur $E = K[X]$, $u : P \\mapsto XP$ est injectif, mais le polynôme constant $1$ n'a pas d'antécédent. C'est vrai si $E$ est de dimension finie, par le théorème du rang."
+    "explication": "C'est faux en dimension infinie. Contre-exemple : sur $E = K[X]$, $u : P \\mapsto XP$ est injectif, mais le polynôme constant $1$ n'a pas d'antécédent. L'affirmation devient vraie si $E$ est de dimension finie, par le théorème du rang."
   },
   {
     "id": "espaces-vectoriels-vf-08", "ch": "espaces-vectoriels", "type": "vf",
@@ -51,7 +51,7 @@
     "id": "espaces-vectoriels-vf-09", "ch": "espaces-vectoriels", "type": "vf",
     "enonce": "Pour tout $n \\ge 1$ et toutes matrices $A, B \\in M_n(\\mathbb R)$, on a $AB - BA \\neq I_n$.",
     "reponse": true,
-    "explication": "$\\mathrm{tr}(AB - BA) = \\mathrm{tr}(AB) - \\mathrm{tr}(BA) = 0$, alors que $\\mathrm{tr}(I_n) = n \\neq 0$. Attention : sur un corps de caractéristique $p$ divisant $n$, l'argument tombe et le résultat devient faux."
+    "explication": "$\\mathrm{tr}(AB - BA) = \\mathrm{tr}(AB) - \\mathrm{tr}(BA) = 0$, alors que $\\mathrm{tr}(I_n) = n \\neq 0$. Attention : sur un corps dont la caractéristique divise $n$, on a $\\mathrm{tr}(I_n) = 0$, l'argument ne marche plus et le résultat devient faux."
   },
   {
     "id": "espaces-vectoriels-vf-10", "ch": "espaces-vectoriels", "type": "vf",
@@ -63,7 +63,7 @@
     "id": "espaces-vectoriels-vf-11", "ch": "espaces-vectoriels", "type": "vf",
     "enonce": "Soit $s$ un endomorphisme d'un $\\mathbb R$-espace vectoriel $E$, de dimension quelconque, tel que $s \\circ s = \\mathrm{id}_E$. Alors $E = \\ker(s - \\mathrm{id}_E) \\oplus \\ker(s + \\mathrm{id}_E)$.",
     "reponse": true,
-    "explication": "Tout $x$ s'écrit $x = \\frac12(x + s(x)) + \\frac12(x - s(x))$, le premier terme étant invariant par $s$ et le second changé en son opposé. L'intersection est nulle : $s(x) = x = -x$ impose $x = 0$. Aucune hypothèse de dimension, mais il faut pouvoir diviser par $2$."
+    "explication": "Tout $x$ s'écrit $x = \\frac12(x + s(x)) + \\frac12(x - s(x))$, le premier terme étant invariant par $s$ et le second changé en son opposé. L'intersection est nulle : $s(x) = x = -x$ impose $x = 0$. On n'a eu besoin d'aucune hypothèse de dimension, mais il faut pouvoir diviser par $2$."
   },
   {
     "id": "espaces-vectoriels-vf-12", "ch": "espaces-vectoriels", "type": "vf",
@@ -75,13 +75,13 @@
     "id": "espaces-vectoriels-vf-13", "ch": "espaces-vectoriels", "type": "vf",
     "enonce": "Le rang d'une matrice non nulle $A \\in M_{n,p}(K)$ est égal à la taille maximale des sous-matrices carrées inversibles extraites de $A$.",
     "reponse": true,
-    "explication": "Si $r = \\mathrm{rg}\\, A$, on choisit $r$ colonnes indépendantes de $A$, puis $r$ lignes indépendantes de la matrice $n \\times r$ obtenue : la sous-matrice $r \\times r$ est inversible. Réciproquement, une sous-matrice $s \\times s$ inversible fournit $s$ colonnes indépendantes de $A$."
+    "explication": "Si $r = \\mathrm{rg}\\, A$, on choisit $r$ colonnes indépendantes de $A$, puis $r$ lignes indépendantes de la matrice $n \\times r$ obtenue : la sous-matrice $r \\times r$ est inversible. Réciproquement, une sous-matrice $s \\times s$ inversible fournit $s$ colonnes indépendantes de $A$, donc $s \\le r$."
   },
   {
     "id": "espaces-vectoriels-vf-14", "ch": "espaces-vectoriels", "type": "vf",
     "enonce": "Soit $n \\ge 2$. Toute matrice de $GL_n(\\mathbb R)$ est un produit de matrices de transvection.",
     "reponse": false,
-    "explication": "Une transvection est de déterminant $1$, donc tout produit de transvections aussi : $\\mathrm{diag}(2, 1, \\dots, 1)$ n'en est pas un. Les transvections engendrent $SL_n(\\mathbb R)$ ; il faut leur adjoindre les dilatations pour engendrer $GL_n(\\mathbb R)$."
+    "explication": "Une transvection est de déterminant $1$, donc tout produit de transvections aussi. La matrice $\\mathrm{diag}(2, 1, \\dots, 1)$, de déterminant $2$, n'est donc pas un tel produit. Les transvections engendrent $SL_n(\\mathbb R)$ ; il faut leur adjoindre les dilatations pour engendrer $GL_n(\\mathbb R)$."
   },
   {
     "id": "espaces-vectoriels-qcm-01", "ch": "espaces-vectoriels", "type": "qcm",
@@ -105,7 +105,7 @@
       "$\\mathrm{rg}\\, u = \\dim F - \\dim \\ker u$"
     ],
     "bonne": 0,
-    "explication": "Le théorème porte sur l'espace de **départ**. Avec $u : x \\mapsto (x, 0)$ de $\\mathbb R$ dans $\\mathbb R^2$, on a $\\mathrm{rg}\\, u = 1$, $\\ker u = \\{0\\}$ et $\\dim F = 2$. Quant à $E = \\ker u \\oplus \\mathrm{Im}\\, u$, cela n'a de sens que si $F = E$, et c'est faux même dans ce cas."
+    "explication": "Le théorème porte sur l'espace de **départ**. Avec $u : x \\mapsto (x, 0)$ de $\\mathbb R$ dans $\\mathbb R^2$, on a $\\mathrm{rg}\\, u = 1$, $\\ker u = \\{0\\}$ et $\\dim F = 2$. Quant à $E = \\ker u \\oplus \\mathrm{Im}\\, u$, cela n'a de sens que si $F = E$, et même dans ce cas c'est faux en général."
   },
   {
     "id": "espaces-vectoriels-qcm-03", "ch": "espaces-vectoriels", "type": "qcm",
@@ -117,7 +117,7 @@
       "$\\mathrm{tr}\\, u \\neq 0$"
     ],
     "bonne": 0,
-    "explication": "En dimension finie, injectif équivaut à bijectif pour un endomorphisme. $u \\circ u = \\mathrm{id}_E$ est suffisant mais pas nécessaire ($u = 2\\,\\mathrm{id}_E$). Un projecteur de rang $1$ a une image non nulle et une trace égale à $1$ sans être inversible."
+    "explication": "En dimension finie, un endomorphisme est bijectif dès qu'il est injectif, par le théorème du rang. La condition $u \\circ u = \\mathrm{id}_E$ est suffisante mais pas nécessaire : $u = 2\\,\\mathrm{id}_E$ est bijectif sans la vérifier. Un projecteur de rang $1$ a une image non nulle et une trace égale à $1$ sans être inversible."
   },
   {
     "id": "espaces-vectoriels-qcm-04", "ch": "espaces-vectoriels", "type": "qcm",
@@ -141,7 +141,7 @@
       "$F / \\mathrm{Im}\\, u$"
     ],
     "bonne": 0,
-    "explication": "Elle est bien définie car $u$ est nulle sur $\\ker u$, injective par construction, et son image est $\\mathrm{Im}\\, u$. Elle n'atteint $F$ que si $u$ est surjective. En dimension finie, on retrouve le théorème du rang : $\\dim E - \\dim \\ker u = \\mathrm{rg}\\, u$."
+    "explication": "Elle est bien définie : si $\\bar x = \\bar y$, alors $x - y \\in \\ker u$, donc $u(x) = u(y)$. Elle est injective, car $u(x) = 0$ signifie $\\bar x = 0$, et son image est $\\mathrm{Im}\\, u$. Elle n'atteint $F$ que si $u$ est surjective. En dimension finie, on retrouve le théorème du rang : $\\dim E - \\dim \\ker u = \\mathrm{rg}\\, u$."
   },
   {
     "id": "espaces-vectoriels-qcm-06", "ch": "espaces-vectoriels", "type": "qcm",
@@ -165,7 +165,7 @@
       "les matrices diagonales de déterminant $1$"
     ],
     "bonne": 0,
-    "explication": "Le pivot de Gauss mené avec des transvections seules ramène toute $A \\in GL_n(K)$ à $\\mathrm{diag}(1, \\dots, 1, \\det A)$. Les dilatations, de déterminant différent de $1$, ne sont pas dans $SL_n(K)$ ; les matrices diagonales de déterminant $1$ forment un sous-groupe commutatif ; les matrices de permutation, un sous-groupe à $n!$ éléments qui ne contient aucune transvection."
+    "explication": "Le pivot de Gauss mené avec des transvections seules ramène toute $A \\in GL_n(K)$ à $\\mathrm{diag}(1, \\dots, 1, \\det A)$, donc à $I_n$ si $\\det A = 1$ : toute matrice de $SL_n(K)$ est ainsi un produit de transvections. Les dilatations, de déterminant différent de $1$, ne sont pas dans $SL_n(K)$ ; les matrices diagonales de déterminant $1$ forment un sous-groupe commutatif, alors que $SL_n(K)$ ne l'est pas ; les matrices de permutation forment un groupe à $n!$ éléments qui ne contient aucune transvection."
   },
   {
     "id": "espaces-vectoriels-qcm-08", "ch": "espaces-vectoriels", "type": "qcm",
@@ -201,7 +201,7 @@
       "Une application linéaire injective entre espaces de dimension finie est bijective, donc $u$ est un isomorphisme."
     ],
     "fausse": 3,
-    "explication": "Injectif équivaut à bijectif seulement entre espaces de **même** dimension finie. Ici $\\mathrm{rg}\\, u = 3 < 4 = \\dim \\mathbb R^4$ : $u$ n'est pas surjective, et ne peut pas l'être."
+    "explication": "Une application linéaire injective n'est automatiquement bijective qu'entre espaces de **même** dimension finie. Ici $\\mathrm{rg}\\, u = 3 < 4 = \\dim \\mathbb R^4$ : $u$ n'est pas surjective, et ne peut pas l'être."
   },
   {
     "id": "espaces-vectoriels-err-03", "ch": "espaces-vectoriels", "type": "erreur",
@@ -212,7 +212,7 @@
       "Deux matrices équivalentes sont semblables, donc $A$ est semblable à $I_2$."
     ],
     "fausse": 2,
-    "explication": "Semblables impose $Q = P^{-1}$, bien plus fort. Pour toute $P$ inversible, $P I_2 P^{-1} = I_2$ : la seule matrice semblable à $I_2$ est $I_2$, donc $A$ ne l'est pas. Le rang caractérise l'équivalence, pas la similitude."
+    "explication": "Pour que les matrices soient semblables, il faut en plus $Q = P^{-1}$, ce qui est bien plus fort. Or pour toute $P$ inversible, $P I_2 P^{-1} = I_2$ : la seule matrice semblable à $I_2$ est $I_2$, donc $A$ ne l'est pas. Le rang caractérise l'équivalence, pas la similitude."
   },
   {
     "id": "espaces-vectoriels-err-04", "ch": "espaces-vectoriels", "type": "erreur",
@@ -234,7 +234,7 @@
       "Une somme de deux endomorphismes n'est nulle que si chacun est nul, donc $p \\circ q = q \\circ p = 0$."
     ],
     "fausse": 2,
-    "explication": "Évidemment faux ($u + (-u) = 0$). Correction : on compose $p \\circ q + q \\circ p = 0$ par $p$ à gauche, puis à droite. On obtient $p \\circ q + p \\circ q \\circ p = 0$ et $p \\circ q \\circ p + q \\circ p = 0$, d'où $p \\circ q = q \\circ p$, puis $2\\, p \\circ q = 0$."
+    "explication": "Cet argument est faux, puisque $u + (-u) = 0$ pour tout endomorphisme $u$, même non nul. Pour corriger, on compose $p \\circ q + q \\circ p = 0$ par $p$ à gauche, puis à droite. On obtient $p \\circ q + p \\circ q \\circ p = 0$ et $p \\circ q \\circ p + q \\circ p = 0$. En soustrayant, $p \\circ q = q \\circ p$. La relation de départ devient $2\\, p \\circ q = 0$, donc $p \\circ q = q \\circ p = 0$."
   },
   {
     "id": "espaces-vectoriels-err-06", "ch": "espaces-vectoriels", "type": "erreur",
@@ -262,7 +262,7 @@
         "titre": "Décomposition explicite (analyse-synthèse)",
         "info": "On cherche, pour tout $x \\in E$, une écriture $x = y + z$ avec $y \\in F$, $z \\in G$, et on montre qu'elle est unique.",
         "verdict": "bon",
-        "retour": "Si $P = Q + c$ avec $Q(1) = 0$, alors forcément $c = P(1)$ : existence et unicité d'un coup."
+        "retour": "Si $P = Q + c$ avec $Q(1) = 0$, alors forcément $c = P(1)$, ce qui prouve l'unicité. Et $Q = P - P(1)$ convient, ce qui prouve l'existence."
       },
       {
         "titre": "Théorème de la base incomplète",
@@ -277,7 +277,7 @@
         "retour": "Une constante qui s'annule en $1$ est nulle. Mais cela ne prouve que le caractère direct : il manque $F + G = \\mathbb R_n[X]$."
       }
     ],
-    "direction": "$\\dim F = n$ (noyau d'une forme linéaire non nulle), $\\dim G = 1$, et $F \\cap G = \\{0\\}$ : la somme est directe et vaut $\\mathbb R_n[X]$ par les dimensions. Ou directement : $P = (P - P(1)) + P(1)$, décomposition unique."
+    "direction": "$\\dim F = n$ (noyau d'une forme linéaire non nulle), $\\dim G = 1$, et $F \\cap G = \\{0\\}$ : la somme est directe, et elle vaut $\\mathbb R_n[X]$ parce que $n + 1 = \\dim \\mathbb R_n[X]$. On peut aussi écrire directement $P = (P - P(1)) + P(1)$ et vérifier que cette décomposition est la seule possible."
   },
   {
     "id": "espaces-vectoriels-piste-02", "ch": "espaces-vectoriels", "type": "piste",
@@ -287,7 +287,7 @@
         "titre": "Écrire $x = (x - p(x)) + p(x)$",
         "info": "Analyse-synthèse : on exhibe une décomposition de tout vecteur, puis on vérifie que l'intersection des deux sous-espaces est nulle.",
         "verdict": "bon",
-        "retour": "$p(x - p(x)) = p(x) - p^2(x) = 0$, et si $y = p(z) \\in \\ker p$, alors $y = p(z) = p^2(z) = p(y) = 0$."
+        "retour": "On a $p(x - p(x)) = p(x) - p^2(x) = 0$, donc la décomposition convient. Et si $y = p(z)$ est aussi dans $\\ker p$, alors $y = p(z) = p^2(z) = p(y) = 0$."
       },
       {
         "titre": "Théorème du rang",
@@ -299,16 +299,16 @@
         "titre": "Lemme des noyaux avec $X(X - 1)$",
         "info": "Si $P$ et $Q$ sont premiers entre eux et $(PQ)(u) = 0$, alors $E = \\ker P(u) \\oplus \\ker Q(u)$, en dimension quelconque.",
         "verdict": "possible",
-        "retour": "On obtient $E = \\ker p \\oplus \\ker(p - \\mathrm{id})$, puis il faut montrer que $\\ker(p - \\mathrm{id}) = \\mathrm{Im}\\, p$. C'est juste mais c'est un détour."
+        "retour": "On obtient $E = \\ker p \\oplus \\ker(p - \\mathrm{id})$, puis il faut montrer que $\\ker(p - \\mathrm{id}) = \\mathrm{Im}\\, p$. C'est juste, mais plus long que la décomposition directe."
       },
       {
         "titre": "Matrice de $p$ dans une base adaptée",
         "info": "Dans une base adaptée à $E = \\ker p \\oplus \\mathrm{Im}\\, p$, la matrice d'un projecteur est $\\mathrm{diag}(0, I_r)$.",
         "verdict": "impasse",
-        "retour": "Raisonnement circulaire : la base adaptée suppose acquise la décomposition qu'on veut montrer, et la dimension finie."
+        "retour": "Le raisonnement est circulaire : la base adaptée suppose acquise la décomposition qu'on veut montrer. Elle suppose aussi la dimension finie, que l'énoncé ne donne pas."
       }
     ],
-    "direction": "Pour $x \\in E$, $p(x) \\in \\mathrm{Im}\\, p$ et $x - p(x) \\in \\ker p$ car $p^2 = p$ : la somme vaut $E$. Si $y \\in \\ker p \\cap \\mathrm{Im}\\, p$, $y = p(z)$ donne $y = p(y) = 0$."
+    "direction": "Pour $x \\in E$, $p(x) \\in \\mathrm{Im}\\, p$ et $x - p(x) \\in \\ker p$ car $p^2 = p$. Comme $x$ est la somme de ces deux vecteurs, $\\ker p + \\mathrm{Im}\\, p = E$. Si $y \\in \\ker p \\cap \\mathrm{Im}\\, p$, on écrit $y = p(z)$, donc $p(y) = p^2(z) = p(z) = y$. Or $p(y) = 0$, donc $y = 0$."
   },
   {
     "id": "espaces-vectoriels-piste-03", "ch": "espaces-vectoriels", "type": "piste",
@@ -324,13 +324,13 @@
         "titre": "Critère $D_1 \\cap D_2 = \\{0\\}$ et $(D_1 + D_2) \\cap D_3 = \\{0\\}$",
         "info": "$F_1 + \\dots + F_p$ est directe si et seulement si $(F_1 + \\dots + F_{k-1}) \\cap F_k = \\{0\\}$ pour $2 \\le k \\le p$.",
         "verdict": "bon",
-        "retour": "$D_1 + D_2$ est le plan d'équation $x - y + z = 0$, qui ne contient pas $u_3$. Les dimensions concluent."
+        "retour": "$D_1 + D_2$ est le plan d'équation $x - y + z = 0$, qui ne contient pas $u_3$. La somme est donc directe, de dimension $3$ : c'est $\\mathbb R^3$."
       },
       {
         "titre": "Intersections deux à deux",
         "info": "Deux sous-espaces $F$ et $G$ sont en somme directe si et seulement si $F \\cap G = \\{0\\}$.",
         "verdict": "impasse",
-        "retour": "Trois droites distinctes se coupent toujours deux à deux en $\\{0\\}$, même si elles sont coplanaires : cela ne prouve rien."
+        "retour": "Trois droites vectorielles distinctes se coupent toujours deux à deux en $\\{0\\}$, même si elles sont coplanaires : cela ne prouve rien."
       },
       {
         "titre": "Inclusion-exclusion sur les dimensions",
@@ -339,7 +339,7 @@
         "retour": "Elle ne s'étend pas à trois sous-espaces par inclusion-exclusion : avec trois droites coplanaires, la formule « à la Poincaré » donnerait $3$ au lieu de $2$."
       }
     ],
-    "direction": "La matrice de colonnes $u_1, u_2, u_3$ est de rang $3$ (pivot, ou déterminant égal à $2$). La famille est donc une base, la concaténation des bases des $D_k$ est libre et génératrice : $\\mathbb R^3 = D_1 \\oplus D_2 \\oplus D_3$."
+    "direction": "La matrice de colonnes $u_1, u_2, u_3$ est de rang $3$, car son déterminant vaut $2$ (un pivot de Gauss le montre aussi). La famille $(u_1, u_2, u_3)$, obtenue en réunissant des bases des $D_k$, est donc une base de $\\mathbb R^3$, ce qui signifie que $\\mathbb R^3 = D_1 \\oplus D_2 \\oplus D_3$."
   },
   {
     "id": "espaces-vectoriels-piste-04", "ch": "espaces-vectoriels", "type": "piste",
@@ -355,7 +355,7 @@
         "titre": "Déterminant",
         "info": "$A \\in M_n(K)$ est de rang $n$ si et seulement si $\\det A \\neq 0$.",
         "verdict": "possible",
-        "retour": "On trouve $\\det A = -(a - 1)^2(a + 2)$ : rang $3$ hors de $\\{1, -2\\}$. Il reste à traiter à part les deux valeurs critiques."
+        "retour": "On trouve $\\det A = -(a - 1)^2(a + 2)$, donc le rang vaut $3$ si $a \\notin \\{1, -2\\}$. Il reste à traiter à part les deux valeurs critiques."
       },
       {
         "titre": "Trace",
@@ -370,7 +370,7 @@
         "retour": "$A$ n'est pas diagonale ; ce décompte ne s'applique qu'après réduction à une forme diagonale ou échelonnée."
       }
     ],
-    "direction": "$\\det A = -(a - 1)^2(a + 2)$, donc $\\mathrm{rg}\\, A = 3$ si $a \\notin \\{1, -2\\}$. Pour $a = 1$, toutes les lignes sont égales : rang $1$. Pour $a = -2$, les lignes ont une somme nulle et les deux premières sont indépendantes : rang $2$."
+    "direction": "$\\det A = -(a - 1)^2(a + 2)$, donc $\\mathrm{rg}\\, A = 3$ si $a \\notin \\{1, -2\\}$. Pour $a = 1$, toutes les lignes sont égales et non nulles, donc le rang vaut $1$. Pour $a = -2$, les lignes ont une somme nulle et les deux premières sont indépendantes, donc le rang vaut $2$."
   },
   {
     "id": "espaces-vectoriels-piste-05", "ch": "espaces-vectoriels", "type": "piste",
@@ -401,7 +401,7 @@
         "retour": "Il donne $\\dim \\ker A = n - 1$, mais rien sur $A^2$ ni sur la trace."
       }
     ],
-    "direction": "Toutes les colonnes de $A$ sont multiples d'une colonne $X \\neq 0$ : $A = XY^{\\mathsf T}$. Alors $A^2 = X(Y^{\\mathsf T}X)Y^{\\mathsf T} = (Y^{\\mathsf T}X)\\, A$ et $Y^{\\mathsf T}X = \\sum_i x_iy_i = \\mathrm{tr}\\, A$."
+    "direction": "Comme $A$ est de rang $1$, toutes ses colonnes sont multiples d'une même colonne $X \\neq 0$. En rangeant les coefficients dans une colonne $Y$, on obtient $A = XY^{\\mathsf T}$. Alors $A^2 = X(Y^{\\mathsf T}X)Y^{\\mathsf T} = (Y^{\\mathsf T}X)\\, A$ car $Y^{\\mathsf T}X$ est un scalaire. Il vaut $\\sum_i x_iy_i = \\mathrm{tr}\\, A$, puisque les coefficients diagonaux de $A$ sont les $x_iy_i$."
   },
   {
     "id": "espaces-vectoriels-piste-06", "ch": "espaces-vectoriels", "type": "piste",
@@ -417,7 +417,7 @@
         "titre": "Montrer que $(x, u(x), \\dots, u^{n-1}(x))$ est génératrice",
         "info": "Une famille génératrice de $n$ vecteurs dans un espace de dimension $n$ est une base.",
         "verdict": "impasse",
-        "retour": "Juste en théorie, mais on ne sait pas exprimer un vecteur quelconque en fonction des $u^k(x)$ : la liberté est bien plus accessible."
+        "retour": "C'est juste en théorie, mais on ne sait pas exprimer un vecteur quelconque en fonction des $u^k(x)$ : la liberté est bien plus accessible."
       },
       {
         "titre": "Théorème de la base incomplète",
@@ -432,7 +432,7 @@
         "retour": "On obtient une matrice triangulaire stricte, mais sans contrôle sur ses coefficients."
       }
     ],
-    "direction": "Soit $x$ tel que $u^{n-1}(x) \\neq 0$. Si $\\sum_{k=0}^{n-1} \\lambda_k u^k(x) = 0$, appliquer $u^{n-1}$ donne $\\lambda_0 = 0$, puis $u^{n-2}$ donne $\\lambda_1 = 0$, etc. La famille est libre de cardinal $n$, donc une base, et $u$ envoie chaque vecteur sur le suivant et le dernier sur $0$."
+    "direction": "Soit $x$ tel que $u^{n-1}(x) \\neq 0$. Si $\\sum_{k=0}^{n-1} \\lambda_k u^k(x) = 0$, on applique $u^{n-1}$. Comme $u^n = 0$, il ne reste que $\\lambda_0 u^{n-1}(x) = 0$, donc $\\lambda_0 = 0$. On applique ensuite $u^{n-2}$, qui donne $\\lambda_1 = 0$, et ainsi de suite. La famille est libre de cardinal $n$, donc une base, et $u$ envoie chaque vecteur sur le suivant et le dernier sur $0$."
   },
   {
     "id": "espaces-vectoriels-piste-07", "ch": "espaces-vectoriels", "type": "piste",
@@ -442,7 +442,7 @@
         "titre": "Restreindre $u$ à $S$",
         "info": "Une application linéaire est un isomorphisme si et seulement si elle est injective et surjective ; le noyau de la restriction $u_{|S}$ est $S \\cap \\ker u$.",
         "verdict": "bon",
-        "retour": "Injective car $S \\cap \\ker u = \\{0\\}$ ; surjective car si $x = k + s$ avec $k \\in \\ker u$, alors $u(x) = u(s)$."
+        "retour": "La restriction est injective car $S \\cap \\ker u = \\{0\\}$. Elle est surjective car, si $x = k + s$ avec $k \\in \\ker u$ et $s \\in S$, alors $u(x) = u(s)$."
       },
       {
         "titre": "Passer au quotient",
@@ -454,16 +454,16 @@
         "titre": "Théorème du rang",
         "info": "Si $E$ est de dimension finie, $\\dim E = \\dim \\ker u + \\mathrm{rg}\\, u$, et deux espaces de même dimension finie sont isomorphes.",
         "verdict": "impasse",
-        "retour": "Aucune hypothèse de dimension finie : comparer des dimensions ne mène à rien ici."
+        "retour": "L'énoncé ne suppose pas la dimension finie, donc comparer des dimensions ne mène à rien ici."
       },
       {
         "titre": "Représenter $u$ par une matrice",
         "info": "Une application linéaire entre espaces munis de bases finies est représentée par une matrice, et son rang est celui de la matrice.",
         "verdict": "impasse",
-        "retour": "Suppose des bases finies, que l'énoncé ne donne pas."
+        "retour": "Cela suppose des bases finies, que l'énoncé ne donne pas."
       }
     ],
-    "direction": "On montre que $u_{|S} : S \\to F$ est un isomorphisme. Noyau : $S \\cap \\ker u = \\{0\\}$. Surjectivité : tout $y \\in F$ s'écrit $u(x)$, et en décomposant $x = k + s$ on a $y = u(s)$."
+    "direction": "On montre que $u_{|S} : S \\to F$ est un isomorphisme. Son noyau est $S \\cap \\ker u = \\{0\\}$, donc elle est injective. Pour la surjectivité, tout $y \\in F$ s'écrit $u(x)$ avec $x \\in E$, car $u$ est surjective. On décompose $x = k + s$ avec $k \\in \\ker u$ et $s \\in S$, et on obtient $y = u(s)$."
   },
   {
     "id": "espaces-vectoriels-piste-08", "ch": "espaces-vectoriels", "type": "piste",
@@ -479,7 +479,7 @@
         "titre": "Invariance par similitude",
         "info": "Avec $A = P^{-1}M$ et $B = P$, l'hypothèse donne $f(P^{-1}MP) = f(M)$ pour toute $P$ inversible.",
         "verdict": "possible",
-        "retour": "Juste, mais il reste du chemin : écrire $f = \\mathrm{tr}(C\\, \\cdot)$, en déduire que $C$ commute avec toutes les transvections, donc avec les $E_{ij}$ ($i \\neq j$), donc est scalaire. C'est plus long que le calcul direct."
+        "retour": "C'est juste, mais il reste du chemin : il faut écrire $f = \\mathrm{tr}(C\\, \\cdot)$, en déduire que $C$ commute avec toutes les transvections, donc avec les $E_{ij}$ ($i \\neq j$), donc est scalaire. C'est plus long que le calcul direct."
       },
       {
         "titre": "Théorème du rang appliqué à $f$",
@@ -494,7 +494,7 @@
         "retour": "On pose bien $\\lambda = f(I_n)/n$ si $n$ est inversible dans $K$, mais une seule valeur ne détermine pas la forme linéaire."
       }
     ],
-    "direction": "Pour $i \\neq j$ : $f(E_{ij}) = f(E_{ii}E_{ij}) = f(E_{ij}E_{ii}) = f(0) = 0$. Pour tous $i, j$ : $f(E_{ii}) = f(E_{ij}E_{ji}) = f(E_{ji}E_{ij}) = f(E_{jj})$. En notant $\\lambda$ cette valeur commune, $f$ et $\\lambda\\, \\mathrm{tr}$ coïncident sur la base canonique."
+    "direction": "Pour $i \\neq j$, on a $f(E_{ij}) = f(E_{ii}E_{ij}) = f(E_{ij}E_{ii}) = f(0) = 0$. Pour tous $i, j$, on a $f(E_{ii}) = f(E_{ij}E_{ji}) = f(E_{ji}E_{ij}) = f(E_{jj})$. En notant $\\lambda$ cette valeur commune, $f$ et $\\lambda\\, \\mathrm{tr}$ coïncident sur la base canonique, donc elles sont égales."
   },
   {
     "id": "espaces-vectoriels-piste-09", "ch": "espaces-vectoriels", "type": "piste",
@@ -510,22 +510,22 @@
         "titre": "Écrire $A = I_n + N + \\dots + N^{n-1}$",
         "info": "Avec $N = \\sum_{i=1}^{n-1} E_{i,i+1}$, la matrice $N^k$ a des $1$ sur la $k$-ième sur-diagonale, et $N^n = 0$.",
         "verdict": "bon",
-        "retour": "Somme télescopique : $(I_n - N)A = I_n - N^n = I_n$."
+        "retour": "La somme est télescopique : $(I_n - N)A = I_n - N^n = I_n$."
       },
       {
         "titre": "Comatrice",
         "info": "Si $\\det A \\neq 0$, alors $A^{-1} = \\frac{1}{\\det A}\\, \\mathrm{Com}(A)^{\\mathsf T}$.",
         "verdict": "possible",
-        "retour": "Aboutit, mais il faut calculer $n^2$ cofacteurs : lourd pour une matrice de taille $n$."
+        "retour": "Cette voie aboutit, mais il faut calculer $n^2$ cofacteurs, ce qui est lourd."
       },
       {
         "titre": "Diagonaliser $A$",
         "info": "Si $A = PDP^{-1}$ avec $D$ diagonale inversible, alors $A^{-1} = PD^{-1}P^{-1}$.",
         "verdict": "impasse",
-        "retour": "La seule valeur propre est $1$ et $A \\neq I_n$ pour $n \\ge 2$ : $A$ n'est pas diagonalisable."
+        "retour": "La seule valeur propre est $1$. Si $A$ était diagonalisable, elle serait semblable à $I_n$, donc égale à $I_n$, ce qui est faux pour $n \\ge 2$."
       }
     ],
-    "direction": "Avec $N = \\sum E_{i,i+1}$ nilpotente, $A = \\sum_{k=0}^{n-1} N^k$ et $(I_n - N)A = I_n - N^n = I_n$. Donc $A$ est inversible et $A^{-1} = I_n - N$ : des $1$ sur la diagonale, des $-1$ juste au-dessus, des $0$ ailleurs."
+    "direction": "Avec $N = \\sum E_{i,i+1}$ nilpotente, $A = \\sum_{k=0}^{n-1} N^k$ et $(I_n - N)A = I_n - N^n = I_n$. Donc $A$ est inversible et $A^{-1} = I_n - N$. Cette matrice a des $1$ sur la diagonale, des $-1$ juste au-dessus et des $0$ ailleurs."
   },
   {
     "id": "espaces-vectoriels-piste-10", "ch": "espaces-vectoriels", "type": "piste",
@@ -547,7 +547,7 @@
         "titre": "Multiplicativité du déterminant",
         "info": "$\\det(AB) = \\det A \\det B$, et une transvection est de déterminant $1$.",
         "verdict": "impasse",
-        "retour": "Cela montre seulement que le dernier facteur doit être de déterminant $\\det A$ : condition nécessaire, pas l'existence de l'écriture."
+        "retour": "Cela montre seulement que le dernier facteur doit être de déterminant $\\det A$. C'est une condition nécessaire, qui ne prouve pas l'existence de l'écriture."
       },
       {
         "titre": "Réduire $A$",
@@ -556,7 +556,7 @@
         "retour": "$A$ n'a aucune raison d'être diagonalisable, et $P$ et $P^{-1}$ resteraient à décomposer."
       }
     ],
-    "direction": "Par transvections sur les lignes, on obtient un coefficient non nul puis égal à $1$ en position $(1,1)$ ; d'autres transvections annulent le reste de la première colonne puis de la première ligne. Par récurrence, on arrive à $\\mathrm{diag}(1, \\dots, 1, d)$, et $d = \\det A$ car les transvections sont de déterminant $1$. On a ainsi $PAQ = D$ avec $P$, $Q$ produits de transvections ; comme $DTD^{-1}$ est une transvection pour toute transvection $T$, on fait passer $D$ à droite dans $A = P^{-1}DQ^{-1}$."
+    "direction": "Par transvections sur les lignes, on obtient un coefficient non nul puis égal à $1$ en position $(1,1)$ ; d'autres transvections annulent le reste de la première colonne puis de la première ligne. Par récurrence, on arrive à $\\mathrm{diag}(1, \\dots, 1, d)$, et $d = \\det A$ car les transvections sont de déterminant $1$. On a ainsi $PAQ = D$ avec $P$, $Q$ produits de transvections ; comme $DTD^{-1}$ est une transvection pour toute transvection $T$, on fait passer $D$ à droite : $A = P^{-1}DQ^{-1} = P^{-1}(DQ^{-1}D^{-1})\\,D$, et $DQ^{-1}D^{-1}$ est encore un produit de transvections."
   },
   {
     "id": "espaces-vectoriels-piste-11", "ch": "espaces-vectoriels", "type": "piste",
@@ -572,7 +572,7 @@
         "titre": "Inclusion des noyaux et théorème du rang",
         "info": "$\\ker u \\cap \\ker v \\subset \\ker(u + v)$, et $\\dim E = \\dim \\ker w + \\mathrm{rg}\\, w$ pour tout $w \\in \\mathcal L(E)$.",
         "verdict": "possible",
-        "retour": "Ça marche, avec Grassmann pour minorer $\\dim(\\ker u \\cap \\ker v)$, mais c'est un détour par rapport aux images."
+        "retour": "Cette voie aboutit si l'on minore $\\dim(\\ker u \\cap \\ker v)$ avec la formule de Grassmann, mais elle est plus longue que le passage par les images."
       },
       {
         "titre": "Matrices équivalentes à $J_r$",
@@ -584,7 +584,7 @@
         "titre": "Rang d'une composée",
         "info": "$\\mathrm{rg}(u \\circ v) \\le \\min(\\mathrm{rg}\\, u, \\mathrm{rg}\\, v)$.",
         "verdict": "impasse",
-        "retour": "Il s'agit d'une somme, pas d'une composée."
+        "retour": "L'énoncé porte sur une somme, pas sur une composée : cette inégalité ne s'applique pas."
       }
     ],
     "direction": "Pour tout $x$, $(u + v)(x) = u(x) + v(x) \\in \\mathrm{Im}\\, u + \\mathrm{Im}\\, v$. Donc $\\mathrm{rg}(u + v) \\le \\dim(\\mathrm{Im}\\, u + \\mathrm{Im}\\, v) \\le \\mathrm{rg}\\, u + \\mathrm{rg}\\, v$ par la formule de Grassmann."
@@ -615,15 +615,15 @@
         "titre": "Matrice dans une base adaptée à $\\ker u \\oplus \\mathrm{Im}\\, u$",
         "info": "Dans une base adaptée à une somme directe de sous-espaces stables, la matrice est diagonale par blocs.",
         "verdict": "impasse",
-        "retour": "Circulaire : la base adaptée présuppose la somme directe qu'on veut établir."
+        "retour": "Le raisonnement est circulaire : la base adaptée présuppose la somme directe qu'on veut établir."
       }
     ],
-    "direction": "Le théorème du rang donne $\\dim \\ker u^2 = \\dim \\ker u$, et $\\ker u \\subset \\ker u^2$, donc égalité. Si $y = u(x) \\in \\ker u$, alors $u^2(x) = 0$, donc $x \\in \\ker u$ et $y = 0$. Intersection nulle et théorème du rang : $E = \\ker u \\oplus \\mathrm{Im}\\, u$."
+    "direction": "Le théorème du rang donne $\\dim \\ker u^2 = \\dim \\ker u$, et $\\ker u \\subset \\ker u^2$, donc ces deux noyaux sont égaux. Si $y = u(x) \\in \\ker u$, alors $u^2(x) = 0$, donc $x \\in \\ker u^2 = \\ker u$ et $y = 0$. L'intersection est donc nulle. Comme $\\dim \\ker u + \\mathrm{rg}\\, u = \\dim E$ par le théorème du rang, on conclut que $E = \\ker u \\oplus \\mathrm{Im}\\, u$."
   },
   {
     "id": "espaces-vectoriels-cours-01", "ch": "espaces-vectoriels", "type": "cours",
     "titre": "Théorème du rang",
-    "enonce": "Si $u \\in \\mathcal L(E, F)$ avec $E$ de dimension finie : $\\dim E = \\dim\\ker u + \\mathrm{rg}\\,u$. Conséquence : si $\\dim E = \\dim F$ est finie, $u$ injective $\\iff$ $u$ surjective $\\iff$ $u$ bijective. C'est faux en dimension infinie (dérivation sur $\\mathbb R[X]$ : surjective, non injective).",
+    "enonce": "Si $u \\in \\mathcal L(E, F)$ avec $E$ de dimension finie, alors $\\dim E = \\dim\\ker u + \\mathrm{rg}\\,u$. On en déduit que, si $\\dim E = \\dim F$ est finie, $u$ injective $\\iff$ $u$ surjective $\\iff$ $u$ bijective. C'est faux en dimension infinie : la dérivation sur $\\mathbb R[X]$ est surjective mais pas injective.",
     "question": "Soit $u : \\mathbb R_3[X] \\to \\mathbb R_3[X]$, $P \\mapsto P - XP'$. Le rang de $u$ est :",
     "choix": ["$3$","$4$","$2$","$1$"],
     "bonne": 0,
@@ -636,7 +636,7 @@
     "question": "Dans $\\mathbb R^4$, soient $F \\neq G$ deux sous-espaces de dimension $3$. Alors $\\dim(F \\cap G)$ vaut :",
     "choix": ["$2$","$1$","$1$ ou $2$ selon les cas","$3$"],
     "bonne": 0,
-    "explication": "$F + G$ contient strictement $F$ (sinon $G \\subset F$ et, par égalité des dimensions, $G = F$), donc $\\dim(F + G) = 4$. Grassmann donne $\\dim(F \\cap G) = 3 + 3 - 4 = 2$."
+    "explication": "$F + G$ contient strictement $F$ (sinon $G \\subset F$ et, par égalité des dimensions, $G = F$), donc $\\dim(F + G) = 4$. La formule de Grassmann donne $\\dim(F \\cap G) = 3 + 3 - 4 = 2$."
   },
   {
     "id": "espaces-vectoriels-cours-03", "ch": "espaces-vectoriels", "type": "cours",
@@ -645,6 +645,6 @@
     "question": "Les matrices $A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ et $I_2$ :",
     "choix": ["ont le même polynôme caractéristique mais ne sont pas semblables","sont semblables, car elles ont même trace et même déterminant","sont semblables, car elles ont le même polynôme caractéristique","n'ont pas le même rang"],
     "bonne": 0,
-    "explication": "Les deux ont pour polynôme caractéristique $(X - 1)^2$ et sont de rang $2$. Mais la seule matrice semblable à $I_2$ est $P^{-1}I_2P = I_2$. Ce qui les distingue : $\\dim\\ker(A - I_2) = 1$."
+    "explication": "Les deux ont pour polynôme caractéristique $(X - 1)^2$ et sont de rang $2$. Mais la seule matrice semblable à $I_2$ est $P^{-1}I_2P = I_2$. La dimension de l'espace propre les distingue : $\\dim\\ker(A - I_2) = 1$, alors que $\\dim\\ker(I_2 - I_2) = 2$."
   }
 ]

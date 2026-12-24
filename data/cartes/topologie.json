@@ -3,7 +3,7 @@
     "id": "topologie-vf-01", "ch": "topologie", "type": "vf",
     "enonce": "Dans un espace métrique, une réunion quelconque de parties fermées est fermée.",
     "reponse": false,
-    "explication": "C'est vrai pour une réunion **finie**, faux en général. Contre-exemple dans $\\mathbb R$ : $\\bigcup_{n \\ge 1} \\left[\\frac1n, 1\\right] = \\left]0, 1\\right]$, qui n'est pas fermé. C'est l'intersection quelconque de fermés qui est toujours fermée."
+    "explication": "C'est vrai pour une réunion **finie**, faux en général. Dans $\\mathbb R$, par exemple, $\\bigcup_{n \\ge 1} \\left[\\frac1n, 1\\right] = \\left]0, 1\\right]$ n'est pas fermé. C'est l'intersection quelconque de fermés qui est toujours fermée."
   },
   {
     "id": "topologie-vf-02", "ch": "topologie", "type": "vf",
@@ -21,25 +21,25 @@
     "id": "topologie-vf-04", "ch": "topologie", "type": "vf",
     "enonce": "Dans tout espace métrique $(X, d)$, l'adhérence de la boule ouverte $B(a, r)$ est la boule fermée $B_f(a, r)$.",
     "reponse": false,
-    "explication": "Contre-exemple : $\\mathbb R$ muni de la distance discrète ($d(x,y) = 1$ si $x \\ne y$). Toute partie y est fermée, donc l'adhérence de $B(a, 1) = \\{a\\}$ est $\\{a\\}$, alors que $B_f(a, 1) = \\mathbb R$. L'égalité est vraie dans un espace vectoriel normé."
+    "explication": "Prends $\\mathbb R$ muni de la distance discrète : $d(x,y) = 1$ si $x \\ne y$, et $0$ sinon. Toute partie y est fermée, donc l'adhérence de $B(a, 1) = \\{a\\}$ est $\\{a\\}$, alors que $B_f(a, 1) = \\mathbb R$. L'égalité est vraie dans un espace vectoriel normé."
   },
   {
     "id": "topologie-vf-05", "ch": "topologie", "type": "vf",
     "enonce": "Soit $f : \\mathbb R^n \\to \\mathbb R^p$ continue et $K$ un compact de $\\mathbb R^p$. Alors $f^{-1}(K)$ est compact.",
     "reponse": false,
-    "explication": "L'image réciproque d'un compact est fermée, mais pas forcément bornée. Contre-exemple : $f = 0$ et $K = \\{0\\}$, avec $f^{-1}(K) = \\mathbb R^n$. C'est l'image **directe** d'un compact par une application continue qui est compacte."
+    "explication": "L'image réciproque d'un compact est fermée, mais pas forcément bornée. Par exemple, pour $f = 0$ et $K = \\{0\\}$, on a $f^{-1}(K) = \\mathbb R^n$, qui n'est pas borné. C'est l'image **directe** d'un compact par une application continue qui est compacte."
   },
   {
     "id": "topologie-vf-06", "ch": "topologie", "type": "vf",
     "enonce": "Toute fonction continue et bornée de $\\mathbb R$ dans $\\mathbb R$ est uniformément continue.",
     "reponse": false,
-    "explication": "Contre-exemple : $f(x) = \\sin(x^2)$. Avec $x_n = \\sqrt{n\\pi}$ et $y_n = \\sqrt{n\\pi + \\pi/2}$, on a $y_n - x_n = \\frac{\\pi/2}{x_n + y_n} \\to 0$ mais $|f(y_n) - f(x_n)| = 1$. C'est vrai sur un segment (Heine), ou pour une fonction lipschitzienne."
+    "explication": "La fonction $f(x) = \\sin(x^2)$ est un contre-exemple. Avec $x_n = \\sqrt{n\\pi}$ et $y_n = \\sqrt{n\\pi + \\pi/2}$, on a $y_n - x_n = \\frac{\\pi/2}{x_n + y_n} \\to 0$ mais $|f(y_n) - f(x_n)| = 1$. La conclusion est vraie pour une fonction continue sur un segment (Heine), ou pour une fonction lipschitzienne."
   },
   {
     "id": "topologie-vf-07", "ch": "topologie", "type": "vf",
     "enonce": "Toute fonction continue $f : [0, +\\infty[ \\to \\mathbb R$ qui admet une limite finie en $+\\infty$ est uniformément continue.",
     "reponse": true,
-    "explication": "Soit $\\varepsilon > 0$ et $A$ tel que $|f(x) - \\ell| \\le \\varepsilon/2$ pour $x \\ge A$. Par Heine, $f$ est uniformément continue sur $[0, A+1]$, d'où un $\\delta \\le 1$. Si $|x - y| \\le \\delta$, soit $x, y \\ge A$ et $|f(x) - f(y)| \\le \\varepsilon$, soit $x, y \\in [0, A+1]$."
+    "explication": "Soit $\\varepsilon > 0$ et $A$ tel que $|f(x) - \\ell| \\le \\varepsilon/2$ pour $x \\ge A$. Par Heine, $f$ est uniformément continue sur $[0, A+1]$, ce qui donne un $\\delta$ associé à $\\varepsilon$, que l'on peut prendre $\\le 1$. Si $|x - y| \\le \\delta$, alors $x$ et $y$ sont tous deux dans $[0, A+1]$, et on conclut par Heine, ou tous deux $\\ge A$, et $|f(x) - f(y)| \\le |f(x) - \\ell| + |\\ell - f(y)| \\le \\varepsilon$."
   },
   {
     "id": "topologie-vf-08", "ch": "topologie", "type": "vf",
@@ -63,13 +63,13 @@
     "id": "topologie-vf-11", "ch": "topologie", "type": "vf",
     "enonce": "Si le graphe d'une fonction $f : \\mathbb R \\to \\mathbb R$ est une partie fermée de $\\mathbb R^2$, alors $f$ est continue.",
     "reponse": false,
-    "explication": "Contre-exemple : $f(x) = \\frac1x$ pour $x \\ne 0$ et $f(0) = 0$. Le graphe est $\\{xy = 1\\} \\cup \\{(0,0)\\}$, réunion de deux fermés, et $f$ n'est pas continue en $0$. La réciproque devient vraie si $f$ est de plus bornée (argument de valeurs d'adhérence)."
+    "explication": "Prends $f(x) = \\frac1x$ pour $x \\ne 0$ et $f(0) = 0$. Le graphe est $\\{xy = 1\\} \\cup \\{(0,0)\\}$, réunion de deux fermés, et $f$ n'est pas continue en $0$. L'énoncé devient vrai si $f$ est de plus bornée : si $x_n \\to a$, la suite $(f(x_n))$ est bornée et sa seule valeur d'adhérence possible est $f(a)$, donc elle converge vers $f(a)$."
   },
   {
     "id": "topologie-vf-12", "ch": "topologie", "type": "vf",
     "enonce": "Si $A$ et $B$ sont deux parties connexes **disjointes** et non vides de $\\mathbb R$, alors $A \\cup B$ n'est pas connexe.",
     "reponse": false,
-    "explication": "Contre-exemple : $A = [0, 1[$ et $B = [1, 2]$ sont disjoints, et $A \\cup B = [0, 2]$ est un intervalle, donc connexe. Ce qui est vrai : une réunion de connexes d'intersection non vide est connexe."
+    "explication": "Par exemple, $A = [0, 1[$ et $B = [1, 2]$ sont connexes et disjoints, et $A \\cup B = [0, 2]$ est un intervalle, donc connexe. En revanche, la réunion de deux connexes dont l'intersection n'est pas vide est toujours connexe."
   },
   {
     "id": "topologie-vf-13", "ch": "topologie", "type": "vf",
@@ -81,7 +81,7 @@
     "id": "topologie-vf-14", "ch": "topologie", "type": "vf",
     "enonce": "Soit $f : \\mathbb R \\to \\mathbb R$ telle que $|f(x) - f(y)| < |x - y|$ pour tous $x \\ne y$. Alors $f$ admet un point fixe.",
     "reponse": false,
-    "explication": "Contre-exemple : $f(x) = \\sqrt{1 + x^2}$. On a $|f(x) - f(y)| = \\frac{|x+y|}{f(x) + f(y)}|x - y| < |x - y|$, et $f(x) > |x| \\ge x$. Il faut une constante $k < 1$ (point fixe sur un complet), ou bien travailler sur un compact."
+    "explication": "La fonction $f(x) = \\sqrt{1 + x^2}$ est un contre-exemple. On a $|f(x) - f(y)| = \\frac{|x+y|}{f(x) + f(y)}|x - y| < |x - y|$, car $|x + y| \\le |x| + |y| < f(x) + f(y)$. Pourtant $f(x) > |x| \\ge x$ : aucun point n'est fixe. On peut conclure si $f$ est $k$-lipschitzienne avec $k < 1$ (théorème du point fixe), ou si $f$ envoie un compact non vide dans lui-même."
   },
   {
     "id": "topologie-vf-15", "ch": "topologie", "type": "vf",
@@ -99,7 +99,7 @@
       "connexe"
     ],
     "bonne": 0,
-    "explication": "Il faut fermé **et** borné. Fermée seule ou connexe : $x \\mapsto x^2$ sur $\\mathbb R$ n'est pas uniformément continue. Bornée seule : $x \\mapsto \\frac1x$ sur $]0, 1]$ ne l'est pas non plus."
+    "explication": "Dans $\\mathbb R$, une partie est compacte si elle est fermée **et** bornée, et les deux conditions comptent. Sur $\\mathbb R$, qui est fermé et connexe, $x \\mapsto x^2$ n'est pas uniformément continue. Sur $]0, 1]$, qui est borné, $x \\mapsto \\frac1x$ ne l'est pas non plus."
   },
   {
     "id": "topologie-qcm-02", "ch": "topologie", "type": "qcm",
@@ -111,7 +111,7 @@
       "ouvert dans $\\mathbb R$"
     ],
     "bonne": 0,
-    "explication": "La complétude assure la convergence de la suite des itérés, qui est de Cauchy. Contre-exemple aux trois leurres : $E = ]0, 1[$ (borné, connexe, ouvert) et $f(x) = \\frac x2$, qui envoie $E$ dans $E$ sans point fixe."
+    "explication": "La complétude assure la convergence de la suite des itérés, qui est de Cauchy. Les trois autres hypothèses ne suffisent pas : $E = ]0, 1[$ est borné, connexe et ouvert dans $\\mathbb R$, et $f(x) = \\frac x2$ envoie $E$ dans $E$ sans y avoir de point fixe."
   },
   {
     "id": "topologie-qcm-03", "ch": "topologie", "type": "qcm",
@@ -123,7 +123,7 @@
       "$\\sqrt{14}$"
     ],
     "bonne": 0,
-    "explication": "Pour $\\|\\cdot\\|_\\infty$, c'est le maximum des sommes des modules **par ligne** : $\\max(1 + 3, 2 + 0) = 4$, atteint en $x = (1, -1)$ qui donne $u(x) = (4, 2)$. Le $3$ est le maximum par colonne (norme subordonnée à $\\|\\cdot\\|_1$), $\\sqrt{14}$ la norme de Frobenius."
+    "explication": "Pour $\\|\\cdot\\|_\\infty$, c'est le maximum des sommes des modules **par ligne** : $\\max(1 + 3, 2 + 0) = 4$, atteint en $x = (1, -1)$ qui donne $u(x) = (4, 2)$. Le $3$ est le maximum par colonne (norme subordonnée à $\\|\\cdot\\|_1$), et $\\sqrt{14}$ est la norme de Frobenius."
   },
   {
     "id": "topologie-qcm-04", "ch": "topologie", "type": "qcm",
@@ -135,7 +135,7 @@
       "Quel que soit $E$"
     ],
     "bonne": 0,
-    "explication": "En dimension infinie, la boule unité fermée n'est jamais compacte. Dans l'espace complet des suites bornées muni de $\\|\\cdot\\|_\\infty$, les suites $e_n$ (un $1$ en position $n$) sont à distance $1$ deux à deux. Dans $\\mathbb R[X]$ muni de $\\langle P, Q\\rangle = \\sum a_k b_k$, les $X^n$ sont à distance $\\sqrt 2$ deux à deux : aucune sous-suite convergente."
+    "explication": "En dimension infinie, la boule unité fermée n'est jamais compacte. Dans l'espace complet des suites bornées muni de $\\|\\cdot\\|_\\infty$, les suites $e_n$ (un $1$ en position $n$) sont à distance $1$ deux à deux. Dans $\\mathbb R[X]$ muni de $\\langle P, Q\\rangle = \\sum a_k b_k$, les $X^n$ sont à distance $\\sqrt 2$ deux à deux. Aucune de ces deux suites bornées n'a donc de sous-suite convergente."
   },
   {
     "id": "topologie-qcm-05", "ch": "topologie", "type": "qcm",
@@ -147,7 +147,7 @@
       "il existe une suite d'éléments de $E \\setminus A$ qui converge vers $x$"
     ],
     "bonne": 0,
-    "explication": "C'est la caractérisation de l'adhérence par les suites. Le deuxième choix caractérise l'intérieur. Un point isolé de $A$ (par exemple $2$ pour $A = [0,1] \\cup \\{2\\}$) est adhérent sans être d'accumulation. Le dernier caractérise l'adhérence du complémentaire."
+    "explication": "C'est la caractérisation de l'adhérence par les suites. L'existence d'une boule $B(x, r) \\subset A$ caractérise les points intérieurs à $A$. Un point isolé de $A$ (par exemple $2$ pour $A = [0,1] \\cup \\{2\\}$) est adhérent sans être d'accumulation. Enfin, une suite d'éléments de $E \\setminus A$ qui converge vers $x$ montre que $x$ est adhérent au complémentaire de $A$."
   },
   {
     "id": "topologie-qcm-06", "ch": "topologie", "type": "qcm",
@@ -171,7 +171,7 @@
       "ouverte"
     ],
     "bonne": 0,
-    "explication": "L'image continue d'un connexe est un connexe de $\\mathbb R$, donc un intervalle. Compacte ou fermée : $X = \\{0, 1\\}$ et $f(x) = x$ ne prend pas la valeur $\\frac12$. Ouverte : $X = ]0,1[ \\cup ]2,3[$ et $f$ valant $0$ puis $1$."
+    "explication": "L'image continue d'un connexe est un connexe de $\\mathbb R$, donc un intervalle. Une partie compacte ou fermée ne suffit pas : sur $X = \\{0, 1\\}$, la fonction $f(x) = x$ ne prend pas la valeur $\\frac12$. Une partie ouverte non plus : sur $X = ]0,1[ \\cup ]2,3[$, la fonction qui vaut $0$ sur $]0,1[$ et $1$ sur $]2,3[$ est continue et ne prend que ces deux valeurs."
   },
   {
     "id": "topologie-qcm-08", "ch": "topologie", "type": "qcm",
@@ -183,7 +183,7 @@
       "$\\left(\\|x\\| - \\left(\\sum_{k=1}^p \\langle x, e_k\\rangle^2\\right)^{1/2}\\right)^2$"
     ],
     "bonne": 0,
-    "explication": "$d(x, F) = \\|x - p_F(x)\\|$ avec $p_F(x) = \\sum \\langle x, e_k\\rangle e_k$, et Pythagore donne $\\|x\\|^2 = \\|p_F(x)\\|^2 + \\|x - p_F(x)\\|^2$. Le deuxième choix est $\\|p_F(x)\\|^2$. Le dernier soustrait les normes au lieu de leurs carrés : pour $x = (1,1)$ et $F = \\mathbb R e_1$, il donne $(\\sqrt 2 - 1)^2 \\ne 1$."
+    "explication": "$d(x, F) = \\|x - p_F(x)\\|$ avec $p_F(x) = \\sum \\langle x, e_k\\rangle e_k$, et Pythagore donne $\\|x\\|^2 = \\|p_F(x)\\|^2 + \\|x - p_F(x)\\|^2$. La somme $\\sum \\langle x, e_k\\rangle^2$ seule est $\\|p_F(x)\\|^2$. Il ne faut pas non plus soustraire les normes au lieu de leurs carrés : pour $x = (1,1)$ et $F = \\mathbb R e_1$ dans $\\mathbb R^2$, on trouverait $(\\sqrt 2 - 1)^2$ au lieu de $1$."
   },
   {
     "id": "topologie-qcm-09", "ch": "topologie", "type": "qcm",
@@ -218,7 +218,7 @@
       "Une fonction continue sur un fermé de $\\mathbb R^n$ atteint sa borne inférieure, d'où l'existence de $a_0$."
     ],
     "fausse": 2,
-    "explication": "C'est sur un **compact** qu'une fonction continue atteint ses bornes ; $x \\mapsto e^x$ sur le fermé $\\mathbb R$ n'atteint pas son infimum. Correction : on fixe $a_1 \\in A$, $r = \\|x - a_1\\|$, et on minimise sur $A \\cap B_f(x, r)$, fermé borné de $\\mathbb R^n$ donc compact."
+    "explication": "C'est sur un **compact** qu'une fonction continue atteint ses bornes ; $x \\mapsto e^x$ sur le fermé $\\mathbb R$ n'atteint pas son infimum. Pour corriger, on fixe $a_1 \\in A$, $r = \\|x - a_1\\|$, et on minimise sur $A \\cap B_f(x, r)$, fermé borné de $\\mathbb R^n$ donc compact. Le minimum obtenu est celui sur $A$, car les autres points de $A$ sont à une distance de $x$ supérieure à $r$."
   },
   {
     "id": "topologie-err-03", "ch": "topologie", "type": "erreur",
@@ -230,7 +230,7 @@
       "Donc $|f(x) - f(y)| \\le \\varepsilon$ : $f$ est uniformément continue sur $\\mathbb R$."
     ],
     "fausse": 3,
-    "explication": "Rien ne garantit que $y'$ soit dans $[0, T]$ : si $x'$ est proche de $T$, $y'$ peut le dépasser. Correction : appliquer Heine sur $[-T, 2T]$ et prendre $\\delta \\le T$, de sorte que $x'$ et $y'$ sont tous deux dans ce segment."
+    "explication": "Rien ne garantit que $y'$ soit dans $[0, T]$ : si $x'$ est proche de $T$, $y'$ peut dépasser $T$, et si $x'$ est proche de $0$, $y'$ peut être négatif. Pour corriger, on applique Heine sur $[-T, 2T]$ et on prend $\\delta \\le T$, de sorte que $x'$ et $y'$ sont tous deux dans ce segment."
   },
   {
     "id": "topologie-err-04", "ch": "topologie", "type": "erreur",
@@ -324,7 +324,7 @@
         "titre": "Caractérisation séquentielle en $0$",
         "info": "Une application linéaire est continue si et seulement si elle est continue en $0$, c'est-à-dire si $x_n \\to 0$ implique $u(x_n) \\to 0$.",
         "verdict": "bon",
-        "retour": "Avec $P_n = \\frac{X^n}{n}$ : $N(P_n) \\to 0$ mais $N(P_n') = 1$."
+        "retour": "Pour $P_n = \\frac{X^n}{n}$, on a $N(P_n) = \\frac1n \\to 0$ mais $N(P_n') = 1$."
       },
       {
         "titre": "Continuité des applications linéaires en dimension finie",
@@ -355,7 +355,7 @@
         "titre": "Point fixe sur $\\mathbb R$ tout entier",
         "info": "Une application $k$-lipschitzienne avec $k < 1$ d'un espace complet dans lui-même a un unique point fixe, limite de toute suite des itérés.",
         "verdict": "impasse",
-        "retour": "Sur $\\mathbb R$, la meilleure constante de Lipschitz de $\\cos$ est $\\sup |\\sin| = 1$ : pas de contraction."
+        "retour": "Sur $\\mathbb R$, la meilleure constante de Lipschitz de $\\cos$ est $\\sup |\\sin| = 1$ : la fonction n'y est pas contractante."
       },
       {
         "titre": "Suites extraites des rangs pairs et impairs",
@@ -429,7 +429,7 @@
         "titre": "Récurrence sur $n$",
         "info": "On montre $P(0)$, puis $P(n) \\Rightarrow P(n+1)$ pour tout $n \\in \\mathbb N$.",
         "verdict": "possible",
-        "retour": "Donne $f(n) = n f(1)$ pour $n$ entier, ce qui n'est qu'une première étape."
+        "retour": "Elle donne $f(n) = n f(1)$ pour $n$ entier, ce qui n'est qu'une première étape."
       }
     ],
     "direction": "$f(0) = 0$, $f(n) = nf(1)$ par récurrence, $f(-x) = -f(x)$, puis $q f\\!\\left(\\frac pq\\right) = f(p)$ donne $f(r) = r f(1)$ sur $\\mathbb Q$. Les fonctions continues $f$ et $x \\mapsto f(1)x$ coïncident sur $\\mathbb Q$, dense dans $\\mathbb R$ : elles sont égales."
@@ -463,7 +463,7 @@
         "retour": "$\\mathbb R^2$ n'est pas compact, et l'argument ne donnerait au mieux que l'existence, pas la valeur."
       }
     ],
-    "direction": "Les conditions $t^2 - at - b \\perp 1$ et $\\perp t$ donnent $\\frac13 - \\frac a2 - b = 0$ et $\\frac14 - \\frac a3 - \\frac b2 = 0$, d'où $a = 1$, $b = -\\frac16$. Le minimum vaut $\\langle t^2 - p, t^2\\rangle = \\frac15 - \\frac14 + \\frac1{18} = \\frac1{180}$."
+    "direction": "Les conditions $t^2 - at - b \\perp 1$ et $\\perp t$ donnent $\\frac13 - \\frac a2 - b = 0$ et $\\frac14 - \\frac a3 - \\frac b2 = 0$, d'où $a = 1$, $b = -\\frac16$. Avec $p(t) = t - \\frac16$, le minimum est $\\|t^2 - p\\|^2$. Comme $t^2 - p \\perp p$, il vaut $\\langle t^2 - p, t^2\\rangle = \\frac15 - \\frac14 + \\frac1{18} = \\frac1{180}$."
   },
   {
     "id": "topologie-piste-07", "ch": "topologie", "type": "piste",
@@ -494,7 +494,7 @@
         "retour": "Il ne dit rien sur le caractère réel, simple ou localisé dans $]a, b[$ des racines."
       }
     ],
-    "direction": "Soient $x_1, \\dots, x_k$ les racines de multiplicité impaire de $P_n$ dans $]a, b[$ et $Q = \\prod (X - x_i)$. Alors $P_n Q w$ est continue, de signe constant et non nulle, donc $\\langle P_n, Q\\rangle \\ne 0$, ce qui impose $\\deg Q = k \\ge n$. Comme $\\deg P_n = n$, on a $k = n$ racines simples."
+    "direction": "Soient $x_1, \\dots, x_k$ les racines de multiplicité impaire de $P_n$ dans $]a, b[$ et $Q = \\prod (X - x_i)$. Alors $P_n Q w$ est continue, de signe constant et non nulle, donc $\\langle P_n, Q\\rangle \\ne 0$. Or $P_n$ est orthogonal à $\\mathbb R_{n-1}[X]$, donc $\\deg Q = k \\ge n$. Comme $\\deg P_n = n$, on a $k = n$ et ces $n$ racines sont simples."
   },
   {
     "id": "topologie-piste-08", "ch": "topologie", "type": "piste",
@@ -516,7 +516,7 @@
         "titre": "Étudier la suite des itérés $x_{n+1} = f(x_n)$",
         "info": "Dans un compact, toute suite admet une sous-suite convergente.",
         "verdict": "possible",
-        "retour": "Pas de majoration géométrique, mais ça aboutit : $\\|x_n - f(x_n)\\|$ décroît vers $d$, une valeur d'adhérence $y$ vérifie $\\|y - f(y)\\| = \\|f(y) - f(f(y))\\| = d$, d'où $d = 0$. C'est plus délicat à rédiger."
+        "retour": "On n'a pas de majoration géométrique, mais on aboutit : $\\|x_n - f(x_n)\\|$ décroît vers $d$, une valeur d'adhérence $y$ vérifie $\\|y - f(y)\\| = \\|f(y) - f(f(y))\\| = d$, d'où $d = 0$. C'est plus délicat à rédiger."
       },
       {
         "titre": "Théorème des valeurs intermédiaires",
@@ -578,7 +578,7 @@
         "titre": "Décomposition de Dunford",
         "info": "$A = D + N$ avec $D$ diagonalisable, $N$ nilpotente et $DN = ND$, ce couple étant unique.",
         "verdict": "impasse",
-        "retour": "$D$ ne tend vers rien, et $D + \\frac1p N$ n'est pas diagonalisable si $N \\ne 0$ (c'est sa propre décomposition de Dunford)."
+        "retour": "$D$ est diagonalisable, mais elle n'a pas de raison d'être proche de $A$. Et $D + \\frac1p N$ n'est pas diagonalisable si $N \\ne 0$ (c'est sa propre décomposition de Dunford)."
       },
       {
         "titre": "Polynôme annulateur scindé à racines simples",
@@ -671,7 +671,7 @@
         "titre": "Signe de la dérivée",
         "info": "Une fonction dérivable sur un intervalle, de dérivée strictement positive, est strictement croissante.",
         "verdict": "impasse",
-        "retour": "$f$ est seulement continue, pas dérivable."
+        "retour": "$f$ est seulement supposée continue : rien ne dit qu'elle est dérivable."
       },
       {
         "titre": "Théorème de la bijection",
@@ -689,12 +689,12 @@
     "question": "Soit $f : \\mathbb R^n \\to \\mathbb R$ continue telle que $f(x) \\to +\\infty$ quand $\\|x\\| \\to +\\infty$. Alors $f$ :",
     "choix": ["admet un minimum global","admet un maximum global","est uniformément continue","est bornée"],
     "bonne": 0,
-    "explication": "Il existe $r$ tel que $f(x) > f(0)$ dès que $\\|x\\| > r$. Sur la boule fermée de rayon $r$, compacte, $f$ atteint un minimum, qui est $\\le f(0)$ donc global. Contre-exemple aux autres choix : $f(x) = \\|x\\|^2$."
+    "explication": "Il existe $r$ tel que $f(x) > f(0)$ dès que $\\|x\\| > r$. Sur la boule fermée de rayon $r$, compacte, $f$ atteint un minimum, qui est $\\le f(0)$ donc global. La fonction $f(x) = \\|x\\|^2$ met en défaut les autres choix : elle n'est ni majorée, ni uniformément continue."
   },
   {
     "id": "topologie-cours-02", "ch": "topologie", "type": "cours",
     "titre": "Applications linéaires continues, normes équivalentes",
-    "enonce": "Une application linéaire $u$ est continue si et seulement s'il existe $C$ tel que $\\|u(x)\\| \\le C\\|x\\|$ pour tout $x$. En dimension finie, toutes les normes sont équivalentes et toute application linéaire est continue. En dimension infinie, non. **Méthode** pour nier : exhiber une suite $(x_n)$ telle que $\\frac{\\|u(x_n)\\|}{\\|x_n\\|} \\to +\\infty$.",
+    "enonce": "Une application linéaire $u$ est continue si et seulement s'il existe $C$ tel que $\\|u(x)\\| \\le C\\|x\\|$ pour tout $x$. En dimension finie, toutes les normes sont équivalentes et toute application linéaire est continue. Ces deux résultats sont faux en général en dimension infinie. **Méthode** pour montrer que $u$ n'est pas continue : exhiber une suite $(x_n)$ telle que $\\frac{\\|u(x_n)\\|}{\\|x_n\\|} \\to +\\infty$.",
     "question": "Sur $E = \\mathcal C([0, 1], \\mathbb R)$, les normes $\\|f\\|_\\infty$ et $\\|f\\|_1 = \\displaystyle\\int_0^1|f|$ :",
     "choix": ["vérifient $\\|f\\|_1 \\le \\|f\\|_\\infty$ mais ne sont pas équivalentes","sont équivalentes","vérifient $\\|f\\|_\\infty \\le \\|f\\|_1$","ne se comparent dans aucun sens"],
     "bonne": 0,
@@ -703,10 +703,10 @@
   {
     "id": "topologie-cours-03", "ch": "topologie", "type": "cours",
     "titre": "Théorème du point fixe",
-    "enonce": "Dans un espace complet (par exemple un fermé d'un espace de dimension finie), toute application **contractante**, c'est-à-dire $k$-lipschitzienne avec $k < 1$, d'un fermé dans lui-même admet un unique point fixe, limite de toute suite $x_{n+1} = f(x_n)$. L'hypothèse $\\|f(x) - f(y)\\| < \\|x - y\\|$ pour $x \\neq y$ est **insuffisante**.",
+    "enonce": "Soit $F$ une partie fermée et **non vide** d'un espace complet, par exemple de $\\mathbb R^n$. Toute application **contractante** de $F$ dans $F$, c'est-à-dire $k$-lipschitzienne avec $k < 1$, admet un unique point fixe, limite de toute suite $x_{n+1} = f(x_n)$ avec $x_0 \\in F$. L'hypothèse $\\|f(x) - f(y)\\| < \\|x - y\\|$ pour $x \\neq y$ est **insuffisante**.",
     "question": "La fonction $f : x \\mapsto \\sqrt{1 + x^2}$ vérifie $|f(x) - f(y)| < |x - y|$ pour tous réels $x \\neq y$. Alors $f$ :",
     "choix": ["n'a aucun point fixe : elle n'est pas contractante","a un unique point fixe, par le théorème du point fixe","a un point fixe, car $\\mathbb R$ est complet","a une infinité de points fixes"],
     "bonne": 0,
-    "explication": "$\\sqrt{1 + x^2} > |x| \\ge x$ : pas de point fixe. Ici $|f'(x)| = \\frac{|x|}{\\sqrt{1 + x^2}} < 1$, mais la borne supérieure vaut $1$ : il n'existe aucun $k < 1$ uniforme."
+    "explication": "On a $\\sqrt{1 + x^2} > |x| \\ge x$, donc $f$ n'a pas de point fixe. Ici $|f'(x)| = \\frac{|x|}{\\sqrt{1 + x^2}} < 1$, mais la borne supérieure vaut $1$ : il n'existe aucun $k < 1$ uniforme."
   }
 ]
