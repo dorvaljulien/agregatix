@@ -182,7 +182,7 @@ function accueil() {
   const serie = etat.dernierJour !== null && etat.dernierJour >= a - 1 ? etat.serie : 0;
   const lundi = a - ((a + 3) % 7), semaine = Array.from({ length: 7 }, (_, i) => minutesJour(lundi + i)), tot = semaine.reduce((x, y) => x + y, 0);
   const enSuspens = localStorage.getItem(CLE_SESSION);
-  const compte = j > 0 ? `<b>J−${j}</b><small>écrits le ${dateDe(jourEcrit())}</small>` : j >= -1 ? '<b>Jour J</b><small>respire, tu es prêt</small>' : '<b>Écrits</b><small>passés</small>';
+  const compte = j > 0 ? `<b>J−${j}</b><small>écrits le ${dateDe(jourEcrit())}</small>` : j >= -1 ? '<b>Jour J</b><small>respire et lis tout le sujet</small>' : '<b>Écrits</b><small>passés</small>';
   let h = `<div class="entete"><h1>Agré<span>gatix</span></h1><button class="roue" data-a="reglages" aria-label="Réglages">⚙</button></div>`;
   if (etat.accueilRefonte) h += carteReprise();
   h += `<section class="hero">${anneau(p.pc, compte)}<div class="hero-txt"><small>Parcours essentiel</small><b class="gd">${p.pc} %</b>
@@ -277,7 +277,7 @@ function carteProgramme() {
   }
   return `<div class="carte-prog" style="aspect-ratio:${L}/${H}">${out}</div>`;
 }
-const NOMS_COURTS = { 'arithmetique': 'Arithmétique', 'anneaux-polynomes': 'Polynômes', 'espaces-vectoriels': 'Espaces vectoriels', 'determinants-dualite': 'Déterminants', 'reduction': 'Réduction', 'quadratique-euclidien': 'Euclidien', 'reels-suites': 'Suites', 'series': 'Séries', 'fonctions': 'Fonctions', 'integration': 'Intégration', 'analyse-numerique': 'Num.', 'series-entieres': 'S. entières', 'suites-series-fonctions': 'Suites de fonctions', 'calcul-differentiel': 'Calc. diff.', 'equations-differentielles': 'Éq. diff.', 'geometrie-affine-euclidienne': 'Géom.', 'integrales-multiples': '∬', 'probabilites': 'Probas', 'theoremes-limites': 'Limites', 'logique-ensembles': 'Logique', 'algorithmique': 'Algo', 'topologie': 'Topologie', 'fourier': 'Fourier', 'courbes': 'Courbes', 'coniques': 'Coniques', 'groupes': 'Groupes' };
+const NOMS_COURTS = { 'arithmetique': 'Arithmétique', 'anneaux-polynomes': 'Polynômes', 'espaces-vectoriels': 'Espaces vectoriels', 'determinants-dualite': 'Déterminants', 'reduction': 'Réduction', 'quadratique-euclidien': 'Euclidien', 'reels-suites': 'Suites', 'series': 'Séries', 'fonctions': 'Fonctions', 'integration': 'Intégration', 'analyse-numerique': 'Num.', 'series-entieres': 'S. entières', 'suites-series-fonctions': 'Suites de fonctions', 'calcul-differentiel': 'Diff.', 'equations-differentielles': 'Éq. diff.', 'geometrie-affine-euclidienne': 'Géom.', 'integrales-multiples': '∬', 'probabilites': 'Probas', 'theoremes-limites': 'Lim.', 'logique-ensembles': 'Logique', 'algorithmique': 'Algo', 'topologie': 'Topologie', 'fourier': 'Fourier', 'courbes': 'Crb.', 'coniques': 'Con.', 'groupes': 'Groupes' };
 /* Force d'un chapitre : moitié cours validé, moitié cartes (la boîte 3 suffit d'ici l'écrit). */
 function force(ch) {
   const l = parChapitre[ch.id] || [], m = l.length ? l.reduce((t, c) => t + Math.min(3, suivi(c.id) ? suivi(c.id).b : 0), 0) / (3 * l.length) : 0;

@@ -15,6 +15,10 @@
        "t": "Une application linéaire $u$ envoie en général un vecteur sur un vecteur qui pointe dans une autre direction. Mais certaines directions sont privilégiées : un vecteur pris dans l'une d'elles est seulement étiré, rétréci ou retourné. Il reste sur sa droite. Ce sont les vecteurs propres, et le facteur d'étirement est la valeur propre."
       },
       {
+       "k": "labo",
+       "id": "vecteurs-propres"
+      },
+      {
        "k": "def",
        "titre": "Vecteur propre, valeur propre",
        "t": "Soit $E$ un espace vectoriel sur $K$ ($\\mathbb R$ ou $\\mathbb C$) et $u$ un endomorphisme de $E$, c'est-à-dire une application linéaire de $E$ dans $E$. Un vecteur $x$ est un **vecteur propre** de $u$ si $x \\neq 0$ et s'il existe un scalaire $\\lambda$ tel que $u(x) = \\lambda x$. On dit alors que $\\lambda$ est une **valeur propre** de $u$, et que $x$ est un vecteur propre associé à $\\lambda$.\n\nPour une matrice $A \\in M_n(K)$, c'est la même définition avec une colonne $X$ non nulle telle que $AX = \\lambda X$."
@@ -487,6 +491,10 @@
       {
        "k": "p",
        "t": "L'intérêt principal aux écrits : calculer $A^k$, étudier une suite récurrente linéaire, résoudre un système différentiel. Tout repose sur une identité très simple."
+      },
+      {
+       "k": "labo",
+       "id": "puissances"
       },
       {
        "k": "thm",

@@ -10,12 +10,14 @@ const POLICES = ['AMS-Regular', 'Caligraphic-Regular', 'Main-Bold', 'Main-Italic
 self.addEventListener('install', ev => {
   ev.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(SOCLE.concat(POLICES));
+    // « reload » : on ignore le cache HTTP, pour ne jamais mélanger deux versions de l'appli.
+    const frais = l => l.map(u => new Request(u, { cache: 'reload' }));
+    await cache.addAll(frais(SOCLE.concat(POLICES)));
     // Les fichiers de cartes sont listés par index.json : on les met tous en cache d'emblée.
-    const programme = await (await fetch('data/index.json')).json();
+    const programme = await (await fetch('data/index.json', { cache: 'reload' })).json();
     const lots = programme.domaines.flatMap(d => d.chapitres).filter(c => c.cartes).map(c => `data/cartes/${c.id}.json`);
     const cours = programme.domaines.flatMap(d => d.chapitres).filter(c => c.parcours).map(c => `data/parcours/${c.id}.json`);
-    await cache.addAll(lots.concat(cours));
+    await cache.addAll(frais(lots.concat(cours)));
     await self.skipWaiting();
   })());
 });

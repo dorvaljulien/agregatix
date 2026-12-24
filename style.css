@@ -179,7 +179,7 @@ code { background: var(--fond); border-radius: 5px; padding: 1px 5px; white-spac
 .haut-ch h1 { font-size: 20px; line-height: 1.25; }
 .haut-ch small { color: var(--doux); font-size: 12.5px; }
 .haut-ch .retour { width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--carte); font-size: 20px; }
-.haut-ch.collant { position: sticky; top: 0; z-index: 5; background: var(--fond); padding: 10px 0; margin: -10px 0 8px; }
+.haut-ch.collant { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--fond) 82%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); padding: 10px 16px; margin: -10px -16px 8px; }
 .haut-ch .avance { flex: 1; min-width: 0; }
 .haut-ch .avance small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
 .haut-ch .avance .barre i { background: var(--bon); }
@@ -367,3 +367,9 @@ input[type=range]::-moz-range-track { height: 8px; border-radius: 99px; backgrou
 .regles { margin: 6px 0 0; padding-left: 20px; font-size: 15px; } .regles li { margin-bottom: 10px; }
 .champ { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 15px; } .champ input { font: inherit; color: var(--texte); background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; padding: 9px 10px; width: 150px; color-scheme: dark; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Étapes numérotées dans les encadrés */
+.b-p ol, .bloc ol, .corrige ol { list-style: none; counter-reset: e; margin: 6px 0 8px; padding: 0; }
+.b-p ol > li, .bloc ol > li, .corrige ol > li { counter-increment: e; position: relative; padding: 1px 0 1px 30px; margin-bottom: 8px; }
+.b-p ol > li::before, .bloc ol > li::before, .corrige ol > li::before { content: counter(e); position: absolute; left: 0; top: 2px; width: 21px; height: 21px; border-radius: 50%; background: color-mix(in srgb, var(--k, var(--accent)) 24%, transparent); color: var(--k, var(--accent)); font: 700 12px/21px system-ui, sans-serif; text-align: center; }
+.fin .gros { margin-bottom: 10px; }

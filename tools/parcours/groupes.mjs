@@ -1,4 +1,4 @@
-import { r, chapitre, niveau, etape, p, def, thm, ex, att, met, fig, vf, qcm } from './_outils.mjs';
+import { r, chapitre, niveau, etape, p, def, thm, ex, att, met, fig, labo, vf, qcm } from './_outils.mjs';
 
 // Carré ABCD de centre O : ses quatre axes de symétrie. Sert au groupe diédral D₄.
 const CARRE = {
@@ -147,6 +147,7 @@ Le groupe est **abélien** (ou commutatif) si de plus $gh = hg$ pour tous $g, h$
 - Un groupe cyclique d'ordre $n$ a, pour chaque diviseur $d$ de $n$, **exactement un** sous-groupe d'ordre $d$, et il est cyclique. Il n'en a pas d'autre.`),
       ex(r`$\mathbb Z/12\mathbb Z$ a $\varphi(12) = 4$ générateurs : les classes de $1, 5, 7, 11$. Son unique sous-groupe d'ordre $3$ est $\{\bar 0, \bar 4, \bar 8\}$.`),
       att(r`$\mathbb Z/2\mathbb Z \times \mathbb Z/2\mathbb Z$ a $4$ éléments mais n'est pas cyclique : tous ses éléments non nuls sont d'ordre $2$, aucun n'est d'ordre $4$. Avoir $n$ éléments ne suffit pas pour être isomorphe à $\mathbb Z/n\mathbb Z$.`),
+      labo('cyclique'),
     ], [
       qcm(r`Combien la classe de $k$ peut-elle prendre de valeurs pour engendrer $\mathbb Z/10\mathbb Z$ ?`,
         [r`$4$`, r`$5$`, r`$9$`, r`$10$`],
@@ -297,6 +298,7 @@ Exemple : les rotations qui laissent un cube stable agissent sur ses $6$ faces, 
 
     etape(r`Permutations et cycles`, [
       p(r`Une permutation de $\{1, \dots, n\}$ est une façon de mélanger ces nombres. Elles forment le groupe $\mathfrak S_n$, à $n!$ éléments, pour la composition. Pour les écrire, on suit chaque nombre : où il va, puis où va son image, jusqu'à revenir au point de départ. On découvre ainsi des « cycles ».`),
+      labo('permutations'),
       def(r`Cycle`, r`Si $a_1, \dots, a_k$ sont distincts, le **cycle** $(a_1\,a_2\,\dots\,a_k)$ envoie $a_1$ sur $a_2$, $a_2$ sur $a_3$, …, $a_k$ sur $a_1$, et fixe tout le reste. C'est un $k$-cycle ; un $2$-cycle s'appelle une **transposition**. Son **support** est $\{a_1, \dots, a_k\}$.`),
       thm(r`Décomposition en cycles`, r`Toute permutation s'écrit comme produit de cycles à **supports disjoints**, de façon unique à l'ordre près. Des cycles à supports disjoints commutent. L'**ordre** de la permutation est le **ppcm** des longueurs de ses cycles.`),
       ex(r`$\sigma$ envoie $1 \to 3$, $2 \to 5$, $3 \to 4$, $4 \to 1$, $5 \to 2$. En suivant $1$ : $1 \to 3 \to 4 \to 1$. Puis $2 \to 5 \to 2$. Donc $\sigma = (1\,3\,4)(2\,5)$, d'ordre $\mathrm{ppcm}(3, 2) = 6$.`),

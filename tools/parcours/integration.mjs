@@ -1,4 +1,4 @@
-import { r, chapitre, niveau, etape, p, def, thm, ex, att, met, fig, vf, qcm } from './_outils.mjs';
+import { r, chapitre, niveau, etape, p, def, thm, ex, att, met, fig, labo, vf, qcm } from './_outils.mjs';
 
 const AIRE_SIGNEE = {
   x: [-0.4, 6.9], y: [-1.4, 1.4],
@@ -123,6 +123,7 @@ export default chapitre(
 
     etape(r`Sommes de Riemann`, [
       p(r`On découpe $[a, b]$ en $n$ morceaux de même longueur $\frac{b - a}{n}$, et sur chaque morceau on remplace $f$ par sa valeur en un bout : on obtient une somme d'aires de rectangles. Quand $n$ grandit, cette somme tend vers l'intégrale.`),
+      labo('riemann'),
       thm(r`Sommes de Riemann`, r`Si $f$ est continue par morceaux sur $[a, b]$ : $$\frac{b - a}{n}\sum_{k=0}^{n-1} f\left(a + k\,\frac{b - a}{n}\right) \xrightarrow[n \to +\infty]{} \int_a^b f(t)\,\mathrm dt.$$ C'est aussi vrai avec $k$ allant de $1$ à $n$. Le cas le plus courant est $[0, 1]$ : $$\frac1n\sum_{k=1}^{n} f\left(\frac kn\right) \to \int_0^1 f(t)\,\mathrm dt.$$`),
       fig(RIEMANN),
       met(r`Reconnaître une somme de Riemann`, r`Devant une somme $\sum_{k=1}^n$ dont on cherche la limite : mettre $\frac1n$ en facteur, et faire apparaître $\frac kn$ partout dans le terme général. Par exemple : $$\sum_{k=1}^n \frac{n}{n^2 + k^2} = \frac1n\sum_{k=1}^n \frac{1}{1 + (k/n)^2} \to \int_0^1 \frac{\mathrm dt}{1 + t^2} = \frac\pi4.$$`),
@@ -285,6 +286,7 @@ export default chapitre(
 
     etape(r`Le problème : la convergence simple ne suffit pas`, [
       p(r`On a une suite de fonctions $(f_n)$ qui converge simplement vers $f$ (pour chaque $t$, $f_n(t) \to f(t)$), et on aimerait conclure que $\int f_n \to \int f$. C'est faux en général : de l'aire peut « s'échapper », soit dans un pic de plus en plus fin, soit vers l'infini.`),
+      labo('domination'),
       ex(r`Sur $[0, 1]$, soit $f_n$ la bosse triangulaire de base $\left[0, \frac2n\right]$ et de sommet $\left(\frac1n, n\right)$, nulle ailleurs. Son aire vaut $\frac12 \times \frac2n \times n = 1$. Mais pour chaque $t > 0$ fixé, dès que $\frac2n < t$, on a $f_n(t) = 0$ ; et $f_n(0) = 0$. La limite simple est la fonction nulle.`, r`La bosse qui s'écrase contre l'axe`),
       fig(BOSSES),
       thm(r`Convergence uniforme sur un segment`, r`Si $(f_n)$ converge **uniformément** vers $f$ sur le **segment** $[a, b]$, alors $\int_a^b f_n \to \int_a^b f$. La preuve tient en une ligne : $\left|\int_a^b f_n - \int_a^b f\right| \le (b - a)\,\sup_{[a,b]}|f_n - f|$.`),

@@ -301,6 +301,10 @@
       {
        "k": "att",
        "t": "$\\mathbb Z/2\\mathbb Z \\times \\mathbb Z/2\\mathbb Z$ a $4$ éléments mais n'est pas cyclique : tous ses éléments non nuls sont d'ordre $2$, aucun n'est d'ordre $4$. Avoir $n$ éléments ne suffit pas pour être isomorphe à $\\mathbb Z/n\\mathbb Z$."
+      },
+      {
+       "k": "labo",
+       "id": "cyclique"
       }
      ],
      "quiz": [
@@ -793,6 +797,10 @@
       {
        "k": "p",
        "t": "Une permutation de $\\{1, \\dots, n\\}$ est une façon de mélanger ces nombres. Elles forment le groupe $\\mathfrak S_n$, à $n!$ éléments, pour la composition. Pour les écrire, on suit chaque nombre : où il va, puis où va son image, jusqu'à revenir au point de départ. On découvre ainsi des « cycles »."
+      },
+      {
+       "k": "labo",
+       "id": "permutations"
       },
       {
        "k": "def",

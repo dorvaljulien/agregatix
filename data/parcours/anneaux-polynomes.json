@@ -475,6 +475,10 @@
        "t": "Par deux points d'abscisses distinctes passe une unique droite, par trois points une unique parabole (ou droite). En général : on se donne $n + 1$ abscisses **distinctes** $x_0, \\dots, x_n$ et des valeurs $y_0, \\dots, y_n$, et on cherche un polynôme $P$ de degré au plus $n$ tel que $P(x_i) = y_i$ pour tout $i$."
       },
       {
+       "k": "labo",
+       "id": "lagrange"
+      },
+      {
        "k": "thm",
        "titre": "Existence et unicité",
        "t": "Un tel polynôme existe et il est **unique**. Unicité : la différence de deux solutions est de degré au plus $n$ et a $n + 1$ racines, donc elle est nulle."

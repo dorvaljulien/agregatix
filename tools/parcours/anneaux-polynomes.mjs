@@ -1,4 +1,4 @@
-import { r, chapitre, niveau, etape, p, def, thm, ex, att, met, vf, qcm } from './_outils.mjs';
+import { r, chapitre, niveau, etape, p, def, thm, ex, att, met, labo, vf, qcm } from './_outils.mjs';
 
 export default chapitre(
   r`Les polynômes reviennent dans un sujet sur trois : racines, factorisation, interpolation, polynômes de matrices. Ce parcours se concentre sur les polynômes à coefficients dans $K = \mathbb R$ ou $\mathbb C$ : division euclidienne, racines et multiplicité, factorisation, puis interpolation de Lagrange, très fréquente aux écrits.`,
@@ -157,6 +157,7 @@ export default chapitre(
 
     etape(r`Le problème et sa solution`, [
       p(r`Par deux points d'abscisses distinctes passe une unique droite, par trois points une unique parabole (ou droite). En général : on se donne $n + 1$ abscisses **distinctes** $x_0, \dots, x_n$ et des valeurs $y_0, \dots, y_n$, et on cherche un polynôme $P$ de degré au plus $n$ tel que $P(x_i) = y_i$ pour tout $i$.`),
+      labo('lagrange'),
       thm(r`Existence et unicité`, r`Un tel polynôme existe et il est **unique**. Unicité : la différence de deux solutions est de degré au plus $n$ et a $n + 1$ racines, donc elle est nulle.`),
       def(r`Polynômes de Lagrange`, r`Pour chaque $i$, on pose $$L_i = \prod_{j \neq i} \frac{X - x_j}{x_i - x_j}.$$ $L_i$ est de degré $n$, vaut $1$ en $x_i$ et $0$ en tous les autres $x_j$.`),
       thm(r`La formule`, r`Le polynôme cherché est $P = y_0L_0 + y_1L_1 + \dots + y_nL_n$ : en $x_k$, seul le terme $y_kL_k(x_k) = y_k$ survit.`),

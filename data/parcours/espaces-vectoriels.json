@@ -245,6 +245,10 @@
       {
        "k": "ex",
        "t": "La dérivation $D : P \\mapsto P'$ sur $\\mathbb R_n[X]$ : $\\ker D$ est formé des constantes (dimension $1$), et $\\mathrm{Im}\\,D = \\mathbb R_{n-1}[X]$ (dimension $n$). $D$ n'est ni injective ni surjective."
+      },
+      {
+       "k": "labo",
+       "id": "noyau-image"
       }
      ],
      "quiz": [

@@ -184,6 +184,10 @@
       {
        "k": "att",
        "t": "Une norme plus **petite** donne une boule plus **grande** : comme $\\|x\\|_\\infty \\le \\|x\\|_1$, être de norme $\\le 1$ pour $\\|\\cdot\\|_1$ est plus exigeant. C'est pourquoi le losange ($\\|\\cdot\\|_1$) est à l'intérieur du carré ($\\|\\cdot\\|_\\infty$)."
+      },
+      {
+       "k": "labo",
+       "id": "normes"
       }
      ],
      "quiz": [

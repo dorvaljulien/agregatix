@@ -73,7 +73,10 @@ class Crayon {
     this.x.globalAlpha = 1;
   }
   seg(a, b, c, o = {}) { this.ligne([a, b], c, o); }
-  droite(p, d, c, o = {}) { const n = 3 * (this.x1 - this.x0 + this.y1 - this.y0) / (Math.hypot(...d) || 1); this.seg([p[0] - n * d[0], p[1] - n * d[1]], [p[0] + n * d[0], p[1] + n * d[1]], c, o); }
+  droite(p, d, c, o = {}) {                            // sans passer par chemin(), qui borne les ordonnées et fausserait la pente
+    const n = 3 * (this.x1 - this.x0 + this.y1 - this.y0) / (Math.hypot(...d) || 1), k = this.x; this.style(c, o.e || 2.4, o.tirets, o.alpha);
+    k.beginPath(); k.moveTo(this.X(p[0] - n * d[0]), this.Y(p[1] - n * d[1])); k.lineTo(this.X(p[0] + n * d[0]), this.Y(p[1] + n * d[1])); k.stroke(); k.globalAlpha = 1;
+  }
   fleche(a, b, c, o = {}) {
     const k = this.x, A = [this.X(a[0]), this.Y(a[1])], B = [this.X(b[0]), this.Y(b[1])], l = Math.hypot(B[0] - A[0], B[1] - A[1]);
     if (l < 3) return this.point(b, c, 3);
@@ -87,7 +90,7 @@ class Crayon {
   texte(p, t, c = 't', o = {}) {
     const k = this.x; k.font = o.police || 'italic 15px Georgia, serif'; k.textAlign = o.al || 'left'; k.globalAlpha = 1; k.setLineDash([]);
     const X = this.X(p[0]) + (o.dx || 0), Y = this.Y(p[1]) + (o.dy || 0);
-    k.strokeStyle = COUL.fond; k.lineWidth = 4; k.lineJoin = 'round'; k.strokeText(t, X, Y); k.fillStyle = COUL[c] || c; k.fillText(t, X, Y);
+    k.strokeStyle = COUL.fond; k.lineWidth = 4; k.lineJoin = 'round'; if (c !== 'fond') k.strokeText(t, X, Y); k.fillStyle = COUL[c] || c; k.fillText(t, X, Y);
   }
   etiquette(X, Y, t, c = 't', al = 'left') { const k = this.x; k.font = '600 13px system-ui, sans-serif'; k.textAlign = al; k.globalAlpha = 1; k.setLineDash([]); k.strokeStyle = COUL.fond; k.lineWidth = 4; k.strokeText(t, X, Y); k.fillStyle = COUL[c] || c; k.fillText(t, X, Y); }
 }

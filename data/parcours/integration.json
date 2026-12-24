@@ -258,6 +258,10 @@
        "t": "On découpe $[a, b]$ en $n$ morceaux de même longueur $\\frac{b - a}{n}$, et sur chaque morceau on remplace $f$ par sa valeur en un bout : on obtient une somme d'aires de rectangles. Quand $n$ grandit, cette somme tend vers l'intégrale."
       },
       {
+       "k": "labo",
+       "id": "riemann"
+      },
+      {
        "k": "thm",
        "titre": "Sommes de Riemann",
        "t": "Si $f$ est continue par morceaux sur $[a, b]$ : $$\\frac{b - a}{n}\\sum_{k=0}^{n-1} f\\left(a + k\\,\\frac{b - a}{n}\\right) \\xrightarrow[n \\to +\\infty]{} \\int_a^b f(t)\\,\\mathrm dt.$$ C'est aussi vrai avec $k$ allant de $1$ à $n$. Le cas le plus courant est $[0, 1]$ : $$\\frac1n\\sum_{k=1}^{n} f\\left(\\frac kn\\right) \\to \\int_0^1 f(t)\\,\\mathrm dt.$$"
@@ -987,6 +991,10 @@
       {
        "k": "p",
        "t": "On a une suite de fonctions $(f_n)$ qui converge simplement vers $f$ (pour chaque $t$, $f_n(t) \\to f(t)$), et on aimerait conclure que $\\int f_n \\to \\int f$. C'est faux en général : de l'aire peut « s'échapper », soit dans un pic de plus en plus fin, soit vers l'infini."
+      },
+      {
+       "k": "labo",
+       "id": "domination"
       },
       {
        "k": "ex",

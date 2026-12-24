@@ -1,4 +1,4 @@
-import { r, chapitre, niveau, etape, p, def, thm, ex, att, met, vf, qcm } from './_outils.mjs';
+import { r, chapitre, niveau, etape, p, def, thm, ex, att, met, labo, vf, qcm } from './_outils.mjs';
 
 export default chapitre(
   r`C'est le chapitre le plus présent aux écrits : il sert dans presque toutes les questions d'algèbre, et souvent en analyse (espaces de fonctions, de suites, de polynômes). On reprend les bases dans l'ordre : familles et dimension, applications linéaires et théorème du rang, puis matrices et changement de base.`,
@@ -89,6 +89,7 @@ Contre-exemples : $x \mapsto x + 1$ (elle n'envoie pas $0$ sur $0$), $x \mapsto 
       p(r`Pourquoi le noyau suffit pour l'injectivité : $f(x) = f(y)$ équivaut à $f(x - y) = 0$, c'est-à-dire à $x - y \in \ker f$. Si le noyau est réduit à $\{0\}$, cela force $x = y$.`),
       met(r`Calculer une image`, r`Si $(e_1, \dots, e_n)$ est une base de $E$, alors $\mathrm{Im}\,f = \mathrm{Vect}\big(f(e_1), \dots, f(e_n)\big)$. Pour une matrice, l'image est engendrée par ses colonnes.`),
       ex(r`La dérivation $D : P \mapsto P'$ sur $\mathbb R_n[X]$ : $\ker D$ est formé des constantes (dimension $1$), et $\mathrm{Im}\,D = \mathbb R_{n-1}[X]$ (dimension $n$). $D$ n'est ni injective ni surjective.`),
+      labo('noyau-image'),
     ], [
       qcm(r`Le noyau de $f : (x, y, z) \mapsto x + y + z$, de $\mathbb R^3$ dans $\mathbb R$, est :`,
         [r`un plan`, r`une droite`, r`$\{0\}$`, r`$\mathbb R^3$`],

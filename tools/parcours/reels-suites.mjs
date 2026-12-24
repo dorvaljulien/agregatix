@@ -1,4 +1,4 @@
-import { r, chapitre, niveau, etape, p, def, thm, ex, att, met, fig, vf, qcm } from './_outils.mjs';
+import { r, chapitre, niveau, etape, p, def, thm, ex, att, met, fig, labo, vf, qcm } from './_outils.mjs';
 
 const ESCALIER = {
   x: [-0.3, 2.6], y: [-0.3, 2.6],
@@ -24,6 +24,7 @@ export default chapitre(
 
     etape(r`La définition, en mots puis en symboles`, [
       p(r`Dire que $(u_n)$ tend vers $\ell$, c'est dire que $u_n$ finit par être aussi proche de $\ell$ qu'on veut. « Aussi proche qu'on veut » : on se donne une tolérance $\varepsilon > 0$, aussi petite qu'on veut. « Finit par » : à partir d'un certain rang $N$, qui a le droit de dépendre de $\varepsilon$.`),
+      labo('epsilon-n'),
       def(r`Suite convergente`, r`$(u_n)$ converge vers $\ell \in \mathbb R$ si $$\forall \varepsilon > 0,\ \exists N \in \mathbb N,\ \forall n \ge N,\ |u_n - \ell| \le \varepsilon.$$ La limite, quand elle existe, est unique. Une suite qui ne converge pas est dite divergente.`),
       def(r`Limite infinie`, r`$u_n \to +\infty$ si $\forall A \in \mathbb R,\ \exists N,\ \forall n \ge N,\ u_n \ge A$ : la suite finit par dépasser définitivement n'importe quel seuil.`),
       att(r`L'ordre des quantificateurs compte : $N$ vient **après** $\varepsilon$. Et « tendre vers $+\infty$ » n'est pas « ne pas être majorée » : la suite $0, 1, 0, 2, 0, 3, \dots$ n'est pas majorée, mais ne tend pas vers $+\infty$, car elle revient sans cesse à $0$.`),
@@ -139,6 +140,7 @@ Version avec les suites : $M$ majore $A$, et il existe une suite d'éléments de
 
     etape(r`Le cadre et les limites possibles`, [
       p(r`On se donne une fonction $f$ et un premier terme $u_0$, et on définit $u_{n+1} = f(u_n)$. Première question, souvent oubliée : la suite est-elle bien définie ? Il faut que chaque $u_n$ reste dans le domaine de définition de $f$.`),
+      labo('cobweb'),
       def(r`Intervalle stable`, r`Un intervalle $I$ est **stable** par $f$ si $f(I) \subset I$. Si $u_0 \in I$ et si $I$ est stable, une récurrence immédiate montre que tous les $u_n$ sont dans $I$ : la suite est bien définie, et on sait où elle se trouve.`),
       thm(r`Une limite est un point fixe`, r`Si $u_n \to \ell$, si $\ell \in I$ et si $f$ est **continue** en $\ell$, alors $f(\ell) = \ell$ : la limite est un **point fixe** de $f$. On l'obtient en passant à la limite dans $u_{n+1} = f(u_n)$.`),
       att(r`Ce résultat ne prouve pas la convergence. Il dit seulement : « si la suite converge, c'est vers un point fixe ». Il sert à identifier la limite, ou à prouver une divergence quand $f$ n'a aucun point fixe.`),
@@ -178,6 +180,7 @@ Version avec les suites : $M$ majore $A$, et il existe une suite d'éléments de
       thm(r`Point fixe attractif`, r`Supposons $f$ dérivable sur un intervalle stable $I$, avec $|f'(x)| \le k < 1$ pour tout $x \in I$, et $\ell \in I$ un point fixe. Alors $$|u_{n+1} - \ell| = |f(u_n) - f(\ell)| \le k\,|u_n - \ell|,$$ donc $|u_n - \ell| \le k^n\,|u_0 - \ell|$. La suite converge vers $\ell$, au moins aussi vite qu'une suite géométrique de raison $k$.`),
       p(r`L'outil est l'**inégalité des accroissements finis** : si $|f'| \le k$ sur un intervalle, alors $|f(x) - f(y)| \le k|x - y|$ pour $x, y$ dans cet intervalle. On obtient la convergence, mais aussi une **majoration de l'erreur**, ce que les écrits demandent souvent : « à partir de quel rang $u_n$ est-il une valeur approchée de $\ell$ à $10^{-3}$ près ? ».`),
       att(r`Si $|f'(\ell)| > 1$, le point fixe est **répulsif** : la suite ne peut pas converger vers $\ell$, sauf si elle tombe exactement dessus.`),
+      labo('newton'),
     ], [
       qcm(r`Pour $u_{n+1} = \frac{u_n}{2} + 1$ et $u_0 = 0$, l'écart $|u_n - 2|$ vaut :`,
         [r`$\frac{2}{2^n}$`, r`$\frac{1}{2^n}$`, r`$\frac2n$`, r`$\frac{1}{2^{n+1}}$`],

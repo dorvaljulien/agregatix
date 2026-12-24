@@ -1,4 +1,4 @@
-import { r, chapitre, niveau, etape, p, def, thm, ex, att, met, vf, qcm } from './_outils.mjs';
+import { r, chapitre, niveau, etape, p, def, thm, ex, att, met, labo, vf, qcm } from './_outils.mjs';
 
 export default chapitre(
   r`Réduire un endomorphisme, c'est trouver une base dans laquelle sa matrice est la plus simple possible : diagonale si on peut, triangulaire sinon. Avec les espaces vectoriels, c'est le chapitre le plus présent aux écrits : presque chaque sujet d'algèbre contient un « montrer que $A$ est diagonalisable » ou un « calculer $A^n$ ». On repart de la définition d'une valeur propre.`,
@@ -8,6 +8,7 @@ export default chapitre(
 
     etape(r`L'idée : des directions qui ne tournent pas`, [
       p(r`Une application linéaire $u$ envoie en général un vecteur sur un vecteur qui pointe dans une autre direction. Mais certaines directions sont privilégiées : un vecteur pris dans l'une d'elles est seulement étiré, rétréci ou retourné. Il reste sur sa droite. Ce sont les vecteurs propres, et le facteur d'étirement est la valeur propre.`),
+      labo('vecteurs-propres'),
       def(r`Vecteur propre, valeur propre`, r`Soit $E$ un espace vectoriel sur $K$ ($\mathbb R$ ou $\mathbb C$) et $u$ un endomorphisme de $E$, c'est-à-dire une application linéaire de $E$ dans $E$. Un vecteur $x$ est un **vecteur propre** de $u$ si $x \neq 0$ et s'il existe un scalaire $\lambda$ tel que $u(x) = \lambda x$. On dit alors que $\lambda$ est une **valeur propre** de $u$, et que $x$ est un vecteur propre associé à $\lambda$.
 
 Pour une matrice $A \in M_n(K)$, c'est la même définition avec une colonne $X$ non nulle telle que $AX = \lambda X$.`),
@@ -164,6 +165,7 @@ De façon équivalente : $\chi_u$ est scindé **et** $\dim E_\lambda = m(\lambda
 
     etape(r`À quoi ça sert : les puissances`, [
       p(r`L'intérêt principal aux écrits : calculer $A^k$, étudier une suite récurrente linéaire, résoudre un système différentiel. Tout repose sur une identité très simple.`),
+      labo('puissances'),
       thm(r`Puissances d'une matrice diagonalisable`, r`Si $A = PDP^{-1}$, alors $A^k = PD^kP^{-1}$ pour tout $k \in \mathbb N$, et $D^k$ s'obtient en élevant chaque coefficient diagonal à la puissance $k$.`),
       p(r`Pourquoi : $A^2 = PDP^{-1}PDP^{-1} = PD^2P^{-1}$, car le $P^{-1}P$ du milieu vaut $I_n$. Par récurrence, cela marche pour tout $k$.`),
       ex(r`Avec $A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$ : $A^k = P\begin{pmatrix} 3^k & 0 \\ 0 & (-1)^k \end{pmatrix}P^{-1}$. Sans aucun calcul de plus, on sait déjà que $\mathrm{tr}(A^k) = 3^k + (-1)^k$ et $\det(A^k) = (-3)^k$.`),

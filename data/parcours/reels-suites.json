@@ -15,6 +15,10 @@
        "t": "Dire que $(u_n)$ tend vers $\\ell$, c'est dire que $u_n$ finit par être aussi proche de $\\ell$ qu'on veut. « Aussi proche qu'on veut » : on se donne une tolérance $\\varepsilon > 0$, aussi petite qu'on veut. « Finit par » : à partir d'un certain rang $N$, qui a le droit de dépendre de $\\varepsilon$."
       },
       {
+       "k": "labo",
+       "id": "epsilon-n"
+      },
+      {
        "k": "def",
        "titre": "Suite convergente",
        "t": "$(u_n)$ converge vers $\\ell \\in \\mathbb R$ si $$\\forall \\varepsilon > 0,\\ \\exists N \\in \\mathbb N,\\ \\forall n \\ge N,\\ |u_n - \\ell| \\le \\varepsilon.$$ La limite, quand elle existe, est unique. Une suite qui ne converge pas est dite divergente."
@@ -369,6 +373,10 @@
        "t": "On se donne une fonction $f$ et un premier terme $u_0$, et on définit $u_{n+1} = f(u_n)$. Première question, souvent oubliée : la suite est-elle bien définie ? Il faut que chaque $u_n$ reste dans le domaine de définition de $f$."
       },
       {
+       "k": "labo",
+       "id": "cobweb"
+      },
+      {
        "k": "def",
        "titre": "Intervalle stable",
        "t": "Un intervalle $I$ est **stable** par $f$ si $f(I) \\subset I$. Si $u_0 \\in I$ et si $I$ est stable, une récurrence immédiate montre que tous les $u_n$ sont dans $I$ : la suite est bien définie, et on sait où elle se trouve."
@@ -663,6 +671,10 @@
       {
        "k": "att",
        "t": "Si $|f'(\\ell)| > 1$, le point fixe est **répulsif** : la suite ne peut pas converger vers $\\ell$, sauf si elle tombe exactement dessus."
+      },
+      {
+       "k": "labo",
+       "id": "newton"
       }
      ],
      "quiz": [

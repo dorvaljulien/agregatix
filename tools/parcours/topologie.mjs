@@ -1,4 +1,4 @@
-import { r, chapitre, niveau, etape, p, def, thm, ex, att, met, fig, vf, qcm } from './_outils.mjs';
+import { r, chapitre, niveau, etape, p, def, thm, ex, att, met, fig, labo, vf, qcm } from './_outils.mjs';
 
 const BOULES = {
   x: [-1.6, 1.6], y: [-1.4, 1.4], unites: false,
@@ -51,6 +51,7 @@ Pour $x = (3, -4)$ : $\|x\|_1 = 7$, $\|x\|_2 = 5$, $\|x\|_\infty = 4$.`, r`Les t
       p(r`Pour $\|\cdot\|_2$, la boule unité est le disque habituel. Pour $\|\cdot\|_\infty$, la condition $\max(|x|, |y|) \le 1$ donne le carré $[-1, 1]^2$. Pour $\|\cdot\|_1$, la condition $|x| + |y| \le 1$ donne un losange.`),
       thm(r`Comparaison des trois normes`, r`Pour tout $x \in \mathbb R^n$ : $$\|x\|_\infty \le \|x\|_2 \le \|x\|_1 \le n\,\|x\|_\infty.$$`),
       att(r`Une norme plus **petite** donne une boule plus **grande** : comme $\|x\|_\infty \le \|x\|_1$, être de norme $\le 1$ pour $\|\cdot\|_1$ est plus exigeant. C'est pourquoi le losange ($\|\cdot\|_1$) est à l'intérieur du carré ($\|\cdot\|_\infty$).`),
+      labo('normes'),
     ], [
       qcm(r`La boule unité fermée de $\|\cdot\|_\infty$ dans $\mathbb R^2$ est :`,
         [r`le carré $[-1, 1]^2$`, r`le disque de centre $0$ et de rayon $1$`, r`le losange $|x| + |y| \le 1$`, r`le carré $[0, 1]^2$`],

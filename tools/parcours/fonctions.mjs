@@ -1,4 +1,4 @@
-import { r, chapitre, niveau, etape, p, def, thm, ex, att, met, fig, vf, qcm } from './_outils.mjs';
+import { r, chapitre, niveau, etape, p, def, thm, ex, att, met, fig, labo, vf, qcm } from './_outils.mjs';
 
 // f(x) = 0,2 + 2,4x − 2,4x² + 0,7x³ sur [0 ; 2,2] : la droite y = 0,85 est atteinte trois fois.
 const TVI = {
@@ -201,6 +201,7 @@ Exemple : $f(x) = x^n + x - 1$ sur $[0, 1]$ vaut $-1$ en $0$ et $1$ en $1$, et e
       fig(TAF),
       att(r`C'est faux pour les fonctions à valeurs **complexes**. $f(t) = e^{it}$ vérifie $f(0) = f(2\pi)$, mais $f'(t) = ie^{it}$ ne s'annule jamais. Pour les fonctions complexes, il ne reste que l'**inégalité** des accroissements finis (étape suivante).`),
       met(r`Rolle en cascade`, r`Si un polynôme réel $P$ a $n$ racines réelles distinctes, Rolle appliqué entre deux racines consécutives fournit $n - 1$ racines distinctes de $P'$. C'est l'argument clé pour les racines des polynômes de Legendre.`),
+      labo('accroissements-finis'),
     ], [
       vf(r`Le théorème de Rolle est vrai pour les fonctions à valeurs complexes.`, false,
         r`$e^{it}$ prend la même valeur en $0$ et en $2\pi$, mais sa dérivée ne s'annule pas.`),
@@ -290,6 +291,7 @@ Exemple : $f(x) = x^n + x - 1$ sur $[0, 1]$ vaut $-1$ en $0$ et $1$ en $1$, et e
 Exemple : $e^{\sin x}$ à l'ordre $3$. Avec $u = \sin x = x - \frac{x^3}{6} + o(x^3)$ : $$e^u = 1 + u + \frac{u^2}{2} + \frac{u^3}{6} + o(u^3) = 1 + x + \frac{x^2}{2} + o(x^3),$$ les termes en $x^3$ se compensant ($-\frac16 + \frac16$).`),
       ex(r`$\lim_{x \to 0}\left(\frac{1}{\sin^2 x} - \frac{1}{x^2}\right) = \frac13$. En effet $\sin^2 x = x^2\left(1 - \frac{x^2}{3} + o(x^2)\right)$, donc $\frac{1}{\sin^2 x} = \frac{1}{x^2}\left(1 + \frac{x^2}{3} + o(x^2)\right) = \frac{1}{x^2} + \frac13 + o(1)$.`),
       att(r`Un développement limité à l'ordre $2$ n'entraîne pas la dérivabilité seconde. $x^3\sin\frac1x$ (prolongée par $0$) vérifie $f(x) = o(x^2)$, donc a un développement limité à l'ordre $2$ (nul), mais $f''(0)$ n'existe pas. L'ordre $1$, en revanche, équivaut à la dérivabilité.`),
+      labo('taylor'),
     ], [
       qcm(r`$\lim_{x \to 0} \dfrac{e^x - 1 - x}{x^2}$ vaut :`,
         [r`$\frac12$`, r`$0$`, r`$1$`, r`$+\infty$`],
@@ -327,6 +329,7 @@ Cas particulier : $f'(a) = 0$ et $f''(a) > 0$ donnent un minimum local strict. L
 
     etape(r`Définition : la courbe sous ses cordes`, [
       p(r`Une fonction convexe a une courbe « en forme de bol » : quand on relie deux points de la courbe par un segment (une corde), la courbe reste en dessous de ce segment entre ces deux points.`),
+      labo('convexite'),
       def(r`Fonction convexe`, r`$f$ est convexe sur l'intervalle $I$ si, pour tous $x, y \in I$ et tout $\lambda \in [0, 1]$ : $$f(\lambda x + (1 - \lambda)y) \le \lambda f(x) + (1 - \lambda)f(y).$$ Cela revient à dire que l'**épigraphe** (la région au-dessus de la courbe) est convexe. $f$ est concave si $-f$ est convexe.`),
       thm(r`Inégalité des pentes`, r`$f$ est convexe si et seulement si, pour tout $a \in I$, la pente $x \mapsto \frac{f(x) - f(a)}{x - a}$ est croissante sur $I$ privé de $a$.`),
       fig(CONVEXE),

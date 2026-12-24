@@ -623,6 +623,10 @@
        "k": "met",
        "titre": "Rolle en cascade",
        "t": "Si un polynôme réel $P$ a $n$ racines réelles distinctes, Rolle appliqué entre deux racines consécutives fournit $n - 1$ racines distinctes de $P'$. C'est l'argument clé pour les racines des polynômes de Legendre."
+      },
+      {
+       "k": "labo",
+       "id": "accroissements-finis"
       }
      ],
      "quiz": [
@@ -886,6 +890,10 @@
       {
        "k": "att",
        "t": "Un développement limité à l'ordre $2$ n'entraîne pas la dérivabilité seconde. $x^3\\sin\\frac1x$ (prolongée par $0$) vérifie $f(x) = o(x^2)$, donc a un développement limité à l'ordre $2$ (nul), mais $f''(0)$ n'existe pas. L'ordre $1$, en revanche, équivaut à la dérivabilité."
+      },
+      {
+       "k": "labo",
+       "id": "taylor"
       }
      ],
      "quiz": [
@@ -983,6 +991,10 @@
       {
        "k": "p",
        "t": "Une fonction convexe a une courbe « en forme de bol » : quand on relie deux points de la courbe par un segment (une corde), la courbe reste en dessous de ce segment entre ces deux points."
+      },
+      {
+       "k": "labo",
+       "id": "convexite"
       },
       {
        "k": "def",

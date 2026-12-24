@@ -46,15 +46,17 @@ function fmt(texte) {
   }).join('');
 }
 function fmtTexte(texte) {
-  return texte.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/g).map(bout => {
-    const bloc = bout.startsWith('$$');
-    if (bout.startsWith('$') && bout.length > 2) {
-      const tex = bloc ? bout.slice(2, -2) : bout.slice(1, -1);
-      try { return katex.renderToString(tex, { displayMode: bloc, throwOnError: false }); }
-      catch (e) { return echapper(bout); }
-    }
-    return echapper(bout).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+  // Les formules sont mises de côté pendant le traitement du gras, qui peut ainsi en contenir.
+  const formules = [];
+  const t = texte.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/g).map(bout => {
+    if (!bout.startsWith('$') || bout.length < 3) return echapper(bout);
+    const affiche = bout.startsWith('$$');
+    let h;
+    try { h = katex.renderToString(affiche ? bout.slice(2, -2) : bout.slice(1, -1), { displayMode: affiche, throwOnError: false }); }
+    catch (e) { h = echapper(bout); }
+    return `\u0001${formules.push(h) - 1}\u0001`;
   }).join('');
+  return t.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>').replace(/\u0001(\d+)\u0001/g, (_, i) => formules[i]);
 }
 
 /* ---------- Figures ----------
@@ -278,14 +280,26 @@ const niveauxFaits = ch => Array.from({ length: ch.parcours || 0 }, (_, i) => et
 const etoiles = (e, total = 3) => `<span class="etoiles" aria-label="${e} étoile${e > 1 ? 's' : ''} sur ${total}">${'★'.repeat(e)}<i>${'★'.repeat(total - e)}</i></span>`;
 const ETIQUETTES = { def: 'Définition', thm: 'À retenir', ex: 'Exemple', att: 'Piège', met: 'Méthode' };
 
-/* Texte de cours : ligne vide = nouveau paragraphe, lignes « - » = liste. */
+/* Étapes numérotées écrites à la suite (« 1. … 2. … 3. … ») : renvoie [introduction, étapes], ou null. Les formules sont protégées. */
+function etapesNumerotees(l) {
+  const f = [], m = l.replace(/\$[^$]+\$/g, x => `\u0002${f.push(x) - 1}\u0002`), pos = [];
+  for (let n = 1, de = 0; ; n++) {
+    const r = new RegExp(`(^|\\s)${n}\\. (?=\\S)`, 'g'); r.lastIndex = de; const x = r.exec(m);
+    if (!x) break; pos.push([x.index, x.index + x[0].length]); de = x.index + x[0].length;
+  }
+  if (pos.length < 2) return null;
+  const rendre = x => x.replace(/\u0002(\d+)\u0002/g, (_, i) => f[i]).trim();
+  return [rendre(m.slice(0, pos[0][0])), pos.map((p, i) => rendre(m.slice(p[1], i + 1 < pos.length ? pos[i + 1][0] : undefined)))];
+}
+/* Texte de cours : ligne vide = nouveau paragraphe, lignes « - » = liste, « 1. … 2. … » = étapes numérotées. */
 function fmtLecon(t) {
   const out = []; let para = [], liste = [];
   const fermerPara = () => { if (para.length) out.push(`<p>${fmt(para.join(' '))}</p>`); para = []; };
   const fermerListe = () => { if (liste.length) out.push(`<ul>${liste.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>`); liste = []; };
   for (const brut of String(t).split('\n')) {
-    const l = brut.trim();
-    if (!l) { fermerPara(); fermerListe(); }
+    const l = brut.trim(), num = l.startsWith('- ') ? null : etapesNumerotees(l);
+    if (num) { fermerListe(); if (num[0]) para.push(num[0]); fermerPara(); out.push(`<ol>${num[1].map(x => `<li>${fmt(x)}</li>`).join('')}</ol>`); }
+    else if (!l) { fermerPara(); fermerListe(); }
     else if (l.startsWith('- ')) { fermerPara(); liste.push(l.slice(2)); }
     else { fermerListe(); para.push(l); }
   }
@@ -304,6 +318,7 @@ async function ecranChapitre(id) {
   session = null; lecon = null;
   const ch = chapitres[id], liste = parChapitre[id] || [];
   const p = ch.parcours ? await chargerParcours(id) : null;
+  if (routeActuelle !== JSON.stringify({ v: 'chapitre', id })) return;   // on a changé d'écran pendant le chargement
   const m = Math.round(100 * maitrise(liste)), dues = liste.filter(estDue).length, neuves = liste.filter(estNeuve).length;
   let h = `<div class="haut-ch"><button class="retour" data-a="reculer" aria-label="Retour">←</button>
     <div><h1>${ch.nom}</h1><small>§ ${ch.ref} · ${pips(ch.poids)} ${FREQ[ch.poids || 1]} aux écrits</small></div></div>`;
@@ -336,6 +351,7 @@ async function ecranChapitre(id) {
 async function ecranNiveau(id, k) {
   noterRoute({ v: 'niveau', id, k });
   const p = await chargerParcours(id), niv = p.niveaux[k];
+  if (routeActuelle !== JSON.stringify({ v: 'niveau', id, k })) return;
   lecon = { ch: id, k, ordres: {} };
   const tot = nbQuestions(niv);
   let h = `<div class="haut-ch collant"><button class="retour" data-a="reculer" aria-label="Retour">←</button>
@@ -645,7 +661,7 @@ async function demarrer() {
     for (const d of programme.domaines) for (const ch of d.chapitres) chapitres[ch.id] = Object.assign(ch, { couleur: d.couleur });
     for (const c of cartes) (parChapitre[c.ch] = parChapitre[c.ch] || []).push(c);
     garderCopie();
-    if (!reprendreSession()) accueil();
+    accueil(); reprendreSession();                        // l'accueil reste derrière la session : la touche Retour y ramène
   } catch (e) {
     $app.innerHTML = '<p class="chargement">Impossible de charger les cartes. Vérifie la connexion puis recharge la page.</p>';
   }

@@ -65,7 +65,10 @@ const app = (M, v) => [M[0] * v[0] + M[1] * v[1], M[2] * v[0] + M[3] * v[1]];
     anime(s, dt) { s.t += dt * 7; s.n = Math.min(24, Math.floor(s.t)); return s.n < 24; },
     ctrl: [{ k: 'l1', lib: R`$\lambda_1$ (droite verte)`, min: -1.3, max: 1.3, pas: .05 }, { k: 'l2', lib: R`$\lambda_2$ (droite rose)`, min: -1.3, max: 1.3, pas: .05 },
       { bouton: '▶ Rejouer les itérations', act: s => { s.t = 0; s.n = 0; s.joue = true; } }],
-    poignees: s => [{ x: s.x, y: s.y, c: 'a', va: (x, y) => { s.x = x; s.y = y; s.n = 24; } }],
+    poignees: s => [{ x: s.x, y: s.y, c: 'a', va: (x, y) => {
+      s.x = x; s.y = y; s.n = 24;
+      for (const e of [e1, e2]) { const k = (x * e[0] + y * e[1]) / (e[0] ** 2 + e[1] ** 2); if (Math.abs(k) > .4 && Math.hypot(x - k * e[0], y - k * e[1]) < .14) { s.x = k * e[0]; s.y = k * e[1]; } }   // aimanté par les droites propres
+    } }],
     dessine(c, s) {
       c.axes({ noms: false }); c.droite([0, 0], e1, 'b', { e: 1.5, tirets: true }); c.droite([0, 0], e2, 'v', { e: 1.5, tirets: true });
       const [a, b] = coord(s), P = k => { const u = a * s.l1 ** k, v = b * s.l2 ** k; return [u * e1[0] + v * e2[0], u * e1[1] + v * e2[1]]; };
@@ -170,7 +173,7 @@ Les vecteurs de même image forment une droite parallèle au noyau. Les solution
       c.seg(pr(m), pr(X0), bon ? 'b' : 'm', { e: bon ? 4 : 2.5 }); c.point(pr(X0), 't', 7); c.texte(pr(X0), 'x', 't', { dx: 12 }); c.texte(pr(m), bon ? 'm = p(x)' : 'm', 'm', { dx: 14, dy: 20 }); c.texte(pr([2.6, -1.7, 0]), 'F', 'a', { dx: -22, dy: -6 });
       if (bon) { const q = .22; c.ligne([pr([s.x + q, s.y, 0]), pr([s.x + q, s.y, q]), pr([s.x, s.y, q])], 'b'); c.ligne([pr([s.x, s.y + 1.6 * q, 0]), pr([s.x, s.y + 1.6 * q, q]), pr([s.x, s.y, q])], 'b'); }
     },
-    lecture(s) { const a = X0[0] - s.x, b = X0[1] - s.y, d = Math.hypot(a, b, 2); return `$\\|x - m\\| = ${tx(d, 3)}$ $\\langle x - m, e_1\\rangle = ${tx(a)}$ et $\\langle x - m, e_2\\rangle = ${tx(b)}$`; },
+    lecture(s) { const a = X0[0] - s.x, b = X0[1] - s.y, d = Math.hypot(a, b, 2); return `$\\|x - m\\| = ${tx(d, 3)}$ ; $\\langle x - m, e_1\\rangle = ${tx(a)}$ et $\\langle x - m, e_2\\rangle = ${tx(b)}$`; },
     missions: [
       { t: R`Annule $\langle x - m, e_1\rangle$ **sans** annuler l'autre produit scalaire. La distance est-elle minimale ?`, ok: s => s.x === X0[0] && Math.abs(s.y - X0[1]) > .4 },
       { t: R`Trouve la position qui rend la distance minimale.`, ok: s => s.x === X0[0] && s.y === X0[1] }],
@@ -375,7 +378,7 @@ labo('accroissements-finis', {
     ch: 'fonctions', titre: 'Convexité : la corde au-dessus', ratio: .85,
     idee: R`$f$ est convexe si **toute** corde est au-dessus de la courbe. Déplace les deux extrémités, puis fais glisser $t$ pour comparer $f(ta + (1 - t)b)$ et $tf(a) + (1 - t)f(b)$.`,
     vue: s => F[s.m].v,
-    etat: () => ({ m: 'e', a: -1.8, b: 1.7, t: .5 }),
+    etat: () => ({ m: 'e', a: -1.8, b: 1.7, t: .15 }),
     ctrl: [{ k: 'm', opts: [['e', '$e^x$'], ['c', '$x^3$ (à l\'échelle)'], ['a', '$|x|$']], apres: s => { s.a = s.m === 'c' ? .3 : -1.8; s.b = 1.7; } }, { k: 't', lib: '$t$', min: 0, max: 1, pas: .01 }],
     poignees: s => ['a', 'b'].map(k => ({ x: s[k], y: F[s.m].f(s[k]), c: 'a', va: x => { s[k] = borner(x, F[s.m].v[0] + .2, k === 'a' ? s.b - .3 : F[s.m].v[1] - .4); if (k === 'b') s.b = Math.max(s.b, s.a + .3); } })),
     dessine(c, s) {
@@ -602,7 +605,7 @@ labo('phase', {
     ch: 'arithmetique', titre: 'L\'algorithme d\'Euclide en carrés', ratio: .72,
     idee: R`On remplit un rectangle $a \times b$ avec les plus grands carrés possibles, puis on recommence dans ce qui reste. Le côté du dernier carré est le PGCD.`,
     vue: s => { const m = Math.max(s.a, s.b * 1.45); return [-.04 * m, 1.04 * m]; },
-    etat: () => ({ a: 42, b: 30 }),
+    etat: () => ({ a: 45, b: 30 }),
     ctrl: [{ k: 'a', lib: '$a$', min: 2, max: 60, pas: 1, apres: s => { s.b = Math.min(s.b, s.a); } }, { k: 'b', lib: '$b$', min: 1, max: 60, pas: 1, apres: s => { s.a = Math.max(s.a, s.b); } }],
     dessine(c, s) {
       const cs = ['a', 'm', 'b', 'v', 'f', 'd']; let x = 0, y = -s.b / 2, L = s.a, H = s.b, i = 0;
