@@ -3,7 +3,7 @@
     "id": "determinants-dualite-vf-01", "ch": "determinants-dualite", "type": "vf",
     "enonce": "Pour tout $n \\ge 2$ et toutes $A, B \\in M_n(\\mathbb R)$, $\\det(A + B) = \\det A + \\det B$.",
     "reponse": false,
-    "explication": "Le déterminant n'est pas linéaire : il est linéaire par rapport à **chaque colonne** séparément. Contre-exemple : $A = B = I_n$ donne $\\det(2I_n) = 2^n \\ne 2$."
+    "explication": "Le déterminant n'est pas linéaire par rapport à la matrice entière : il est seulement linéaire par rapport à **chaque colonne**, les autres étant fixées. Contre-exemple : $A = B = I_n$ donne $\\det(2I_n) = 2^n \\ne 2$."
   },
   {
     "id": "determinants-dualite-vf-02", "ch": "determinants-dualite", "type": "vf",
@@ -27,7 +27,7 @@
     "id": "determinants-dualite-vf-05", "ch": "determinants-dualite", "type": "vf",
     "enonce": "Soient $A \\in M_p(K)$, $B \\in M_{p,q}(K)$ et $D \\in M_q(K)$. Alors $\\det \\begin{pmatrix} A & B \\\\ 0 & D \\end{pmatrix} = \\det A \\cdot \\det D$.",
     "reponse": true,
-    "explication": "Si $A$ n'est pas inversible, les $p$ premières colonnes sont liées et les deux membres sont nuls. Sinon $\\begin{pmatrix} A & B \\\\ 0 & D \\end{pmatrix} = \\begin{pmatrix} A & 0 \\\\ 0 & I_q \\end{pmatrix}\\begin{pmatrix} I_p & A^{-1}B \\\\ 0 & D \\end{pmatrix}$, et chaque facteur se calcule par développements successifs."
+    "explication": "Si $A$ n'est pas inversible, les $p$ premières colonnes sont liées et les deux membres sont nuls. Sinon $\\begin{pmatrix} A & B \\\\ 0 & D \\end{pmatrix} = \\begin{pmatrix} A & 0 \\\\ 0 & I_q \\end{pmatrix}\\begin{pmatrix} I_p & A^{-1}B \\\\ 0 & D \\end{pmatrix}$, et les deux facteurs ont pour déterminants $\\det A$ et $\\det D$ : on le voit en développant selon les dernières lignes pour le premier, selon les premières colonnes pour le second."
   },
   {
     "id": "determinants-dualite-vf-06", "ch": "determinants-dualite", "type": "vf",
@@ -39,7 +39,7 @@
     "id": "determinants-dualite-vf-07", "ch": "determinants-dualite", "type": "vf",
     "enonce": "Si $n$ est impair, toute matrice antisymétrique $A \\in M_n(\\mathbb R)$ a un déterminant nul.",
     "reponse": true,
-    "explication": "$\\det A = \\det A^{\\mathsf T} = \\det(-A) = (-1)^n \\det A = -\\det A$, donc $\\det A = 0$. L'argument utilise $2 \\ne 0$ dans $\\mathbb R$."
+    "explication": "Comme $A^{\\mathsf T} = -A$, on a $\\det A = \\det A^{\\mathsf T} = \\det(-A) = (-1)^n \\det A = -\\det A$, car $n$ est impair. Donc $2\\det A = 0$, et $\\det A = 0$ puisque $2 \\ne 0$ dans $\\mathbb R$."
   },
   {
     "id": "determinants-dualite-vf-08", "ch": "determinants-dualite", "type": "vf",
@@ -51,13 +51,13 @@
     "id": "determinants-dualite-vf-09", "ch": "determinants-dualite", "type": "vf",
     "enonce": "Pour toute $A \\in M_n(K)$ avec $n \\ge 2$, $A$ et sa comatrice $\\mathrm{com}(A)$ ont le même rang.",
     "reponse": false,
-    "explication": "Contre-exemple : $A = E_{11} \\in M_3(K)$, de rang 1. Toute matrice $2 \\times 2$ extraite de $A$ a au plus un coefficient non nul, donc un déterminant nul : $\\mathrm{com}(A) = 0$. L'égalité vaut si $A$ est inversible ; si $\\mathrm{rg} A = n - 1$, la comatrice est de rang 1, et si $\\mathrm{rg} A \\le n-2$, elle est nulle."
+    "explication": "Contre-exemple : $A = E_{11} \\in M_3(K)$, de rang 1. Toute matrice $2 \\times 2$ extraite de $A$ a au plus un coefficient non nul, donc un déterminant nul. Ainsi $\\mathrm{com}(A) = 0$, de rang $0$. L'égalité des rangs est vraie si $A$ est inversible ; si $\\mathrm{rg} A = n - 1$, la comatrice est de rang 1, et si $\\mathrm{rg} A \\le n-2$, elle est nulle."
   },
   {
     "id": "determinants-dualite-vf-10", "ch": "determinants-dualite", "type": "vf",
     "enonce": "Dans $\\mathbb R^4$ muni de sa base canonique $(e_1, e_2, e_3, e_4)$, la base $(e_2, e_3, e_4, e_1)$ a la même orientation que la base canonique.",
     "reponse": false,
-    "explication": "Le déterminant de $(e_2, e_3, e_4, e_1)$ dans la base canonique est la signature du cycle $(1\\,2\\,3\\,4)$, soit $(-1)^3 = -1$ : orientation opposée. Dans $\\mathbb R^3$, en revanche, la permutation circulaire $(e_2, e_3, e_1)$ conserve l'orientation (3-cycle, signature $+1$)."
+    "explication": "Le déterminant de $(e_2, e_3, e_4, e_1)$ dans la base canonique est la signature du cycle $(1\\,2\\,3\\,4)$, soit $(-1)^3 = -1$. Les deux bases ont donc des orientations opposées. Dans $\\mathbb R^3$, en revanche, la permutation circulaire $(e_2, e_3, e_1)$ conserve l'orientation, car un 3-cycle est de signature $+1$."
   },
   {
     "id": "determinants-dualite-vf-11", "ch": "determinants-dualite", "type": "vf",
@@ -75,7 +75,7 @@
     "id": "determinants-dualite-vf-13", "ch": "determinants-dualite", "type": "vf",
     "enonce": "Soient $F$ et $G$ deux sous-espaces d'un espace $E$ de dimension finie, d'orthogonaux $F^\\perp$, $G^\\perp$ dans $E^*$. Alors $(F \\cap G)^\\perp = F^\\perp \\cap G^\\perp$.",
     "reponse": false,
-    "explication": "Contre-exemple dans $\\mathbb R^2$ : $F = \\mathbb R e_1$, $G = \\mathbb R e_2$. $(F \\cap G)^\\perp = \\{0\\}^\\perp = E^*$, mais $F^\\perp \\cap G^\\perp = \\mathbb R e_2^* \\cap \\mathbb R e_1^* = \\{0\\}$. Les bonnes formules : $(F + G)^\\perp = F^\\perp \\cap G^\\perp$ et $(F \\cap G)^\\perp = F^\\perp + G^\\perp$."
+    "explication": "Contre-exemple : dans $E = \\mathbb R^2$, on prend $F = \\mathbb R e_1$ et $G = \\mathbb R e_2$. On a $(F \\cap G)^\\perp = \\{0\\}^\\perp = E^*$, mais $F^\\perp \\cap G^\\perp = \\mathbb R e_2^* \\cap \\mathbb R e_1^* = \\{0\\}$. Les bonnes formules sont $(F + G)^\\perp = F^\\perp \\cap G^\\perp$ et $(F \\cap G)^\\perp = F^\\perp + G^\\perp$."
   },
   {
     "id": "determinants-dualite-vf-14", "ch": "determinants-dualite", "type": "vf",
@@ -93,7 +93,7 @@
       "$\\det(A)\\, A$"
     ],
     "bonne": 0,
-    "explication": "Le coefficient $(i, j)$ de $A\\,\\mathrm{com}(A)^{\\mathsf T}$ est $\\sum_k a_{ik} C_{jk}$ : le développement de $\\det A$ selon la ligne $i$ si $i = j$, celui d'une matrice à deux lignes égales sinon. La formule vaut même si $A$ n'est pas inversible ; si elle l'est, $A^{-1} = \\frac{1}{\\det A}\\,\\mathrm{com}(A)^{\\mathsf T}$."
+    "explication": "Le coefficient $(i, j)$ de $A\\,\\mathrm{com}(A)^{\\mathsf T}$ est $\\sum_k a_{ik} C_{jk}$, où $C_{jk}$ est un cofacteur de $A$. Si $i = j$, c'est le développement de $\\det A$ selon la ligne $i$. Si $i \\ne j$, c'est celui du déterminant de $A$ où la ligne $j$ est remplacée par la ligne $i$ : il est nul, car deux lignes sont égales. La formule vaut même si $A$ n'est pas inversible ; si elle l'est, $A^{-1} = \\frac{1}{\\det A}\\,\\mathrm{com}(A)^{\\mathsf T}$."
   },
   {
     "id": "determinants-dualite-qcm-02", "ch": "determinants-dualite", "type": "qcm",
@@ -105,7 +105,7 @@
       "$(\\det A)^{n+1}$"
     ],
     "bonne": 0,
-    "explication": "En prenant le déterminant de $A\\,\\mathrm{com}(A)^{\\mathsf T} = \\det(A) I_n$ : $\\det A \\cdot \\det(\\mathrm{com} A) = (\\det A)^n$, d'où le résultat si $A$ est inversible. Si $\\det A = 0$, alors $\\mathrm{rg}(\\mathrm{com} A) \\le 1 < n$ et les deux membres sont nuls. Vérification : $\\mathrm{com}(2I_3) = 4I_3$, de déterminant $64 = 8^2$."
+    "explication": "En prenant le déterminant de $A\\,\\mathrm{com}(A)^{\\mathsf T} = \\det(A) I_n$, on obtient $\\det A \\cdot \\det(\\mathrm{com} A) = (\\det A)^n$, d'où le résultat si $A$ est inversible. Si $\\det A = 0$, alors $\\mathrm{rg}(\\mathrm{com} A) \\le 1 < n$ et les deux membres sont nuls. Vérification : $\\mathrm{com}(2I_3) = 4I_3$, de déterminant $64 = 8^2$."
   },
   {
     "id": "determinants-dualite-qcm-03", "ch": "determinants-dualite", "type": "qcm",
@@ -117,7 +117,7 @@
       "$2n$"
     ],
     "bonne": 0,
-    "explication": "Le développement selon la première ligne donne $D_n = 2D_{n-1} - D_{n-2}$, avec $D_1 = 2$ et $D_2 = 3$. La suite est arithmétique de raison 1. Les leurres échouent déjà sur $D_1$ ou $D_2$."
+    "explication": "Le développement selon la première ligne donne $D_n = 2D_{n-1} - D_{n-2}$, avec $D_1 = 2$ et $D_2 = 3$. La relation s'écrit $D_n - D_{n-1} = D_{n-1} - D_{n-2}$ : la suite est donc arithmétique, de raison $D_2 - D_1 = 1$. Les autres réponses échouent déjà sur $D_1$ ou $D_2$."
   },
   {
     "id": "determinants-dualite-qcm-04", "ch": "determinants-dualite", "type": "qcm",
@@ -129,7 +129,7 @@
       "la matrice $A$ à laquelle on ajoute $B$ à la $i$-ème colonne"
     ],
     "bonne": 0,
-    "explication": "$B = \\sum_j x_j C_j$ où les $C_j$ sont les colonnes de $A$. En remplaçant $C_i$ par $B$ et en utilisant la multilinéarité et le caractère alterné, il reste $x_i \\det A$. Le dernier leurre donne $\\det A + \\det A_i$ par linéarité, pas $\\det A_i$."
+    "explication": "On a $B = \\sum_j x_j C_j$, où les $C_j$ sont les colonnes de $A$. On remplace $C_i$ par $B$ et on développe par linéarité : les termes $j \\ne i$ sont nuls car deux colonnes y sont égales, et il reste $x_i \\det A$. Ajouter $B$ à la colonne, au lieu de la remplacer, donnerait par linéarité $\\det A + \\det A_i$, pas $\\det A_i$."
   },
   {
     "id": "determinants-dualite-qcm-05", "ch": "determinants-dualite", "type": "qcm",
@@ -153,7 +153,7 @@
       "$(P \\mapsto \\int_0^1 t^i P(t)\\, \\mathrm dt)_{0 \\le i \\le n}$ (pour $K = \\mathbb R$)"
     ],
     "bonne": 0,
-    "explication": "Les formes $\\varphi_i : P \\mapsto P(a_i)$ vérifient $\\varphi_i(L_j) = \\delta_{ij}$. Les formes « coefficient de $X^i$ » ont pour base antéduale $(1, X, \\dots, X^n)$. Les formes $P \\mapsto P'(a_i)$ ne forment pas une base : elles s'annulent toutes sur $P = 1$."
+    "explication": "Les formes $\\varphi_i : P \\mapsto P(a_i)$ vérifient $\\varphi_i(L_j) = \\delta_{ij}$. Les formes « coefficient de $X^i$ » ont pour base antéduale $(1, X, \\dots, X^n)$. Les formes $P \\mapsto P'(a_i)$ ne forment pas une base, car elles s'annulent toutes sur $P = 1$. Enfin, pour la famille des intégrales, l'égalité $\\int_0^1 t\\,L_j(t)\\,\\mathrm dt = \\delta_{1j}$ pour tout $j$ donnerait, en sommant sur $j$ (on a $\\sum_j L_j = 1$), $\\frac12 = 1$, ce qui est faux."
   },
   {
     "id": "determinants-dualite-qcm-07", "ch": "determinants-dualite", "type": "qcm",
@@ -177,7 +177,7 @@
       "$(\\det u)^2 \\cdot \\mathrm{vol}(P)$"
     ],
     "bonne": 0,
-    "explication": "Si $P$ est construit sur $(a, b, c)$ à partir d'un sommet, $\\mathrm{vol}(P) = |\\det(a, b, c)|$ et $\\det(u(a), u(b), u(c)) = \\det u \\cdot \\det(a, b, c)$. Sans valeur absolue on obtient un volume **orienté**, négatif quand $u$ renverse l'orientation."
+    "explication": "Si $P$ est construit sur $(a, b, c)$ à partir d'un sommet, $\\mathrm{vol}(P) = |\\det(a, b, c)|$ et $\\det(u(a), u(b), u(c)) = \\det u \\cdot \\det(a, b, c)$. Or $u(P)$ est construit sur $(u(a), u(b), u(c))$, d'où le résultat. Sans valeur absolue, on obtient un volume **orienté**, négatif quand $u$ renverse l'orientation."
   },
   {
     "id": "determinants-dualite-err-01", "ch": "determinants-dualite", "type": "erreur",
@@ -189,7 +189,7 @@
       "Or un déterminant n'est nul que si deux lignes ou deux colonnes sont proportionnelles : $A$ est inversible pour tout $a$."
     ],
     "fausse": 3,
-    "explication": "Un déterminant nul signifie que les lignes sont **liées**, pas que deux d'entre elles sont proportionnelles (ce n'est équivalent qu'en taille 2). Ici $\\det A = 6 - 2a$ : pour $a = 3$, $L_1 + L_3 = 2L_2$ et $A$ n'est pas inversible."
+    "explication": "Un déterminant nul signifie que les lignes sont **liées**, pas que deux d'entre elles sont proportionnelles (ce n'est équivalent qu'en taille 2). Ici $\\det A = 6 - 2a$, donc $A$ est inversible si et seulement si $a \\ne 3$. Pour $a = 3$, on a bien $L_1 + L_3 = 2L_2$ alors qu'aucune ligne n'est proportionnelle à une autre."
   },
   {
     "id": "determinants-dualite-err-02", "ch": "determinants-dualite", "type": "erreur",
@@ -200,7 +200,7 @@
       "Or $\\det(-I_2) = -\\det(I_2) = -1$, ce qui est impossible pour le carré d'un réel."
     ],
     "fausse": 2,
-    "explication": "$\\det(\\lambda A) = \\lambda^n \\det A$ : ici $\\det(-I_2) = (-1)^2 = 1$. D'ailleurs le résultat est faux : $\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}^2 = -I_2$. L'argument fonctionne en revanche en dimension impaire, par exemple dans $M_3(\\mathbb R)$."
+    "explication": "La bonne formule est $\\det(\\lambda A) = \\lambda^n \\det A$, donc ici $\\det(-I_2) = (-1)^2 = 1$. D'ailleurs le résultat est faux : $\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}^2 = -I_2$. L'argument fonctionne en revanche en dimension impaire, par exemple dans $M_3(\\mathbb R)$."
   },
   {
     "id": "determinants-dualite-err-03", "ch": "determinants-dualite", "type": "erreur",
@@ -211,7 +211,7 @@
       "Après ces opérations, la somme des trois lignes est nulle, donc la nouvelle matrice a un déterminant nul."
     ],
     "fausse": 1,
-    "explication": "Les opérations s'enchaînent : chacune agit sur la matrice déjà modifiée. Faites simultanément, elles reviennent à multiplier à gauche par $\\begin{pmatrix} 1 & -1 & 0 \\\\ 0 & 1 & -1 \\\\ -1 & 0 & 1 \\end{pmatrix}$, de déterminant nul. En réalité $\\det A = 4$ : faire $C_1 \\leftarrow C_1 + C_2 + C_3$, factoriser $4$, puis retrancher la première ligne aux autres."
+    "explication": "Les opérations élémentaires se font l'une après l'autre : chacune agit sur la matrice déjà modifiée. Faites simultanément, elles reviennent à multiplier à gauche par $\\begin{pmatrix} 1 & -1 & 0 \\\\ 0 & 1 & -1 \\\\ -1 & 0 & 1 \\end{pmatrix}$, de déterminant nul. En réalité $\\det A = 4$ : pour l'obtenir, on fait $C_1 \\leftarrow C_1 + C_2 + C_3$, on factorise $4$ dans la première colonne, puis on retranche la première ligne aux autres."
   },
   {
     "id": "determinants-dualite-err-04", "ch": "determinants-dualite", "type": "erreur",
@@ -223,7 +223,7 @@
       "Deux formes linéaires non nulles ayant le même noyau sont proportionnelles."
     ],
     "fausse": 2,
-    "explication": "Rien n'empêche $\\psi = 0$, et alors $\\ker \\psi = E$ n'est pas un hyperplan. Il faut traiter ce cas à part ($\\lambda = 0$). Plus direct : si $\\varphi \\ne 0$, choisir $a$ avec $\\varphi(a) = 1$ ; $\\psi$ et $\\psi(a)\\varphi$ coïncident sur $\\ker \\varphi$ et en $a$, donc sur $E = \\ker \\varphi \\oplus K a$."
+    "explication": "Rien n'empêche $\\psi = 0$, et alors $\\ker \\psi = E$ n'est pas un hyperplan. Il faut traiter ce cas à part ($\\lambda = 0$). On peut aussi éviter cette distinction : si $\\varphi \\ne 0$, on choisit $a$ avec $\\varphi(a) = 1$. Alors $\\psi$ et $\\psi(a)\\varphi$ coïncident sur $\\ker \\varphi$ et en $a$, donc sur $E = \\ker \\varphi \\oplus K a$."
   },
   {
     "id": "determinants-dualite-err-05", "ch": "determinants-dualite", "type": "erreur",
@@ -235,7 +235,7 @@
       "Pour $m = -1$, le système s'écrit $-x + y = 1$, $x - y = 1$ : en ajoutant, $0 = 2$, il n'a pas de solution."
     ],
     "fausse": 2,
-    "explication": "Un déterminant nul dit seulement que la solution, si elle existe, n'est pas unique. Pour $m = 1$, les deux équations sont $x + y = 1$ : une infinité de solutions. Il faut étudier la compatibilité au cas par cas, comme pour $m = -1$."
+    "explication": "Un déterminant nul dit seulement que la solution, si elle existe, n'est pas unique. Pour $m = 1$, les deux équations sont $x + y = 1$, donc le système a une infinité de solutions. Il faut étudier la compatibilité au cas par cas, comme pour $m = -1$."
   },
   {
     "id": "determinants-dualite-err-06", "ch": "determinants-dualite", "type": "erreur",
@@ -247,7 +247,7 @@
       "Donc $A$ et $A^{\\mathsf T}$ sont semblables."
     ],
     "fausse": 2,
-    "explication": "$I_2$ et $\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ ont même trace et même déterminant, mais seule $I_2$ est semblable à $I_2$. La conclusion est pourtant vraie : si $A$ n'est pas scalaire, il existe $x$ tel que $(x, Ax)$ soit une base, et $A$ est semblable à la matrice compagnon de $\\chi_A$ ; de même pour $A^{\\mathsf T}$."
+    "explication": "$I_2$ et $\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ ont même trace et même déterminant, mais seule $I_2$ est semblable à $I_2$. La conclusion est pourtant vraie. Si $A$ est scalaire, $A^{\\mathsf T} = A$. Sinon, il existe $x$ tel que $(x, Ax)$ soit une base, et $A$ est semblable à la matrice compagnon de $\\chi_A$. Il en va de même pour $A^{\\mathsf T}$, qui a le même polynôme caractéristique."
   },
   {
     "id": "determinants-dualite-piste-01", "ch": "determinants-dualite", "type": "piste",
@@ -257,7 +257,7 @@
         "titre": "Remplacer $a_n$ par une indéterminée $X$",
         "info": "Un déterminant dont une seule ligne dépend de $X$, de façon polynomiale, est un polynôme en $X$ : on le voit en développant selon cette ligne, les cofacteurs ne dépendant pas de $X$.",
         "verdict": "bon",
-        "retour": "$P(X) = V(a_1, \\dots, a_{n-1}, X)$ est de degré au plus $n - 1$, s'annule en $a_1, \\dots, a_{n-1}$ (deux lignes égales), et son coefficient de $X^{n-1}$ est $V(a_1, \\dots, a_{n-1})$."
+        "retour": "$P(X) = V(a_1, \\dots, a_{n-1}, X)$ est de degré au plus $n - 1$, s'annule en $a_1, \\dots, a_{n-1}$ (le déterminant a alors deux lignes égales), et son coefficient de $X^{n-1}$ est $V(a_1, \\dots, a_{n-1})$."
       },
       {
         "titre": "Opérations sur les colonnes $C_j \\leftarrow C_j - a_1 C_{j-1}$",
@@ -278,7 +278,7 @@
         "retour": "Elle ne vaut qu'en taille 3 ; elle ne démontre pas la formule pour tout $n$."
       }
     ],
-    "direction": "Si deux $a_i$ sont égaux, les deux membres sont nuls. Sinon $P(X) = V(a_1, \\dots, a_{n-1}) \\prod_{i < n}(X - a_i)$, d'où $V(a_1, \\dots, a_n) = V(a_1, \\dots, a_{n-1}) \\prod_{i < n}(a_n - a_i)$, et on conclut par récurrence."
+    "direction": "Si deux $a_i$ sont égaux, les deux membres sont nuls. Sinon, $P(X) = V(a_1, \\dots, a_{n-1}, X)$ est de degré au plus $n - 1$ et admet les $n - 1$ racines distinctes $a_1, \\dots, a_{n-1}$. Avec son coefficient de $X^{n-1}$, on obtient $P(X) = V(a_1, \\dots, a_{n-1}) \\prod_{i < n}(X - a_i)$, d'où $V(a_1, \\dots, a_n) = V(a_1, \\dots, a_{n-1}) \\prod_{i < n}(a_n - a_i)$, et on conclut par récurrence."
   },
   {
     "id": "determinants-dualite-piste-02", "ch": "determinants-dualite", "type": "piste",
@@ -288,7 +288,7 @@
         "titre": "Développer selon la première ligne",
         "info": "$\\det A = \\sum_j a_{1j} C_{1j}$ avec $C_{1j} = (-1)^{1+j} M_{1j}$. Utile quand la première ligne a peu de coefficients non nuls.",
         "verdict": "bon",
-        "retour": "Deux termes seulement ; le second se développe à son tour selon sa première colonne. On obtient une récurrence linéaire d'ordre 2."
+        "retour": "Il n'y a que deux termes, et le second se développe à son tour selon sa première colonne. On obtient une récurrence linéaire d'ordre 2."
       },
       {
         "titre": "Triangulariser par le pivot de Gauss",
@@ -309,7 +309,7 @@
         "retour": "Le déterminant n'est pas additif : la formule proposée est fausse dès $n = 2$."
       }
     ],
-    "direction": "$D_1 = 1 + x^2$, $D_2 = 1 + x^2 + x^4$, et $D_n = (1+x^2) D_{n-1} - x^2 D_{n-2}$ pour $n \\ge 3$. Donc $D_n - D_{n-1} = x^2(D_{n-1} - D_{n-2})$, puis $D_n - D_{n-1} = x^{2n}$, et $D_n = 1 + x^2 + \\dots + x^{2n}$."
+    "direction": "On calcule $D_1 = 1 + x^2$ et $D_2 = 1 + x^2 + x^4$. Le développement donne $D_n = (1+x^2) D_{n-1} - x^2 D_{n-2}$ pour $n \\ge 3$, c'est-à-dire $D_n - D_{n-1} = x^2(D_{n-1} - D_{n-2})$. Comme $D_2 - D_1 = x^4$, on en déduit $D_n - D_{n-1} = x^{2n}$ pour $n \\ge 2$. En sommant ces égalités, $D_n = 1 + x^2 + \\dots + x^{2n}$."
   },
   {
     "id": "determinants-dualite-piste-03", "ch": "determinants-dualite", "type": "piste",
@@ -340,7 +340,7 @@
         "retour": "Elle exprime $\\int_0^1 P$ à l'aide des dérivées en $0$, pas des valeurs aux points $a_i$."
       }
     ],
-    "direction": "Avec $\\varphi_i : P \\mapsto P(a_i)$ et $L_i$ les polynômes de Lagrange, $\\varphi_i(L_j) = \\delta_{ij}$. La forme $P \\mapsto \\int_0^1 P$ s'écrit $\\sum_i \\big(\\int_0^1 L_i\\big) \\varphi_i$ : $\\lambda_i = \\int_0^1 L_i(t)\\,\\mathrm dt$, et ces réels sont uniques."
+    "direction": "Avec $\\varphi_i : P \\mapsto P(a_i)$ et $L_i$ les polynômes de Lagrange, $\\varphi_i(L_j) = \\delta_{ij}$. Les $n + 1$ formes $\\varphi_i$ sont donc libres, et elles forment une base du dual, qui est de dimension $n + 1$. La forme $P \\mapsto \\int_0^1 P$ s'écrit alors $\\sum_i \\big(\\int_0^1 L_i\\big) \\varphi_i$. On prend donc $\\lambda_i = \\int_0^1 L_i(t)\\,\\mathrm dt$, et ces réels sont les seuls possibles."
   },
   {
     "id": "determinants-dualite-piste-04", "ch": "determinants-dualite", "type": "piste",
@@ -356,13 +356,13 @@
         "titre": "Représenter $f$ par une matrice : $f(M) = \\mathrm{tr}(AM)$",
         "info": "L'application $A \\mapsto (M \\mapsto \\mathrm{tr}(AM))$ est un isomorphisme de $M_n(K)$ sur son dual.",
         "verdict": "possible",
-        "retour": "L'hypothèse donne $AM = MA$ pour toute $M$, puis il faut encore montrer que $A$ est scalaire, ce qui se fait… avec les $E_{ij}$."
+        "retour": "L'hypothèse donne $AM = MA$ pour toute $M$, puis il faut encore montrer que $A$ est scalaire, ce qui se fait justement avec les $E_{ij}$. Le calcul direct est plus court."
       },
       {
         "titre": "Invariance par similitude et diagonalisation",
         "info": "L'hypothèse donne $f(P^{-1}MP) = f(M)$ pour $P \\in GL_n(K)$. Une matrice diagonalisable est semblable à une matrice diagonale.",
         "verdict": "possible",
-        "retour": "On obtient $f = \\lambda\\,\\mathrm{tr}$ sur les matrices diagonalisables ; comme elles engendrent $M_n(K)$ (par exemple $E_{ij} = (E_{ii} + E_{ij}) - E_{ii}$ pour $i \\ne j$) et que $f$ est linéaire, ça aboutit, par un détour."
+        "retour": "On obtient $f = \\lambda\\,\\mathrm{tr}$ sur les matrices diagonalisables ; comme elles engendrent $M_n(K)$ (par exemple $E_{ij} = (E_{ii} + E_{ij}) - E_{ii}$ pour $i \\ne j$) et que $f$ est linéaire, on peut conclure, mais c'est un détour."
       },
       {
         "titre": "Théorème du rang appliqué à $f$",
@@ -371,7 +371,7 @@
         "retour": "Il faudrait savoir que $\\ker f = \\ker \\mathrm{tr}$ ; le théorème du rang ne relie pas $f$ à la trace."
       }
     ],
-    "direction": "Pour $i \\ne j$ : $f(E_{ij}) = f(E_{ii}E_{ij}) = f(E_{ij}E_{ii}) = f(0) = 0$. Et $f(E_{ii}) = f(E_{ij}E_{ji}) = f(E_{ji}E_{ij}) = f(E_{jj})$. Avec $\\lambda = f(E_{11})$, $f$ et $\\lambda\\,\\mathrm{tr}$ coïncident sur la base des $E_{ij}$."
+    "direction": "Pour $i \\ne j$, on a $f(E_{ij}) = f(E_{ii}E_{ij}) = f(E_{ij}E_{ii}) = f(0) = 0$. On a aussi $f(E_{ii}) = f(E_{ij}E_{ji}) = f(E_{ji}E_{ij}) = f(E_{jj})$. Si l'on pose $\\lambda = f(E_{11})$, les formes $f$ et $\\lambda\\,\\mathrm{tr}$ coïncident sur la base des $E_{ij}$, donc elles sont égales."
   },
   {
     "id": "determinants-dualite-piste-05", "ch": "determinants-dualite", "type": "piste",
@@ -391,7 +391,7 @@
       },
       {
         "titre": "Réduire $A$ par équivalence à $J_{n-1}$",
-        "info": "$A = P J_{n-1} Q$ avec $P, Q$ inversibles et $J_{n-1} = \\mathrm{diag}(1, \\dots, 1, 0)$. La formule $\\mathrm{com}(MN) = \\mathrm{com}(M)\\,\\mathrm{com}(N)$ n'est pas au programme : à redémontrer.",
+        "info": "$A = P J_{n-1} Q$ avec $P, Q$ inversibles et $J_{n-1} = \\mathrm{diag}(1, \\dots, 1, 0)$. La formule $\\mathrm{com}(MN) = \\mathrm{com}(M)\\,\\mathrm{com}(N)$ n'est pas au programme : il faudrait la redémontrer.",
         "verdict": "possible",
         "retour": "$\\mathrm{com}(J_{n-1}) = E_{nn}$ est de rang 1, mais il faut établir la multiplicativité de la comatrice, d'abord pour les matrices inversibles puis en général."
       },
@@ -402,7 +402,7 @@
         "retour": "L'égalité des rangs est fausse hors du cas inversible : elle donnerait ici $n - 1$ au lieu de $1$."
       }
     ],
-    "direction": "$\\det A = 0$ donne $A\\, \\mathrm{com}(A)^{\\mathsf T} = 0$, donc $\\mathrm{rg}(\\mathrm{com} A) \\le \\dim \\ker A = 1$. Comme $\\mathrm{rg} A = n - 1$, $A$ possède une matrice extraite inversible de taille $n - 1$ : un cofacteur est non nul, donc $\\mathrm{com}(A) \\ne 0$."
+    "direction": "Comme $\\det A = 0$, on a $A\\, \\mathrm{com}(A)^{\\mathsf T} = 0$, donc l'image de $\\mathrm{com}(A)^{\\mathsf T}$ est contenue dans $\\ker A$. Une matrice et sa transposée ont le même rang, donc $\\mathrm{rg}(\\mathrm{com} A) \\le \\dim \\ker A = 1$. De plus, comme $\\mathrm{rg} A = n - 1$, $A$ possède une matrice extraite inversible de taille $n - 1$. Un cofacteur est donc non nul et $\\mathrm{com}(A) \\ne 0$ : son rang vaut exactement $1$."
   },
   {
     "id": "determinants-dualite-piste-06", "ch": "determinants-dualite", "type": "piste",
@@ -422,7 +422,7 @@
       },
       {
         "titre": "Chaque $\\ker \\varphi_i$ est un hyperplan",
-        "info": "Le noyau d'une forme linéaire non nulle est un hyperplan, de dimension $n - 1$. Grassmann : $\\dim(F \\cap H) \\ge \\dim F - 1$ pour un hyperplan $H$.",
+        "info": "Le noyau d'une forme linéaire non nulle est un hyperplan, de dimension $n - 1$. Par la formule de Grassmann, $\\dim(F \\cap H) \\ge \\dim F - 1$ pour un hyperplan $H$.",
         "verdict": "impasse",
         "retour": "On obtient seulement $\\dim \\bigcap \\ker \\varphi_i \\ge n - p$. La dimension exacte dépend des relations entre les $\\varphi_i$."
       },
@@ -430,10 +430,10 @@
         "titre": "Base antéduale",
         "info": "Toute base $(\\psi_1, \\dots, \\psi_n)$ de $E^*$ est la base duale d'une unique base $(e_1, \\dots, e_n)$ de $E$.",
         "verdict": "bon",
-        "retour": "On extrait de $(\\varphi_i)$ une base de l'espace qu'ils engendrent, on la complète en base de $E^*$ ; l'intersection est engendrée par les derniers vecteurs de la base antéduale."
+        "retour": "On extrait de $(\\varphi_i)$ une base de l'espace que ces formes engendrent, et on la complète en base de $E^*$. L'intersection est engendrée par les derniers vecteurs de la base antéduale."
       }
     ],
-    "direction": "Soit $r = \\mathrm{rg}(\\varphi_i)$ et $G = \\mathrm{Vect}(\\varphi_1, \\dots, \\varphi_p)$, de dimension $r$. Un vecteur annule tous les $\\varphi_i$ si et seulement s'il annule $G$ : $\\bigcap \\ker \\varphi_i = G^\\circ$, de dimension $n - r$."
+    "direction": "Soit $r = \\mathrm{rg}(\\varphi_i)$ et $G = \\mathrm{Vect}(\\varphi_1, \\dots, \\varphi_p)$, de dimension $r$. Si tous les $\\varphi_i$ s'annulent en un vecteur, toutes leurs combinaisons linéaires s'y annulent aussi, et la réciproque est immédiate. Donc $\\bigcap \\ker \\varphi_i = G^\\circ$, qui est de dimension $n - r$."
   },
   {
     "id": "determinants-dualite-piste-07", "ch": "determinants-dualite", "type": "piste",
@@ -443,13 +443,13 @@
         "titre": "Valeur absolue d'un déterminant",
         "info": "Le volume du parallélépipède construit sur $(a, b, c)$ est $|\\det(a, b, c)|$, le déterminant étant pris dans une base orthonormée.",
         "verdict": "bon",
-        "retour": "Un déterminant $3 \\times 3$ à calculer, et c'est fini."
+        "retour": "Il n'y a qu'un déterminant $3 \\times 3$ à calculer."
       },
       {
         "titre": "Aire de la base fois hauteur",
-        "info": "Volume = aire du parallélogramme construit sur $(u, v)$ multipliée par la distance de l'extrémité de $w$ au plan $\\mathrm{Vect}(u, v)$.",
+        "info": "Le volume est l'aire du parallélogramme construit sur $(u, v)$, multipliée par la distance de l'extrémité de $w$ au plan $\\mathrm{Vect}(u, v)$.",
         "verdict": "possible",
-        "retour": "Ça aboutit, mais il faut une aire, une équation de plan et une distance : trois calculs au lieu d'un."
+        "retour": "Cette voie aboutit, mais il faut une aire, une équation de plan et une distance, soit trois calculs au lieu d'un."
       },
       {
         "titre": "Produit des normes",
@@ -461,7 +461,7 @@
         "titre": "Déterminant de Gram",
         "info": "Le carré du volume est le déterminant de la matrice des produits scalaires $\\big(\\langle x_i, x_j \\rangle\\big)$ des trois vecteurs.",
         "verdict": "possible",
-        "retour": "Correct, mais il faut d'abord calculer six produits scalaires, puis un déterminant qui donne le carré du volume."
+        "retour": "C'est correct, mais il faut d'abord calculer six produits scalaires, puis un déterminant qui donne le carré du volume."
       }
     ],
     "direction": "$\\det(u, v, w) = \\det \\begin{pmatrix} 1 & 0 & 1 \\\\ 1 & 1 & 0 \\\\ 0 & 1 & 1 \\end{pmatrix} = 1 + 1 = 2$ en développant selon la première ligne. Le volume vaut $2$ ; le signe positif indique que $(u, v, w)$ est directe."
@@ -492,10 +492,10 @@
         "titre": "Dériver $t \\mapsto \\det(\\mathrm{id} + t f)$ en $0$",
         "info": "La dérivée en $0$ de $t \\mapsto \\det_{\\mathcal B}(x_1 + t f(x_1), \\dots, x_n + t f(x_n))$ est le membre de gauche (développement multilinéaire).",
         "verdict": "possible",
-        "retour": "Avec $\\det_{\\mathcal B}(x_i + t f(x_i))_i = \\det(\\mathrm{id} + tf) \\det_{\\mathcal B}(x_1, \\dots, x_n)$, ça aboutit si l'on sait déjà que la dérivée en $0$ de $\\det(\\mathrm{id} + tf)$ est $\\mathrm{tr} f$ ; sinon c'est ce point qu'il faut établir."
+        "retour": "Avec $\\det_{\\mathcal B}(x_i + t f(x_i))_i = \\det(\\mathrm{id} + tf) \\det_{\\mathcal B}(x_1, \\dots, x_n)$, on conclut si l'on sait déjà que la dérivée en $0$ de $\\det(\\mathrm{id} + tf)$ est $\\mathrm{tr} f$ ; sinon c'est ce point qu'il faut établir."
       }
     ],
-    "direction": "$\\psi(x_1, \\dots, x_n) = \\sum_i \\det_{\\mathcal B}(\\dots, f(x_i), \\dots)$ est $n$-linéaire. Si $x_k = x_l$ ($k < l$), les termes $i \\ne k, l$ sont nuls et les termes $i = k$ et $i = l$ sont opposés : $\\psi$ est alternée. Donc $\\psi = \\psi(e_1, \\dots, e_n) \\det_{\\mathcal B}$, et $\\psi(e_1, \\dots, e_n) = \\sum_i a_{ii} = \\mathrm{tr} f$, où $(a_{ij})$ est la matrice de $f$ dans $\\mathcal B$."
+    "direction": "On pose $\\psi(x_1, \\dots, x_n) = \\sum_i \\det_{\\mathcal B}(\\dots, f(x_i), \\dots)$ : c'est une forme $n$-linéaire. Si $x_k = x_l$ ($k < l$), les termes $i \\ne k, l$ sont nuls car deux vecteurs y sont égaux, et les termes $i = k$ et $i = l$ sont opposés car on passe de l'un à l'autre en échangeant deux vecteurs. Donc $\\psi$ est alternée. Par conséquent $\\psi = \\psi(e_1, \\dots, e_n) \\det_{\\mathcal B}$, et $\\psi(e_1, \\dots, e_n) = \\sum_i a_{ii} = \\mathrm{tr} f$, où $(a_{ij})$ est la matrice de $f$ dans $\\mathcal B$."
   },
   {
     "id": "determinants-dualite-piste-09", "ch": "determinants-dualite", "type": "piste",
@@ -526,7 +526,7 @@
         "retour": "${}^t u$ n'a aucune raison d'être injective : elle l'est si et seulement si $u$ est surjective."
       }
     ],
-    "direction": "$\\dim \\ker {}^t u = \\dim F - \\mathrm{rg}\\, u$. Par le théorème du rang appliqué à ${}^t u : F^* \\to E^*$, $\\mathrm{rg}\\, {}^t u = \\dim F^* - \\dim \\ker {}^t u = \\mathrm{rg}\\, u$."
+    "direction": "Comme $\\ker {}^t u = (\\mathrm{Im}\\, u)^\\perp$, on a $\\dim \\ker {}^t u = \\dim F - \\mathrm{rg}\\, u$. Par le théorème du rang appliqué à ${}^t u : F^* \\to E^*$, $\\mathrm{rg}\\, {}^t u = \\dim F^* - \\dim \\ker {}^t u = \\mathrm{rg}\\, u$."
   },
   {
     "id": "determinants-dualite-piste-10", "ch": "determinants-dualite", "type": "piste",
@@ -542,10 +542,10 @@
         "titre": "Pivot de Gauss",
         "info": "Les opérations $L_i \\leftarrow L_i + \\lambda L_j$ ($i \\ne j$) conservent le déterminant.",
         "verdict": "possible",
-        "retour": "On peut prouver que la dominance diagonale stricte se conserve après élimination de la première colonne, puis récurrer ; c'est plus long."
+        "retour": "On peut prouver que la dominance diagonale stricte se conserve après élimination de la première colonne, puis raisonner par récurrence, mais c'est plus long."
       },
       {
-        "titre": "Développer selon une ligne et récurrer",
+        "titre": "Développer selon une ligne et raisonner par récurrence",
         "info": "$\\det A = \\sum_j a_{ij} C_{ij}$ pour toute ligne $i$.",
         "verdict": "impasse",
         "retour": "Les mineurs ne sont pas à diagonale dominante en général, et on ne sait pas contrôler les cofacteurs."
@@ -557,7 +557,7 @@
         "retour": "C'est une majoration : elle ne peut pas montrer que $\\det A \\ne 0$."
       }
     ],
-    "direction": "Si $AX = 0$ avec $X \\ne 0$, soit $i$ tel que $|x_i| = \\max_j |x_j| > 0$. Alors $|a_{ii}|\\,|x_i| = \\big|\\sum_{j \\ne i} a_{ij} x_j\\big| \\le \\sum_{j \\ne i} |a_{ij}|\\,|x_i| < |a_{ii}|\\,|x_i|$ : contradiction."
+    "direction": "Si $AX = 0$ avec $X \\ne 0$, soit $i$ tel que $|x_i| = \\max_j |x_j| > 0$. La ligne $i$ de $AX = 0$ donne $a_{ii}x_i = -\\sum_{j \\ne i} a_{ij}x_j$. Alors $|a_{ii}|\\,|x_i| = \\big|\\sum_{j \\ne i} a_{ij} x_j\\big| \\le \\sum_{j \\ne i} |a_{ij}|\\,|x_i| < |a_{ii}|\\,|x_i|$, ce qui est absurde. Donc $\\ker A = \\{0\\}$ et $\\det A \\ne 0$."
   },
   {
     "id": "determinants-dualite-piste-11", "ch": "determinants-dualite", "type": "piste",
@@ -573,7 +573,7 @@
         "titre": "Valeurs propres de $J$",
         "info": "$J^2 = nJ$, donc $X(X - n)$ annule $J$ ; il est scindé à racines simples sur $\\mathbb R$. Le déterminant d'une matrice diagonalisable est le produit de ses valeurs propres comptées avec multiplicité.",
         "verdict": "bon",
-        "retour": "$J$ est de rang 1 et de trace $n$ : valeurs propres $n$ (simple) et $0$ (d'ordre $n - 1$). Celles de $aI_n + bJ$ s'en déduisent."
+        "retour": "Comme $J$ est de rang 1 et de trace $n$, ses valeurs propres sont $n$ (simple) et $0$ (d'ordre $n - 1$). Celles de $aI_n + bJ$ s'en déduisent."
       },
       {
         "titre": "Additivité : $\\det(aI_n) + \\det(bJ)$",
@@ -588,7 +588,7 @@
         "retour": "Les mineurs ne sont plus de la forme $aI + bJ$ : on s'en sort, mais au prix de calculs lourds."
       }
     ],
-    "direction": "Après $C_1 \\leftarrow C_1 + \\dots + C_n$, la première colonne vaut $(a + nb)$ partout. On factorise, puis $L_i \\leftarrow L_i - L_1$ pour $i \\ge 2$ donne une matrice triangulaire de diagonale $(1, a, \\dots, a)$. Donc $\\det(aI_n + bJ) = (a + nb)\\, a^{n-1}$."
+    "direction": "Après $C_1 \\leftarrow C_1 + \\dots + C_n$, tous les coefficients de la première colonne valent $a + nb$. On factorise, puis $L_i \\leftarrow L_i - L_1$ pour $i \\ge 2$ donne une matrice triangulaire de diagonale $(1, a, \\dots, a)$. Donc $\\det(aI_n + bJ) = (a + nb)\\, a^{n-1}$."
   },
   {
     "id": "determinants-dualite-piste-12", "ch": "determinants-dualite", "type": "piste",
@@ -598,7 +598,7 @@
         "titre": "Formule de la comatrice",
         "info": "Si $\\det A \\ne 0$, $A^{-1} = \\frac{1}{\\det A}\\, \\mathrm{com}(A)^{\\mathsf T}$. Les cofacteurs sont des déterminants extraits, au signe près.",
         "verdict": "bon",
-        "retour": "Si $A \\in M_n(\\mathbb Z)$, sa comatrice est entière : diviser par $\\pm 1$ la laisse entière."
+        "retour": "Si $A \\in M_n(\\mathbb Z)$, sa comatrice est à coefficients entiers, et la diviser par $\\det A = \\pm 1$ la laisse à coefficients entiers."
       },
       {
         "titre": "Théorème de Cayley-Hamilton",
@@ -616,10 +616,10 @@
         "titre": "Pivot de Gauss",
         "info": "Les opérations élémentaires sur les lignes transforment $(A \\mid I_n)$ en $(I_n \\mid A^{-1})$ quand $A$ est inversible.",
         "verdict": "impasse",
-        "retour": "Utile sur une matrice explicite ; pour une $A$ générale, les divisions par les pivots ne disent rien sur l'intégralité de $A^{-1}$."
+        "retour": "Le pivot est utile sur une matrice explicite. Mais pour une $A$ générale, les divisions par les pivots ne disent rien sur l'intégralité de $A^{-1}$."
       }
     ],
-    "direction": "Sens direct : $\\det A \\cdot \\det A^{-1} = 1$ avec deux entiers, donc $\\det A = \\pm 1$. Réciproque : $A^{-1} = \\pm\\, \\mathrm{com}(A)^{\\mathsf T}$, à coefficients entiers."
+    "direction": "Pour le sens direct, $\\det A$ et $\\det A^{-1}$ sont deux entiers dont le produit vaut $\\det I_n = 1$, donc $\\det A = \\pm 1$. Réciproquement, si $\\det A = \\pm 1$, alors $A$ est inversible et $A^{-1} = \\pm\\, \\mathrm{com}(A)^{\\mathsf T}$ est à coefficients entiers."
   },
   {
     "id": "determinants-dualite-cours-01", "ch": "determinants-dualite", "type": "cours",
@@ -642,7 +642,7 @@
   {
     "id": "determinants-dualite-cours-03", "ch": "determinants-dualite", "type": "cours",
     "titre": "Formes linéaires et hyperplans",
-    "enonce": "En dimension finie $n$, le noyau d'une forme linéaire non nulle est un hyperplan, et deux formes linéaires ont le même noyau si et seulement si elles sont proportionnelles. Pour des formes $\\varphi_1, \\dots, \\varphi_p$ : $\\dim\\bigcap\\ker\\varphi_i = n - \\mathrm{rg}(\\varphi_1, \\dots, \\varphi_p)$. Un système de $p$ équations ne retire donc $p$ dimensions que si elles sont indépendantes.",
+    "enonce": "En dimension finie $n$, le noyau d'une forme linéaire non nulle est un hyperplan, et deux formes linéaires non nulles ont le même noyau si et seulement si elles sont proportionnelles. Pour des formes $\\varphi_1, \\dots, \\varphi_p$, on a $\\dim\\bigcap\\ker\\varphi_i = n - \\mathrm{rg}(\\varphi_1, \\dots, \\varphi_p)$. Un système de $p$ équations ne retire donc $p$ dimensions que si elles sont indépendantes.",
     "question": "Dans $\\mathbb R^4$, soit $F$ l'ensemble des $(x, y, z, t)$ tels que $x + y + z + t = 0$, $x - y + z - t = 0$ et $x + z = 0$. La dimension de $F$ est :",
     "choix": ["$2$","$1$","$3$","$0$"],
     "bonne": 0,

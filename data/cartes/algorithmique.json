@@ -13,7 +13,7 @@
     "type": "vf",
     "enonce": "On considère la fonction Python suivante.\n```\ndef pgcd(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n```\nPour tous entiers naturels `a` et `b`, l'appel `pgcd(a, b)` termine.",
     "reponse": true,
-    "explication": "Variant de boucle : `b` est un entier naturel, et sa nouvelle valeur `a % b` appartient à $[0, b[$. Donc `b` décroît strictement à chaque tour, et une suite strictement décroissante d'entiers naturels est finie. Si $a < b$, le premier tour échange simplement `a` et `b`."
+    "explication": "On utilise `b` comme variant de boucle. C'est un entier naturel, et sa nouvelle valeur `a % b` appartient à $[0, b[$. Donc `b` décroît strictement à chaque tour, et une suite strictement décroissante d'entiers naturels est finie. Si $a < b$, le premier tour échange simplement `a` et `b`."
   },
   {
     "id": "algorithmique-vf-03",
@@ -53,7 +53,7 @@
     "type": "vf",
     "enonce": "On exécute le programme Python suivant.\n```\nx = 5\ndef f():\n    x = 3\n    return x\nf()\nprint(x)\n```\nIl affiche `5`.",
     "reponse": true,
-    "explication": "L'affectation `x = 3` dans le corps de `f` crée une variable **locale** à `f`, distincte de la variable globale `x`, qui n'est pas modifiée. L'appel `f()` renvoie `3`, valeur ici ignorée."
+    "explication": "L'affectation `x = 3` dans le corps de `f` crée une variable **locale** à `f`, distincte de la variable globale `x`, qui n'est pas modifiée. L'appel `f()` renvoie `3`, mais le programme n'utilise pas cette valeur."
   },
   {
     "id": "algorithmique-vf-08",
@@ -61,7 +61,7 @@
     "type": "vf",
     "enonce": "En Python, `-7 // 2` vaut `-4` et `-7 % 2` vaut `1`.",
     "reponse": true,
-    "explication": "`a // b` est la partie entière inférieure de $a/b$, et `a % b` le reste correspondant : $-7 = 2 \\times (-4) + 1$ avec $0 \\le 1 < 2$. Pour $b > 0$, c'est la division euclidienne dans $\\mathbb Z$. Piège : `int(-7 / 2)` vaut `-3`, car `int` tronque vers $0$."
+    "explication": "`a // b` est la partie entière inférieure de $a/b$, et `a % b` est le reste correspondant. Ici $-7 = 2 \\times (-4) + 1$ avec $0 \\le 1 < 2$. Pour $b > 0$, c'est la division euclidienne dans $\\mathbb Z$. Attention au piège : `int(-7 / 2)` vaut `-3`, car `int` tronque vers $0$."
   },
   {
     "id": "algorithmique-vf-09",
@@ -69,7 +69,7 @@
     "type": "vf",
     "enonce": "Soit `f` une fonction continue sur $[0, 1]$, à valeurs réelles, et la fonction Python suivante.\n```\ndef dicho(f, a, b, eps):\n    while b - a > eps:\n        m = (a + b) / 2\n        if f(a) * f(m) <= 0:\n            b = m\n        else:\n            a = m\n    return a\n```\nL'appel `dicho(f, 0, 1, 1e-3)` effectue exactement 10 tours de boucle.",
     "reponse": true,
-    "explication": "Chaque tour divise `b - a` par $2$ : après $k$ tours, `b - a` vaut $2^{-k}$, calculé exactement en flottants (nombres dyadiques). La boucle s'arrête au premier $k$ tel que $2^{-k} \\le 10^{-3}$, soit $k = 10$ car $2^9 = 512$ et $2^{10} = 1024$. Ce nombre ne dépend pas de `f`."
+    "explication": "Chaque tour divise `b - a` par $2$. Après $k$ tours, `b - a` vaut donc $2^{-k}$, et ce calcul est exact en flottants, car il ne fait intervenir que des nombres dyadiques. La boucle s'arrête au premier $k$ tel que $2^{-k} \\le 10^{-3}$, c'est-à-dire $k = 10$, car $2^9 = 512$ et $2^{10} = 1024$. Ce nombre ne dépend pas de `f`."
   },
   {
     "id": "algorithmique-vf-10",
@@ -77,7 +77,7 @@
     "type": "vf",
     "enonce": "On considère la fonction Python suivante.\n```\nfrom random import random\ndef mc(n):\n    c = 0\n    for i in range(n):\n        x, y = random(), random()\n        if x * x + y * y <= 1:\n            c = c + 1\n    return 4 * c / n\n```\nOn modélise les appels à `random()` par des variables aléatoires indépendantes de loi uniforme sur $[0, 1[$. Alors `mc(n)` converge en probabilité vers $\\pi$ quand $n \\to +\\infty$.",
     "reponse": true,
-    "explication": "`c` est la somme de $n$ variables de Bernoulli indépendantes de paramètre $p = P(X^2 + Y^2 \\le 1) = \\frac\\pi4$, aire du quart de disque unité. Par la loi faible des grands nombres, $\\frac cn$ converge en probabilité vers $\\frac\\pi4$. L'erreur typique est de l'ordre de $\\frac1{\\sqrt n}$."
+    "explication": "`c` est la somme de $n$ variables de Bernoulli indépendantes de paramètre $p = P(X^2 + Y^2 \\le 1) = \\frac\\pi4$, qui est l'aire du quart de disque unité. Par la loi faible des grands nombres, $\\frac cn$ converge en probabilité vers $\\frac\\pi4$, donc $\\frac{4c}n$ converge en probabilité vers $\\pi$. L'erreur typique est de l'ordre de $\\frac1{\\sqrt n}$."
   },
   {
     "id": "algorithmique-qcm-01",
@@ -91,7 +91,7 @@
       "$r = x^{N-n}$"
     ],
     "bonne": 0,
-    "explication": "Si `n` est pair, $x^n = (x^2)^{n/2}$ ; s'il est impair, $r\\,x^n = (rx)(x^2)^{(n-1)/2}$ : la quantité $r\\,x^n$ est conservée. À la sortie, $n = 0$, donc `r` vaut $a^N$. Les trois autres relations sont vraies au départ mais cassent dès le premier tour : pour $N = 3$, on obtient $r = a$, $x = a^2$, $n = 1$."
+    "explication": "Si `n` est pair, $x^n = (x^2)^{n/2}$ ; s'il est impair, $r\\,x^n = (rx)(x^2)^{(n-1)/2}$ : la quantité $r\\,x^n$ est conservée. À la sortie, $n = 0$, donc `r` vaut $a^N$. Les trois autres relations sont vraies au départ, mais elles sont fausses en général dès le premier tour : pour $N = 3$, on obtient $r = a$, $x = a^2$ et $n = 1$."
   },
   {
     "id": "algorithmique-qcm-02",
@@ -119,7 +119,7 @@
       "divisée par $16$"
     ],
     "bonne": 0,
-    "explication": "Pour $f$ de classe $\\mathcal C^2$, l'erreur est majorée par $\\frac{(b-a)^3}{12n^2}\\sup|f''|$. Ici elle est même équivalente à $\\frac{e-1}{12n^2}$ : $1{,}43 \\cdot 10^{-3}$ pour $n = 10$, $3{,}58 \\cdot 10^{-4}$ pour $n = 20$. Une division par $2$ serait le comportement de la méthode des rectangles, en $\\frac1n$."
+    "explication": "Pour $f$ de classe $\\mathcal C^2$, l'erreur est majorée par $\\frac{(b-a)^3}{12n^2}\\sup|f''|$. Ici elle est même équivalente à $\\frac{e-1}{12n^2}$ : elle vaut environ $1{,}43 \\cdot 10^{-3}$ pour $n = 10$ et $3{,}58 \\cdot 10^{-4}$ pour $n = 20$. Une division par $2$ serait le comportement de la méthode des rectangles, en $\\frac1n$."
   },
   {
     "id": "algorithmique-qcm-04",
@@ -133,7 +133,7 @@
       "reste borné : la suite ne converge pas vers $\\sqrt 2$"
     ],
     "bonne": 0,
-    "explication": "Pour $f(x) = x^2 - 2$, on a $x_{k+1} - \\sqrt 2 = \\frac{(x_k - \\sqrt 2)^2}{2x_k}$ : convergence quadratique. Depuis $x_0 = 1$, les erreurs sont $8{,}6 \\cdot 10^{-2}$, $2{,}5 \\cdot 10^{-3}$, $2{,}1 \\cdot 10^{-6}$, $1{,}6 \\cdot 10^{-12}$. Le gain de $0{,}3$ décimale par tour (un bit) est celui de la dichotomie."
+    "explication": "Pour $f(x) = x^2 - 2$, on a $x_{k+1} - \\sqrt 2 = \\frac{(x_k - \\sqrt 2)^2}{2x_k}$ . L'erreur est à peu près élevée au carré à chaque tour : la convergence est quadratique. En partant de $x_0 = 1$, les erreurs des quatre premiers tours sont $8{,}6 \\cdot 10^{-2}$, $2{,}5 \\cdot 10^{-3}$, $2{,}1 \\cdot 10^{-6}$ et $1{,}6 \\cdot 10^{-12}$. Le gain de $0{,}3$ décimale par tour (un bit) est celui de la dichotomie."
   },
   {
     "id": "algorithmique-qcm-05",
@@ -147,7 +147,7 @@
       "binomiale $\\mathcal B\\left(6, \\frac16\\right)$"
     ],
     "bonne": 0,
-    "explication": "`randint(1, 6)` renvoie un entier uniforme entre $1$ et $6$, **bornes comprises**. `n` compte les lancers jusqu'au premier 6 inclus : $P(X = k) = \\left(\\frac56\\right)^{k-1} \\frac16$ pour $k \\ge 1$, rang du premier succès dans des épreuves de Bernoulli indépendantes de paramètre $\\frac16$. En particulier $E(X) = 6$."
+    "explication": "`randint(1, 6)` renvoie un entier uniforme entre $1$ et $6$, **bornes comprises**. La variable `n` compte les lancers jusqu'au premier 6 inclus. C'est donc le rang du premier succès dans des épreuves de Bernoulli indépendantes de paramètre $\\frac16$, et $P(X = k) = \\left(\\frac56\\right)^{k-1} \\frac16$ pour $k \\ge 1$. En particulier $E(X) = 6$."
   },
   {
     "id": "algorithmique-qcm-06",
@@ -161,7 +161,7 @@
       "$5$"
     ],
     "bonne": 0,
-    "explication": "Le nombre d'appels vérifie $C(0) = C(1) = 1$ et $C(n) = 1 + C(n-1) + C(n-2)$ : $C(2) = 3$, $C(3) = 5$, $C(4) = 9$, $C(5) = 15$. En général $C(n) = 2F_{n+1} - 1$ : croissance exponentielle, car les mêmes valeurs sont recalculées. Une boucle à deux variables ne fait que $n$ tours."
+    "explication": "Le nombre d'appels vérifie $C(0) = C(1) = 1$ et $C(n) = 1 + C(n-1) + C(n-2)$. On trouve $C(2) = 3$, $C(3) = 5$, $C(4) = 9$ et $C(5) = 15$. En général $C(n) = 2F_{n+1} - 1$, où $F_n$ est la suite de Fibonacci : la croissance est exponentielle, car les mêmes valeurs sont recalculées de nombreuses fois. Une boucle qui garde les deux derniers termes ne fait que $n$ tours."
   },
   {
     "id": "algorithmique-err-01",
@@ -194,7 +194,7 @@
       "`        L[i], L[m] = L[m], L[i]`"
     ],
     "fausse": 4,
-    "explication": "`range(i + 1, n - 1)` s'arrête à `n - 2` : le dernier élément n'est jamais comparé. Avec `L = [3, 1, 2]`, on obtient `[1, 3, 2]`. Il faut `range(i + 1, n)`. Invariant : après le tour `i`, `L[0], ..., L[i]` sont les $i + 1$ plus petits éléments, dans l'ordre."
+    "explication": "`range(i + 1, n - 1)` s'arrête à `n - 2` : le dernier élément n'est jamais comparé. Avec `L = [3, 1, 2]`, on obtient `[1, 3, 2]`. Il faut `range(i + 1, n)`. L'invariant de la boucle est alors le suivant : après le tour `i`, `L[0], ..., L[i]` sont les $i + 1$ plus petits éléments, dans l'ordre."
   },
   {
     "id": "algorithmique-err-03",
@@ -212,7 +212,7 @@
       "`    return (a + b) / 2`"
     ],
     "fausse": 2,
-    "explication": "`//` est la division **entière** (partie entière inférieure), même entre flottants. Avec $f(x) = x^2 - 2$, `a = 1.0` et `b = 2.0`, `m` vaut `1.0` : l'intervalle ne rétrécit plus et la boucle ne termine pas. Il faut `m = (a + b) / 2`. Le reste préserve bien l'invariant $f(a)f(b) \\le 0$."
+    "explication": "L'opérateur `//` est la division **entière** : même entre flottants, il renvoie la partie entière du quotient. Avec $f(x) = x^2 - 2$, `a = 1.0` et `b = 2.0`, `m` vaut `1.0` : l'intervalle ne rétrécit plus et la boucle ne termine pas. Il faut `m = (a + b) / 2`. Le reste préserve bien l'invariant $f(a)f(b) \\le 0$."
   },
   {
     "id": "algorithmique-err-04",
@@ -227,7 +227,7 @@
       "`    return s`"
     ],
     "fausse": 2,
-    "explication": "Avec `for a in L`, on calcule $a_0x^n + a_1x^{n-1} + \\dots + a_n$ : les coefficients sont lus dans le mauvais sens. Horner part du coefficient dominant, $P(x) = (\\dots(a_nx + a_{n-1})x + \\dots)x + a_0$, d'où `for a in reversed(L)`. Exemple : `L = [1, 2, 3]` et `x = 10` donnent `123` au lieu de `321`."
+    "explication": "Avec `for a in L`, on calcule $a_0x^n + a_1x^{n-1} + \\dots + a_n$ : les coefficients sont lus dans le mauvais sens. Horner part du coefficient dominant, $P(x) = (\\dots(a_nx + a_{n-1})x + \\dots)x + a_0$, d'où `for a in reversed(L)`. Par exemple, `L = [1, 2, 3]` et `x = 10` donnent `123` au lieu de `321`."
   },
   {
     "id": "algorithmique-err-05",
@@ -262,7 +262,7 @@
       "`    return True`"
     ],
     "fausse": 2,
-    "explication": "Avec l'inégalité stricte, le diviseur $d = \\sqrt n$ n'est jamais testé : `premier(4)`, `premier(9)`, `premier(25)` renvoient `True`. Il faut `while d * d <= n`. Justification : si $n$ est composé, il a un diviseur $d$ tel que $2 \\le d \\le \\sqrt n$."
+    "explication": "Avec l'inégalité stricte, le diviseur $d = \\sqrt n$ n'est jamais testé : `premier(4)`, `premier(9)` et `premier(25)` renvoient `True`. Il faut `while d * d <= n`. Cette borne suffit : si $n$ est composé, on peut écrire $n = dd'$ avec $2 \\le d \\le d'$, donc $d^2 \\le n$."
   },
   {
     "id": "algorithmique-piste-01",
@@ -272,30 +272,30 @@
     "choix": [
       {
         "titre": "Invariant de boucle",
-        "info": "Propriété des variables vraie avant la boucle et conservée par chaque tour. À la sortie, jointe à la négation de la condition du `while`, elle renseigne sur le résultat.",
+        "info": "Un invariant est une propriété des variables, vraie avant la boucle et conservée par chaque tour. À la sortie, jointe à la négation de la condition du `while`, elle renseigne sur le résultat.",
         "verdict": "bon",
         "retour": "Comme $k^2 = (k-1)^2 + 2k - 1$, l'invariant $s = k^2$ donne la valeur renvoyée."
       },
       {
         "titre": "Variant de boucle",
-        "info": "Quantité à valeurs entières, positive tant que la boucle tourne, qui décroît strictement à chaque tour : la boucle termine.",
+        "info": "Un variant est une quantité à valeurs entières, positive tant que la boucle tourne, qui décroît strictement à chaque tour. S'il en existe un, la boucle termine.",
         "verdict": "bon",
-        "retour": "$n - s$ est un entier strictement positif tant que la boucle tourne, et il diminue de $2k - 1 \\ge 1$ à chaque tour : c'est la terminaison."
+        "retour": "$n - s$ est un entier strictement positif tant que la boucle tourne, et il diminue de $2k - 1 \\ge 1$ à chaque tour, ce qui prouve la terminaison."
       },
       {
         "titre": "Récurrence sur $n$",
         "info": "On établit la propriété pour $n = 1$, puis on montre qu'elle passe de $n$ à $n + 1$.",
         "verdict": "impasse",
-        "retour": "`n` n'est jamais modifié par la boucle : relier `f(n)` à `f(n + 1)` n'a rien de naturel. La récurrence utile porte sur le nombre de tours, et c'est exactement l'invariant."
+        "retour": "`n` n'est jamais modifié par la boucle, et rien de naturel ne relie `f(n)` à `f(n + 1)`. La récurrence utile porte sur le nombre de tours, et c'est exactement l'invariant."
       },
       {
         "titre": "Exécuter le programme sur des exemples",
         "info": "Faire tourner le programme, à la main ou sur machine, pour quelques petites valeurs de `n` et observer les résultats.",
         "verdict": "impasse",
-        "retour": "Utile au brouillon pour conjecturer la réponse, mais un nombre fini d'essais ne démontre rien pour tout $n$."
+        "retour": "C'est utile au brouillon pour conjecturer la réponse, mais un nombre fini d'essais ne démontre rien pour tout $n$."
       }
     ],
-    "direction": "Invariant $s = k^2$, variant $n - s$. À la sortie, $k^2 \\ge n$ ; au dernier test vrai, $(k-1)^2 < n$. Donc `f(n)` renvoie le plus petit entier $k$ tel que $k^2 \\ge n$, c'est-à-dire $\\lceil \\sqrt n \\rceil$."
+    "direction": "On prend $s = k^2$ comme invariant : il est vrai au départ et chaque tour le conserve, car $(k-1)^2 + 2k - 1 = k^2$. On prend $n - s$ comme variant : c'est un entier strictement positif tant que la boucle tourne, et il décroît strictement, donc la boucle termine. À la sortie, $k^2 \\ge n$. Comme $n \\ge 1$, il y a eu au moins un tour et, au dernier test vrai, $(k-1)^2 < n$. Donc `f(n)` renvoie le plus petit entier $k$ tel que $k^2 \\ge n$, c'est-à-dire $\\lceil \\sqrt n \\rceil$."
   },
   {
     "id": "algorithmique-piste-02",
@@ -328,7 +328,7 @@
         "retour": "Il faudrait $b$ premier et ne divisant pas $a$. En général $b$ n'est pas premier et $a \\wedge b \\ne 1$."
       }
     ],
-    "direction": "On part de $(a, 1, 0)$ et $(b, 0, 1)$, qui vérifient $au + bv = r$. Tant que le second reste est non nul, avec $q$ le quotient des deux restes, on remplace le couple de triplets $(T_0, T_1)$ par $(T_1, T_0 - qT_1)$. À la fin, le premier triplet est $(a \\wedge b, u, v)$."
+    "direction": "On part de $(a, 1, 0)$ et $(b, 0, 1)$, qui vérifient $au + bv = r$. Tant que le second reste est non nul, avec $q$ le quotient des deux restes, on remplace le couple de triplets $(T_0, T_1)$ par $(T_1, T_0 - qT_1)$. L'invariant est conservé, car une combinaison linéaire de deux triplets qui vérifient $au + bv = r$ le vérifie encore. À la fin, le premier triplet est $(a \\wedge b, u, v)$."
   },
   {
     "id": "algorithmique-piste-03",
@@ -352,16 +352,16 @@
         "titre": "Méthode de Monte-Carlo",
         "info": "On estime une probabilité ou une aire par la fréquence observée sur $n$ tirages aléatoires indépendants ; l'erreur est de l'ordre de $\\frac1{\\sqrt n}$, avec une probabilité contrôlée par Bienaymé-Tchebychev.",
         "verdict": "impasse",
-        "retour": "Aucune garantie déterministe, et une précision de $10^{-10}$ demanderait de l'ordre de $10^{20}$ tirages."
+        "retour": "On n'a aucune garantie certaine, seulement une probabilité, et une précision de $10^{-10}$ demanderait de l'ordre de $10^{20}$ tirages."
       },
       {
         "titre": "Balayage à pas constant",
         "info": "On parcourt $1, 1 + h, 1 + 2h, \\dots$ et on s'arrête au premier point $x$ tel que $x^2 \\ge 2$ ; l'erreur est au plus $h$.",
         "verdict": "possible",
-        "retour": "Juste avec $h = 10^{-10}$, mais il faut environ $4 \\cdot 10^9$ tours : des heures en Python."
+        "retour": "C'est juste avec $h = 10^{-10}$, mais il faut environ $4 \\cdot 10^9$ tours, ce qui est très long en Python."
       }
     ],
-    "direction": "Dichotomie : 34 tours, précision garantie. Newton : 4 tours depuis $x_0 = 2$, en prenant l'encadrement $\\frac2{x_k} \\le \\sqrt 2 \\le x_k$ comme critère d'arrêt. Dans les deux cas, une boucle `while` sur la longueur de l'intervalle d'encadrement."
+    "direction": "Avec la dichotomie sur $[1, 2]$, il faut $34$ tours et la précision est garantie. Avec la méthode de Newton, $4$ tours suffisent depuis $x_0 = 2$, en prenant l'encadrement $\\frac2{x_k} \\le \\sqrt 2 \\le x_k$ comme critère d'arrêt. Dans les deux cas, on écrit une boucle `while` qui s'arrête quand la longueur de l'intervalle d'encadrement est inférieure à $10^{-10}$."
   },
   {
     "id": "algorithmique-piste-04",
@@ -379,13 +379,13 @@
         "titre": "Développement en série entière",
         "info": "$e^{-x^2} = \\sum_{k \\ge 0} \\frac{(-1)^k x^{2k}}{k!}$ pour tout réel $x$, et une série entière s'intègre terme à terme sur un segment inclus dans l'intervalle ouvert de convergence.",
         "verdict": "bon",
-        "retour": "$I = \\sum_{k \\ge 0} \\frac{(-1)^k}{(2k+1)\\,k!}$, série alternée dont le reste est majoré par le premier terme omis : les termes $k = 0, \\dots, 8$ suffisent."
+        "retour": "On obtient $I = \\sum_{k \\ge 0} \\frac{(-1)^k}{(2k+1)\\,k!}$. C'est une série alternée qui vérifie le critère spécial, donc son reste est majoré par la valeur absolue du premier terme omis : les termes $k = 0, \\dots, 8$ suffisent."
       },
       {
         "titre": "Méthode de Monte-Carlo",
         "info": "$I = E\\left(e^{-U^2}\\right)$ pour $U$ uniforme sur $[0, 1]$ ; on estime cette espérance par la moyenne de $n$ tirages indépendants (loi faible des grands nombres).",
         "verdict": "impasse",
-        "retour": "L'erreur n'est contrôlée qu'en probabilité, et elle décroît en $\\frac1{\\sqrt n}$ : aucune garantie à $10^{-6}$."
+        "retour": "L'erreur n'est contrôlée qu'en probabilité, et elle décroît en $\\frac1{\\sqrt n}$ : on n'a aucune garantie à $10^{-6}$ près."
       },
       {
         "titre": "Calcul d'une primitive",
@@ -394,7 +394,7 @@
         "retour": "$x \\mapsto e^{-x^2}$ n'a pas de primitive qui s'exprime avec les fonctions usuelles."
       }
     ],
-    "direction": "Trapèzes avec $n = 409$, ou somme des termes $k = 0, \\dots, 8$ de la série alternée (reste $\\le \\frac{1}{19 \\cdot 9!} < 2 \\cdot 10^{-7}$), bien plus rapide. On trouve $I \\approx 0{,}746824$."
+    "direction": "On peut appliquer la méthode des trapèzes avec $n = 409$, car $\\frac{2}{12 \\times 409^2} < 10^{-6}$. On peut aussi sommer les termes $k = 0, \\dots, 8$ de la série alternée, ce qui est bien plus rapide : le reste est au plus $\\frac{1}{19 \\cdot 9!} < 2 \\cdot 10^{-7}$. On trouve $I \\approx 0{,}746824$."
   },
   {
     "id": "algorithmique-piste-05",
@@ -424,10 +424,10 @@
         "titre": "Analogie avec la suite de Syracuse",
         "info": "La suite de Syracuse ($n \\mapsto \\frac n2$ si $n$ est pair, $3n + 1$ sinon) atteint $1$ pour tous les entiers testés, mais aucune preuve n'en est connue.",
         "verdict": "impasse",
-        "retour": "Ressemblance trompeuse : ici l'étape impaire est $n + 1$, bien plus douce, et une preuve directe existe."
+        "retour": "La ressemblance est trompeuse : ici, l'étape impaire remplace $n$ par $n + 1$ et non par $3n + 1$, et une preuve directe existe."
       }
     ],
-    "direction": "Récurrence forte : `g(0)` et `g(1)` terminent. Si $n \\ge 2$ est pair, `g(n)` appelle `g` sur $\\frac n2 < n$. Si $n \\ge 3$ est impair, `g(n)` appelle `g(n + 1)`, qui appelle `g` sur $\\frac{n+1}2 < n$. On voit au passage que le nombre d'appels est un $O(\\ln n)$."
+    "direction": "On raisonne par récurrence forte. Les appels `g(0)` et `g(1)` terminent. Soit $n \\ge 2$ tel que `g(m)` termine pour tout $m < n$. Si $n$ est pair, `g(n)` appelle `g` sur $\\frac n2 < n$. Si $n$ est impair, alors $n \\ge 3$ et `g(n)` appelle `g(n + 1)`, qui appelle `g` sur $\\frac{n+1}2 < n$. Dans les deux cas, `g(n)` termine. On voit au passage que le nombre d'appels est un $O(\\ln n)$."
   },
   {
     "id": "algorithmique-piste-06",
@@ -439,7 +439,7 @@
         "titre": "Liste représentant l'urne, retrait d'un élément au hasard",
         "info": "On code l'urne par une liste, par exemple `U = ['R', 'R', 'R', 'N', 'N']`. `U.pop(randint(0, len(U) - 1))` retire de `U` et renvoie un élément choisi uniformément.",
         "verdict": "bon",
-        "retour": "La liste se vide au fil des tirages : le sans remise est modélisé exactement. On compte les tirages jusqu'à obtenir `'N'`."
+        "retour": "La liste se vide au fil des tirages : le tirage sans remise est modélisé exactement. On compte les tirages jusqu'à obtenir `'N'`."
       },
       {
         "titre": "Mélanger l'urne, puis chercher la première noire",
@@ -457,10 +457,10 @@
         "titre": "Calculer la loi de $X$, puis la simuler",
         "info": "Si $X$ prend les valeurs $x_1 < \\dots < x_m$ avec les probabilités $p_1, \\dots, p_m$, on simule $X$ en tirant `u = random()` et en renvoyant le premier $x_j$ tel que $u < p_1 + \\dots + p_j$.",
         "verdict": "possible",
-        "retour": "Correct, mais il faut d'abord calculer la loi : $\\frac25, \\frac3{10}, \\frac15, \\frac1{10}$ pour $X = 1, 2, 3, 4$. La simulation directe dispense de ce calcul."
+        "retour": "C'est correct, mais il faut d'abord calculer la loi : les probabilités de $X = 1, 2, 3, 4$ sont $\\frac25, \\frac3{10}, \\frac15, \\frac1{10}$. La simulation directe dispense de ce calcul."
       }
     ],
-    "direction": "`U = ['R', 'R', 'R', 'N', 'N']`, puis une boucle `while` qui retire une boule au hasard avec `pop` et compte les tirages jusqu'à `'N'`. Ou bien `shuffle(U)` et renvoyer `U.index('N') + 1`. Sur de nombreuses simulations, la moyenne approche $E(X) = 2$."
+    "direction": "On code l'urne par `U = ['R', 'R', 'R', 'N', 'N']`. Une boucle `while` retire une boule au hasard avec `pop` et compte les tirages jusqu'à obtenir `'N'`. On peut aussi appliquer `shuffle(U)`, puis renvoyer `U.index('N') + 1`. Sur de nombreuses simulations, la moyenne approche $E(X) = 2$."
   },
   {
     "id": "algorithmique-piste-07",
@@ -484,7 +484,7 @@
         "titre": "Variant : les restes décroissent strictement",
         "info": "La suite des restes est une suite strictement décroissante d'entiers naturels, donc l'algorithme termine.",
         "verdict": "impasse",
-        "retour": "Ce variant ne garantit que $b$ divisions au plus : une borne linéaire, pas logarithmique."
+        "retour": "Ce variant ne garantit que $b$ divisions au plus : c'est une borne linéaire, pas logarithmique."
       },
       {
         "titre": "Invariant $a \\wedge b = b \\wedge r$",
@@ -493,7 +493,7 @@
         "retour": "Il prouve que l'algorithme calcule le PGCD, mais ne dit rien du nombre d'étapes."
       }
     ],
-    "direction": "On montre $r_{k+2} < \\frac{r_k}2$, d'où $r_{2j+1} < \\frac{b}{2^j}$ pour $j \\ge 1$. Dès que $2^j \\ge b$, ce reste est nul : au plus $2\\log_2 b + 2$ divisions."
+    "direction": "On montre que $r_{k+2} < \\frac{r_k}2$. Comme $r_1 = b$, on en déduit $r_{2j+1} < \\frac{b}{2^j}$ pour $j \\ge 1$, tant que ces restes sont définis. Dès que $2^j \\ge b$, ce reste est un entier naturel strictement inférieur à $1$, donc il est nul. Comme $r_{2j+1}$ est obtenu à la $2j$-ième division, l'algorithme effectue au plus $2\\log_2 b + 2$ divisions."
   },
   {
     "id": "algorithmique-piste-08",
@@ -523,28 +523,28 @@
         "titre": "Fonction récursive `u(n)`, appelée pour `n = 0, 1, 2, ...`",
         "info": "On programme `u(n)` récursivement : `u(0)` vaut `0` et `u(n)` vaut `sqrt(2 + u(n - 1))`. On teste ensuite `n = 0, 1, 2, ...` jusqu'à la condition.",
         "verdict": "possible",
-        "retour": "Correct, mais chaque terme est recalculé depuis $u_0$ : $O(n^2)$ opérations au lieu de $O(n)$."
+        "retour": "C'est correct, mais chaque terme est recalculé depuis $u_0$ : on fait $O(n^2)$ opérations au lieu de $O(n)$."
       }
     ],
-    "direction": "Boucle `while` : tant que $2 - u \\ge 10^{-6}$, on remplace `u` par `sqrt(2 + u)` et on incrémente `n`. On trouve $n = 11$, ce que confirme $u_n = 2\\cos\\frac{\\pi}{2^{n+1}}$, d'où $2 - u_n \\approx \\frac{\\pi^2}{4^{n+1}}$."
+    "direction": "On écrit une boucle `while` : tant que $2 - u \\ge 10^{-6}$, on remplace `u` par `sqrt(2 + u)` et on incrémente `n`. On trouve $n = 11$. La formule $u_n = 2\\cos\\frac{\\pi}{2^{n+1}}$, qui se montre par récurrence, le confirme : $2 - u_n \\approx \\frac{\\pi^2}{4^{n+1}}$ vaut environ $2{,}4 \\cdot 10^{-6}$ pour $n = 10$ et $5{,}9 \\cdot 10^{-7}$ pour $n = 11$."
   },
   {
     "id": "algorithmique-cours-01", "ch": "algorithmique", "type": "cours",
     "titre": "Ordres de grandeur de complexité",
-    "enonce": "Recherche dichotomique dans un tableau trié : $O(\\log n)$. Tri par insertion ou par sélection : $O(n^2)$ ; tri fusion : $O(n\\log n)$, par la récurrence $T(n) = 2T(n/2) + O(n)$. Exponentiation rapide : $O(\\log n)$ multiplications. Algorithme d'Euclide : $O(\\log\\min(a, b))$ divisions.",
+    "enonce": "Une recherche dichotomique dans un tableau trié coûte $O(\\log n)$. Un tri par insertion ou par sélection coûte $O(n^2)$ dans le pire des cas. Un tri fusion coûte $O(n\\log n)$, d'après la récurrence $T(n) = 2T(n/2) + O(n)$. L'exponentiation rapide demande $O(\\log n)$ multiplications. L'algorithme d'Euclide demande $O(\\log\\min(a, b))$ divisions.",
     "question": "Par exponentiation rapide (élévations au carré successives), le calcul de $a^{1000}$ demande un nombre de multiplications de l'ordre de :",
     "choix": ["une quinzaine","un millier","cinq cents","une centaine"],
     "bonne": 0,
-    "explication": "$1000$ s'écrit $1111101000$ en base $2$ : $10$ chiffres dont $6$ égaux à $1$. Il faut $9$ élévations au carré et $5$ multiplications supplémentaires, soit $14$, de l'ordre de $2\\log_2 n$ au plus."
+    "explication": "$1000$ s'écrit $1111101000$ en base $2$ : il y a $10$ chiffres, dont $6$ égaux à $1$. Il faut donc $9$ élévations au carré et $5$ multiplications supplémentaires, soit $14$ multiplications. En général, il en faut au plus $2\\log_2 n$ environ."
   },
   {
     "id": "algorithmique-cours-02", "ch": "algorithmique", "type": "cours",
     "titre": "Invariant et variant de boucle",
-    "enonce": "**Correction** d'une boucle : exhiber un invariant, propriété vraie avant la boucle et conservée par chaque tour ; joint à la condition de sortie, il donne le résultat. **Terminaison** : exhiber un variant, quantité entière positive qui décroît strictement à chaque tour.",
+    "enonce": "Pour prouver la **correction** d'une boucle, on exhibe un invariant : c'est une propriété vraie avant la boucle et conservée par chaque tour. Joint à la condition de sortie, il donne le résultat. Pour prouver la **terminaison**, on exhibe un variant : c'est une quantité entière positive qui décroît strictement à chaque tour.",
     "question": "Dans l'algorithme d'Euclide (tant que $b \\neq 0$, remplacer $(a, b)$ par $(b,\\ a \\bmod b)$), un invariant et un variant sont :",
     "choix": ["invariant : $\\mathrm{pgcd}(a, b)$ ; variant : $b$","invariant : $a + b$ ; variant : $b$","invariant : $\\mathrm{pgcd}(a, b)$ ; variant : $a - b$","invariant : $b$ ; variant : $\\mathrm{pgcd}(a, b)$"],
     "bonne": 0,
-    "explication": "$\\mathrm{pgcd}(a, b) = \\mathrm{pgcd}(b, a \\bmod b)$ : le pgcd est conservé. Et $0 \\le a \\bmod b < b$ : le second terme est un entier naturel qui décroît strictement. À la sortie $b = 0$ et le pgcd, inchangé, vaut $a$."
+    "explication": "Comme $\\mathrm{pgcd}(a, b) = \\mathrm{pgcd}(b, a \\bmod b)$, le pgcd est conservé. Comme $0 \\le a \\bmod b < b$, le second terme du couple est un entier naturel qui décroît strictement, donc la boucle termine. À la sortie, $b = 0$, et le pgcd, qui n'a pas changé, vaut $a$."
   },
   {
     "id": "algorithmique-cours-03", "ch": "algorithmique", "type": "cours",

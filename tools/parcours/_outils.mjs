@@ -16,6 +16,7 @@ export const ex = (t, titre) => ({ k: 'ex', t, ...(titre ? { titre } : {}) });  
 export const att = t => ({ k: 'att', t });                              // Piège classique
 export const met = (titre, t) => ({ k: 'met', titre, t });              // Méthode
 export const fig = (figure) => ({ k: 'fig', figure });                  // Figure (même format que les cartes)
+export const labo = id => ({ k: 'labo', id });                          // Animation à manipuler (labos.js)
 
 /* Questions : de tête, sans papier. Pour un QCM, la bonne réponse est écrite en premier (l'appli mélange). */
 export const vf = (enonce, reponse, explication) => ({ type: 'vf', enonce, reponse, explication });

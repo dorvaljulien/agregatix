@@ -3,37 +3,37 @@
     "id": "coniques-vf-01", "ch": "coniques", "type": "vf",
     "enonce": "Soient $F$ et $F'$ deux points distincts du plan euclidien et $a$ un réel tel que $2a > FF'$. L'ensemble des points $M$ tels que $MF + MF' = 2a$ est une ellipse de foyers $F$ et $F'$.",
     "reponse": true,
-    "explication": "Dans un repère orthonormé où $F(-c, 0)$ et $F'(c, 0)$ avec $0 < c < a$, on isole une racine et on élève deux fois au carré : on obtient $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ avec $b^2 = a^2 - c^2 > 0$. Si $2a = FF'$, on obtient le segment $[FF']$ ; si $2a < FF'$, l'ensemble est vide."
+    "explication": "Dans un repère orthonormé où $F(-c, 0)$ et $F'(c, 0)$ avec $0 < c < a$, on isole une racine et on élève deux fois au carré. On obtient $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ avec $b^2 = a^2 - c^2 > 0$, et on vérifie la réciproque. Si $2a = FF'$, on obtient le segment $[FF']$ ; si $2a < FF'$, l'ensemble est vide."
   },
   {
     "id": "coniques-vf-02", "ch": "coniques", "type": "vf",
     "enonce": "Soient $F$ et $F'$ deux points distincts du plan euclidien et $a > 0$. L'ensemble des points $M$ tels que $|MF - MF'| = 2a$ est une hyperbole de foyers $F$ et $F'$.",
     "reponse": false,
-    "explication": "Il faut $2a < FF'$. Par l'inégalité triangulaire, $|MF - MF'| \\le FF'$ : si $2a > FF'$, l'ensemble est vide (par exemple $FF' = 2$ et $a = 2$). Si $2a = FF'$, on obtient la droite $(FF')$ privée de l'intérieur du segment $[FF']$."
+    "explication": "L'énoncé oublie la condition $2a < FF'$. Par l'inégalité triangulaire, $|MF - MF'| \\le FF'$ : si $2a > FF'$, l'ensemble est vide (par exemple $FF' = 2$ et $a = 2$). Si $2a = FF'$, on obtient la droite $(FF')$ privée de l'intérieur du segment $[FF']$."
   },
   {
     "id": "coniques-vf-03", "ch": "coniques", "type": "vf",
     "enonce": "Soient $D$ une droite, $F$ un point **de** $D$ et $e > 1$. L'ensemble des points $M$ tels que $MF = e\\, d(M, D)$ est une hyperbole.",
     "reponse": false,
-    "explication": "La définition par foyer et directrice exige $F \\notin D$. Avec $F = O$ et $D : x = 0$, on obtient $x^2 + y^2 = e^2x^2$, soit $y = \\pm\\sqrt{e^2 - 1}\\, x$ : deux droites sécantes en $F$. Pour $F \\notin D$, on obtient bien une hyperbole."
+    "explication": "La définition par foyer et directrice exige $F \\notin D$. Avec $F = O$ et $D : x = 0$, on obtient $x^2 + y^2 = e^2x^2$, soit $y = \\pm\\sqrt{e^2 - 1}\\, x$ : ce sont deux droites sécantes en $F$. Pour $F \\notin D$, on obtient bien une hyperbole."
   },
   {
     "id": "coniques-vf-04", "ch": "coniques", "type": "vf",
     "enonce": "Il existe un point $F$, une droite $D$ ne contenant pas $F$ et un réel $e > 0$ tels que le cercle unité soit l'ensemble des points $M$ vérifiant $MF = e\\, d(M, D)$.",
     "reponse": false,
-    "explication": "Pour $F \\notin D$, cet ensemble est une parabole ou une hyperbole (non bornées) si $e \\ge 1$, et pour $0 < e < 1$ une ellipse de demi-axes $a$ et $b = a\\sqrt{1 - e^2} < a$, donc jamais un cercle. Le cercle est la conique d'excentricité $0$ par convention, sans couple foyer-directrice."
+    "explication": "Si $e \\ge 1$, cet ensemble est une parabole ou une hyperbole, qui n'est pas bornée. Si $0 < e < 1$, c'est une ellipse de demi-axes $a$ et $b = a\\sqrt{1 - e^2} < a$, donc jamais un cercle. Le cercle est la conique d'excentricité $0$ par convention, sans couple foyer-directrice."
   },
   {
     "id": "coniques-vf-05", "ch": "coniques", "type": "vf",
     "enonce": "Dans un repère orthonormé, soit $\\Gamma$ l'ensemble des points dont les coordonnées vérifient $ax^2 + 2bxy + cy^2 + dx + ey + f = 0$, avec $ac - b^2 > 0$. Alors $\\Gamma$ est une ellipse.",
     "reponse": false,
-    "explication": "La condition $ac - b^2 > 0$ dit seulement que la partie quadratique est définie (positive ou négative) : $\\Gamma$ est une ellipse, un point ou l'ensemble vide. Contre-exemples : $x^2 + y^2 + 1 = 0$ (vide) et $x^2 + y^2 = 0$ (un point)."
+    "explication": "La condition $ac - b^2 > 0$ dit seulement que la partie quadratique est définie (positive ou négative) : $\\Gamma$ est une ellipse, un point ou l'ensemble vide. Par exemple, $x^2 + y^2 + 1 = 0$ définit l'ensemble vide et $x^2 + y^2 = 0$ un seul point."
   },
   {
     "id": "coniques-vf-06", "ch": "coniques", "type": "vf",
     "enonce": "L'image d'une hyperbole équilatère (asymptotes perpendiculaires) par une bijection affine du plan est une hyperbole équilatère.",
     "reponse": false,
-    "explication": "Une bijection affine conserve le genre, pas les angles. Contre-exemple : $(x, y) \\mapsto (x, 2y)$ envoie $x^2 - y^2 = 1$ sur $x^2 - \\frac{y^2}{4} = 1$, dont les asymptotes $y = \\pm 2x$ ne sont pas perpendiculaires. C'est vrai pour une similitude."
+    "explication": "Une bijection affine conserve le genre, pas les angles. Par exemple, $(x, y) \\mapsto (x, 2y)$ envoie $x^2 - y^2 = 1$ sur $x^2 - \\frac{y^2}{4} = 1$, dont les asymptotes $y = \\pm 2x$ ne sont pas perpendiculaires. L'énoncé devient vrai pour une similitude, qui conserve les angles."
   },
   {
     "id": "coniques-vf-07", "ch": "coniques", "type": "vf",
@@ -45,25 +45,25 @@
     "id": "coniques-vf-08", "figure": {"x":[-2.7,2.7],"y":[-1.7,2.3],"axes":false,"el":[{"t":"param","x":"2*cos(t)","y":"1.2*sin(t)","de":0,"a":6.2832},{"t":"seg","a":[1.081,1.01],"b":[1.6,0],"c":"d","tirets":true},{"t":"seg","a":[1.081,1.01],"b":[-1.6,0],"c":"d","tirets":true},{"t":"droite","a":[1.081,1.01],"b":[-0.602,1.658],"c":"m"},{"t":"pt","p":[1.6,0],"n":"F","pos":"s","c":"t"},{"t":"pt","p":[-1.6,0],"n":"F'","pos":"s","c":"t"},{"t":"pt","p":[1.081,1.01],"n":"M","pos":"ne"}]}, "ch": "coniques", "type": "vf",
     "enonce": "Soit $E$ une ellipse de foyers $F \\neq F'$ et $M$ un point de $E$ hors de la droite $(FF')$. La tangente à $E$ en $M$ est la bissectrice extérieure de l'angle $\\widehat{FMF'}$.",
     "reponse": true,
-    "explication": "$E$ est une ligne de niveau de $g(M) = MF + MF'$, dont le gradient $\\vec u + \\vec u'$ (somme des vecteurs unitaires dirigés de $F$ et $F'$ vers $M$) est non nul et dirige la bissectrice intérieure : c'est la normale. La tangente est donc la bissectrice extérieure (propriété de réflexion)."
+    "explication": "$E$ est une ligne de niveau de $g(M) = MF + MF'$, dont le gradient $\\vec u + \\vec u'$ (somme des vecteurs unitaires dirigés de $F$ et $F'$ vers $M$) est non nul, car $M$ n'est pas sur $(FF')$, et dirige la bissectrice intérieure de $\\widehat{FMF'}$. Le gradient est orthogonal à la ligne de niveau, donc cette bissectrice est la normale. La tangente, qui lui est perpendiculaire, est la bissectrice extérieure : c'est la propriété de réflexion."
   },
   {
     "id": "coniques-vf-09", "ch": "coniques", "type": "vf",
     "enonce": "Soit $\\mathcal C$ un cône de révolution de sommet $S$ (réunion de ses deux nappes) et $P$ un plan ne passant pas par $S$. Alors $P \\cap \\mathcal C$ est une ellipse, une parabole ou une hyperbole.",
     "reponse": true,
-    "explication": "Selon l'angle entre $P$ et l'axe, comparé au demi-angle du cône, on obtient une ellipse (éventuellement un cercle), une parabole (plan parallèle à une génératrice) ou une hyperbole. Les sphères de Dandelin fournissent foyers et directrices. Les coniques dégénérées n'apparaissent que si $P$ passe par $S$."
+    "explication": "Selon l'angle entre $P$ et l'axe, comparé au demi-angle du cône, on obtient une ellipse (éventuellement un cercle), une parabole (quand $P$ est parallèle à une génératrice et une seule) ou une hyperbole (quand $P$ est parallèle à deux génératrices). Les sphères de Dandelin fournissent foyers et directrices. Les coniques dégénérées n'apparaissent que si $P$ passe par $S$."
   },
   {
     "id": "coniques-vf-10", "ch": "coniques", "type": "vf",
     "enonce": "Un objet lancé avec une vitesse initiale non nulle dans un champ de pesanteur uniforme, sans frottement, a une trajectoire contenue dans une parabole.",
     "reponse": false,
-    "explication": "Contre-exemple : une vitesse initiale verticale donne un mouvement rectiligne sur une droite verticale. La trajectoire est un arc de parabole dès que la vitesse initiale n'est pas colinéaire à $\\vec g$ : on élimine $t$ grâce à la composante horizontale non nulle."
+    "explication": "Par exemple, une vitesse initiale verticale donne un mouvement rectiligne sur une droite verticale. La trajectoire est un arc de parabole dès que la vitesse initiale n'est pas colinéaire à $\\vec g$ : sa composante horizontale $v_x$ est alors non nulle, et on élimine le temps avec $t = \\frac{x}{v_x}$."
   },
   {
     "id": "coniques-vf-11", "ch": "coniques", "type": "vf",
     "enonce": "Soit $M$ un point mobile dont l'accélération est centrale de centre $O$ (colinéaire à $\\overrightarrow{OM}$ à tout instant), avec $\\overrightarrow{OM}$ et $\\vec v$ non colinéaires à l'instant initial. Alors la trajectoire de $M$ est plane.",
     "reponse": true,
-    "explication": "$\\frac{\\mathrm d}{\\mathrm dt}\\left(\\overrightarrow{OM} \\wedge \\vec v\\right) = \\vec v \\wedge \\vec v + \\overrightarrow{OM} \\wedge \\vec a = \\vec 0$. Donc $\\vec C = \\overrightarrow{OM} \\wedge \\vec v$ est constant, non nul par hypothèse, et $\\overrightarrow{OM} \\cdot \\vec C = 0$ : $M$ reste dans le plan passant par $O$ orthogonal à $\\vec C$."
+    "explication": "On dérive : $\\frac{\\mathrm d}{\\mathrm dt}\\left(\\overrightarrow{OM} \\wedge \\vec v\\right) = \\vec v \\wedge \\vec v + \\overrightarrow{OM} \\wedge \\vec a = \\vec 0$, car $\\vec a$ est colinéaire à $\\overrightarrow{OM}$. Donc $\\vec C = \\overrightarrow{OM} \\wedge \\vec v$ est constant, non nul par hypothèse, et $\\overrightarrow{OM} \\cdot \\vec C = 0$ : $M$ reste dans le plan passant par $O$ orthogonal à $\\vec C$."
   },
   {
     "id": "coniques-qcm-01", "ch": "coniques", "type": "qcm",
@@ -75,7 +75,7 @@
       "$F(4, 0)$ et $x = \\frac94$"
     ],
     "bonne": 0,
-    "explication": "Pour une hyperbole, $c^2 = a^2 + b^2 = 25$ (et non $a^2 - b^2$ comme pour l'ellipse), d'où $c = 5$, $e = \\frac53$, directrice $x = \\frac{a^2}{c} = \\frac95$. Contrôle au sommet $(3, 0)$ : $MF = 2$ et $d(M, D) = \\frac65$, rapport $\\frac53$."
+    "explication": "Pour une hyperbole, $c^2 = a^2 + b^2 = 25$ (et non $a^2 - b^2$ comme pour l'ellipse), d'où $c = 5$ et $e = \\frac ca = \\frac53$. La directrice associée à $F(5, 0)$ est $x = \\frac{a^2}{c} = \\frac95$. On peut contrôler au sommet $M(3, 0)$ : $MF = 2$ et $d(M, D) = \\frac65$, dont le rapport est bien $\\frac53$."
   },
   {
     "id": "coniques-qcm-02", "ch": "coniques", "type": "qcm",
@@ -87,7 +87,7 @@
       "$r = \\frac{ed}{1 + e\\sin\\theta}$"
     ],
     "bonne": 0,
-    "explication": "Du côté de $F$, $d(M, D) = x + d = r\\cos\\theta + d$, et $MF = e\\,d(M, D)$ donne $r(1 - e\\cos\\theta) = ed$. Le signe $+$ correspond à la directrice $x = d$ ; les sinus, à une directrice horizontale $y = \\mp d$. Le paramètre est $p = ed$."
+    "explication": "Du côté de $F$, $d(M, D) = x + d = r\\cos\\theta + d$, et $MF = e\\,d(M, D)$ donne $r(1 - e\\cos\\theta) = ed$. L'équation avec $1 + e\\cos\\theta$ correspond à la directrice $x = d$. Celles avec un sinus correspondent à une directrice horizontale : $y = -d$ pour le signe $-$, $y = d$ pour le signe $+$. Le paramètre est $p = ed$."
   },
   {
     "id": "coniques-qcm-03", "ch": "coniques", "type": "qcm",
@@ -99,7 +99,7 @@
       "$T^2 = \\frac{\\pi^2 a^3}{\\mu}$"
     ],
     "bonne": 0,
-    "explication": "Loi des aires : l'aire $\\pi ab$ est balayée en $T$ à la vitesse aréolaire $\\frac{|C|}2$. Avec $C^2 = \\mu p$ et $p = \\frac{b^2}{a}$ : $T^2 = \\frac{4\\pi^2a^2b^2}{\\mu p} = \\frac{4\\pi^2a^3}{\\mu}$. La version avec $p$ ne coïncide qu'avec le cercle, où $p = a$."
+    "explication": "On note $C$ la constante des aires. D'après la loi des aires, l'aire $\\pi ab$ de l'ellipse est balayée pendant $T$ à la vitesse constante $\\frac{|C|}2$, donc $T = \\frac{2\\pi ab}{|C|}$. Avec $C^2 = \\mu p$ et $p = \\frac{b^2}{a}$, on obtient $T^2 = \\frac{4\\pi^2a^2b^2}{\\mu p} = \\frac{4\\pi^2a^3}{\\mu}$. La formule avec $p^3$ n'est juste que pour un cercle, où $p = a$."
   },
   {
     "id": "coniques-qcm-04", "ch": "coniques", "type": "qcm",
@@ -111,7 +111,7 @@
       "la réunion de deux droites sécantes"
     ],
     "bonne": 0,
-    "explication": "La matrice $\\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$ a pour valeurs propres $3$ et $-1$ (vecteurs propres $(1, 1)$ et $(1, -1)$). Dans le repère orthonormé associé : $3X^2 - Y^2 = 1$. Des coefficients diagonaux positifs ne suffisent pas pour une ellipse : c'est le signe de $ac - b^2 = -3$ qui compte. Les deux droites sécantes correspondraient au second membre $0$."
+    "explication": "La matrice $\\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$ a pour valeurs propres $3$ et $-1$ (vecteurs propres $(1, 1)$ et $(1, -1)$). Dans le repère orthonormé associé, l'équation devient $3X^2 - Y^2 = 1$ : c'est une hyperbole. Des coefficients diagonaux positifs ne suffisent pas pour une ellipse : c'est le signe de $ac - b^2 = -3$ qui compte. On obtiendrait deux droites sécantes si le second membre était $0$."
   },
   {
     "id": "coniques-qcm-05", "ch": "coniques", "type": "qcm",
@@ -123,7 +123,7 @@
       "elles ont le même nombre d'axes de symétrie"
     ],
     "bonne": 0,
-    "explication": "Toute ellipse est l'image du cercle unité, toute parabole de $y = x^2$, toute hyperbole de $xy = 1$. Même excentricité ou isométrie sont suffisantes mais pas nécessaires : un cercle et une ellipse quelconque sont affinement équivalents. Le nombre d'axes ne convient pas : une ellipse et une hyperbole en ont chacune deux."
+    "explication": "Toute ellipse est l'image du cercle unité, toute parabole de $y = x^2$, toute hyperbole de $xy = 1$. Avoir la même excentricité ou être isométriques est suffisant, mais pas nécessaire : un cercle et une ellipse quelconque sont affinement équivalents. Le nombre d'axes ne convient pas : une ellipse et une hyperbole en ont chacune deux."
   },
   {
     "id": "coniques-qcm-06", "ch": "coniques", "type": "qcm",
@@ -135,7 +135,7 @@
       "$y_0\\, y = px$"
     ],
     "bonne": 0,
-    "explication": "En dérivant, $2yy' = 2p$ : pente $\\frac{p}{y_0}$. La droite $y_0y = p(x + x_0)$ a cette pente et passe par $M_0$ car $y_0^2 = 2px_0$ (règle du dédoublement). Elle coupe l'axe en $(-x_0, 0)$ : le sommet est le milieu de la sous-tangente. Les autres droites ne passent pas par $M_0$ ou n'ont pas la bonne pente."
+    "explication": "En dérivant $y^2 = 2px$ par rapport à $x$, on obtient $2yy' = 2p$ : la tangente a pour pente $\\frac{p}{y_0}$. La droite $y_0y = p(x + x_0)$ a cette pente et passe par $M_0$ car $y_0^2 = 2px_0$ (règle du dédoublement). Elle coupe l'axe en $(-x_0, 0)$ : le sommet est le milieu du segment qui joint ce point au projeté de $M_0$ sur l'axe. Les autres droites ne passent pas par $M_0$."
   },
   {
     "id": "coniques-err-01", "ch": "coniques", "type": "erreur",
@@ -147,7 +147,7 @@
       "Ses demi-axes valent donc $\\frac{1}{\\sqrt5}$ et $\\sqrt{\\frac56}$."
     ],
     "fausse": 3,
-    "explication": "La réduction de Gauss donne le genre (invariant affine), mais le changement de coordonnées n'est pas orthogonal : les longueurs ne sont pas conservées. Il faut diagonaliser $\\begin{pmatrix} 5 & 2 \\\\ 2 & 2 \\end{pmatrix}$ en base orthonormée : valeurs propres $1$ et $6$, d'où $X'^2 + 6Y'^2 = 1$ et des demi-axes $1$ et $\\frac{1}{\\sqrt6}$."
+    "explication": "La réduction de Gauss donne le genre (invariant affine), mais le changement de coordonnées n'est pas orthogonal : les longueurs ne sont pas conservées. Il faut diagonaliser $\\begin{pmatrix} 5 & 2 \\\\ 2 & 2 \\end{pmatrix}$ en base orthonormée. Ses valeurs propres sont $1$ et $6$, donc l'équation devient $X'^2 + 6Y'^2 = 1$ et les demi-axes valent $1$ et $\\frac{1}{\\sqrt6}$."
   },
   {
     "id": "coniques-err-02", "ch": "coniques", "type": "erreur",
@@ -159,7 +159,7 @@
       "Donc $E = \\mathcal H$."
     ],
     "fausse": 3,
-    "explication": "La définition bifocale porte sur la valeur absolue. Sans elle, on n'obtient qu'une branche : $MF^2 - MF'^2 = 8x$, donc $MF - MF'$ a le signe de $x$. Ainsi $E$ est la branche $x \\ge 1$ de $\\mathcal H$, celle qui entoure $F'$."
+    "explication": "La définition bifocale porte sur la valeur absolue. Sans elle, on n'obtient qu'une branche. En effet $MF^2 - MF'^2 = (x+2)^2 - (x-2)^2 = 8x$, donc $MF - MF'$ a le signe de $x$. Ainsi $E$ est la branche $x \\ge 1$ de $\\mathcal H$, celle qui entoure $F'$."
   },
   {
     "id": "coniques-err-03", "ch": "coniques", "type": "erreur",
@@ -171,7 +171,7 @@
       "Donc les foyers de $E$ sont confondus en $f(O) = O$."
     ],
     "fausse": 3,
-    "explication": "Une bijection affine conserve le centre, les tangentes, les milieux, mais pas les distances : les foyers, notion métrique, ne se transportent pas. Ici $a = 2$, $b = 1$, $c = \\sqrt{a^2 - b^2} = \\sqrt3$ : les foyers sont $(\\pm\\sqrt3, 0)$."
+    "explication": "Une bijection affine conserve le centre, les tangentes, les milieux, mais pas les distances. Or les foyers sont définis par des distances, donc ils ne se transportent pas. Ici $a = 2$ et $b = 1$, donc $c = \\sqrt{a^2 - b^2} = \\sqrt3$ : les foyers sont $(\\pm\\sqrt3, 0)$."
   },
   {
     "id": "coniques-err-04", "ch": "coniques", "type": "erreur",
@@ -183,7 +183,7 @@
       "Donc $\\theta'$ est constant : $M$ parcourt l'orbite à vitesse angulaire constante."
     ],
     "fausse": 3,
-    "explication": "C'est la vitesse **aréolaire** qui est constante, pas la vitesse angulaire : $\\theta' = \\frac{C}{r^2}$ varie avec $r$. La planète va plus vite au périhélie qu'à l'aphélie. Seule l'orbite circulaire donne un mouvement uniforme."
+    "explication": "C'est la vitesse **aréolaire** qui est constante, pas la vitesse angulaire : $\\theta' = \\frac{C}{r^2}$ varie avec $r$. La planète va plus vite au périhélie, le point de l'orbite le plus proche du Soleil, qu'à l'aphélie, le plus éloigné. Seule l'orbite circulaire donne un mouvement uniforme."
   },
   {
     "id": "coniques-err-05", "ch": "coniques", "type": "erreur",
@@ -195,7 +195,7 @@
       "Lancé du haut d'une falaise de hauteur $h > 0$, la distance atteinte au pied de la falaise est donc encore maximale pour $\\alpha = \\frac\\pi4$."
     ],
     "fausse": 3,
-    "explication": "Le résultat $\\alpha = \\frac\\pi4$ vaut pour un point d'impact au niveau du lancer. Avec l'impact à l'altitude $-h$, on résout $y = -h$ et l'optimum est $\\tan\\alpha = \\frac{v_0}{\\sqrt{v_0^2 + 2gh}} < 1$, soit $\\alpha < \\frac\\pi4$."
+    "explication": "Le résultat $\\alpha = \\frac\\pi4$ vaut pour un point d'impact au niveau du lancer. Avec l'impact à l'altitude $-h$, on résout $y = -h$ ; en maximisant la solution $x > 0$ par rapport à $\\alpha$, on trouve que l'optimum est $\\tan\\alpha = \\frac{v_0}{\\sqrt{v_0^2 + 2gh}} < 1$, soit $\\alpha < \\frac\\pi4$."
   },
   {
     "id": "coniques-piste-01", "figure": {"quand":"apres","x":[-2.2,2.2],"y":[-2.2,2.2],"legende":"Grand axe sur $y = x$ (demi-axe $2$), petit axe sur $y = -x$ (demi-axe $1$).","el":[{"t":"f","e":"x","c":"d","tirets":true},{"t":"f","e":"-x","c":"d","tirets":true},{"t":"param","x":"1.4142*cos(t)-0.7071*sin(t)","y":"1.4142*cos(t)+0.7071*sin(t)","de":0,"a":6.2832}]}, "ch": "coniques", "type": "piste",
@@ -226,7 +226,7 @@
         "retour": "Ce paramétrage suppose l'ellipse déjà rapportée à ses axes : c'est précisément ce qu'on cherche."
       }
     ],
-    "direction": "Dans le repère orthonormé de vecteurs $u = \\frac{1}{\\sqrt2}(1, 1)$, $v = \\frac{1}{\\sqrt2}(1, -1)$ : $2X^2 + 8Y^2 = 8$, soit $\\frac{X^2}{4} + Y^2 = 1$. Ellipse de centre $O$, de grand axe dirigé par $u$, demi-axes $2$ et $1$, $c = \\sqrt3$, $e = \\frac{\\sqrt3}{2}$."
+    "direction": "Dans le repère orthonormé de vecteurs $u = \\frac{1}{\\sqrt2}(1, 1)$, $v = \\frac{1}{\\sqrt2}(1, -1)$, l'équation devient $2X^2 + 8Y^2 = 8$, soit $\\frac{X^2}{4} + Y^2 = 1$. C'est une ellipse de centre $O$. Son grand axe est dirigé par $u$, avec pour demi-axe $2$, et son petit axe par $v$, avec pour demi-axe $1$. On en déduit $c = \\sqrt3$ et $e = \\frac{\\sqrt3}{2}$."
   },
   {
     "id": "coniques-piste-02", "ch": "coniques", "type": "piste",
@@ -248,7 +248,7 @@
         "titre": "Chercher le centre et s'y placer",
         "info": "Pour une conique à centre d'équation $f(x, y) = 0$, le centre est le point où le gradient de $f$ s'annule ; en le prenant pour origine, les termes du premier degré disparaissent.",
         "verdict": "impasse",
-        "retour": "$\\nabla f = 0$ donne $2x + 2y = 4\\sqrt2$ et $2x + 2y = 0$ : système incompatible. Une parabole n'a pas de centre."
+        "retour": "$\\nabla f = 0$ donne $2x + 2y = 4\\sqrt2$ et $2x + 2y = 0$ : ce système est incompatible. Une parabole n'a pas de centre."
       },
       {
         "titre": "Équation polaire de pôle $O$",
@@ -257,7 +257,7 @@
         "retour": "$O$ appartient à $\\Gamma$, donc n'en est pas le foyer : l'équation polaire de pôle $O$ n'a pas cette forme."
       }
     ],
-    "direction": "Avec $x = \\frac{X + Y}{\\sqrt2}$, $y = \\frac{X - Y}{\\sqrt2}$ (repère orthonormé), $(x + y)^2 = 2X^2$ et l'équation devient $2X^2 - 4X - 4Y = 0$, soit $(X - 1)^2 = 2\\left(Y + \\frac12\\right)$. Parabole de paramètre $p = 1$."
+    "direction": "On pose $x = \\frac{X + Y}{\\sqrt2}$ et $y = \\frac{X - Y}{\\sqrt2}$, ce qui revient à changer de repère orthonormé. Alors $(x + y)^2 = 2X^2$ et l'équation devient $2X^2 - 4X - 4Y = 0$, soit $(X - 1)^2 = 2\\left(Y + \\frac12\\right)$. En comparant à $X'^2 = 2pY'$, on reconnaît une parabole de paramètre $p = 1$."
   },
   {
     "id": "coniques-piste-03", "figure": {"x":[-1.3,3.6],"y":[-2.2,3.1],"axes":false,"el":[{"t":"param","x":"t*t/2","y":"t","de":-2.7,"a":2.7},{"t":"droite","a":[-0.5,0],"b":[-0.5,1],"c":"d"},{"t":"seg","a":[2,2],"b":[0.5,0],"c":"d","tirets":true},{"t":"seg","a":[2,2],"b":[-0.5,2],"c":"d","tirets":true},{"t":"seg","a":[0.5,0],"b":[-0.5,2],"c":"d","tirets":true},{"t":"droite","a":[2,2],"b":[0,1],"c":"m"},{"t":"pt","p":[0.5,0],"n":"F","pos":"se","c":"t"},{"t":"pt","p":[2,2],"n":"M","pos":"no"},{"t":"pt","p":[-0.5,2],"n":"H","pos":"no","c":"t"},{"t":"txt","p":[-0.5,-1.8],"s":"D","pos":"o"}]}, "ch": "coniques", "type": "piste",
@@ -288,7 +288,7 @@
         "retour": "Une parabole n'est l'image d'aucun cercle (elle n'est pas bornée), et une bijection affine ne conserve pas l'orthogonalité qu'il faut établir."
       }
     ],
-    "direction": "Dans le repère réduit, $\\overrightarrow{FH} = (-p, y_0)$ est orthogonal à la tangente en $M$, et $MF = MH$ : la tangente est la droite passant par $M$ orthogonale à $(FH)$, c'est-à-dire la médiatrice de $[FH]$. Le triangle $FMH$ étant isocèle en $M$, c'est aussi la bissectrice de $\\widehat{FMH}$ : propriété de réflexion."
+    "direction": "Dans le repère réduit, $\\overrightarrow{FH} = (-p, y_0)$ est orthogonal à la tangente en $M$, et $MF = MH$ par définition de la parabole, donc $M$ est sur la médiatrice de $[FH]$. La tangente passe par $M$ et est orthogonale à $(FH)$ : c'est donc cette médiatrice. Quand $M$ n'est pas le sommet, le triangle $FMH$ est isocèle en $M$, et la tangente est aussi la bissectrice de $\\widehat{FMH}$ : c'est la propriété de réflexion."
   },
   {
     "id": "coniques-piste-04", "ch": "coniques", "type": "piste",
@@ -298,7 +298,7 @@
         "titre": "Reconnaître la forme $r = \\frac{p}{1 + e\\cos\\theta}$",
         "info": "Dans un repère orthonormé d'origine $O$, la conique de foyer $O$, d'excentricité $e > 0$ et de directrice $x = d$ ($d > 0$) a pour équation polaire $r = \\frac{ed}{1 + e\\cos\\theta}$, avec $r$ de signe quelconque.",
         "verdict": "bon",
-        "retour": "Lecture immédiate : $e = 2$, $ed = 2$, donc hyperbole de foyer $O$ et de directrice $x = 1$. Le centre et les asymptotes demandent encore un calcul."
+        "retour": "On lit directement $e = 2$ et $ed = 2$ : c'est une hyperbole de foyer $O$ et de directrice $x = 1$. Le centre et les asymptotes demandent encore un calcul."
       },
       {
         "titre": "Revenir en cartésiennes",
@@ -319,7 +319,7 @@
         "retour": "$\\Gamma$ n'est pas bornée ($r \\to \\infty$ quand $\\cos\\theta \\to -\\frac12$) : ce n'est pas une ellipse, et son centre n'est pas $O$."
       }
     ],
-    "direction": "$e = 2$ : hyperbole de foyer $O$, directrice $x = 1$. En cartésiennes, $3x^2 - 8x + 4 - y^2 = 0$, soit $\\frac{(x - 4/3)^2}{4/9} - \\frac{y^2}{4/3} = 1$ : centre $\\left(\\frac43, 0\\right)$, $a = \\frac23$, $c = \\frac43$, asymptotes $y = \\pm\\sqrt3\\left(x - \\frac43\\right)$."
+    "direction": "On lit $e = 2$ et $d = 1$ : c'est une hyperbole de foyer $O$ et de directrice $x = 1$. En cartésiennes, l'équation devient $3x^2 - 8x + 4 - y^2 = 0$, soit $\\frac{(x - 4/3)^2}{4/9} - \\frac{y^2}{4/3} = 1$. Le centre est donc $\\left(\\frac43, 0\\right)$, avec $a = \\frac23$ et $b = \\frac{2}{\\sqrt3}$. Les asymptotes passent par le centre avec les pentes $\\pm\\frac ba = \\pm\\sqrt3$ : elles ont pour équations $y = \\pm\\sqrt3\\left(x - \\frac43\\right)$."
   },
   {
     "id": "coniques-piste-05", "ch": "coniques", "type": "piste",
@@ -335,7 +335,7 @@
         "titre": "Intégrer l'accélération à l'aide de $\\vec u_\\theta$",
         "info": "On a $\\frac{\\mathrm d\\vec u_\\theta}{\\mathrm dt} = -\\theta'\\,\\vec u_r$ et $\\vec v \\cdot \\vec u_\\theta = r\\theta'$.",
         "verdict": "bon",
-        "retour": "Avec $\\theta' = \\frac{C}{r^2}$, $\\vec a = \\frac{\\mu}{C}\\frac{\\mathrm d\\vec u_\\theta}{\\mathrm dt}$, donc $\\vec v = \\frac\\mu C\\vec u_\\theta + \\vec w$ avec $\\vec w$ constant. En projetant sur $\\vec u_\\theta$ : $\\frac Cr = \\frac\\mu C + \\vec w \\cdot \\vec u_\\theta$, équation polaire d'une conique."
+        "retour": "Avec $\\theta' = \\frac{C}{r^2}$, on a $\\vec a = -\\frac{\\mu}{r^2}\\vec u_r = \\frac{\\mu}{C}\\frac{\\mathrm d\\vec u_\\theta}{\\mathrm dt}$, donc $\\vec v = \\frac\\mu C\\vec u_\\theta + \\vec w$ avec $\\vec w$ constant. En projetant sur $\\vec u_\\theta$ : $\\frac Cr = \\frac\\mu C + \\vec w \\cdot \\vec u_\\theta$, qui est l'équation polaire d'une conique."
       },
       {
         "titre": "Conservation de l'énergie",
@@ -347,10 +347,10 @@
         "titre": "Résoudre le système en coordonnées cartésiennes",
         "info": "Un système différentiel linéaire à coefficients constants se résout par réduction de sa matrice.",
         "verdict": "impasse",
-        "retour": "$x'' = -\\frac{\\mu x}{(x^2 + y^2)^{3/2}}$ : le système est non linéaire, aucune résolution directe."
+        "retour": "On a $x'' = -\\frac{\\mu x}{(x^2 + y^2)^{3/2}}$, et de même pour $y$ : le système n'est pas linéaire, donc cette méthode ne s'applique pas."
       }
     ],
-    "direction": "Par Binet, $u = \\frac{\\mu}{C^2}\\left(1 + e\\cos(\\theta - \\theta_0)\\right)$ avec $e \\ge 0$ quitte à changer $\\theta_0$. Donc $r = \\frac{p}{1 + e\\cos(\\theta - \\theta_0)}$ avec $p = \\frac{C^2}{\\mu}$ : conique de foyer $O$ et d'excentricité $e$ (cercle si $e = 0$)."
+    "direction": "La formule de Binet donne $\\frac{\\mathrm d^2u}{\\mathrm d\\theta^2} + u = \\frac{\\mu}{C^2}$. Les solutions sont $u = \\frac{\\mu}{C^2}\\left(1 + e\\cos(\\theta - \\theta_0)\\right)$, où l'on peut choisir $e \\ge 0$ quitte à changer $\\theta_0$. Donc $r = \\frac1u = \\frac{p}{1 + e\\cos(\\theta - \\theta_0)}$ avec $p = \\frac{C^2}{\\mu}$ : la trajectoire est portée par une conique de foyer $O$ et d'excentricité $e$ (cercle si $e = 0$)."
   },
   {
     "id": "coniques-piste-06", "ch": "coniques", "type": "piste",
@@ -381,7 +381,7 @@
         "retour": "Ce lieu (une ellipse) n'est pas la frontière de la zone atteignable : des points situés au-dessus de certains sommets sont atteints par d'autres tirs."
       }
     ],
-    "direction": "Pour $x > 0$, avec $k = \\frac{gx^2}{2v_0^2}$, le trinôme $kT^2 - xT + k + y$ a une racine réelle si et seulement si $y \\le \\frac{v_0^2}{2g} - \\frac{gx^2}{2v_0^2}$ ; le cas $x < 0$ est symétrique, $x = 0$ correspond au tir vertical. Zone atteignable : sous la « parabole de sûreté », de foyer $O$."
+    "direction": "Pour $x > 0$, avec $k = \\frac{gx^2}{2v_0^2}$, le trinôme $kT^2 - xT + k + y$ a une racine réelle si et seulement si son discriminant $x^2 - 4k(k + y)$ est positif ou nul, c'est-à-dire si $y \\le \\frac{v_0^2}{2g} - \\frac{gx^2}{2v_0^2}$. Le cas $x < 0$ est symétrique. Pour $x = 0$, le tir vertical atteint tous les $y \\le \\frac{v_0^2}{2g}$, ce qui est la même condition. Les points atteignables sont donc ceux situés sur ou sous la « parabole de sûreté », dont le foyer est $O$."
   },
   {
     "id": "coniques-piste-07", "figure": {"quand":"apres","x":[-4,4],"y":[-4,4],"legende":"Axe focal $y = x$, foyers $(\\pm\\sqrt2, \\pm\\sqrt2)$, asymptotes : les axes.","el":[{"t":"f","e":"x","c":"d","tirets":true},{"t":"f","e":"1/x","de":0.2,"a":4},{"t":"f","e":"1/x","de":-4,"a":-0.2},{"t":"pt","p":[1.4142,1.4142],"n":"F","pos":"se","c":"m"},{"t":"pt","p":[-1.4142,-1.4142],"n":"F'","pos":"no","c":"m"}]}, "ch": "coniques", "type": "piste",
@@ -391,7 +391,7 @@
         "titre": "Diagonaliser la forme quadratique $xy$ en base orthonormée",
         "info": "Une matrice symétrique réelle est diagonalisable dans une base orthonormée de vecteurs propres ; dans le repère associé, la partie quadratique devient $\\alpha X^2 + \\beta Y^2$.",
         "verdict": "bon",
-        "retour": "La matrice $\\begin{pmatrix} 0 & 1/2 \\\\ 1/2 & 0 \\end{pmatrix}$ a pour valeurs propres $\\pm\\frac12$, de vecteurs propres $(1, 1)$ et $(-1, 1)$ : rotation d'angle $\\frac\\pi4$."
+        "retour": "La matrice $\\begin{pmatrix} 0 & 1/2 \\\\ 1/2 & 0 \\end{pmatrix}$ a pour valeurs propres $\\pm\\frac12$, de vecteurs propres $(1, 1)$ et $(-1, 1)$ : on passe au nouveau repère par une rotation d'angle $\\frac\\pi4$."
       },
       {
         "titre": "Vérifier la définition bifocale",
@@ -412,7 +412,7 @@
         "retour": "On obtient l'allure et les asymptotes, mais ni la preuve que c'est une hyperbole au sens des coniques, ni ses foyers."
       }
     ],
-    "direction": "Avec $x = \\frac{X - Y}{\\sqrt2}$, $y = \\frac{X + Y}{\\sqrt2}$ : $\\frac{X^2}{2} - \\frac{Y^2}{2} = 1$. Hyperbole équilatère, $a = b = \\sqrt2$, $c = 2$, $e = \\sqrt2$. Foyers $(\\sqrt2, \\sqrt2)$ et $(-\\sqrt2, -\\sqrt2)$."
+    "direction": "Avec $x = \\frac{X - Y}{\\sqrt2}$ et $y = \\frac{X + Y}{\\sqrt2}$, l'équation devient $\\frac{X^2}{2} - \\frac{Y^2}{2} = 1$. C'est une hyperbole équilatère, avec $a = b = \\sqrt2$, donc $c = \\sqrt{a^2 + b^2} = 2$ et $e = \\frac ca = \\sqrt2$. Ses foyers sont les points $X = \\pm2$, $Y = 0$, c'est-à-dire $(\\sqrt2, \\sqrt2)$ et $(-\\sqrt2, -\\sqrt2)$ dans le repère de départ."
   },
   {
     "id": "coniques-piste-08", "ch": "coniques", "type": "piste",
@@ -428,7 +428,7 @@
         "titre": "Comparer l'angle du plan avec le demi-angle du cône",
         "info": "Soit un cône de révolution de demi-angle $\\varphi \\in \\left]0, \\frac\\pi2\\right[$ et un plan ne passant pas par le sommet, faisant avec l'axe un angle $\\beta \\in \\left[0, \\frac\\pi2\\right]$. La section est une ellipse si $\\beta > \\varphi$, une parabole si $\\beta = \\varphi$, une hyperbole si $\\beta < \\varphi$.",
         "verdict": "bon",
-        "retour": "Ici $\\varphi = \\frac\\pi4$, $O \\notin P$, et avec $\\vec n = \\left(-\\frac12, 0, 1\\right)$ normal à $P$ : $\\sin\\beta = \\frac{|\\vec n \\cdot \\vec k|}{\\|\\vec n\\|} = \\frac{2}{\\sqrt5} > \\frac{\\sqrt2}2$."
+        "retour": "Ici $\\varphi = \\frac\\pi4$, $O \\notin P$, et avec $\\vec n = \\left(-\\frac12, 0, 1\\right)$ normal à $P$ : $\\sin\\beta = \\frac{|\\vec n \\cdot \\vec k|}{\\|\\vec n\\|} = \\frac{2}{\\sqrt5} > \\frac{\\sqrt2}2$, donc $\\beta > \\frac\\pi4$ et la section est une ellipse."
       },
       {
         "titre": "Calculer dans un repère orthonormé du plan $P$",
@@ -443,7 +443,7 @@
         "retour": "La direction $Oy$ est contenue dans $P$ : cette projection n'est pas injective sur $P$ et écrase la section sur un segment."
       }
     ],
-    "direction": "$x^2 + y^2 = 1 + x + \\frac{x^2}4$ équivaut à $\\frac34\\left(x - \\frac23\\right)^2 + y^2 = \\frac43$ : ellipse. La section est donc une ellipse, ce que confirme le critère angulaire $\\beta > \\frac\\pi4$."
+    "direction": "L'équation $x^2 + y^2 = 1 + x + \\frac{x^2}4$ équivaut à $\\frac34\\left(x - \\frac23\\right)^2 + y^2 = \\frac43$ : la projection sur $xOy$ est une ellipse. Comme cette projection est une bijection affine de $P$ sur $xOy$, la section est aussi une ellipse, ce que confirme le critère angulaire $\\beta > \\frac\\pi4$."
   },
   {
     "id": "coniques-piste-09", "figure": {"x":[-2.7,2.9],"y":[-1.7,2.3],"axes":false,"el":[{"t":"param","x":"2*cos(t)","y":"1.2*sin(t)","de":0,"a":6.2832},{"t":"droite","a":[1.081,1.01],"b":[-0.602,1.658],"c":"d"},{"t":"seg","a":[1.6,0],"b":[1.872,0.705],"c":"d","tirets":true},{"t":"seg","a":[0,0],"b":[1.872,0.705],"c":"m"},{"t":"pt","p":[1.6,0],"n":"F","pos":"s","c":"t"},{"t":"pt","p":[-1.6,0],"n":"F'","pos":"s","c":"t"},{"t":"pt","p":[0,0],"n":"O","pos":"s","c":"t"},{"t":"pt","p":[1.081,1.01],"n":"M","pos":"n"},{"t":"pt","p":[1.872,0.705],"n":"H","pos":"e","c":"m"}]}, "ch": "coniques", "type": "piste",
@@ -505,35 +505,35 @@
         "retour": "Toutes les $\\Gamma_\\lambda$ passent par $(\\pm1, 0)$ et $(0, \\pm1)$ : aucune information sur $\\lambda$."
       }
     ],
-    "direction": "Ellipse si $|\\lambda| < 1$ (cercle pour $\\lambda = 0$) ; si $|\\lambda| = 1$, réunion des deux droites parallèles $x + \\lambda y = 1$ et $x + \\lambda y = -1$ ; hyperbole si $|\\lambda| > 1$. Jamais de parabole : sans terme du premier degré, $\\Gamma_\\lambda$ est symétrique par rapport à $O$, ce qu'une parabole n'est pas."
+    "direction": "Les valeurs propres $1 + \\lambda$ et $1 - \\lambda$ sont strictement positives si et seulement si $|\\lambda| < 1$ : $\\Gamma_\\lambda$ est alors une ellipse (un cercle pour $\\lambda = 0$). Si $|\\lambda| > 1$, elles sont de signes contraires et $\\Gamma_\\lambda$ est une hyperbole. Si $|\\lambda| = 1$, l'équation s'écrit $(x + \\lambda y)^2 = 1$ : c'est la réunion des deux droites parallèles $x + \\lambda y = 1$ et $x + \\lambda y = -1$. On n'obtient jamais de parabole : sans terme du premier degré, $\\Gamma_\\lambda$ est symétrique par rapport à $O$, ce qu'une parabole n'est pas."
   },
   {
     "id": "coniques-cours-01", "ch": "coniques", "type": "cours",
     "titre": "Foyer, directrice, excentricité",
-    "enonce": "Pour un point $F$, une droite $D$ ne contenant pas $F$ et $e > 0$, l'ensemble des $M$ tels que $MF = e\\,d(M, D)$ est une ellipse si $e < 1$, une parabole si $e = 1$, une hyperbole si $e > 1$. Ellipse $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ avec $a > b$ : $c = \\sqrt{a^2 - b^2}$, $e = \\frac ca$, foyers $(\\pm c, 0)$, directrices $x = \\pm\\frac{a^2}{c}$.",
+    "enonce": "Pour un point $F$, une droite $D$ ne contenant pas $F$ et $e > 0$, l'ensemble des $M$ tels que $MF = e\\,d(M, D)$ est une ellipse si $e < 1$, une parabole si $e = 1$, une hyperbole si $e > 1$. Pour l'ellipse $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ avec $a > b > 0$, on pose $c = \\sqrt{a^2 - b^2}$. Son excentricité est $e = \\frac ca$, ses foyers sont $(\\pm c, 0)$ et ses directrices ont pour équations $x = \\pm\\frac{a^2}{c}$.",
     "figure": {"x":[-1.3,3.6],"y":[-2.4,2.9],"axes":false,"legende":"Parabole ($e = 1$) : $MF = MH$.","el":[{"t":"param","x":"t*t/2","y":"t","de":-2.7,"a":2.7},{"t":"droite","a":[-0.5,0],"b":[-0.5,1],"c":"d"},{"t":"seg","a":[2,2],"b":[0.5,0],"c":"m"},{"t":"seg","a":[2,2],"b":[-0.5,2],"c":"m"},{"t":"pt","p":[0.5,0],"n":"F","pos":"se","c":"t"},{"t":"pt","p":[2,2],"n":"M","pos":"no"},{"t":"pt","p":[-0.5,2],"n":"H","pos":"no","c":"t"},{"t":"txt","p":[-0.5,-2],"s":"D","pos":"o"}]},
     "question": "L'excentricité de l'ellipse d'équation $\\frac{x^2}{25} + \\frac{y^2}{9} = 1$ est :",
     "choix": ["$\\frac45$","$\\frac35$","$\\frac{16}{25}$","$\\frac54$"],
     "bonne": 0,
-    "explication": "$a = 5$, $b = 3$, donc $c = \\sqrt{25 - 9} = 4$ et $e = \\frac ca = \\frac45$. La valeur $\\frac35$ est $\\frac ba$, et $\\frac54 > 1$ serait une hyperbole."
+    "explication": "On a $a = 5$ et $b = 3$, donc $c = \\sqrt{25 - 9} = 4$ et $e = \\frac ca = \\frac45$. La valeur $\\frac35$ est $\\frac ba$, $\\frac{16}{25}$ est $e^2$, et $\\frac54 > 1$ serait l'excentricité d'une hyperbole."
   },
   {
     "id": "coniques-cours-02", "ch": "coniques", "type": "cours",
     "titre": "Définition bifocale",
-    "enonce": "Ellipse de foyers $F, F'$ : $MF + MF' = 2a$, avec $2a > FF' = 2c$, et $b^2 = a^2 - c^2$. Hyperbole : $|MF - MF'| = 2a$, avec $0 < 2a < FF' = 2c$, et $b^2 = c^2 - a^2$ ; équation réduite $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$, asymptotes $y = \\pm\\frac bax$.",
+    "enonce": "L'ellipse de foyers $F, F'$ est l'ensemble des $M$ tels que $MF + MF' = 2a$, avec $2a > FF' = 2c$ ; on pose alors $b^2 = a^2 - c^2$. L'hyperbole de foyers $F, F'$ est l'ensemble des $M$ tels que $|MF - MF'| = 2a$, avec $0 < 2a < FF' = 2c$ ; on pose cette fois $b^2 = c^2 - a^2$. Son équation réduite est $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ et ses asymptotes sont $y = \\pm\\frac bax$.",
     "figure": {"x":[-2.7,2.7],"y":[-1.7,1.9],"axes":false,"legende":"Ellipse : $MF + MF' = 2a$.","el":[{"t":"param","x":"2*cos(t)","y":"1.2*sin(t)","de":0,"a":6.2832},{"t":"seg","a":[1.081,1.01],"b":[1.6,0],"c":"m"},{"t":"seg","a":[1.081,1.01],"b":[-1.6,0],"c":"m"},{"t":"pt","p":[1.6,0],"n":"F","pos":"s","c":"t"},{"t":"pt","p":[-1.6,0],"n":"F'","pos":"s","c":"t"},{"t":"pt","p":[1.081,1.01],"n":"M","pos":"ne"}]},
     "question": "L'hyperbole de foyers $(\\pm 5, 0)$ formée des points $M$ tels que $|MF - MF'| = 6$ a pour équation :",
     "choix": ["$\\frac{x^2}{9} - \\frac{y^2}{16} = 1$","$\\frac{x^2}{9} - \\frac{y^2}{25} = 1$","$\\frac{x^2}{16} - \\frac{y^2}{9} = 1$","$\\frac{x^2}{36} - \\frac{y^2}{25} = 1$"],
     "bonne": 0,
-    "explication": "$2a = 6$ donne $a = 3$, et $c = 5$, donc $b^2 = c^2 - a^2 = 16$. Pour l'hyperbole, c'est $c$ le plus grand : $c^2 = a^2 + b^2$."
+    "explication": "L'égalité $2a = 6$ donne $a = 3$, et les foyers donnent $c = 5$, donc $b^2 = c^2 - a^2 = 16$. Pour une hyperbole, $c$ est le plus grand des trois nombres, car $c^2 = a^2 + b^2$."
   },
   {
     "id": "coniques-cours-03", "ch": "coniques", "type": "cours",
     "titre": "Réduire une équation du second degré",
-    "enonce": "Pour $ax^2 + 2bxy + cy^2 + \\dots = 0$ en repère orthonormé, le signe de $ac - b^2$ donne le genre : $> 0$ ellipse, $= 0$ parabole, $< 0$ hyperbole, **sous réserve de non-dégénérescence** (vide, point, droites). Les axes sont dirigés par les vecteurs propres de $\\begin{pmatrix} a & b \\\\ b & c \\end{pmatrix}$ ; dans une base orthonormée propre, une conique à centre s'écrit $\\lambda X^2 + \\mu Y^2 = k$.",
+    "enonce": "Pour $ax^2 + 2bxy + cy^2 + \\dots = 0$ en repère orthonormé, le signe de $ac - b^2$ donne le genre : une ellipse si $ac - b^2 > 0$, une parabole si $ac - b^2 = 0$, une hyperbole si $ac - b^2 < 0$. Attention aux **cas dégénérés**, où l'on obtient l'ensemble vide, un point ou des droites. Les axes sont dirigés par les vecteurs propres de $\\begin{pmatrix} a & b \\\\ b & c \\end{pmatrix}$ ; dans une base orthonormée propre, une conique à centre s'écrit $\\lambda X^2 + \\mu Y^2 = k$.",
     "question": "Dans un repère orthonormé, la courbe d'équation $3x^2 + 2xy + 3y^2 = 8$ est une ellipse de demi-axes :",
     "choix": ["$2$ et $\\sqrt2$","$4$ et $2$","$\\frac12$ et $\\frac14$","$2\\sqrt2$ et $2$"],
     "bonne": 0,
-    "explication": "La matrice $\\begin{pmatrix} 3 & 1 \\\\ 1 & 3 \\end{pmatrix}$ a pour valeurs propres $2$ et $4$ : l'équation devient $2X^2 + 4Y^2 = 8$, soit $\\frac{X^2}{4} + \\frac{Y^2}{2} = 1$. Le grand axe correspond à la **petite** valeur propre."
+    "explication": "La matrice $\\begin{pmatrix} 3 & 1 \\\\ 1 & 3 \\end{pmatrix}$ a pour valeurs propres $2$ et $4$ : l'équation devient $2X^2 + 4Y^2 = 8$, soit $\\frac{X^2}{4} + \\frac{Y^2}{2} = 1$, et les demi-axes sont $\\sqrt4 = 2$ et $\\sqrt2$. Le grand axe correspond à la **petite** valeur propre."
   }
 ]

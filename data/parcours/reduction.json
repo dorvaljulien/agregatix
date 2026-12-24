@@ -15,6 +15,10 @@
        "t": "Une application linéaire $u$ envoie en général un vecteur sur un vecteur qui pointe dans une autre direction. Mais certaines directions sont privilégiées : un vecteur pris dans l'une d'elles est seulement étiré, rétréci ou retourné. Il reste sur sa droite. Ce sont les vecteurs propres, et le facteur d'étirement est la valeur propre."
       },
       {
+       "k": "labo",
+       "id": "vecteurs-propres"
+      },
+      {
        "k": "def",
        "titre": "Vecteur propre, valeur propre",
        "t": "Soit $E$ un espace vectoriel sur $K$ ($\\mathbb R$ ou $\\mathbb C$) et $u$ un endomorphisme de $E$, c'est-à-dire une application linéaire de $E$ dans $E$. Un vecteur $x$ est un **vecteur propre** de $u$ si $x \\neq 0$ et s'il existe un scalaire $\\lambda$ tel que $u(x) = \\lambda x$. On dit alors que $\\lambda$ est une **valeur propre** de $u$, et que $x$ est un vecteur propre associé à $\\lambda$.\n\nPour une matrice $A \\in M_n(K)$, c'est la même définition avec une colonne $X$ non nulle telle que $AX = \\lambda X$."
@@ -73,12 +77,12 @@
       },
       {
        "k": "ex",
-       "t": "Pour $A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$ : $\\det(A - \\lambda I_2) = (1 - \\lambda)^2 - 4$. Il s'annule quand $1 - \\lambda = \\pm 2$, soit $\\lambda = -1$ ou $\\lambda = 3$. Donc $\\mathrm{Sp}(A) = \\{-1, 3\\}$."
+       "t": "Pour $A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$, on a $\\det(A - \\lambda I_2) = (1 - \\lambda)^2 - 4$. Il s'annule quand $1 - \\lambda = \\pm 2$, soit $\\lambda = -1$ ou $\\lambda = 3$. Donc $\\mathrm{Sp}(A) = \\{-1, 3\\}$."
       },
       {
        "k": "met",
        "titre": "Lecture directe sur une matrice triangulaire",
-       "t": "Si $A$ est triangulaire, $A - \\lambda I_n$ l'est aussi, et son déterminant est le produit des termes diagonaux : $(a_{11} - \\lambda)\\cdots(a_{nn} - \\lambda)$. Les valeurs propres d'une matrice triangulaire sont donc **ses coefficients diagonaux**. Rien à calculer."
+       "t": "Si $A$ est triangulaire, $A - \\lambda I_n$ l'est aussi, et son déterminant est le produit des termes diagonaux : $(a_{11} - \\lambda)\\cdots(a_{nn} - \\lambda)$. Les valeurs propres d'une matrice triangulaire sont donc **ses coefficients diagonaux**, et il n'y a rien à calculer."
       }
      ],
      "quiz": [
@@ -98,7 +102,7 @@
        "type": "vf",
        "enonce": "Si $A$ n'est pas inversible, alors $0$ est valeur propre de $A$.",
        "reponse": true,
-       "explication": "$A - 0 \\cdot I_n = A$ n'est pas inversible : c'est exactement la caractérisation avec $\\lambda = 0$."
+       "explication": "La matrice $A - 0 \\cdot I_n = A$ n'est pas inversible : c'est exactement la caractérisation précédente avec $\\lambda = 0$."
       },
       {
        "type": "qcm",
@@ -110,7 +114,7 @@
         "il n'y en a pas"
        ],
        "bonne": 0,
-       "explication": "$\\det(A - \\lambda I_2) = \\lambda^2 - 1$. Géométriquement, $A$ échange les deux coordonnées : c'est une symétrie, qui fixe $(1, 1)$ et retourne $(1, -1)$."
+       "explication": "On a $\\det(A - \\lambda I_2) = \\lambda^2 - 1$, qui s'annule pour $\\lambda = \\pm 1$. Géométriquement, $A$ échange les deux coordonnées : c'est une symétrie, qui fixe $(1, 1)$ et retourne $(1, -1)$."
       }
      ]
     },
@@ -138,7 +142,7 @@
       {
        "k": "thm",
        "titre": "Valeurs propres distinctes",
-       "t": "Des vecteurs propres associés à des valeurs propres **deux à deux distinctes** forment une famille libre. Conséquence : en dimension $n$, il y a au plus $n$ valeurs propres distinctes."
+       "t": "Des vecteurs propres associés à des valeurs propres **deux à deux distinctes** forment une famille libre. En dimension $n$, il y a donc au plus $n$ valeurs propres distinctes."
       }
      ],
      "quiz": [
@@ -152,13 +156,13 @@
         "$3$"
        ],
        "bonne": 0,
-       "explication": "Les trois colonnes sont égales : $\\mathrm{rg}\\,A = 1$, donc $\\dim \\ker A = 3 - 1 = 2$."
+       "explication": "Les trois colonnes sont égales et non nulles, donc $\\mathrm{rg}\\,A = 1$. D'après le théorème du rang, $\\dim \\ker A = 3 - 1 = 2$."
       },
       {
        "type": "vf",
        "enonce": "Une matrice de $M_3(\\mathbb R)$ peut avoir $4$ valeurs propres distinctes.",
        "reponse": false,
-       "explication": "Quatre vecteurs propres associés à quatre valeurs propres distinctes formeraient une famille libre de $4$ vecteurs dans $\\mathbb R^3$ : impossible."
+       "explication": "Quatre vecteurs propres associés à quatre valeurs propres distinctes formeraient une famille libre de $4$ vecteurs dans $\\mathbb R^3$, ce qui est impossible."
       },
       {
        "type": "vf",
@@ -194,11 +198,11 @@
       {
        "k": "thm",
        "titre": "Le cas $2 \\times 2$, à connaître par cœur",
-       "t": "Pour $A \\in M_2(K)$ : $\\chi_A = X^2 - \\mathrm{tr}(A)\\,X + \\det A$. Les deux valeurs propres (dans $\\mathbb C$) ont donc pour somme la trace et pour produit le déterminant."
+       "t": "Pour $A \\in M_2(K)$, on a $\\chi_A = X^2 - \\mathrm{tr}(A)\\,X + \\det A$. Les deux valeurs propres (dans $\\mathbb C$) ont donc pour somme la trace et pour produit le déterminant."
       },
       {
        "k": "ex",
-       "t": "$A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$ : $\\mathrm{tr}\\,A = 2$ et $\\det A = -3$, donc $\\chi_A = X^2 - 2X - 3 = (X - 3)(X + 1)$. On retrouve $\\mathrm{Sp}(A) = \\{-1, 3\\}$ en deux secondes."
+       "t": "Pour $A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$, on a $\\mathrm{tr}\\,A = 2$ et $\\det A = -3$, donc $\\chi_A = X^2 - 2X - 3 = (X - 3)(X + 1)$. On retrouve $\\mathrm{Sp}(A) = \\{-1, 3\\}$ sans développer de déterminant."
       },
       {
        "k": "thm",
@@ -217,7 +221,7 @@
         "$X^2 - 4X + 5$"
        ],
        "bonne": 0,
-       "explication": "$\\mathrm{tr}\\,A = 5$ et $\\det A = 6 - 2 = 4$. Les valeurs propres sont $1$ et $4$. Le leurre $X^2 - 5X + 6$ oublie les coefficients hors diagonale dans le déterminant."
+       "explication": "On a $\\mathrm{tr}\\,A = 5$ et $\\det A = 6 - 2 = 4$, donc $\\chi_A = X^2 - 5X + 4$. Les valeurs propres sont $1$ et $4$. Le leurre $X^2 - 5X + 6$ oublie les coefficients hors diagonale dans le déterminant."
       },
       {
        "type": "qcm",
@@ -229,7 +233,7 @@
         "$0$ et $-4$"
        ],
        "bonne": 0,
-       "explication": "$\\chi_A = X^2 - 4$. Somme $0$, produit $-4$ : c'est bien $2$ et $-2$."
+       "explication": "On a $\\chi_A = X^2 - 4 = (X - 2)(X + 2)$. Les racines $2$ et $-2$ ont bien pour somme $0$ et pour produit $-4$."
       },
       {
        "type": "vf",
@@ -273,7 +277,7 @@
         "$m(5) = 2$ et $\\dim E_5 = 3$"
        ],
        "bonne": 0,
-       "explication": "$\\chi_A = (X - 5)^2(X - 1)$. Et $A - 5I_3 = \\mathrm{diag}(0, 0, -4)$ est de rang $1$, donc $\\dim E_5 = 3 - 1 = 2$."
+       "explication": "On a $\\chi_A = (X - 5)^2(X - 1)$, donc $m(5) = 2$. Et $A - 5I_3 = \\mathrm{diag}(0, 0, -4)$ est de rang $1$, donc $\\dim E_5 = 3 - 1 = 2$."
       },
       {
        "type": "vf",
@@ -291,7 +295,7 @@
         "$1$ seulement"
        ],
        "bonne": 0,
-       "explication": "$1 \\le \\dim E_1 \\le m(1) = 3$. Jamais $0$ : une valeur propre a toujours au moins un vecteur propre."
+       "explication": "On sait que $1 \\le \\dim E_1 \\le m(1) = 3$, et les trois cas se produisent. La dimension n'est jamais $0$, car une valeur propre a toujours au moins un vecteur propre."
       }
      ]
     },
@@ -328,7 +332,7 @@
         "$3$"
        ],
        "bonne": 0,
-       "explication": "$\\det A = 2 \\times 2 \\times (-1) = -4$. Le leurre $-2$ oublie de compter $2$ deux fois."
+       "explication": "Le déterminant est le produit des valeurs propres comptées avec multiplicité : $\\det A = 2 \\times 2 \\times (-1) = -4$. Le leurre $-2$ oublie de compter $2$ deux fois."
       },
       {
        "type": "qcm",
@@ -371,7 +375,7 @@
       },
       {
        "k": "p",
-       "t": "Le lien entre les deux : les colonnes de $P$ sont des vecteurs propres, et les coefficients diagonaux de $D$ sont les valeurs propres correspondantes, **dans le même ordre**."
+       "t": "Voici le lien entre les deux définitions : les colonnes de $P$ sont des vecteurs propres, et les coefficients diagonaux de $D$ sont les valeurs propres correspondantes, **dans le même ordre**."
       },
       {
        "k": "ex",
@@ -379,7 +383,7 @@
       },
       {
        "k": "att",
-       "t": "Toutes les matrices ne sont pas diagonalisables. La rotation d'angle $\\frac\\pi2$ n'a aucun vecteur propre réel. La matrice $J = \\begin{pmatrix} 2 & 1 \\\\ 0 & 2 \\end{pmatrix}$ en a, mais pas assez : une seule droite propre dans un plan."
+       "t": "Toutes les matrices ne sont pas diagonalisables. La rotation d'angle $\\frac\\pi2$ n'a aucun vecteur propre réel. La matrice $J = \\begin{pmatrix} 2 & 1 \\\\ 0 & 2 \\end{pmatrix}$ en a, mais pas assez : tous ses vecteurs propres sont sur une même droite, donc ils ne forment pas une base du plan."
       }
      ],
      "quiz": [
@@ -387,7 +391,7 @@
        "type": "vf",
        "enonce": "Une matrice diagonale est diagonalisable.",
        "reponse": true,
-       "explication": "On prend $P = I_n$."
+       "explication": "Si $A$ est diagonale, on prend $P = I_n$ et $D = A$."
       },
       {
        "type": "qcm",
@@ -399,13 +403,13 @@
         "Un vecteur du noyau de $A$"
        ],
        "bonne": 0,
-       "explication": "$AP = PD$ : la deuxième colonne de $AP$ est $A$ fois la deuxième colonne de $P$, et celle de $PD$ est $7$ fois la deuxième colonne de $P$."
+       "explication": "L'égalité $A = PDP^{-1}$ s'écrit $AP = PD$. La deuxième colonne de $AP$ est $A$ fois la deuxième colonne de $P$, et celle de $PD$ est $7$ fois la deuxième colonne de $P$."
       },
       {
        "type": "vf",
        "enonce": "Si $A$ est diagonalisable et n'a qu'une seule valeur propre $\\lambda$, alors $A = \\lambda I_n$.",
        "reponse": true,
-       "explication": "Alors $D = \\lambda I_n$ et $A = P(\\lambda I_n)P^{-1} = \\lambda I_n$. C'est pour cela que $J = \\begin{pmatrix} 2 & 1 \\\\ 0 & 2 \\end{pmatrix}$, de seule valeur propre $2$ mais différente de $2I_2$, ne peut pas être diagonalisable."
+       "explication": "Tous les coefficients diagonaux de $D$ valent alors $\\lambda$, donc $D = \\lambda I_n$ et $A = P(\\lambda I_n)P^{-1} = \\lambda I_n$. C'est pour cela que $J = \\begin{pmatrix} 2 & 1 \\\\ 0 & 2 \\end{pmatrix}$, de seule valeur propre $2$ mais différente de $2I_2$, ne peut pas être diagonalisable."
       }
      ]
     },
@@ -414,7 +418,7 @@
      "blocs": [
       {
        "k": "p",
-       "t": "Pour diagonaliser, il faut trouver $n$ vecteurs propres indépendants. Chaque valeur propre $\\lambda$ en fournit au plus $\\dim E_\\lambda$, et des vecteurs pris dans des sous-espaces propres différents restent indépendants. D'où le critère : on fait le compte."
+       "t": "Pour diagonaliser, il faut trouver $n$ vecteurs propres indépendants. Chaque valeur propre $\\lambda$ en fournit au plus $\\dim E_\\lambda$, et des vecteurs pris dans des sous-espaces propres différents restent indépendants. Il suffit donc d'additionner les dimensions des sous-espaces propres et de comparer le total à $n$."
       },
       {
        "k": "thm",
@@ -433,7 +437,7 @@
       {
        "k": "met",
        "titre": "En pratique",
-       "t": "- Calculer $\\chi_A$ et ses racines. S'il n'est pas scindé sur $K$ : $A$ n'est pas diagonalisable sur $K$.\n- Les valeurs propres simples ne demandent aucune vérification : chacune donne une droite.\n- Pour chaque valeur propre multiple, vérifier que $n - \\mathrm{rg}(A - \\lambda I_n) = m(\\lambda)$."
+       "t": "- On calcule $\\chi_A$ et ses racines. Si $\\chi_A$ n'est pas scindé sur $K$, alors $A$ n'est pas diagonalisable sur $K$.\n- Les valeurs propres simples ne demandent aucune vérification : chacune donne une droite.\n- Pour chaque valeur propre multiple, on vérifie que $n - \\mathrm{rg}(A - \\lambda I_n) = m(\\lambda)$."
       }
      ],
      "quiz": [
@@ -447,7 +451,7 @@
         "ne peut pas être étudiée sans calculer ses sous-espaces propres"
        ],
        "bonne": 0,
-       "explication": "Triangulaire : ses valeurs propres sont $1$, $2$, $3$, distinctes. La condition suffisante s'applique, quels que soient les coefficients au-dessus de la diagonale."
+       "explication": "La matrice est triangulaire, donc ses valeurs propres sont $1$, $2$ et $3$. Elles sont distinctes, et la condition suffisante s'applique, quels que soient les coefficients au-dessus de la diagonale."
       },
       {
        "type": "qcm",
@@ -459,13 +463,13 @@
         "est diagonalisable sur $\\mathbb C$ seulement"
        ],
        "bonne": 0,
-       "explication": "$3$ est valeur propre double, mais $A - 3I_2$ est de rang $1$ : $\\dim E_3 = 1 < 2$. Passer à $\\mathbb C$ ne change pas ce rang."
+       "explication": "$3$ est valeur propre double, mais $A - 3I_2$ est de rang $1$, donc $\\dim E_3 = 2 - 1 = 1 < 2$. Passer à $\\mathbb C$ ne change pas ce rang."
       },
       {
        "type": "vf",
        "enonce": "La matrice $\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$ est diagonalisable dans $M_2(\\mathbb C)$.",
        "reponse": true,
-       "explication": "$\\chi_A = X^2 + 1$ a deux racines distinctes $i$ et $-i$ dans $\\mathbb C$. Elle n'est pas diagonalisable sur $\\mathbb R$ (pas de valeur propre réelle), mais elle l'est sur $\\mathbb C$."
+       "explication": "Le polynôme $\\chi_A = X^2 + 1$ a deux racines distinctes, $i$ et $-i$, dans $\\mathbb C$. La matrice n'est pas diagonalisable sur $\\mathbb R$ (pas de valeur propre réelle), mais elle l'est sur $\\mathbb C$."
       },
       {
        "type": "qcm",
@@ -477,7 +481,7 @@
         "$A = I_3$"
        ],
        "bonne": 0,
-       "explication": "$\\dim E_1 = 3 - 1 = 2 = m(1)$, et $4$ est valeur propre simple. Le critère est rempli."
+       "explication": "D'après le théorème du rang, $\\dim E_1 = 3 - 1 = 2 = m(1)$, et $4$ est valeur propre simple. Le critère est rempli."
       }
      ]
     },
@@ -486,7 +490,11 @@
      "blocs": [
       {
        "k": "p",
-       "t": "L'intérêt principal aux écrits : calculer $A^k$, étudier une suite récurrente linéaire, résoudre un système différentiel. Tout repose sur une identité très simple."
+       "t": "Aux écrits, diagonaliser sert surtout à calculer $A^k$, à étudier une suite récurrente linéaire ou à résoudre un système différentiel. Tout repose sur une identité très simple."
+      },
+      {
+       "k": "labo",
+       "id": "puissances"
       },
       {
        "k": "thm",
@@ -495,11 +503,11 @@
       },
       {
        "k": "p",
-       "t": "Pourquoi : $A^2 = PDP^{-1}PDP^{-1} = PD^2P^{-1}$, car le $P^{-1}P$ du milieu vaut $I_n$. Par récurrence, cela marche pour tout $k$."
+       "t": "Voici pourquoi. On a $A^2 = PDP^{-1}PDP^{-1} = PD^2P^{-1}$, car le $P^{-1}P$ du milieu vaut $I_n$. Par récurrence, cela marche pour tout $k$."
       },
       {
        "k": "ex",
-       "t": "Avec $A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$ : $A^k = P\\begin{pmatrix} 3^k & 0 \\\\ 0 & (-1)^k \\end{pmatrix}P^{-1}$. Sans aucun calcul de plus, on sait déjà que $\\mathrm{tr}(A^k) = 3^k + (-1)^k$ et $\\det(A^k) = (-3)^k$."
+       "t": "Avec $A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$, on obtient $A^k = P\\begin{pmatrix} 3^k & 0 \\\\ 0 & (-1)^k \\end{pmatrix}P^{-1}$. Sans aucun calcul de plus, on sait déjà que $\\mathrm{tr}(A^k) = 3^k + (-1)^k$ et $\\det(A^k) = (-3)^k$."
       },
       {
        "k": "met",
@@ -518,13 +526,13 @@
         "$D$"
        ],
        "bonne": 0,
-       "explication": "$D^{2026} = \\mathrm{diag}(1, 1) = I_2$, donc $A^{2026} = PI_2P^{-1} = I_2$."
+       "explication": "Comme $2026$ est pair, $D^{2026} = \\mathrm{diag}(1, 1) = I_2$, donc $A^{2026} = PI_2P^{-1} = I_2$."
       },
       {
        "type": "vf",
        "enonce": "Si $A = PDP^{-1}$ avec $D = \\mathrm{diag}\\left(\\frac12, \\frac13\\right)$, alors $A^k$ tend vers la matrice nulle quand $k \\to +\\infty$.",
        "reponse": true,
-       "explication": "$D^k = \\mathrm{diag}(2^{-k}, 3^{-k}) \\to 0$, et multiplier à gauche et à droite par les matrices fixes $P$ et $P^{-1}$ conserve cette limite."
+       "explication": "On a $D^k = \\mathrm{diag}(2^{-k}, 3^{-k}) \\to 0$, et multiplier à gauche et à droite par les matrices fixes $P$ et $P^{-1}$ conserve cette limite."
       },
       {
        "type": "qcm",
@@ -536,7 +544,7 @@
         "on ne peut pas le savoir sans $P$"
        ],
        "bonne": 0,
-       "explication": "$D^2 = \\mathrm{diag}(4, 4) = 4I_2$, donc $A^2 = P(4I_2)P^{-1} = 4I_2$."
+       "explication": "On écrit $A = PDP^{-1}$ avec $D = \\mathrm{diag}(2, -2)$. Alors $D^2 = \\mathrm{diag}(4, 4) = 4I_2$, donc $A^2 = P(4I_2)P^{-1} = 4I_2$."
       }
      ]
     }
@@ -561,7 +569,7 @@
       },
       {
        "k": "att",
-       "t": "C'est une inclusion, pas une égalité. $I_n$ annule $X^2 - 1$, mais $-1$ n'est pas valeur propre de $I_n$. Un polynôme annulateur fournit des **candidats** valeurs propres, pas les valeurs propres elles-mêmes."
+       "t": "C'est une inclusion, pas une égalité. Le polynôme $X^2 - 1$ annule $I_n$, mais $-1$ n'est pas valeur propre de $I_n$. Un polynôme annulateur fournit des **candidats** valeurs propres, pas les valeurs propres elles-mêmes."
       },
       {
        "k": "ex",
@@ -579,13 +587,13 @@
         "$4$ seulement"
        ],
        "bonne": 0,
-       "explication": "$X^2 - 4 = (X - 2)(X + 2)$ annule $A$. Seulement « parmi » : $A = 2I_n$ convient et n'a pas $-2$ pour valeur propre."
+       "explication": "Le polynôme $X^2 - 4 = (X - 2)(X + 2)$ annule $A$, donc les valeurs propres sont parmi ses racines. On ne peut pas dire mieux : $A = 2I_n$ convient et n'a pas $-2$ pour valeur propre."
       },
       {
        "type": "vf",
        "enonce": "Si $A^3 = 0$, alors $0$ est la seule valeur propre possible de $A$.",
        "reponse": true,
-       "explication": "$X^3$ annule $A$ et sa seule racine est $0$. D'ailleurs $0$ est bien valeur propre : $(\\det A)^3 = \\det(A^3) = 0$, donc $A$ n'est pas inversible."
+       "explication": "Le polynôme $X^3$ annule $A$ et sa seule racine est $0$. D'ailleurs $0$ est bien valeur propre : $(\\det A)^3 = \\det(A^3) = 0$, donc $A$ n'est pas inversible."
       },
       {
        "type": "qcm",
@@ -611,11 +619,11 @@
       {
        "k": "thm",
        "titre": "Diagonalisabilité par polynôme annulateur",
-       "t": "$A \\in M_n(K)$ est diagonalisable si et seulement si elle annule un polynôme **scindé à racines simples** sur $K$, c'est-à-dire de la forme $(X - \\alpha_1)\\cdots(X - \\alpha_r)$ avec des $\\alpha_i$ deux à deux distincts dans $K$."
+       "t": "$A \\in M_n(K)$ est diagonalisable si et seulement s'il existe un polynôme **scindé à racines simples** sur $K$ qui l'annule, c'est-à-dire un polynôme annulateur de la forme $(X - \\alpha_1)\\cdots(X - \\alpha_r)$ avec des $\\alpha_i$ deux à deux distincts dans $K$."
       },
       {
        "k": "p",
-       "t": "L'idée de la preuve, dans le sens utile : si $(A - \\alpha_1I_n)\\cdots(A - \\alpha_rI_n) = 0$ avec des $\\alpha_i$ distincts, le **lemme des noyaux** découpe $K^n$ en somme directe des $\\ker(A - \\alpha_iI_n)$. Ce sont des sous-espaces propres (ou $\\{0\\}$). En recollant une base de chacun, on obtient une base de vecteurs propres."
+       "t": "Voici l'idée de la preuve, dans le sens utile. Si $(A - \\alpha_1I_n)\\cdots(A - \\alpha_rI_n) = 0$ avec des $\\alpha_i$ distincts, le **lemme des noyaux** découpe $K^n$ en somme directe des $\\ker(A - \\alpha_iI_n)$. Ce sont des sous-espaces propres (ou $\\{0\\}$). En réunissant une base de chacun, on obtient une base de vecteurs propres."
       },
       {
        "k": "ex",
@@ -637,7 +645,7 @@
         "$A$ n'est diagonalisable que sur $\\mathbb C$"
        ],
        "bonne": 0,
-       "explication": "$X^3 - X = X(X - 1)(X + 1)$ est scindé sur $\\mathbb R$ à racines simples. Le spectre est seulement **inclus** dans $\\{-1, 0, 1\\}$ ($A = 0$ convient), et $A = 0$ n'est pas inversible."
+       "explication": "Le polynôme $X^3 - X = X(X - 1)(X + 1)$ annule $A$, et il est scindé sur $\\mathbb R$ à racines simples. Le spectre est seulement **inclus** dans $\\{-1, 0, 1\\}$ ($A = 0$ convient), et $A = 0$ n'est pas inversible."
       },
       {
        "type": "vf",
@@ -649,7 +657,7 @@
        "type": "vf",
        "enonce": "Si $A \\in M_n(\\mathbb R)$ vérifie $(A - I_n)(A - 2I_n) = 0$, alors $A$ est diagonalisable.",
        "reponse": true,
-       "explication": "$(X - 1)(X - 2)$ est scindé sur $\\mathbb R$, à racines simples."
+       "explication": "Le polynôme $(X - 1)(X - 2)$ annule $A$, et il est scindé sur $\\mathbb R$ à racines simples."
       },
       {
        "type": "qcm",
@@ -661,7 +669,7 @@
         "$A$ n'a aucune valeur propre réelle"
        ],
        "bonne": 0,
-       "explication": "$(X - 1)^2$ annule $A$ : sa seule valeur propre est $1$. Diagonalisable, elle serait égale à $I_n$, ce qui est exclu."
+       "explication": "Le polynôme $(X - 1)^2$ annule $A$, donc sa seule valeur propre possible est $1$. Si $A$ était diagonalisable, elle serait égale à $I_n$, ce qui est exclu."
       }
      ]
     },
@@ -689,7 +697,7 @@
       },
       {
        "k": "ex",
-       "t": "$\\pi_{I_n} = X - 1$. Pour $J = \\begin{pmatrix} 2 & 1 \\\\ 0 & 2 \\end{pmatrix}$ : $J - 2I_2 \\neq 0$ mais $(J - 2I_2)^2 = 0$, donc $\\pi_J = (X - 2)^2$, racine double. On retrouve que $J$ n'est pas diagonalisable."
+       "t": "On a $\\pi_{I_n} = X - 1$. Pour $J = \\begin{pmatrix} 2 & 1 \\\\ 0 & 2 \\end{pmatrix}$, on a $J - 2I_2 \\neq 0$ mais $(J - 2I_2)^2 = 0$, donc $\\pi_J = (X - 2)^2$, qui a une racine double. On retrouve que $J$ n'est pas diagonalisable."
       }
      ],
      "quiz": [
@@ -703,7 +711,7 @@
         "$I_2$"
        ],
        "bonne": 0,
-       "explication": "Cayley-Hamilton : $A^2 - A - I_2 = 0$."
+       "explication": "Le théorème de Cayley-Hamilton donne $A^2 - A - I_2 = 0$, donc $A^2 = A + I_2$."
       },
       {
        "type": "qcm",
@@ -715,7 +723,7 @@
         "$2(4I_2 - A)$"
        ],
        "bonne": 0,
-       "explication": "$A^2 - 4A + 2I_2 = 0$ donne $A(4I_2 - A) = 2I_2$."
+       "explication": "Le théorème de Cayley-Hamilton donne $A^2 - 4A + 2I_2 = 0$, donc $A(4I_2 - A) = 2I_2$. On divise par $2$ pour lire l'inverse."
       },
       {
        "type": "vf",

@@ -3,7 +3,7 @@
     "id": "logique-ensembles-vf-01", "ch": "logique-ensembles", "type": "vf",
     "enonce": "Soient $f : E \\to F$ et $g : F \\to G$ deux applications. Si $g \\circ f$ est injective, alors $g$ est injective.",
     "reponse": false,
-    "explication": "Contre-exemple : $E = G = \\{0\\}$, $F = \\{0, 1\\}$, $f(0) = 0$ et $g$ constante. $g \\circ f$ est injective (son ensemble de départ a un seul élément), mais $g(0) = g(1)$. Ce qui est vrai : $f$ est injective."
+    "explication": "Comme contre-exemple, prenons $E = G = \\{0\\}$, $F = \\{0, 1\\}$, $f(0) = 0$ et $g$ constante. L'application $g \\circ f$ est injective, car son ensemble de départ a un seul élément, mais $g(0) = g(1)$. Ce qui est vrai, c'est que $f$ est injective."
   },
   {
     "id": "logique-ensembles-vf-02", "ch": "logique-ensembles", "type": "vf",
@@ -15,19 +15,19 @@
     "id": "logique-ensembles-vf-03", "ch": "logique-ensembles", "type": "vf",
     "enonce": "Soit $f : E \\to F$ une application. Pour toutes parties $A$ et $B$ de $E$, on a $f(A \\cap B) = f(A) \\cap f(B)$.",
     "reponse": false,
-    "explication": "Seule l'inclusion $f(A \\cap B) \\subset f(A) \\cap f(B)$ est toujours vraie. Contre-exemple : $f$ constante sur $E = \\{0, 1\\}$, $A = \\{0\\}$, $B = \\{1\\}$ : $f(A \\cap B) = \\emptyset$ alors que $f(A) \\cap f(B)$ est non vide. L'égalité vaut pour tous $A, B$ si $f$ est injective. Pour l'image réciproque, en revanche, pour $C, D \\subset F$, $f^{-1}(C \\cap D) = f^{-1}(C) \\cap f^{-1}(D)$ toujours."
+    "explication": "Seule l'inclusion $f(A \\cap B) \\subset f(A) \\cap f(B)$ est toujours vraie. Comme contre-exemple, prenons $f$ constante sur $E = \\{0, 1\\}$, $A = \\{0\\}$ et $B = \\{1\\}$ : $f(A \\cap B) = \\emptyset$, alors que $f(A) \\cap f(B)$ n'est pas vide. L'égalité est vraie pour tous $A$ et $B$ si $f$ est injective. L'image réciproque se comporte mieux : pour toutes parties $C$ et $D$ de $F$, $f^{-1}(C \\cap D) = f^{-1}(C) \\cap f^{-1}(D)$."
   },
   {
     "id": "logique-ensembles-vf-04", "ch": "logique-ensembles", "type": "vf",
     "enonce": "Soit $P(n)$ une propriété de l'entier naturel $n$. Si $P(0)$ est vraie et si, pour tout $n \\in \\mathbb N$, $P(n) \\Rightarrow P(n+2)$, alors $P(n)$ est vraie pour tout $n \\in \\mathbb N$.",
     "reponse": false,
-    "explication": "Contre-exemple : $P(n)$ = « $n$ est pair ». $P(0)$ est vraie, $P(n) \\Rightarrow P(n+2)$ pour tout $n$, mais $P(1)$ est fausse. Il faut initialiser aussi en $n = 1$ : avec $P(0)$ et $P(1)$, la conclusion devient vraie."
+    "explication": "Comme contre-exemple, prenons pour $P(n)$ la propriété « $n$ est pair ». Alors $P(0)$ est vraie et $P(n) \\Rightarrow P(n+2)$ pour tout $n$, mais $P(1)$ est fausse. Il faut initialiser aussi en $n = 1$ : avec $P(0)$ et $P(1)$, la conclusion devient vraie."
   },
   {
     "id": "logique-ensembles-vf-05", "ch": "logique-ensembles", "type": "vf",
     "enonce": "Dans un ensemble totalement ordonné, toute partie non vide et majorée admet une borne supérieure.",
     "reponse": false,
-    "explication": "Contre-exemple dans $\\mathbb Q$ : $A = \\{x \\in \\mathbb Q : x^2 < 2\\}$ est non vide et majorée par $2$. Un majorant rationnel $M$ de $A$ vérifie $M > \\sqrt 2$ (sinon un rationnel de $]M, \\sqrt 2[$ serait dans $A$), et un rationnel de $]\\sqrt 2, M[$ est un majorant plus petit : il n'y a pas de plus petit majorant. C'est vrai dans $\\mathbb R$ : c'est la propriété de la borne supérieure."
+    "explication": "Voici un contre-exemple dans $\\mathbb Q$ : la partie $A = \\{x \\in \\mathbb Q : x^2 < 2\\}$ est non vide et majorée par $2$. Un majorant rationnel $M$ de $A$ vérifie $M > \\sqrt 2$ (sinon un rationnel de $]M, \\sqrt 2[$ serait dans $A$), et un rationnel de $]\\sqrt 2, M[$ est un majorant plus petit : il n'y a pas de plus petit majorant. L'énoncé est vrai dans $\\mathbb R$ : c'est la propriété de la borne supérieure."
   },
   {
     "id": "logique-ensembles-vf-06", "ch": "logique-ensembles", "type": "vf",
@@ -39,13 +39,13 @@
     "id": "logique-ensembles-vf-07", "ch": "logique-ensembles", "type": "vf",
     "enonce": "On ordonne $\\mathbb N^*$ par la divisibilité. La partie $\\{2, 3\\}$ admet une borne supérieure mais pas de plus grand élément.",
     "reponse": true,
-    "explication": "Pas de plus grand élément : $2$ ne divise pas $3$ et $3$ ne divise pas $2$ (l'ordre est partiel). Les majorants de $\\{2, 3\\}$ sont les multiples communs de $2$ et $3$, c'est-à-dire les multiples de $6$ ; le plus petit d'entre eux pour la divisibilité est $6$. Donc $\\sup\\{2, 3\\} = 6$ : c'est le ppcm."
+    "explication": "La partie $\\{2, 3\\}$ n'a pas de plus grand élément, car $2$ ne divise pas $3$ et $3$ ne divise pas $2$ : l'ordre est partiel. Les majorants de $\\{2, 3\\}$ sont les multiples communs de $2$ et $3$, c'est-à-dire les multiples de $6$ ; le plus petit d'entre eux pour la divisibilité est $6$. Donc $\\sup\\{2, 3\\} = 6$, qui est le ppcm de $2$ et $3$."
   },
   {
     "id": "logique-ensembles-vf-08", "ch": "logique-ensembles", "type": "vf",
     "enonce": "L'ensemble des parties **finies** de $\\mathbb N$ est dénombrable.",
     "reponse": true,
-    "explication": "L'application $A \\mapsto \\sum_{k \\in A} 2^k$ est une bijection de l'ensemble des parties finies de $\\mathbb N$ sur $\\mathbb N$ : c'est l'unicité de l'écriture en base $2$. On peut aussi écrire cet ensemble comme réunion, indexée par $n$, des ensembles finis $\\mathcal P(\\{0, \\dots, n\\})$."
+    "explication": "L'application $A \\mapsto \\sum_{k \\in A} 2^k$ est une bijection de l'ensemble des parties finies de $\\mathbb N$ sur $\\mathbb N$ : c'est l'existence et l'unicité de l'écriture en base $2$. On peut aussi écrire cet ensemble comme réunion, indexée par $n$, des ensembles finis $\\mathcal P(\\{0, \\dots, n\\})$."
   },
   {
     "id": "logique-ensembles-vf-09", "ch": "logique-ensembles", "type": "vf",
@@ -57,13 +57,13 @@
     "id": "logique-ensembles-vf-10", "ch": "logique-ensembles", "type": "vf",
     "enonce": "Soit $(u_n)$ une suite réelle. La négation de « $\\forall \\varepsilon > 0,\\ \\exists N \\in \\mathbb N,\\ \\forall n \\ge N,\\ |u_n| \\le \\varepsilon$ » est « $\\exists \\varepsilon > 0,\\ \\forall N \\in \\mathbb N,\\ \\exists n \\ge N,\\ |u_n| > \\varepsilon$ ».",
     "reponse": true,
-    "explication": "On échange chaque $\\forall$ et $\\exists$, sans toucher aux domaines ($\\varepsilon > 0$ et $n \\ge N$ restent tels quels), et on nie la dernière assertion. Lecture : $(u_n)$ ne tend pas vers $0$ s'il existe $\\varepsilon > 0$ tel que $|u_n| > \\varepsilon$ pour une infinité d'indices $n$."
+    "explication": "On échange chaque $\\forall$ et $\\exists$, sans toucher aux domaines ($\\varepsilon > 0$ et $n \\ge N$ restent tels quels), et on nie la dernière assertion. La phrase obtenue se lit ainsi : $(u_n)$ ne tend pas vers $0$ s'il existe $\\varepsilon > 0$ tel que $|u_n| > \\varepsilon$ pour une infinité d'indices $n$."
   },
   {
     "id": "logique-ensembles-vf-11", "ch": "logique-ensembles", "type": "vf",
     "enonce": "Pour toute propriété $P(x, y)$ portant sur $x \\in E$ et $y \\in F$, l'assertion « $\\forall x \\in E,\\ \\exists y \\in F,\\ P(x, y)$ » implique « $\\exists y \\in F,\\ \\forall x \\in E,\\ P(x, y)$ ».",
     "reponse": false,
-    "explication": "Contre-exemple : $E = F = \\mathbb R$ et $P(x, y)$ : « $y > x$ ». Tout réel est dépassé par un autre réel, mais aucun réel $y$ ne dépasse tous les réels (prendre $x = y$). Dans la première assertion, $y$ peut dépendre de $x$ ; dans la seconde, non. C'est l'implication inverse qui est toujours vraie."
+    "explication": "Comme contre-exemple, prenons $E = F = \\mathbb R$ et pour $P(x, y)$ la propriété « $y > x$ ». Tout réel est dépassé par un autre réel, mais aucun réel $y$ ne dépasse tous les réels (il suffit de prendre $x = y$). Dans la première assertion, $y$ peut dépendre de $x$ ; dans la seconde, un même $y$ doit convenir à tous les $x$. L'implication inverse, elle, est toujours vraie."
   },
   {
     "id": "logique-ensembles-qcm-01", "ch": "logique-ensembles", "type": "qcm",
@@ -75,7 +75,7 @@
       "$f$ est dérivable en $a$ et $f$ n'est pas continue en $a$."
     ],
     "bonne": 0,
-    "explication": "La contraposée de $A \\Rightarrow B$ est $\\text{non } B \\Rightarrow \\text{non } A$, qui lui est équivalente. « Si continue, alors dérivable » est la réciproque, « si non dérivable, alors non continue » la contraposée de la réciproque : toutes deux sont fausses en général ($x \\mapsto |x|$ en $0$). « Dérivable et non continue » est la négation."
+    "explication": "La contraposée de $A \\Rightarrow B$ est $\\text{non } B \\Rightarrow \\text{non } A$, qui lui est équivalente. « Si $f$ est continue, alors $f$ est dérivable » est la réciproque, et « si $f$ n'est pas dérivable, alors $f$ n'est pas continue » est la contraposée de la réciproque. Toutes deux sont fausses en général, comme le montre $x \\mapsto |x|$ en $0$. La proposition « $f$ est dérivable et n'est pas continue en $a$ » est la négation."
   },
   {
     "id": "logique-ensembles-qcm-02", "ch": "logique-ensembles", "type": "qcm",
@@ -87,7 +87,7 @@
       "$\\exists (x, y) \\in \\mathbb R^2,\\ x \\le y \\Rightarrow f(x) > f(y)$"
     ],
     "bonne": 0,
-    "explication": "La négation de $\\forall (x, y),\\ (x \\le y \\Rightarrow f(x) \\le f(y))$ est $\\exists (x, y),\\ (x \\le y \\text{ et } f(x) > f(y))$ : la négation d'une implication est une conjonction. « Non croissante » ne veut pas dire « décroissante » : $\\sin$ n'est ni l'une ni l'autre. L'assertion « $\\exists (x, y),\\ x \\le y \\Rightarrow f(x) > f(y)$ » est toujours vraie (prendre $x > y$), et la version avec $\\forall$ est toujours fausse (prendre $x = y$)."
+    "explication": "La négation de $\\forall (x, y),\\ (x \\le y \\Rightarrow f(x) \\le f(y))$ est $\\exists (x, y),\\ (x \\le y \\text{ et } f(x) > f(y))$ : la négation d'une implication est une conjonction. « Non croissante » ne veut pas dire « décroissante » : $\\sin$ n'est ni l'une ni l'autre. L'assertion « $\\exists (x, y),\\ x \\le y \\Rightarrow f(x) > f(y)$ » est toujours vraie, car l'implication est vraie dès que $x > y$, et la version avec $\\forall$ est toujours fausse, car l'implication est fausse quand $x = y$."
   },
   {
     "id": "logique-ensembles-qcm-03", "ch": "logique-ensembles", "type": "qcm",
@@ -99,7 +99,7 @@
       "$\\forall \\varepsilon > 0,\\ \\exists a \\in A,\\ a < M + \\varepsilon$"
     ],
     "bonne": 0,
-    "explication": "Aucun nombre $M - \\varepsilon$ ne majore $A$ : c'est dire que $M$ est le plus petit majorant. En inversant l'ordre des quantificateurs, on obtient $M \\in A$ (plus grand élément), trop fort : $A = [0, 1[$, $M = 1$. « $\\forall a \\in A,\\ a > M - \\varepsilon$ » pour tout $\\varepsilon$ force $A = \\{M\\}$. « $\\exists a \\in A,\\ a < M + \\varepsilon$ » est vrai pour tout majorant : $A = [0, 1]$, $M = 2$."
+    "explication": "La bonne condition dit qu'aucun nombre $M - \\varepsilon$ ne majore $A$, c'est-à-dire que $M$ est le plus petit majorant. Si l'on inverse l'ordre des quantificateurs, on obtient $M \\in A$ : c'est trop fort, comme le montre $A = [0, 1[$ avec $M = 1$. Demander $a > M - \\varepsilon$ pour tout $\\varepsilon > 0$ et **tout** $a \\in A$ force $A = \\{M\\}$. Enfin, « $\\exists a \\in A,\\ a < M + \\varepsilon$ » est vrai pour n'importe quel majorant, par exemple $M = 2$ pour $A = [0, 1]$."
   },
   {
     "id": "logique-ensembles-qcm-04", "ch": "logique-ensembles", "type": "qcm",
@@ -111,7 +111,7 @@
       "$A$ est infinie"
     ],
     "bonne": 0,
-    "explication": "Si $A$ est majorée par $m$, l'ensemble des majorants de $A$ est une partie non vide de $\\mathbb N$, qui a un plus petit élément ; celui-ci appartient à $A$ (sinon, il est non nul et son prédécesseur serait encore un majorant). « Minorée » et « admet un plus petit élément » sont toujours vrais (toute partie non vide de $\\mathbb N$ a un plus petit élément), y compris pour $A = \\mathbb N$, qui n'a pas de plus grand élément. Une partie infinie de $\\mathbb N$ n'est jamais majorée."
+    "explication": "Si $A$ est majorée par $m$, l'ensemble des majorants de $A$ est une partie non vide de $\\mathbb N$, qui a un plus petit élément ; celui-ci appartient à $A$ (sinon il serait non nul, car $A \\ne \\emptyset$, et son prédécesseur serait encore un majorant). C'est donc le plus grand élément de $A$. Réciproquement, un plus grand élément est un majorant. « Minorée » et « admet un plus petit élément » sont toujours vrais (toute partie non vide de $\\mathbb N$ a un plus petit élément), y compris pour $A = \\mathbb N$, qui n'a pas de plus grand élément. Une partie infinie de $\\mathbb N$ n'est jamais majorée."
   },
   {
     "id": "logique-ensembles-qcm-05", "ch": "logique-ensembles", "type": "qcm",
@@ -123,7 +123,7 @@
       "$x \\mathrel{\\mathcal R} y \\iff |x - y| \\le 1$"
     ],
     "bonne": 0,
-    "explication": "« $x - y$ pair » est la congruence modulo $2$ : réflexive, symétrique, transitive, deux classes. « Impair » n'est pas réflexive ($0$ est pair). $\\le$ n'est pas symétrique (c'est une relation d'ordre). $|x - y| \\le 1$ n'est pas transitive : $0 \\mathrel{\\mathcal R} 1$, $1 \\mathrel{\\mathcal R} 2$, mais pas $0 \\mathrel{\\mathcal R} 2$."
+    "explication": "La relation « $x - y$ est pair » est la congruence modulo $2$ : elle est réflexive, symétrique et transitive, et elle a deux classes. La relation « $x - y$ est impair » n'est pas réflexive, car $x - x = 0$ est pair. La relation $\\le$ n'est pas symétrique : c'est une relation d'ordre. La relation $|x - y| \\le 1$ n'est pas transitive : $0 \\mathrel{\\mathcal R} 1$ et $1 \\mathrel{\\mathcal R} 2$, mais $0$ n'est pas en relation avec $2$."
   },
   {
     "id": "logique-ensembles-qcm-06", "ch": "logique-ensembles", "type": "qcm",
@@ -135,7 +135,7 @@
       "ni nécessaire ni suffisante"
     ],
     "bonne": 0,
-    "explication": "Nécessaire : en un extremum local d'une fonction dérivable sur un intervalle **ouvert**, la dérivée s'annule. Pas suffisante : $x \\mapsto x^3$ a une dérivée nulle en $0$ sans extremum. Aux bornes d'un segment, elle n'est plus nécessaire : $x \\mapsto x$ sur $[0, 1]$ atteint son maximum en $1$, où sa dérivée vaut $1$."
+    "explication": "La condition est nécessaire : en un extremum local d'une fonction dérivable sur un intervalle **ouvert**, la dérivée s'annule. Elle n'est pas suffisante : $x \\mapsto x^3$ a une dérivée nulle en $0$ sans y avoir d'extremum. Aux bornes d'un segment, elle n'est même plus nécessaire : $x \\mapsto x$ sur $[0, 1]$ atteint son maximum en $1$, où sa dérivée vaut $1$."
   },
   {
     "id": "logique-ensembles-err-01", "ch": "logique-ensembles", "type": "erreur",
@@ -147,7 +147,7 @@
       "Donc $(u_n)$ est croissante."
     ],
     "fausse": 1,
-    "explication": "Erreur relevée par le jury : la négation de « croissante » n'est pas « décroissante ». Ne pas être croissante, c'est : $\\exists n \\in \\mathbb N,\\ u_{n+1} < u_n$. Ici l'absurde est inutile : $u_{n+1} - u_n = 2n \\ge 0$ pour tout $n$."
+    "explication": "Le jury relève cette erreur : la négation de « croissante » n'est pas « décroissante ». Dire que $(u_n)$ n'est pas croissante, c'est dire qu'il existe **un** entier $n$ tel que $u_{n+1} < u_n$. Ici, le raisonnement par l'absurde est inutile : $u_{n+1} - u_n = 2n \\ge 0$ pour tout $n$."
   },
   {
     "id": "logique-ensembles-err-02", "ch": "logique-ensembles", "type": "erreur",
@@ -184,7 +184,7 @@
       "L'ensemble des solutions est donc $\\{-1, 2\\}$."
     ],
     "fausse": 3,
-    "explication": "Les trois premières lignes sont une analyse : elles prouvent seulement que l'ensemble des solutions est **inclus** dans $\\{-1, 2\\}$, car l'élévation au carré n'est pas une équivalence. Il manque la synthèse : $\\sqrt 4 = 2$ convient, mais $\\sqrt 1 = 1 \\ne -1$. L'ensemble des solutions est $\\{2\\}$."
+    "explication": "Les trois premières lignes sont une analyse : elles prouvent seulement que l'ensemble des solutions est **inclus** dans $\\{-1, 2\\}$, car l'élévation au carré n'est pas une équivalence. Il manque la synthèse. Pour $x = 2$, on a $\\sqrt 4 = 2$, donc $2$ convient. Pour $x = -1$, on a $\\sqrt 1 = 1 \\ne -1$, donc $-1$ ne convient pas. L'ensemble des solutions est $\\{2\\}$."
   },
   {
     "id": "logique-ensembles-err-05", "ch": "logique-ensembles", "type": "erreur",
@@ -195,7 +195,7 @@
       "Or $3$ divise $6$, donc $6$ divise $k' - k$, c'est-à-dire $\\widehat k = \\widehat{k'}$ : $\\varphi$ est bien définie."
     ],
     "fausse": 2,
-    "explication": "Le sens de la divisibilité est inversé : $3 \\mid m$ et $3 \\mid 6$ n'entraînent pas $6 \\mid m$. Contre-exemple : $\\bar 0 = \\bar 3$ mais $\\widehat 0 \\ne \\widehat 3$, donc $\\varphi$ n'est pas définie. Dans l'autre sens, $\\widehat k \\mapsto \\bar k$ est bien définie, et $\\bar k \\mapsto \\widehat{2k}$ aussi."
+    "explication": "Le sens de la divisibilité est inversé : $3 \\mid m$ et $3 \\mid 6$ n'entraînent pas $6 \\mid m$. Par exemple, $\\bar 0 = \\bar 3$ mais $\\widehat 0 \\ne \\widehat 3$, donc $\\varphi$ n'est pas définie. Dans l'autre sens, $\\widehat k \\mapsto \\bar k$ est bien définie, et $\\bar k \\mapsto \\widehat{2k}$ aussi."
   },
   {
     "id": "logique-ensembles-err-06", "ch": "logique-ensembles", "type": "erreur",
@@ -207,7 +207,7 @@
       "Donc $f$ est injective."
     ],
     "fausse": 3,
-    "explication": "La copie démontre $x = y \\Rightarrow f(x) = f(y)$, vrai pour toute application. L'injectivité est la réciproque : $f(x) = f(y) \\Rightarrow x = y$. Ici elle est fausse : $f(0) = f(1) = 0$. La factorisation est juste ; elle montre que $f(x) = f(y)$ avec $x \\ne y$ équivaut à $x^2 + xy + y^2 = 1$."
+    "explication": "La copie démontre $x = y \\Rightarrow f(x) = f(y)$, ce qui est vrai pour toute application. L'injectivité est la réciproque : $f(x) = f(y) \\Rightarrow x = y$. Ici elle est fausse : $f(0) = f(1) = 0$. La factorisation est juste ; elle montre que $f(x) = f(y)$ avec $x \\ne y$ équivaut à $x^2 + xy + y^2 = 1$."
   },
   {
     "id": "logique-ensembles-piste-01", "ch": "logique-ensembles", "type": "piste",
@@ -217,7 +217,7 @@
         "titre": "Analyse-synthèse",
         "info": "Analyse : on suppose qu'une solution existe et on en déduit sa forme, ce qui prouve l'unicité. Synthèse : on vérifie que la forme obtenue convient, ce qui prouve l'existence.",
         "verdict": "bon",
-        "retour": "Si $f = p + i$, alors $f(-x) = p(x) - i(x)$ : deux équations, deux inconnues $p(x)$ et $i(x)$."
+        "retour": "Si $f = p + i$, alors $f(-x) = p(x) - i(x)$. Pour chaque $x$, on a donc deux équations et deux inconnues, $p(x)$ et $i(x)$."
       },
       {
         "titre": "Supplémentaires par la dimension",
@@ -229,13 +229,13 @@
         "titre": "Unicité par différence",
         "info": "Si $p + i = p' + i'$, alors $p - p' = i' - i$ est à la fois paire et impaire, donc nulle.",
         "verdict": "possible",
-        "retour": "Juste, mais ne donne que l'unicité : l'existence reste à établir."
+        "retour": "C'est juste, mais cela ne donne que l'unicité : l'existence reste à établir."
       },
       {
         "titre": "Séparer les termes pairs et impairs d'une série entière",
         "info": "Si $f(x) = \\sum a_n x^n$ sur $]-R, R[$, la somme des termes d'indice pair est paire et celle des termes d'indice impair est impaire.",
         "verdict": "impasse",
-        "retour": "$f$ est quelconque, pas même continue : elle n'a aucune raison d'être développable en série entière."
+        "retour": "$f$ est quelconque, et peut même ne pas être continue : elle n'a aucune raison d'être développable en série entière."
       }
     ],
     "direction": "Analyse : $f(x) = p(x) + i(x)$ et $f(-x) = p(x) - i(x)$ imposent $p(x) = \\frac{f(x) + f(-x)}{2}$ et $i(x) = \\frac{f(x) - f(-x)}{2}$, d'où l'unicité. Synthèse : ces deux fonctions sont respectivement paire et impaire, et leur somme vaut $f$."
@@ -248,7 +248,7 @@
         "titre": "Cardinal de l'image",
         "info": "Une injection $f : E \\to F$ induit une bijection de $E$ sur $f(E)$. Si $B \\subset A$, avec $A$ fini et $\\mathrm{card}\\,B = \\mathrm{card}\\,A$, alors $B = A$.",
         "verdict": "bon",
-        "retour": "On compare $f(E)$ et $E$ : même cardinal, et l'un est inclus dans l'autre."
+        "retour": "On compare $f(E)$ et $E$ : ils ont le même cardinal, et l'un est inclus dans l'autre."
       },
       {
         "titre": "Théorème du rang",
@@ -260,7 +260,7 @@
         "titre": "Récurrence sur le cardinal de $E$",
         "info": "On démontre, pour tout $n$, l'assertion « pour tout ensemble $E$ de cardinal $n$ et toute injection $f : E \\to E$, $f$ est surjective » par récurrence sur $n$.",
         "verdict": "possible",
-        "retour": "Faisable en retirant un élément de $E$, mais il faut traiter à part le cas où $f$ ne le fixe pas : nettement plus lourd."
+        "retour": "C'est faisable en retirant un élément de $E$, mais il faut traiter à part le cas où $f$ ne le fixe pas : c'est nettement plus lourd."
       },
       {
         "titre": "Construire un inverse à gauche",
@@ -291,7 +291,7 @@
         "titre": "Réunion d'une suite d'ensembles dénombrables",
         "info": "Une réunion d'une suite d'ensembles dénombrables est dénombrable. Ici $\\mathbb N \\times \\mathbb N = \\bigcup_{p \\in \\mathbb N} \\{p\\} \\times \\mathbb N$.",
         "verdict": "impasse",
-        "retour": "Raisonnement circulaire : ce théorème se démontre avec des bijections $\\varphi_p : \\mathbb N \\to A_p$, en envoyant $(p, q)$ sur $\\varphi_p(q)$ pour couvrir $\\bigcup_p A_p$ : il repose donc sur la dénombrabilité de $\\mathbb N \\times \\mathbb N$."
+        "retour": "Le raisonnement est circulaire. Ce théorème se démontre avec des bijections $\\varphi_p : \\mathbb N \\to A_p$, en envoyant $(p, q)$ sur $\\varphi_p(q)$ pour couvrir $\\bigcup_p A_p$. Il repose donc sur la dénombrabilité de $\\mathbb N \\times \\mathbb N$."
       },
       {
         "titre": "Argument diagonal de Cantor",
@@ -300,7 +300,7 @@
         "retour": "Cet argument prouve qu'un ensemble n'est **pas** dénombrable : c'est l'inverse de ce qu'on cherche."
       }
     ],
-    "direction": "Le plus court : $(p, q) \\mapsto 2^p 3^q$ injecte $\\mathbb N^2$ dans $\\mathbb N$ ; son image est une partie infinie de $\\mathbb N$, donc en bijection avec $\\mathbb N$. Sinon, on vérifie que la numérotation de Cantor est bijective."
+    "direction": "Le plus court est de remarquer que $(p, q) \\mapsto 2^p 3^q$ est une injection de $\\mathbb N^2$ dans $\\mathbb N$. Son image est une partie infinie de $\\mathbb N$, donc elle est en bijection avec $\\mathbb N$. On peut aussi vérifier que la numérotation par diagonales est bijective."
   },
   {
     "id": "logique-ensembles-piste-04", "ch": "logique-ensembles", "type": "piste",
@@ -353,7 +353,7 @@
         "titre": "Réunion d'une suite d'ensembles finis",
         "info": "Une réunion d'une suite d'ensembles finis ou dénombrables est finie ou dénombrable.",
         "verdict": "impasse",
-        "retour": "Ce théorème prouve des dénombrabilités, pas l'inverse. Et $\\bigcup_n \\{0, 1\\}^n$ est l'ensemble des suites **finies**, qui est dénombrable."
+        "retour": "Ce théorème sert à prouver qu'un ensemble est dénombrable, pas l'inverse. Et $\\bigcup_n \\{0, 1\\}^n$ est l'ensemble des suites **finies**, qui est dénombrable."
       },
       {
         "titre": "Récurrence sur $n$",
@@ -362,7 +362,7 @@
         "retour": "Une propriété établie pour chaque $n$ fini ne dit rien des suites infinies."
       }
     ],
-    "direction": "Par l'absurde, soit $n \\mapsto s_n$ une bijection de $\\mathbb N$ sur $\\{0, 1\\}^{\\mathbb N}$. La suite $t$ définie par $t(n) = 1 - s_n(n)$ vérifie $t(n) \\ne s_n(n)$, donc $t \\ne s_n$ pour tout $n$ : $t$ n'est pas atteinte, contradiction."
+    "direction": "Par l'absurde, soit $n \\mapsto s_n$ une bijection de $\\mathbb N$ sur $\\{0, 1\\}^{\\mathbb N}$. La suite $t$ définie par $t(n) = 1 - s_n(n)$ vérifie $t(n) \\ne s_n(n)$, donc $t \\ne s_n$ pour tout $n$. Ainsi $t$ n'est pas atteinte, ce qui contredit la surjectivité."
   },
   {
     "id": "logique-ensembles-piste-06", "ch": "logique-ensembles", "type": "piste",
@@ -384,16 +384,16 @@
         "titre": "Utiliser que $\\sup A \\in A$",
         "info": "Une partie $X$ admet un plus grand élément si et seulement si $\\sup X$ existe et appartient à $X$.",
         "verdict": "impasse",
-        "retour": "Les bornes ne sont pas forcément atteintes : $A = B = [0, 1[$."
+        "retour": "Les bornes ne sont pas forcément atteintes, par exemple pour $A = B = [0, 1[$."
       },
       {
         "titre": "Majorer $A + B$ par $\\sup A + \\sup B$",
         "info": "Pour tous $a \\in A$ et $b \\in B$, on a $a + b \\le \\sup A + \\sup B$.",
         "verdict": "possible",
-        "retour": "Juste et nécessaire, mais cela ne donne que $\\sup(A + B) \\le \\sup A + \\sup B$ : il manque l'autre inégalité."
+        "retour": "C'est juste et nécessaire, mais cela ne donne que $\\sup(A + B) \\le \\sup A + \\sup B$ : il manque l'autre inégalité."
       }
     ],
-    "direction": "$A + B$ est non vide et majorée par $\\sup A + \\sup B$, d'où l'existence de $\\sup(A+B)$ et l'inégalité $\\le$. Pour $\\varepsilon > 0$, on choisit $a > \\sup A - \\varepsilon$ et $b > \\sup B - \\varepsilon$ : alors $\\sup(A + B) \\ge a + b > \\sup A + \\sup B - 2\\varepsilon$, pour tout $\\varepsilon$."
+    "direction": "$A + B$ est non vide et majorée par $\\sup A + \\sup B$, d'où l'existence de $\\sup(A+B)$ et l'inégalité $\\le$. Pour $\\varepsilon > 0$, on choisit $a > \\sup A - \\varepsilon$ et $b > \\sup B - \\varepsilon$ : alors $\\sup(A + B) \\ge a + b > \\sup A + \\sup B - 2\\varepsilon$. Comme c'est vrai pour tout $\\varepsilon > 0$, on en déduit $\\sup(A + B) \\ge \\sup A + \\sup B$."
   },
   {
     "id": "logique-ensembles-piste-07", "ch": "logique-ensembles", "type": "piste",
@@ -424,7 +424,7 @@
         "retour": "$E$ peut être infini, et l'égalité des cardinaux ne dirait pas que c'est $f$ qui induit la bijection."
       }
     ],
-    "direction": "Bonne définition : si $\\bar x = \\bar y$, alors $f(x) = f(y)$ par définition de $\\sim$. Injectivité : $\\bar f(\\bar x) = \\bar f(\\bar y)$ signifie $f(x) = f(y)$, donc $x \\sim y$, soit $\\bar x = \\bar y$. Surjectivité sur $f(E)$ : $f(x) = \\bar f(\\bar x)$."
+    "direction": "On pose $\\bar f(\\bar x) = f(x)$. L'application est bien définie : si $\\bar x = \\bar y$, alors $f(x) = f(y)$ par définition de $\\sim$. Elle est injective : si $\\bar f(\\bar x) = \\bar f(\\bar y)$, alors $f(x) = f(y)$, donc $x \\sim y$, c'est-à-dire $\\bar x = \\bar y$. Elle est surjective sur $f(E)$, car tout élément de $f(E)$ s'écrit $f(x) = \\bar f(\\bar x)$."
   },
   {
     "id": "logique-ensembles-piste-08", "ch": "logique-ensembles", "type": "piste",
@@ -455,7 +455,7 @@
         "retour": "On obtient $n = p\\,m$ avec $p$ premier et $m < n$. Il faut ensuite itérer sur $m$, ce qui revient à une récurrence forte."
       }
     ],
-    "direction": "Soit $n \\ge 2$ ; on suppose le résultat vrai pour tous les entiers de $\\{2, \\dots, n-1\\}$. Si $n$ est premier, il est son propre produit. Sinon $n = ab$ avec $2 \\le a, b \\le n - 1$ : on décompose $a$ et $b$ par hypothèse et on juxtapose les deux produits."
+    "direction": "Soit $n \\ge 2$ ; on suppose le résultat vrai pour tous les entiers de $\\{2, \\dots, n-1\\}$. Si $n$ est premier, il est à lui seul un produit de nombres premiers, à un facteur. Sinon $n = ab$ avec $2 \\le a, b \\le n - 1$. Par hypothèse, $a$ et $b$ sont des produits de nombres premiers, donc $n = ab$ aussi."
   },
   {
     "id": "logique-ensembles-piste-09", "ch": "logique-ensembles", "type": "piste",
@@ -483,36 +483,36 @@
         "titre": "Récurrence sur les entiers",
         "info": "On calcule $f(n)$ pour $n \\in \\mathbb N$ par récurrence, à l'aide de l'identité.",
         "verdict": "impasse",
-        "retour": "Au mieux on obtient les valeurs de $f$ aux entiers, rien sur les autres réels."
+        "retour": "Au mieux, on obtient les valeurs de $f$ aux entiers, mais on ne sait rien des autres réels."
       }
     ],
-    "direction": "Analyse : $x = y = 0$ donne $f(0)^2 = f(0)$. Avec $y = 0$ : $f(0)\\,(f(x) - 1) = x$ pour tout $x$, ce qui exclut $f(0) = 0$ ; donc $f(0) = 1$ et $f(x) = x + 1$. Synthèse : $(x+1)(y+1) - (xy + 1) = x + y$. Une seule solution, $x \\mapsto x + 1$."
+    "direction": "Analyse : $x = y = 0$ donne $f(0)^2 = f(0)$. Avec $y = 0$ : $f(0)\\,(f(x) - 1) = x$ pour tout $x$, ce qui exclut $f(0) = 0$ ; donc $f(0) = 1$ et $f(x) = x + 1$. Synthèse : la fonction $x \\mapsto x + 1$ convient, car $(x+1)(y+1) - (xy + 1) = x + y$. Il y a donc une seule solution, $x \\mapsto x + 1$."
   },
   {
     "id": "logique-ensembles-cours-01", "ch": "logique-ensembles", "type": "cours",
     "titre": "Quantificateurs et négation",
-    "enonce": "Nier une phrase quantifiée : échanger $\\forall$ et $\\exists$, puis nier la propriété finale. La négation de $P \\Rightarrow Q$ est « $P$ et non $Q$ ». L'ordre de deux quantificateurs différents compte : dans $\\forall x\\ \\exists y$, le $y$ dépend de $x$. La contraposée « non $Q \\Rightarrow$ non $P$ » équivaut à $P \\Rightarrow Q$ ; la réciproque $Q \\Rightarrow P$, non.",
+    "enonce": "Pour nier une phrase quantifiée, on échange $\\forall$ et $\\exists$, puis on nie la propriété finale. La négation de $P \\Rightarrow Q$ est « $P$ et non $Q$ ». L'ordre de deux quantificateurs différents compte : dans $\\forall x\\ \\exists y$, le $y$ dépend de $x$. La contraposée « non $Q \\Rightarrow$ non $P$ » équivaut à $P \\Rightarrow Q$. La réciproque $Q \\Rightarrow P$, elle, n'est pas équivalente à $P \\Rightarrow Q$.",
     "question": "La négation de « $f$ est uniformément continue sur $I$ » s'écrit :",
     "choix": ["$\\exists\\varepsilon > 0$, $\\forall\\eta > 0$, $\\exists(x, y) \\in I^2$ : $|x - y| \\le \\eta$ et $|f(x) - f(y)| > \\varepsilon$","$\\forall\\varepsilon > 0$, $\\exists\\eta > 0$, $\\exists(x, y) \\in I^2$ : $|x - y| \\le \\eta$ et $|f(x) - f(y)| > \\varepsilon$","$\\exists\\varepsilon > 0$, $\\forall\\eta > 0$, $\\exists(x, y) \\in I^2$ : $|x - y| \\le \\eta \\Rightarrow |f(x) - f(y)| > \\varepsilon$","$\\exists\\varepsilon > 0$, $\\forall\\eta > 0$, $\\forall(x, y) \\in I^2$ : $|x - y| \\le \\eta$ et $|f(x) - f(y)| > \\varepsilon$"],
     "bonne": 0,
-    "explication": "On part de $\\forall\\varepsilon\\ \\exists\\eta\\ \\forall(x, y)$ : $|x - y| \\le \\eta \\Rightarrow |f(x) - f(y)| \\le \\varepsilon$. Les trois quantificateurs s'échangent et l'implication devient un « et ». En pratique : deux suites $(x_n)$, $(y_n)$ avec $x_n - y_n \\to 0$ et $|f(x_n) - f(y_n)| > \\varepsilon$."
+    "explication": "On part de $\\forall\\varepsilon > 0$, $\\exists\\eta > 0$, $\\forall(x, y) \\in I^2$ : $|x - y| \\le \\eta \\Rightarrow |f(x) - f(y)| \\le \\varepsilon$. Les trois quantificateurs s'échangent et l'implication devient un « et ». En pratique, on cherche un $\\varepsilon > 0$ et deux suites $(x_n)$ et $(y_n)$ de $I$ telles que $x_n - y_n \\to 0$ et $|f(x_n) - f(y_n)| > \\varepsilon$ pour tout $n$."
   },
   {
     "id": "logique-ensembles-cours-02", "ch": "logique-ensembles", "type": "cours",
     "titre": "Injections, surjections, dénombrement",
-    "enonce": "Entre deux ensembles finis de même cardinal : injective $\\iff$ surjective $\\iff$ bijective. Si $g \\circ f$ est injective, $f$ l'est ; si $g \\circ f$ est surjective, $g$ l'est. D'un ensemble à $p$ éléments vers un ensemble à $n$ éléments : $n^p$ applications, $\\frac{n!}{(n-p)!}$ injections. Un ensemble à $n$ éléments a $2^n$ parties, dont $\\binom np$ à $p$ éléments.",
+    "enonce": "Entre deux ensembles finis de même cardinal, une application est injective si et seulement si elle est surjective, donc si et seulement si elle est bijective. Si $g \\circ f$ est injective, $f$ l'est aussi ; si $g \\circ f$ est surjective, $g$ l'est aussi. D'un ensemble à $p$ éléments vers un ensemble à $n$ éléments, il y a $n^p$ applications et, si $p \\le n$, $\\frac{n!}{(n-p)!}$ injections. Un ensemble à $n$ éléments a $2^n$ parties, dont $\\binom np$ à $p$ éléments.",
     "question": "Le nombre de surjections d'un ensemble à $4$ éléments sur un ensemble à $3$ éléments est :",
     "choix": ["$36$","$24$","$81$","$64$"],
     "bonne": 0,
-    "explication": "Une telle surjection envoie exactement deux éléments sur une même image : $\\binom42 = 6$ choix de la paire, puis $3! = 6$ façons d'attribuer les images, soit $36$. Par le crible : $3^4 - 3 \\times 2^4 + 3 = 36$."
+    "explication": "Une telle surjection envoie exactement deux éléments sur une même image. Il y a $\\binom42 = 6$ choix pour cette paire, puis $3! = 6$ façons d'attribuer les trois images, donc $6 \\times 6 = 36$ surjections. La formule du crible le confirme : $3^4 - 3 \\times 2^4 + 3 = 36$."
   },
   {
     "id": "logique-ensembles-cours-03", "ch": "logique-ensembles", "type": "cours",
     "titre": "Relations d'équivalence et lemme des bergers",
-    "enonce": "Une relation d'équivalence est réflexive, symétrique et transitive ; ses classes forment une partition. **Lemme des bergers** : si toutes les classes ont le même cardinal $k$, il y a $\\frac{|E|}{k}$ classes. Méthode de dénombrement : compter des objets ordonnés, puis diviser par le nombre d'ordres qui donnent le même objet.",
+    "enonce": "Une relation d'équivalence est réflexive, symétrique et transitive ; ses classes forment une partition. **Lemme des bergers** : si toutes les classes ont le même cardinal $k$, il y a $\\frac{|E|}{k}$ classes. On s'en sert pour dénombrer : on compte des objets ordonnés, puis on divise par le nombre d'ordres qui donnent le même objet.",
     "question": "Le nombre de façons de répartir $6$ personnes en $3$ équipes de $2$, les équipes n'étant pas numérotées, est :",
     "choix": ["$15$","$90$","$45$","$20$"],
     "bonne": 0,
-    "explication": "On range les $6$ personnes en ligne ($6!$ façons) et on groupe par deux : chaque répartition est obtenue $2!^3 \\times 3!$ fois (ordre dans chaque équipe, ordre des équipes). D'où $\\frac{720}{48} = 15$. La valeur $90$ correspond à des équipes numérotées."
+    "explication": "On range les $6$ personnes en ligne, ce qui se fait de $6!$ façons, puis on les groupe par deux. Chaque répartition est obtenue $(2!)^3 \\times 3! = 48$ fois : on peut changer l'ordre dans chacune des trois équipes, et l'ordre des équipes. Il y a donc $\\frac{720}{48} = 15$ répartitions. La valeur $90$ correspond à des équipes numérotées."
   }
 ]

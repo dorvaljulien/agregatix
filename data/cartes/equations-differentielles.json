@@ -21,7 +21,7 @@
     "id": "equations-differentielles-vf-04", "ch": "equations-differentielles", "type": "vf",
     "enonce": "Soient $f, g \\in \\mathcal C^1(\\mathbb R, \\mathbb R)$ telles que $f g' - f' g$ soit identiquement nulle sur $\\mathbb R$. Alors la famille $(f, g)$ est liée.",
     "reponse": false,
-    "explication": "Contre-exemple : $f(t) = t^3$ et $g(t) = |t|^3$, de classe $\\mathcal C^1$. Pour $t > 0$ comme pour $t < 0$, $fg' - f'g = 0$, et aussi en $0$. Pourtant $\\lambda t^3 + \\mu|t|^3 = 0$ en $t = \\pm 1$ force $\\lambda = \\mu = 0$. L'énoncé devient vrai si $f$ et $g$ sont solutions d'une même équation $x'' + a(t)x' + b(t)x = 0$ à coefficients continus."
+    "explication": "Prends $f(t) = t^3$ et $g(t) = |t|^3$, qui sont de classe $\\mathcal C^1$. Pour $t > 0$ comme pour $t < 0$, $fg' - f'g = 0$, et aussi en $0$. Pourtant $\\lambda t^3 + \\mu|t|^3 = 0$ en $t = \\pm 1$ force $\\lambda = \\mu = 0$. L'énoncé devient vrai si $f$ et $g$ sont solutions d'une même équation $x'' + a(t)x' + b(t)x = 0$ à coefficients continus."
   },
   {
     "id": "equations-differentielles-vf-05", "ch": "equations-differentielles", "type": "vf",
@@ -33,31 +33,31 @@
     "id": "equations-differentielles-vf-06", "ch": "equations-differentielles", "type": "vf",
     "enonce": "Soit $f : \\mathbb R^2 \\to \\mathbb R$ de classe $\\mathcal C^1$. Toute solution maximale de $x' = f(t, x)$ est définie sur $\\mathbb R$.",
     "reponse": false,
-    "explication": "Contre-exemple : $x' = x^2$, $x(0) = 1$. La solution maximale est $t \\mapsto \\frac{1}{1-t}$ sur $]-\\infty, 1[$ : elle explose en temps fini. L'énoncé est vrai pour une équation linéaire $x' = a(t)x + b(t)$ à coefficients continus sur $\\mathbb R$."
+    "explication": "Prends le problème $x' = x^2$, $x(0) = 1$. Sa solution maximale est $t \\mapsto \\frac{1}{1-t}$ sur $]-\\infty, 1[$ : elle explose en temps fini. L'énoncé est vrai pour une équation linéaire $x' = a(t)x + b(t)$ à coefficients continus sur $\\mathbb R$."
   },
   {
     "id": "equations-differentielles-vf-07", "ch": "equations-differentielles", "type": "vf",
     "enonce": "Soit $f : \\mathbb R^2 \\to \\mathbb R$ de classe $\\mathcal C^1$ et $x_1, x_2$ deux solutions maximales de $x' = f(t, x)$, d'intervalles $J_1, J_2$. S'il existe $t_0 \\in J_1 \\cap J_2$ tel que $x_1(t_0) < x_2(t_0)$, alors $x_1(t) < x_2(t)$ pour tout $t \\in J_1 \\cap J_2$.",
     "reponse": true,
-    "explication": "Si $x_1 - x_2$ changeait de signe sur l'intervalle $J_1 \\cap J_2$, elle s'annulerait en un $t_1$ (valeurs intermédiaires). Les deux solutions maximales vérifieraient le même problème de Cauchy en $t_1$, donc seraient égales, ce qui contredit $x_1(t_0) < x_2(t_0)$."
+    "explication": "Si l'on avait $x_1(t) \\ge x_2(t)$ pour un $t$ de l'intervalle $J_1 \\cap J_2$, la fonction continue $x_1 - x_2$ s'annulerait en un $t_1$ (valeurs intermédiaires). Les deux solutions maximales vérifieraient le même problème de Cauchy en $t_1$, donc seraient égales, ce qui contredit $x_1(t_0) < x_2(t_0)$."
   },
   {
     "id": "equations-differentielles-vf-08", "ch": "equations-differentielles", "type": "vf",
     "enonce": "Soit $f : \\mathbb R^3 \\to \\mathbb R$ de classe $\\mathcal C^1$ et $x_1, x_2$ deux solutions sur $\\mathbb R$ de $x'' = f(t, x, x')$. S'il existe $t_0$ tel que $x_1(t_0) = x_2(t_0)$, alors $x_1 = x_2$.",
     "reponse": false,
-    "explication": "Pour une équation d'ordre 2, la condition de Cauchy porte sur $x(t_0)$ **et** $x'(t_0)$. Contre-exemple avec $f(t, x, y) = -x$ : $\\sin$ et la fonction nulle sont solutions de $x'' = -x$ et valent $0$ en $t_0 = 0$. Les graphes de solutions distinctes peuvent se couper, contrairement à l'ordre 1."
+    "explication": "Pour une équation d'ordre 2, la condition de Cauchy porte sur $x(t_0)$ **et** $x'(t_0)$. Prends $f(t, x, y) = -x$ : $\\sin$ et la fonction nulle sont solutions de $x'' = -x$ et valent $0$ en $t_0 = 0$. Les graphes de solutions distinctes peuvent se couper, contrairement à l'ordre 1."
   },
   {
     "id": "equations-differentielles-vf-09", "ch": "equations-differentielles", "type": "vf",
     "enonce": "Pour toutes matrices $A, B \\in M_n(\\mathbb C)$, on a $\\exp(A + B) = \\exp(A)\\exp(B)$.",
     "reponse": false,
-    "explication": "Il faut que $A$ et $B$ commutent. Contre-exemple : $A = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}$, $B = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$. On a $e^Ae^B = \\begin{pmatrix} e & e \\\\ 0 & 1 \\end{pmatrix}$, alors que $(A+B)^2 = A + B$ donne $e^{A+B} = I_2 + (e-1)(A+B) = \\begin{pmatrix} e & e-1 \\\\ 0 & 1 \\end{pmatrix}$."
+    "explication": "L'égalité est vraie si $A$ et $B$ commutent, mais fausse en général. Prends $A = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}$ et $B = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$. On a $e^Ae^B = \\begin{pmatrix} e & e \\\\ 0 & 1 \\end{pmatrix}$, alors que $(A+B)^2 = A + B$ donne $e^{A+B} = I_2 + (e-1)(A+B) = \\begin{pmatrix} e & e-1 \\\\ 0 & 1 \\end{pmatrix}$."
   },
   {
     "id": "equations-differentielles-vf-10", "ch": "equations-differentielles", "type": "vf",
     "enonce": "Soit $A : \\mathbb R \\to M_n(\\mathbb R)$ continue. La solution de $X' = A(t)X$, $X(0) = X_0$, est $t \\mapsto \\exp\\!\\left(\\int_0^t A(s)\\,\\mathrm ds\\right) X_0$.",
     "reponse": false,
-    "explication": "Vrai si $n = 1$, ou si les $A(s)$ commutent deux à deux ; faux en général. Avec $A(t) = \\begin{pmatrix} 0 & t \\\\ 0 & 1 \\end{pmatrix}$ et $X_0 = (0, 1)^{\\mathsf T}$, la vraie solution a pour première composante $(t-1)e^t + 1$, la formule donne $\\frac t2(e^t - 1)$ : en $t = 1$, on trouve $1$ d'un côté et $\\frac{e-1}{2}$ de l'autre."
+    "explication": "C'est vrai si $n = 1$, ou si les $A(s)$ commutent deux à deux, mais faux en général. Avec $A(t) = \\begin{pmatrix} 0 & t \\\\ 0 & 1 \\end{pmatrix}$ et $X_0 = (0, 1)^{\\mathsf T}$, la vraie solution a pour première composante $(t-1)e^t + 1$, alors que la formule donne $\\frac t2(e^t - 1)$ : en $t = 1$, on trouve $1$ d'un côté et $\\frac{e-1}{2}$ de l'autre."
   },
   {
     "id": "equations-differentielles-vf-11", "ch": "equations-differentielles", "type": "vf",
@@ -69,13 +69,13 @@
     "id": "equations-differentielles-vf-12", "ch": "equations-differentielles", "type": "vf",
     "enonce": "Soit $A \\in M_n(\\mathbb C)$ dont toutes les valeurs propres ont une partie réelle négative ou nulle. Alors toute solution de $X' = AX$ est bornée sur $[0, +\\infty[$.",
     "reponse": false,
-    "explication": "Contre-exemple : $A = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$, de seule valeur propre $0$, et la solution $X(t) = (t, 1)^{\\mathsf T}$. Les termes $t^k e^{\\lambda t}$ avec $\\mathrm{Re}\\,\\lambda = 0$ et $k \\ge 1$ ne sont pas bornés. C'est vrai si de plus $A$ est diagonalisable."
+    "explication": "La matrice $A = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ a pour seule valeur propre $0$, et pourtant $X(t) = (t, 1)^{\\mathsf T}$ est une solution non bornée. Les termes $t^k e^{\\lambda t}$ avec $\\mathrm{Re}\\,\\lambda = 0$ et $k \\ge 1$ ne sont pas bornés. C'est vrai si de plus $A$ est diagonalisable."
   },
   {
     "id": "equations-differentielles-vf-13", "ch": "equations-differentielles", "type": "vf",
     "enonce": "L'ensemble des solutions sur $\\mathbb R$ de l'équation $t\\,x' = x$ est une droite vectorielle.",
     "reponse": true,
-    "explication": "Sur $]0, +\\infty[$ les solutions sont $t \\mapsto Ct$, sur $]-\\infty, 0[$ ce sont $t \\mapsto Dt$. Une solution sur $\\mathbb R$ est dérivable en $0$ : la dérivée à droite $C$ doit égaler la dérivée à gauche $D$. Réciproquement $t \\mapsto Ct$ convient. C'est la droite engendrée par $t \\mapsto t$."
+    "explication": "Sur $]0, +\\infty[$ les solutions sont $t \\mapsto Ct$, sur $]-\\infty, 0[$ ce sont $t \\mapsto Dt$. Une solution sur $\\mathbb R$ vérifie $x(0) = 0$ (on prend $t = 0$ dans l'équation) et elle est dérivable en $0$ : la dérivée à droite $C$ doit égaler la dérivée à gauche $D$. Réciproquement $t \\mapsto Ct$ convient. C'est la droite engendrée par $t \\mapsto t$."
   },
   {
     "id": "equations-differentielles-vf-14", "ch": "equations-differentielles", "type": "vf",
@@ -153,7 +153,7 @@
       "$[0, \\frac\\pi2[$"
     ],
     "bonne": 0,
-    "explication": "$\\tan$ est solution sur $]-\\frac\\pi2, \\frac\\pi2[$ et tend vers $\\pm\\infty$ aux bornes, donc ne se prolonge pas : c'est la solution maximale. L'intervalle de définition d'une solution est un **intervalle** contenant $0$, ouvert : il ne peut pas être une réunion d'intervalles."
+    "explication": "$\\tan$ est solution sur $]-\\frac\\pi2, \\frac\\pi2[$ et tend vers $\\pm\\infty$ aux bornes, donc ne se prolonge pas : c'est la solution maximale. Une solution maximale est définie sur un **intervalle** ouvert contenant $0$ : son domaine ne peut être ni une réunion d'intervalles disjoints, ni $[0, \\frac\\pi2[$."
   },
   {
     "id": "equations-differentielles-qcm-07", "ch": "equations-differentielles", "type": "qcm",
@@ -201,7 +201,7 @@
       "Donc $z$ est la fonction nulle, ce qui contredit la liberté de $(y_1, y_2)$."
     ],
     "fausse": 3,
-    "explication": "Cette étape invoque l'unicité de Cauchy alors que $y_1, y_2$ ne sont solutions d'aucune équation. Contre-exemple : $y_1 = t^3$, $y_2 = |t|^3$ forment une famille libre de wronskien identiquement nul. L'argument est correct si $y_1, y_2$ sont solutions d'une même équation $x'' + a(t)x' + b(t)x = 0$ : alors $z$ aussi."
+    "explication": "Cette étape invoque l'unicité de Cauchy alors que $y_1, y_2$ ne sont solutions d'aucune équation. Par exemple, $y_1 = t^3$ et $y_2 = |t|^3$ forment sur $\\mathbb R$ une famille libre de wronskien identiquement nul. L'argument est correct si $y_1, y_2$ sont solutions d'une même équation $x'' + a(t)x' + b(t)x = 0$ : alors $z$ aussi."
   },
   {
     "id": "equations-differentielles-err-03", "ch": "equations-differentielles", "type": "erreur",
@@ -342,7 +342,7 @@
         "retour": "La récurrence $(n-1)\\big((n+1)a_{n+1} - a_n\\big) = 0$ redonne $1 + t$ et $e^t$, mais c'est plus long et il faut encore justifier qu'on a toutes les solutions."
       }
     ],
-    "direction": "Avec $x = e^t z$ : $t z'' + (t-1)z' = 0$, donc $z' = C t e^{-t}$ et $z = -C(t+1)e^{-t} + D$. Les solutions sur $I$ sont les $t \\mapsto D e^t + \\alpha(t+1)$, $(\\alpha, D) \\in \\mathbb R^2$."
+    "direction": "En posant $x = e^t z$, on obtient $t z'' + (t-1)z' = 0$, donc $z' = C t e^{-t}$ et $z = -C(t+1)e^{-t} + D$. Les solutions sur $I$ sont les $t \\mapsto D e^t + \\alpha(t+1)$, $(\\alpha, D) \\in \\mathbb R^2$."
   },
   {
     "id": "equations-differentielles-piste-04", "ch": "equations-differentielles", "type": "piste",
@@ -404,7 +404,7 @@
         "retour": "L'équation n'est pas linéaire."
       }
     ],
-    "direction": "Avec $u = \\frac xt$ : $\\arctan u - \\frac12\\ln(1+u^2) = \\ln t + C$. En polaires ($\\theta \\in ]-\\frac\\pi2, \\frac\\pi4[$), c'est $r = K e^{\\theta}$, $K > 0$ : les courbes intégrales sont des arcs de spirales logarithmiques."
+    "direction": "En posant $u = \\frac xt$ et en intégrant, on obtient $\\arctan u - \\frac12\\ln(1+u^2) = \\ln t + C$. En polaires ($\\theta \\in ]-\\frac\\pi2, \\frac\\pi4[$), c'est $r = K e^{\\theta}$, $K > 0$ : les courbes intégrales sont des arcs de spirales logarithmiques."
   },
   {
     "id": "equations-differentielles-piste-06", "ch": "equations-differentielles", "type": "piste",
@@ -466,7 +466,7 @@
         "retour": "Il donne l'existence et l'unicité, pas le comportement à l'infini."
       }
     ],
-    "direction": "Les racines de $r^2 + 2\\lambda r + \\omega^2$ ont pour somme $-2\\lambda < 0$ et pour produit $\\omega^2 > 0$. Réelles, elles sont donc toutes deux négatives ; complexes conjuguées, leur partie réelle vaut $-\\lambda$. Dans tous les cas, les solutions sont combinaisons de $t^k e^{rt}$ avec $\\mathrm{Re}\\,r < 0$."
+    "direction": "Les racines de $r^2 + 2\\lambda r + \\omega^2$ ont pour somme $-2\\lambda < 0$ et pour produit $\\omega^2 > 0$. Si elles sont réelles, elles sont donc toutes deux strictement négatives. Si elles sont complexes conjuguées, leur partie réelle vaut $-\\lambda$. Dans tous les cas, les solutions sont combinaisons de $t^k e^{rt}$ avec $\\mathrm{Re}\\,r < 0$."
   },
   {
     "id": "equations-differentielles-piste-08", "ch": "equations-differentielles", "type": "piste",
@@ -626,7 +626,7 @@
   {
     "id": "equations-differentielles-cours-01", "ch": "equations-differentielles", "type": "cours",
     "titre": "Équation linéaire d'ordre 1",
-    "enonce": "Pour $y' = a(x)y + b(x)$ avec $a, b$ continues sur un **intervalle** $I$ : les solutions sont $y = \\lambda e^{A(x)} + y_p$, où $A$ est une primitive de $a$ et $y_p$ une solution particulière (variation de la constante). Par chaque condition initiale passe une unique solution, définie sur $I$ entier. Conséquence : une solution de l'équation homogène qui s'annule en un point est nulle.",
+    "enonce": "Pour $y' = a(x)y + b(x)$ avec $a, b$ continues sur un **intervalle** $I$ : les solutions sont $y = \\lambda e^{A(x)} + y_p$, où $A$ est une primitive de $a$ et $y_p$ une solution particulière (variation de la constante). À chaque condition initiale correspond une unique solution, définie sur $I$ entier. Conséquence : une solution de l'équation homogène qui s'annule en un point est nulle.",
     "question": "Sur $]0, +\\infty[$, les solutions de $xy' - y = x^2$ sont les fonctions :",
     "choix": ["$x \\mapsto x^2 + \\lambda x$","$x \\mapsto x^2 + \\lambda$","$x \\mapsto \\lambda x^2$","$x \\mapsto x^2 + \\frac\\lambda x$"],
     "bonne": 0,
@@ -635,7 +635,7 @@
   {
     "id": "equations-differentielles-cours-02", "ch": "equations-differentielles", "type": "cours",
     "titre": "Ordre 2 à coefficients constants",
-    "enonce": "Pour $ay'' + by' + cy = 0$, on résout $ar^2 + br + c = 0$. Deux racines réelles : $\\lambda e^{r_1x} + \\mu e^{r_2x}$ ; racine double : $(\\lambda + \\mu x)e^{rx}$ ; racines $\\alpha \\pm i\\beta$ : $e^{\\alpha x}(\\lambda\\cos\\beta x + \\mu\\sin\\beta x)$. Second membre $P(x)e^{mx}$ : chercher une solution $Q(x)e^{mx}$ avec $\\deg Q = \\deg P + $ la multiplicité de $m$ comme racine de l'équation caractéristique.",
+    "enonce": "Pour $ay'' + by' + cy = 0$, on résout $ar^2 + br + c = 0$. Deux racines réelles distinctes : $\\lambda e^{r_1x} + \\mu e^{r_2x}$ ; racine double : $(\\lambda + \\mu x)e^{rx}$ ; racines $\\alpha \\pm i\\beta$ : $e^{\\alpha x}(\\lambda\\cos\\beta x + \\mu\\sin\\beta x)$. Second membre $P(x)e^{mx}$ : chercher une solution $Q(x)e^{mx}$ avec $\\deg Q = \\deg P + $ la multiplicité de $m$ comme racine de l'équation caractéristique.",
     "question": "On cherche une solution particulière de $y'' - 2y' + y = e^x$ sous la forme :",
     "choix": ["$ax^2e^x$","$ae^x$","$axe^x$","$(ax + b)e^x$"],
     "bonne": 0,
@@ -644,7 +644,7 @@
   {
     "id": "equations-differentielles-cours-03", "ch": "equations-differentielles", "type": "cours",
     "titre": "Cauchy-Lipschitz : linéaire et non linéaire",
-    "enonce": "**Linéaire** ($X' = A(t)X + B(t)$, $A$ et $B$ continues sur $I$) : par chaque condition initiale, une unique solution, définie sur $I$ entier ; les solutions du système homogène forment un espace de dimension $n$. **Non linéaire** ($y' = f(t, y)$, $f$ de classe $\\mathcal C^1$) : existence et unicité d'une solution **maximale**, dont l'intervalle peut être plus petit ; deux courbes intégrales distinctes ne se coupent pas.",
+    "enonce": "**Linéaire** ($X' = A(t)X + B(t)$, $A$ et $B$ continues sur $I$) : à chaque condition initiale correspond une unique solution, définie sur $I$ entier, et les solutions du système homogène forment un espace de dimension $n$. **Non linéaire** ($y' = f(t, y)$, $f$ de classe $\\mathcal C^1$) : à chaque condition initiale correspond une unique solution **maximale**, qui n'est pas toujours définie pour tout $t$. Deux courbes intégrales distinctes ne se coupent pas.",
     "question": "La solution maximale du problème $y' = y^2$, $y(0) = 1$ est :",
     "choix": ["$x \\mapsto \\frac{1}{1 - x}$ sur $]-\\infty, 1[$","$x \\mapsto \\frac{1}{1 - x}$ sur $\\mathbb R \\setminus \\{1\\}$","$x \\mapsto \\frac{1}{1 + x}$ sur $]-1, +\\infty[$","$x \\mapsto \\tan\\left(x + \\frac\\pi4\\right)$ sur $\\left]-\\frac{3\\pi}4, \\frac\\pi4\\right[$"],
     "bonne": 0,

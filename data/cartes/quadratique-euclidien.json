@@ -9,25 +9,25 @@
     "id": "quadratique-euclidien-vf-02", "ch": "quadratique-euclidien", "type": "vf",
     "enonce": "Deux matrices symétriques réelles semblables sont congruentes.",
     "reponse": true,
-    "explication": "Semblables, elles ont les mêmes valeurs propres avec multiplicités. Par le théorème spectral, $A = PDP^{\\mathsf T}$ et $B = QDQ^{\\mathsf T}$ avec $P, Q \\in O_n(\\mathbb R)$ et la même $D$. Donc $B = R A R^{\\mathsf T}$ avec $R = QP^{\\mathsf T}$ orthogonale : elles sont même orthogonalement semblables."
+    "explication": "Comme elles sont semblables, elles ont les mêmes valeurs propres avec les mêmes multiplicités. Par le théorème spectral, $A = PDP^{\\mathsf T}$ et $B = QDQ^{\\mathsf T}$ avec $P, Q \\in O_n(\\mathbb R)$ et la même $D$. Donc $B = R A R^{\\mathsf T}$ avec $R = QP^{\\mathsf T}$ orthogonale : elles sont même orthogonalement semblables."
   },
   {
     "id": "quadratique-euclidien-vf-03", "ch": "quadratique-euclidien", "type": "vf",
     "enonce": "Toute matrice symétrique de $M_n(\\mathbb C)$ est diagonalisable.",
     "reponse": false,
-    "explication": "Le théorème spectral est un résultat sur $\\mathbb R$. Contre-exemple : $A = \\begin{pmatrix} 1 & i \\\\ i & -1 \\end{pmatrix}$ est symétrique, et $A^2 = 0$ avec $A \\ne 0$ : nilpotente non nulle, donc non diagonalisable. Sur $\\mathbb C$, l'analogue concerne les matrices **hermitiennes** ($\\bar A^{\\mathsf T} = A$)."
+    "explication": "Le théorème spectral est un résultat sur $\\mathbb R$. Contre-exemple : $A = \\begin{pmatrix} 1 & i \\\\ i & -1 \\end{pmatrix}$ est symétrique, et $A^2 = 0$ avec $A \\ne 0$. Elle est donc nilpotente non nulle, ce qui l'empêche d'être diagonalisable. Sur $\\mathbb C$, l'analogue concerne les matrices **hermitiennes** ($\\bar A^{\\mathsf T} = A$)."
   },
   {
     "id": "quadratique-euclidien-vf-04", "ch": "quadratique-euclidien", "type": "vf",
     "enonce": "Soit $A \\in M_n(\\mathbb R)$ diagonalisable dans $M_n(\\mathbb R)$, dont toutes les valeurs propres sont positives ou nulles. Alors $X^{\\mathsf T} A X \\ge 0$ pour tout $X \\in \\mathbb R^n$.",
     "reponse": false,
-    "explication": "Contre-exemple : $A = \\begin{pmatrix} 1 & 0 \\\\ -4 & 2 \\end{pmatrix}$ a pour valeurs propres $1$ et $2$, mais avec $X = (1, 1)^{\\mathsf T}$, $X^{\\mathsf T}AX = 1 + 0 - 4 + 2 = -1$. L'équivalence « positive si et seulement si spectre dans $\\mathbb R_+$ » ne vaut que pour une matrice **symétrique**."
+    "explication": "Contre-exemple : $A = \\begin{pmatrix} 1 & 0 \\\\ -4 & 2 \\end{pmatrix}$ a pour valeurs propres $1$ et $2$, donc elle est diagonalisable. Mais avec $X = (1, 1)^{\\mathsf T}$, on trouve $X^{\\mathsf T}AX = 1 + 0 - 4 + 2 = -1$. L'équivalence « positive si et seulement si spectre dans $\\mathbb R_+$ » ne vaut que pour une matrice **symétrique**."
   },
   {
     "id": "quadratique-euclidien-vf-05", "ch": "quadratique-euclidien", "type": "vf",
     "enonce": "Soit $q$ une forme quadratique sur $\\mathbb R^n$, $n \\ge 1$, telle que $q(x) \\ne 0$ pour tout $x \\ne 0$. Alors $q$ ou $-q$ est définie positive.",
     "reponse": true,
-    "explication": "Si $q$ avait une signature $(r, s)$ avec $r \\ge 1$ et $s \\ge 1$, une base $q$-orthogonale $(e_i)$ avec $q(e_1) = 1$ et $q(e_2) = -1$ donnerait $q(e_1 + e_2) = 0$. Et $q$ est non dégénérée (un vecteur du noyau serait isotrope), donc sa signature est $(n, 0)$ ou $(0, n)$."
+    "explication": "Si $q$ avait une signature $(r, s)$ avec $r \\ge 1$ et $s \\ge 1$, une base $q$-orthogonale $(e_i)$ avec $q(e_1) = 1$ et $q(e_2) = -1$ donnerait $q(e_1 + e_2) = 0$. Et $q$ est non dégénérée (un vecteur non nul $x$ du noyau vérifierait $q(x) = 0$), donc sa signature est $(n, 0)$ ou $(0, n)$."
   },
   {
     "id": "quadratique-euclidien-vf-06", "ch": "quadratique-euclidien", "type": "vf",
@@ -45,7 +45,7 @@
     "id": "quadratique-euclidien-vf-08", "ch": "quadratique-euclidien", "type": "vf",
     "enonce": "Soit $p$ un projecteur d'un espace euclidien $E$ tel que $\\|p(x)\\| \\le \\|x\\|$ pour tout $x \\in E$. Alors $p$ est un projecteur orthogonal.",
     "reponse": true,
-    "explication": "Soient $x \\in \\mathrm{Im}\\,p$ et $y \\in \\ker p$. Pour tout réel $t$, $p(x + ty) = x$, donc $\\|x\\|^2 \\le \\|x + ty\\|^2 = \\|x\\|^2 + 2t\\langle x, y\\rangle + t^2\\|y\\|^2$. Un trinôme en $t$ de signe constant et nul en $0$ a une dérivée nulle en $0$ : $\\langle x, y \\rangle = 0$."
+    "explication": "Soient $x \\in \\mathrm{Im}\\,p$ et $y \\in \\ker p$. Pour tout réel $t$, $p(x + ty) = x$, donc l'hypothèse donne $\\|x\\|^2 \\le \\|x + ty\\|^2 = \\|x\\|^2 + 2t\\langle x, y\\rangle + t^2\\|y\\|^2$. Ainsi $2t\\langle x, y\\rangle + t^2\\|y\\|^2 \\ge 0$ pour tout $t$. Cette fonction de $t$ est nulle en $0$, donc elle y atteint son minimum et sa dérivée y est nulle : $2\\langle x, y \\rangle = 0$. L'image et le noyau de $p$ sont donc orthogonaux."
   },
   {
     "id": "quadratique-euclidien-vf-09", "ch": "quadratique-euclidien", "type": "vf",
@@ -63,13 +63,13 @@
     "id": "quadratique-euclidien-vf-11", "ch": "quadratique-euclidien", "type": "vf",
     "enonce": "Soit $u$ un endomorphisme d'un espace euclidien $E$ tel que $\\langle u(x), x \\rangle = 0$ pour tout $x \\in E$. Alors $u = 0$.",
     "reponse": false,
-    "explication": "Contre-exemple : la rotation d'angle $\\frac\\pi2$ du plan, $u(x, y) = (-y, x)$, vérifie $\\langle u(x,y), (x,y) \\rangle = -yx + xy = 0$. La condition caractérise les endomorphismes antisymétriques. C'est vrai si $u$ est de plus symétrique : la forme polaire $\\langle u(x), y \\rangle$ est alors nulle."
+    "explication": "Contre-exemple : la rotation d'angle $\\frac\\pi2$ du plan, $u(x, y) = (-y, x)$, vérifie $\\langle u(x,y), (x,y) \\rangle = -yx + xy = 0$. La condition caractérise les endomorphismes antisymétriques. La conclusion $u = 0$ devient vraie si $u$ est de plus symétrique : la forme quadratique $x \\mapsto \\langle u(x), x \\rangle$ est nulle, donc sa forme polaire $(x, y) \\mapsto \\langle u(x), y \\rangle$ l'est aussi."
   },
   {
     "id": "quadratique-euclidien-vf-12", "ch": "quadratique-euclidien", "type": "vf",
     "enonce": "Soit $u$ un endomorphisme symétrique d'un espace euclidien $E \\ne \\{0\\}$. Alors $\\sup_{\\|x\\| = 1} \\|u(x)\\| = \\max \\{ |\\lambda|,\\ \\lambda \\in \\mathrm{Sp}(u) \\}$.",
     "reponse": true,
-    "explication": "Dans une base orthonormée de vecteurs propres, $\\|u(x)\\|^2 = \\sum \\lambda_i^2 x_i^2 \\le \\max \\lambda_i^2 \\, \\|x\\|^2$, avec égalité sur un vecteur propre associé. Faux sans la symétrie : $\\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ a pour norme $1$ et pour seule valeur propre $0$."
+    "explication": "Dans une base orthonormée de vecteurs propres, $\\|u(x)\\|^2 = \\sum \\lambda_i^2 x_i^2 \\le \\max \\lambda_i^2 \\, \\|x\\|^2$, avec égalité pour un vecteur propre associé à une valeur propre de module maximal. Le résultat est faux sans la symétrie : pour $\\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$, la borne supérieure vaut $1$ alors que la seule valeur propre est $0$."
   },
   {
     "id": "quadratique-euclidien-vf-13", "ch": "quadratique-euclidien", "type": "vf",
@@ -87,7 +87,7 @@
     "id": "quadratique-euclidien-vf-15", "ch": "quadratique-euclidien", "type": "vf",
     "enonce": "Soit $H \\in M_n(\\mathbb C)$ hermitienne, c'est-à-dire $\\bar H^{\\mathsf T} = H$. Il existe $U \\in U(n)$ telle que $\\bar U^{\\mathsf T} H U$ soit diagonale **à coefficients réels**.",
     "reponse": true,
-    "explication": "C'est la réduction des endomorphismes hermitiens. Les valeurs propres sont réelles : si $HX = \\lambda X$ avec $X \\ne 0$, alors $\\bar X^{\\mathsf T} H X = \\lambda \\|X\\|^2$, et ce nombre est égal à son conjugué. Comparer avec les matrices symétriques complexes, qui ne sont pas toujours diagonalisables."
+    "explication": "C'est la réduction des endomorphismes hermitiens. Les valeurs propres sont réelles : si $HX = \\lambda X$ avec $X \\ne 0$, alors $\\bar X^{\\mathsf T} H X = \\lambda \\|X\\|^2$, et ce nombre est réel car il est égal à son conjugué. Les matrices symétriques complexes, elles, ne sont pas toujours diagonalisables."
   },
   {
     "id": "quadratique-euclidien-qcm-01", "ch": "quadratique-euclidien", "type": "qcm",
@@ -111,7 +111,7 @@
       "$q_1$ et $q_2$ ont la même signature"
     ],
     "bonne": 0,
-    "explication": "On prend $q_1$ définie positive comme produit scalaire et on applique le théorème spectral à l'endomorphisme associé à $q_2$. Contre-exemple pour deux leurres à la fois : $q_1 = x^2 - y^2$ et $q_2 = 2xy$, non dégénérées, de même signature $(1, 1)$, sans base orthogonale commune (avec $J$ et $B$ leurs matrices canoniques, $J^{-1}B = \\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}$ n'est pas diagonalisable sur $\\mathbb R$). Avec $q_1 = x^2$ (positive) et $q_2 = 2xy$ non plus."
+    "explication": "On prend $q_1$ définie positive comme produit scalaire et on applique le théorème spectral à l'endomorphisme associé à $q_2$. Un même contre-exemple écarte deux réponses : $q_1 = x^2 - y^2$ et $q_2 = 2xy$ sont non dégénérées et de même signature $(1, 1)$. Si $J$ et $B$ sont leurs matrices dans la base canonique, une base orthogonale commune diagonaliserait $J^{-1}B = \\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}$, qui n'a pas de valeur propre réelle. Les formes $q_1 = x^2$, qui est positive, et $q_2 = 2xy$ n'ont pas non plus de base orthogonale commune."
   },
   {
     "id": "quadratique-euclidien-qcm-03", "ch": "quadratique-euclidien", "type": "qcm",
@@ -123,7 +123,7 @@
       "$A$ est semblable à $A^{\\mathsf T}$"
     ],
     "bonne": 0,
-    "explication": "La réciproque est immédiate : $PDP^{\\mathsf T}$ est symétrique. $\\begin{pmatrix} 1 & 1 \\\\ 0 & 2 \\end{pmatrix}$ est diagonalisable sans être symétrique ; une rotation d'angle $\\frac\\pi2$ commute avec sa transposée sans être symétrique ; et toute matrice carrée est semblable à sa transposée."
+    "explication": "Le théorème spectral donne le sens direct, et la réciproque est immédiate puisque $PDP^{\\mathsf T}$ est symétrique. Les autres conditions ne suffisent pas : $\\begin{pmatrix} 1 & 1 \\\\ 0 & 2 \\end{pmatrix}$ est diagonalisable sans être symétrique ; une rotation d'angle $\\frac\\pi2$ commute avec sa transposée sans être symétrique ; et toute matrice carrée est semblable à sa transposée."
   },
   {
     "id": "quadratique-euclidien-qcm-04", "ch": "quadratique-euclidien", "type": "qcm",
@@ -135,7 +135,7 @@
       "tous les coefficients de $A$ sont positifs ou nuls"
     ],
     "bonne": 0,
-    "explication": "Dans une base orthonormée de vecteurs propres, $X^{\\mathsf T}AX = \\sum \\lambda_i y_i^2$. Les leurres échouent : $\\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$ a tous ses coefficients positifs et la valeur propre $-1$ ; $-I_2$ a un déterminant positif. La positivité des coefficients diagonaux est seulement nécessaire ($a_{ii} = E_i^{\\mathsf T} A E_i$)."
+    "explication": "Dans une base orthonormée de vecteurs propres, $X^{\\mathsf T}AX = \\sum \\lambda_i y_i^2$. Les autres conditions ne suffisent pas : $\\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$ a tous ses coefficients positifs et la valeur propre $-1$ ; $-I_2$ a un déterminant positif. La positivité des coefficients diagonaux est seulement nécessaire ($a_{ii} = E_i^{\\mathsf T} A E_i$)."
   },
   {
     "id": "quadratique-euclidien-qcm-05", "ch": "quadratique-euclidien", "type": "qcm",
@@ -159,7 +159,7 @@
       "$\\mathrm{tr}\\,u - 1$"
     ],
     "bonne": 0,
-    "explication": "En écrivant $x = \\lambda a + x'$ avec $x' \\perp a$, on trouve $\\det(a, x, u(x)) = \\|x'\\|^2 \\sin\\theta$. Échanger deux colonnes change le signe. $\\mathrm{tr}\\,u - 1 = 2\\cos\\theta$ donne le signe du cosinus, pas du sinus, et $\\langle x, u(x) \\rangle = \\lambda^2 + \\|x'\\|^2\\cos\\theta$ non plus."
+    "explication": "En écrivant $x = \\lambda a + x'$ avec $x' \\perp a$, on trouve $\\det(a, x, u(x)) = \\|x'\\|^2 \\sin\\theta$. L'échange de deux colonnes change le signe, ce qui écarte $\\det(a, u(x), x)$. Enfin, $\\mathrm{tr}\\,u - 1 = 2\\cos\\theta$ et $\\langle x, u(x) \\rangle = \\lambda^2 + \\|x'\\|^2\\cos\\theta$ ne font intervenir que le cosinus, donc ils ne disent rien du signe du sinus."
   },
   {
     "id": "quadratique-euclidien-qcm-07", "ch": "quadratique-euclidien", "type": "qcm",
@@ -171,7 +171,7 @@
       "$Ax - b$ est orthogonal à $b$"
     ],
     "bonne": 0,
-    "explication": "$Ax$ doit être le projeté orthogonal de $b$ sur $\\mathrm{Im}\\,A$, c'est-à-dire $Ax - b \\perp \\mathrm{Im}\\,A$, soit $A^{\\mathsf T}(Ax - b) = 0$. Le rang $p$ rend $A^{\\mathsf T}A$ inversible, d'où l'unicité. Le système $Ax = b$ n'a en général pas de solution : c'est toute la raison d'être de la méthode."
+    "explication": "$Ax$ doit être le projeté orthogonal de $b$ sur $\\mathrm{Im}\\,A$, c'est-à-dire $Ax - b \\perp \\mathrm{Im}\\,A$, soit $A^{\\mathsf T}(Ax - b) = 0$. Le rang $p$ rend $A^{\\mathsf T}A$ inversible, d'où l'unicité. Le système $Ax = b$ n'a en général pas de solution, et c'est justement pour cela qu'on minimise l'écart $\\|Ax - b\\|$."
   },
   {
     "id": "quadratique-euclidien-qcm-08", "ch": "quadratique-euclidien", "type": "qcm",
@@ -183,7 +183,7 @@
       "$\\|x\\|^2 - \\sum_{i=1}^p \\langle x, x_i \\rangle^2$"
     ],
     "bonne": 0,
-    "explication": "On écrit $x = p_F(x) + h$ avec $h \\perp F$ ; par multilinéarité, $\\mathrm G(x_1, \\dots, x_p, x) = \\mathrm G(x_1, \\dots, x_p)\\, \\|h\\|^2$. La dernière formule (Pythagore) n'est valable que si $(x_1, \\dots, x_p)$ est **orthonormée**. Le deuxième choix n'est même pas défini quand $x \\in F$."
+    "explication": "On écrit $x = p_F(x) + h$ avec $h \\perp F$, donc $d(x, F) = \\|h\\|$. Comme $p_F(x)$ est combinaison des $x_i$, on peut remplacer $x$ par $h$ sans changer le déterminant de Gram. Et $h$ est orthogonal aux $x_i$, donc $\\mathrm G(x_1, \\dots, x_p, x) = \\mathrm G(x_1, \\dots, x_p)\\, \\|h\\|^2$. La formule $\\|x\\|^2 - \\sum \\langle x, x_i\\rangle^2$ vient du théorème de Pythagore, mais elle n'est valable que si $(x_1, \\dots, x_p)$ est **orthonormée**. Le quotient inverse n'est même pas défini quand $x \\in F$."
   },
   {
     "id": "quadratique-euclidien-qcm-09", "ch": "quadratique-euclidien", "type": "qcm",
@@ -195,7 +195,7 @@
       "$\\mathrm{Im}\\,u$"
     ],
     "bonne": 0,
-    "explication": "Pour $y \\in F^\\perp$ et $x \\in F$ : $\\langle u^*(y), x \\rangle = \\langle y, u(x) \\rangle = 0$. Contre-exemple pour $F$ et $u(F)$ : $u$ de matrice $\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ en base orthonormée, $F = u(F) = \\mathbb R e_1$, et $u^*(e_1) = e_1 + e_2 \\notin F$. Si $u$ est symétrique, $F$ et $F^\\perp$ sont tous deux stables."
+    "explication": "Pour $y \\in F^\\perp$ et $x \\in F$, on a $\\langle u^*(y), x \\rangle = \\langle y, u(x) \\rangle = 0$ car $u(x) \\in F$. Donc $u^*(y) \\in F^\\perp$. Contre-exemple pour $F$ et $u(F)$ : si $u$ a pour matrice $\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ en base orthonormée, alors $F = u(F) = \\mathbb R e_1$ est stable par $u$, mais $u^*(e_1) = e_1 + e_2 \\notin F$. La matrice $\\begin{pmatrix} 1 & 1 \\\\ 0 & 0 \\end{pmatrix}$ écarte de même $\\mathrm{Im}\\,u = \\mathbb R e_1$. Si $u$ est symétrique, $F$ et $F^\\perp$ sont tous deux stables."
   },
   {
     "id": "quadratique-euclidien-err-01", "ch": "quadratique-euclidien", "type": "erreur",
@@ -206,7 +206,7 @@
       "$q$ est une somme de trois carrés de formes linéaires affectés de coefficients $> 0$, donc, d'après la loi d'inertie de Sylvester, sa signature est $(3, 0)$ et $q$ est définie positive."
     ],
     "fausse": 2,
-    "explication": "La loi d'inertie suppose des formes linéaires **linéairement indépendantes**. Ici $(x - y) + (y - z) + (z - x) = 0$. D'ailleurs $q(1, 1, 1) = 0$. La méthode de Gauss donne $q = \\left(x - \\frac{y+z}{2}\\right)^2 + \\frac34 (y - z)^2$ : signature $(2, 0)$."
+    "explication": "La loi d'inertie suppose des formes linéaires **linéairement indépendantes**. Ici elles ne le sont pas, car $(x - y) + (y - z) + (z - x) = 0$. D'ailleurs $q(1, 1, 1) = 0$, donc $q$ n'est pas définie. La méthode de Gauss donne $q = \\left(x - \\frac{y+z}{2}\\right)^2 + \\frac34 (y - z)^2$, où les deux formes linéaires sont indépendantes : la signature est $(2, 0)$."
   },
   {
     "id": "quadratique-euclidien-err-02", "ch": "quadratique-euclidien", "type": "erreur",
@@ -218,7 +218,7 @@
       "En particulier, $q$ est définie positive."
     ],
     "fausse": 2,
-    "explication": "La matrice d'une forme quadratique change par **congruence** : $P^{\\mathsf T} A P$, et non $P^{-1}AP$. Ici $P^{\\mathsf T} A P = \\mathrm{diag}(q(1,1), q(1,-1)) = \\mathrm{diag}(6, 2)$. Les deux coïncident quand $P$ est orthogonale : il fallait normer les vecteurs propres."
+    "explication": "La matrice d'une forme quadratique change par **congruence** : $P^{\\mathsf T} A P$, et non $P^{-1}AP$. Ici $P^{\\mathsf T} A P = \\mathrm{diag}(q(1,1), q(1,-1)) = \\mathrm{diag}(6, 2)$. Les deux formules coïncident quand $P$ est orthogonale : pour obtenir $\\mathrm{diag}(3, 1)$, il fallait normer les vecteurs propres. La dernière ligne reste vraie."
   },
   {
     "id": "quadratique-euclidien-err-03", "ch": "quadratique-euclidien", "type": "erreur",
@@ -264,7 +264,7 @@
       "D'après l'inégalité de Cauchy-Schwarz, $b(x, y)^2 \\le q(x)\\, q(y) = 0$, donc $b(x, y) = 0$ et $x$ est dans le noyau."
     ],
     "fausse": 2,
-    "explication": "Cauchy-Schwarz exige une forme **positive** (ou négative). Contre-exemple : $q(x, y) = x^2 - y^2$, $x_0 = (1, 1)$ est isotrope, mais $b(x_0, (1, 0)) = 1$ ; $q$ est même non dégénérée. Pour $q$ positive, l'argument est correct et le cône isotrope est bien le noyau."
+    "explication": "Cauchy-Schwarz exige une forme **positive** (ou négative). Contre-exemple : pour $q(x, y) = x^2 - y^2$, le vecteur $x_0 = (1, 1)$ est isotrope, mais $b(x_0, (1, 0)) = 1$, donc $x_0$ n'est pas dans le noyau. Ce noyau est même réduit à $\\{0\\}$. Pour $q$ positive, l'argument est correct et le cône isotrope est bien le noyau."
   },
   {
     "id": "quadratique-euclidien-err-07", "ch": "quadratique-euclidien", "type": "erreur",
@@ -276,7 +276,7 @@
       "D'après le théorème spectral, $E$ admet une base orthonormée pour $\\langle \\cdot, \\cdot \\rangle$ formée de vecteurs propres de $u$."
     ],
     "fausse": 2,
-    "explication": "Un endomorphisme symétrique a une matrice symétrique dans une base **orthonormée**, et $(1, X, X^2)$ ne l'est pas. Calcul : $u(1) = 0$, $u(X) = 2X - 1$, $u(X^2) = 6X^2 - 4X$, d'où la matrice $\\begin{pmatrix} 0 & -1 & 0 \\\\ 0 & 2 & -4 \\\\ 0 & 0 & 6 \\end{pmatrix}$, non symétrique. La dernière ligne reste vraie."
+    "explication": "Un endomorphisme symétrique a une matrice symétrique dans une base **orthonormée**, et $(1, X, X^2)$ ne l'est pas. En effet, on calcule $u(1) = 0$, $u(X) = 2X - 1$, $u(X^2) = 6X^2 - 4X$, d'où la matrice $\\begin{pmatrix} 0 & -1 & 0 \\\\ 0 & 2 & -4 \\\\ 0 & 0 & 6 \\end{pmatrix}$, non symétrique. La dernière ligne reste vraie."
   },
   {
     "id": "quadratique-euclidien-piste-01", "ch": "quadratique-euclidien", "type": "piste",
@@ -292,13 +292,13 @@
         "titre": "Valeurs propres de la matrice de $q$",
         "info": "La matrice $A$ de $q$ dans une base orthonormée est symétrique réelle. Par le théorème spectral, la signature est (nombre de valeurs propres $> 0$, nombre de valeurs propres $< 0$).",
         "verdict": "bon",
-        "retour": "Ici $A = \\frac12 (J - I_3)$ où $J$ est la matrice remplie de $1$, de valeurs propres $3, 0, 0$ : le spectre se lit sans calcul."
+        "retour": "Ici $A = \\frac12 (J - I_3)$ où $J$ est la matrice remplie de $1$, de valeurs propres $3, 0, 0$. Celles de $A$ sont donc $1, -\\frac12, -\\frac12$."
       },
       {
         "titre": "Évaluer $q$ sur la base canonique",
         "info": "Si $(e_i)$ est une base $q$-orthogonale, la signature est donnée par les signes des $q(e_i)$.",
         "verdict": "impasse",
-        "retour": "$q(e_i) = 0$ pour tout $i$, et la base canonique n'est pas $q$-orthogonale : on n'en tire rien."
+        "retour": "On a $q(e_i) = 0$ pour tout $i$, et la base canonique n'est pas $q$-orthogonale, donc on n'en tire rien."
       },
       {
         "titre": "Exhiber un vecteur où $q > 0$ et un où $q < 0$",
@@ -307,7 +307,7 @@
         "retour": "$q(1,1,0) = 1$ et $q(1,-1,0) = -1$ donnent $r \\ge 1$ et $s \\ge 1$, mais ne départagent pas $(1,1)$, $(1,2)$ et $(2,1)$."
       }
     ],
-    "direction": "$xy + yz + zx = (x+z)(y+z) - z^2 = \\frac14 (x + y + 2z)^2 - \\frac14 (x - y)^2 - z^2$. Les trois formes linéaires sont indépendantes : la signature est $(1, 2)$, et $q$ est non dégénérée."
+    "direction": "On regroupe les termes en $x$ et $y$ : $xy + yz + zx = (x+z)(y+z) - z^2 = \\frac14 (x + y + 2z)^2 - \\frac14 (x - y)^2 - z^2$. Les trois formes linéaires sont indépendantes : la signature est $(1, 2)$, et $q$ est non dégénérée."
   },
   {
     "id": "quadratique-euclidien-piste-02", "ch": "quadratique-euclidien", "type": "piste",
@@ -317,13 +317,13 @@
         "titre": "Théorème spectral en base orthonormée",
         "info": "Toute $A \\in S_n(\\mathbb R)$ s'écrit $A = P D P^{\\mathsf T}$ avec $P \\in O_n(\\mathbb R)$ et $D$ diagonale réelle.",
         "verdict": "bon",
-        "retour": "Les coefficients de $D$ sont $> 0$ ; on prend $B = P \\Delta P^{\\mathsf T}$ avec $\\Delta = \\mathrm{diag}(\\sqrt{\\lambda_i})$. Symétrie et définie positivité se lisent directement."
+        "retour": "Les coefficients de $D$ sont $> 0$ ; on prend $B = P \\Delta P^{\\mathsf T}$ avec $\\Delta = \\mathrm{diag}(\\sqrt{\\lambda_i})$. On voit directement que $B$ est symétrique et que ses valeurs propres sont strictement positives."
       },
       {
         "titre": "Diagonaliser avec une matrice de passage quelconque",
         "info": "Si $A = PDP^{-1}$ avec $P \\in GL_n(\\mathbb R)$ et $D$ diagonale, alors $(P \\Delta P^{-1})^2 = A$ dès que $\\Delta^2 = D$.",
         "verdict": "possible",
-        "retour": "On a bien $B^2 = A$. Avec $\\Delta = \\mathrm{diag}(\\sqrt{\\lambda_i})$, $B$ est bien symétrique définie positive, mais ce n'est pas visible : il faut un argument de plus ($B$ est un polynôme en $A$, par interpolation de Lagrange). Prendre $P$ orthogonale l'évite."
+        "retour": "On a bien $B^2 = A$. Avec $\\Delta = \\mathrm{diag}(\\sqrt{\\lambda_i})$, $B$ est bien symétrique définie positive, mais ce n'est pas visible : il faut un argument de plus ($B$ est un polynôme en $A$, par interpolation de Lagrange). On évite ce détour en prenant $P$ orthogonale."
       },
       {
         "titre": "Méthode de Gauss",
@@ -338,7 +338,7 @@
         "retour": "Telle quelle, la série peut diverger. Elle aboutit après normalisation : pour $c > \\max \\lambda_i$, le spectre de $\\frac Ac - I_n$ est dans $]-1, 0[$. Mais la convergence et la preuve de $B^2 = A$ (produit de Cauchy) sont lourdes."
       }
     ],
-    "direction": "$A = P D P^{\\mathsf T}$, $P$ orthogonale, $D = \\mathrm{diag}(\\lambda_i)$ avec $\\lambda_i > 0$. On pose $B = P\\,\\mathrm{diag}(\\sqrt{\\lambda_i})\\,P^{\\mathsf T}$ : $B^{\\mathsf T} = B$, $B^2 = A$, et le spectre de $B$ est formé des $\\sqrt{\\lambda_i} > 0$."
+    "direction": "Le théorème spectral donne $A = P D P^{\\mathsf T}$, avec $P$ orthogonale et $D = \\mathrm{diag}(\\lambda_i)$, où les $\\lambda_i$ sont strictement positifs car $A$ est définie positive. On pose $B = P\\,\\mathrm{diag}(\\sqrt{\\lambda_i})\\,P^{\\mathsf T}$. Alors $B^{\\mathsf T} = B$, on a $B^2 = A$ car $P^{\\mathsf T}P = I_n$, et le spectre de $B$ est formé des $\\sqrt{\\lambda_i} > 0$."
   },
   {
     "id": "quadratique-euclidien-piste-03", "ch": "quadratique-euclidien", "type": "piste",
@@ -369,7 +369,7 @@
         "retour": "Une base de trigonalisation quelconque ne respecte pas le produit scalaire : $X^{\\mathsf T}AX$ n'y prend pas une forme exploitable."
       }
     ],
-    "direction": "On écrit $X = \\sum y_i V_i$ dans une base orthonormée de vecteurs propres. Alors $X^{\\mathsf T} A X = \\sum \\lambda_i y_i^2$ est compris entre $\\lambda_1 \\sum y_i^2$ et $\\lambda_n \\sum y_i^2$, avec $\\sum y_i^2 = \\|X\\|^2$. Égalité pour $X = V_1$ et $X = V_n$."
+    "direction": "On écrit $X = \\sum y_i V_i$ dans une base orthonormée de vecteurs propres. Alors $X^{\\mathsf T} A X = \\sum \\lambda_i y_i^2$ est compris entre $\\lambda_1 \\sum y_i^2$ et $\\lambda_n \\sum y_i^2$, avec $\\sum y_i^2 = \\|X\\|^2$. Les deux bornes sont atteintes, pour $X = V_1$ et pour $X = V_n$."
   },
   {
     "id": "quadratique-euclidien-piste-04", "ch": "quadratique-euclidien", "type": "piste",
@@ -391,7 +391,7 @@
         "titre": "Diagonaliser $A$",
         "info": "Si $A = PDP^{-1}$ avec $D$ diagonale, alors $AX = P D P^{-1}X$.",
         "verdict": "impasse",
-        "retour": "$A$ n'est pas forcément diagonalisable, et même si elle l'est, $P$ n'est pas orthogonale : la norme n'est pas conservée."
+        "retour": "$A$ n'est pas forcément diagonalisable, et même si elle l'est, $P$ n'est pas orthogonale en général, donc elle ne conserve pas la norme."
       },
       {
         "titre": "Compacité de la sphère unité",
@@ -400,7 +400,7 @@
         "retour": "Elle montre que la borne supérieure est un maximum, mais ne dit pas ce qu'il vaut."
       }
     ],
-    "direction": "$|||A|||^2 = \\sup_{\\|X\\|=1} X^{\\mathsf T}(A^{\\mathsf T}A)X$. Dans une base orthonormée de vecteurs propres de $A^{\\mathsf T}A$ (valeurs propres $\\mu_i \\ge 0$), ce quotient vaut $\\sum \\mu_i y_i^2$ avec $\\sum y_i^2 = 1$ : son maximum est $\\mu_{\\max}$, atteint en un vecteur propre."
+    "direction": "$|||A|||^2 = \\sup_{\\|X\\|=1} X^{\\mathsf T}(A^{\\mathsf T}A)X$. Dans une base orthonormée de vecteurs propres de $A^{\\mathsf T}A$ (valeurs propres $\\mu_i \\ge 0$), cette quantité vaut $\\sum \\mu_i y_i^2$ avec $\\sum y_i^2 = 1$ : son maximum est $\\mu_{\\max}$, atteint en un vecteur propre."
   },
   {
     "id": "quadratique-euclidien-piste-05", "ch": "quadratique-euclidien", "type": "piste",
@@ -410,7 +410,7 @@
         "titre": "Projection orthogonale dans $\\mathbb R^n$",
         "info": "Pour $F$ sous-espace de $\\mathbb R^n$ et $Y \\in \\mathbb R^n$, $\\|Y - Z\\|$ est minimal pour $Z \\in F$ si et seulement si $Z$ est le projeté orthogonal de $Y$ sur $F$, caractérisé par $Y - Z \\perp F$.",
         "verdict": "bon",
-        "retour": "Avec $X = (x_i)$, $U = (1, \\dots, 1)$, $Y = (y_i)$, on projette $Y$ sur $\\mathrm{Vect}(X, U)$ : existence et unicité sont gratuites."
+        "retour": "Avec $X = (x_i)$, $U = (1, \\dots, 1)$, $Y = (y_i)$, on projette $Y$ sur $\\mathrm{Vect}(X, U)$. Le théorème de projection donne aussitôt l'existence du minimum, et son unicité vient de ce que $X$ et $U$ sont indépendants."
       },
       {
         "titre": "Annuler les dérivées partielles",
@@ -431,7 +431,7 @@
         "retour": "Elle sert à justifier $\\mathrm{var}(x) > 0$, pas à trouver le minimum."
       }
     ],
-    "direction": "$X$ et $U$ sont libres car les $x_i$ ne sont pas tous égaux. Les conditions $\\langle Y - aX - bU, X \\rangle = \\langle Y - aX - bU, U \\rangle = 0$ donnent $a = \\frac{\\mathrm{cov}(x, y)}{\\mathrm{var}(x)}$ et $b = \\bar y - a \\bar x$ : c'est la droite de régression."
+    "direction": "On pose $X = (x_i)$, $Y = (y_i)$ et $U = (1, \\dots, 1)$ dans $\\mathbb R^n$. La famille $(X, U)$ est libre car les $x_i$ ne sont pas tous égaux. On cherche le projeté orthogonal $aX + bU$ de $Y$ sur $\\mathrm{Vect}(X, U)$. Les conditions $\\langle Y - aX - bU, X \\rangle = \\langle Y - aX - bU, U \\rangle = 0$ donnent $a = \\frac{\\mathrm{cov}(x, y)}{\\mathrm{var}(x)}$ et $b = \\bar y - a \\bar x$ : c'est la droite de régression."
   },
   {
     "id": "quadratique-euclidien-piste-06", "ch": "quadratique-euclidien", "type": "piste",
@@ -441,19 +441,19 @@
         "titre": "Distance à un sous-espace : projection orthogonale",
         "info": "Dans un espace préhilbertien, si $F$ est de dimension finie, $\\inf_{f \\in F} \\|g - f\\|$ est atteint en un unique point, le projeté orthogonal $p_F(g)$, caractérisé par $g - p_F(g) \\perp F$.",
         "verdict": "bon",
-        "retour": "Avec $\\langle f, g \\rangle = \\int_0^1 fg$, l'infimum est $d(t^2, \\mathbb R_1[t])^2$ : deux équations linéaires suffisent."
+        "retour": "Avec $\\langle f, g \\rangle = \\int_0^1 fg$, l'infimum est $d(t^2, \\mathbb R_1[t])^2$, et le projeté s'obtient en résolvant deux équations linéaires."
       },
       {
         "titre": "Déterminants de Gram",
         "info": "Si $(x_1, \\dots, x_p)$ est libre et $F = \\mathrm{Vect}(x_i)$, alors $d(x, F)^2 = \\frac{\\mathrm G(x_1, \\dots, x_p, x)}{\\mathrm G(x_1, \\dots, x_p)}$.",
         "verdict": "bon",
-        "retour": "Avec $(1, t)$ et $x = t^2$, on calcule un déterminant $3 \\times 3$ et un $2 \\times 2$ de coefficients $\\frac1{i+j+1}$."
+        "retour": "Avec $(1, t)$ et $x = t^2$, on calcule un déterminant $3 \\times 3$ et un $2 \\times 2$ de coefficients $\\langle t^i, t^j \\rangle = \\frac1{i+j+1}$."
       },
       {
         "titre": "Développer et minimiser en $(a, b)$ par dérivées partielles",
         "info": "L'intégrale est un polynôme de degré $2$ en $(a, b)$ ; en un extremum local intérieur, les dérivées partielles s'annulent.",
         "verdict": "possible",
-        "retour": "Aboutit, mais il faut développer, puis justifier que le point critique est un minimum global."
+        "retour": "Cette voie aboutit, mais il faut développer, puis justifier que le point critique est un minimum global."
       },
       {
         "titre": "Inégalité de Cauchy-Schwarz",
@@ -462,7 +462,7 @@
         "retour": "Elle majore des produits scalaires ; elle ne fournit pas la valeur d'un infimum."
       }
     ],
-    "direction": "Le projeté $at + b$ vérifie $\\langle t^2 - at - b, 1 \\rangle = \\langle t^2 - at - b, t \\rangle = 0$, soit $\\frac13 = \\frac a2 + b$ et $\\frac14 = \\frac a3 + \\frac b2$ : $a = 1$, $b = -\\frac16$. L'infimum vaut $\\langle t^2 - t + \\frac16, t^2 \\rangle = \\frac15 - \\frac14 + \\frac1{18} = \\frac1{180}$."
+    "direction": "Le projeté $at + b$ vérifie $\\langle t^2 - at - b, 1 \\rangle = \\langle t^2 - at - b, t \\rangle = 0$, soit $\\frac13 = \\frac a2 + b$ et $\\frac14 = \\frac a3 + \\frac b2$. On trouve $a = 1$ et $b = -\\frac16$. L'infimum est $\\|t^2 - t + \\frac16\\|^2$. Comme $t^2 - t + \\frac16$ est orthogonal à $1$ et à $t$, il vaut $\\langle t^2 - t + \\frac16, t^2 \\rangle = \\frac15 - \\frac14 + \\frac1{18} = \\frac1{180}$."
   },
   {
     "id": "quadratique-euclidien-piste-07", "ch": "quadratique-euclidien", "type": "piste",
@@ -493,7 +493,7 @@
         "retour": "Une projection n'est pas une isométrie (sauf l'identité), encore moins une réflexion."
       }
     ],
-    "direction": "Avec $v = x - y \\ne 0$ : $\\|v\\|^2 = 2\\|x\\|^2 - 2\\langle x, y \\rangle = 2\\langle x, v \\rangle$ grâce à $\\|x\\| = \\|y\\|$. Donc $s(x) = x - 2\\frac{\\langle x, v\\rangle}{\\|v\\|^2} v = x - v = y$. C'est l'étape clé de la génération de $O(E)$ par les réflexions."
+    "direction": "On pose $v = x - y \\ne 0$ et on prend la réflexion $s$ d'hyperplan $v^\\perp$. On a $\\|v\\|^2 = 2\\|x\\|^2 - 2\\langle x, y \\rangle = 2\\langle x, v \\rangle$ grâce à $\\|x\\| = \\|y\\|$. Donc $s(x) = x - 2\\frac{\\langle x, v\\rangle}{\\|v\\|^2} v = x - v = y$. Ce résultat est l'étape clé pour montrer que les réflexions engendrent $O(E)$."
   },
   {
     "id": "quadratique-euclidien-piste-08", "ch": "quadratique-euclidien", "type": "piste",
@@ -503,13 +503,13 @@
         "titre": "Orthogonalité, déterminant, axe, trace, signe du sinus",
         "info": "Si $M \\in SO_3(\\mathbb R)$ et $M \\ne I_3$, $u$ est une rotation d'axe $\\ker(u - \\mathrm{id})$ ; en orientant l'axe par $a$, on a $\\mathrm{tr}\\,M = 1 + 2\\cos\\theta$ et $\\sin\\theta$ du signe de $\\det(a, x, u(x))$ pour $x \\notin \\mathbb R a$.",
         "verdict": "bon",
-        "retour": "C'est la marche standard, et chaque étape est un calcul court ici."
+        "retour": "C'est la démarche habituelle, et chaque étape est ici un calcul court."
       },
       {
         "titre": "Diagonaliser $M$ dans $M_3(\\mathbb R)$",
         "info": "$M$ est diagonalisable sur $\\mathbb R$ si et seulement si $\\chi_M$ est scindé sur $\\mathbb R$ et chaque sous-espace propre a pour dimension la multiplicité.",
         "verdict": "impasse",
-        "retour": "Une rotation d'angle $\\theta \\notin \\pi\\mathbb Z$ a deux valeurs propres non réelles : $M$ n'est pas diagonalisable sur $\\mathbb R$."
+        "retour": "Une rotation d'angle $\\theta \\notin \\pi\\mathbb Z$ a deux valeurs propres non réelles. C'est le cas ici, donc $M$ n'est pas diagonalisable sur $\\mathbb R$."
       },
       {
         "titre": "Polynôme caractéristique",
@@ -524,7 +524,7 @@
         "retour": "En dimension 3, cette lecture ne vaut que dans une base orthonormée directe dont le dernier vecteur dirige l'axe, ce qui n'est pas le cas ici."
       }
     ],
-    "direction": "Les colonnes sont unitaires et orthogonales, et la troisième est le produit vectoriel des deux premières : $M \\in SO_3(\\mathbb R)$. L'axe est dirigé par $a = (1, 1, 1)$. $\\mathrm{tr}\\,M = 2$ donne $\\cos\\theta = \\frac12$, et $\\det(a, e_1, Me_1) = 1 > 0$ : rotation d'angle $\\frac\\pi3$ autour de l'axe orienté par $a$."
+    "direction": "Les colonnes sont unitaires et orthogonales, et la troisième est le produit vectoriel des deux premières, donc $M \\in SO_3(\\mathbb R)$. L'axe est dirigé par $a = (1, 1, 1)$, car $Ma = a$. De $\\mathrm{tr}\\,M = 2 = 1 + 2\\cos\\theta$, on tire $\\cos\\theta = \\frac12$. Enfin $\\det(a, e_1, Me_1) = 1 > 0$, donc $\\sin\\theta > 0$. Ainsi $u$ est la rotation d'angle $\\frac\\pi3$ autour de l'axe orienté par $a$."
   },
   {
     "id": "quadratique-euclidien-piste-09", "ch": "quadratique-euclidien", "type": "piste",
@@ -534,7 +534,7 @@
         "titre": "Étudier l'application linéaire $\\varphi : x \\mapsto a \\wedge x$",
         "info": "$a \\wedge x$ est orthogonal à $a$ et à $x$, et $a \\wedge x = 0$ si et seulement si $a$ et $x$ sont colinéaires.",
         "verdict": "bon",
-        "retour": "$\\ker \\varphi = \\mathbb R a$, donc $\\mathrm{Im}\\,\\varphi$ est de dimension $2$, contenue dans $a^\\perp$ : elle lui est égale. D'où la condition $\\langle a, b \\rangle = 0$ et la structure des solutions."
+        "retour": "$\\ker \\varphi = \\mathbb R a$, donc $\\mathrm{Im}\\,\\varphi$ est de dimension $2$, contenue dans $a^\\perp$, qui est aussi de dimension $2$ : elle lui est donc égale. Il y a des solutions si et seulement si $\\langle a, b \\rangle = 0$, et on les obtient toutes en ajoutant $\\mathbb R a$ à l'une d'elles."
       },
       {
         "titre": "Formule du double produit vectoriel",
@@ -552,10 +552,10 @@
         "titre": "Pivot de Gauss sur le système $3 \\times 3$",
         "info": "Le pivot de Gauss résout tout système linéaire et en donne le rang.",
         "verdict": "possible",
-        "retour": "Faisable, mais les calculs en coordonnées générales sont lourds et masquent la condition géométrique $b \\perp a$."
+        "retour": "C'est faisable, mais les calculs en coordonnées générales sont lourds et masquent la condition géométrique $b \\perp a$."
       }
     ],
-    "direction": "Si $\\langle a, b \\rangle \\ne 0$, pas de solution. Sinon, $x_0 = \\frac{b \\wedge a}{\\|a\\|^2}$ convient, car $a \\wedge (b \\wedge a) = \\|a\\|^2 b - \\langle a, b \\rangle a = \\|a\\|^2 b$. L'ensemble des solutions est $x_0 + \\mathbb R a$."
+    "direction": "Si $\\langle a, b \\rangle \\ne 0$, il n'y a pas de solution, car $a \\wedge x$ est toujours orthogonal à $a$. Sinon, $x_0 = \\frac{b \\wedge a}{\\|a\\|^2}$ convient, car $a \\wedge (b \\wedge a) = \\|a\\|^2 b - \\langle a, b \\rangle a = \\|a\\|^2 b$. Deux solutions diffèrent d'un vecteur $y$ tel que $a \\wedge y = 0$, donc colinéaire à $a$. L'ensemble des solutions est $x_0 + \\mathbb R a$."
   },
   {
     "id": "quadratique-euclidien-piste-10", "ch": "quadratique-euclidien", "type": "piste",
@@ -571,7 +571,7 @@
         "titre": "Calcul direct avec le produit scalaire hermitien",
         "info": "Pour $X \\in \\mathbb C^n$, $X^* X = \\sum |x_k|^2$, et $X^* H X$ est réel lorsque $H$ est hermitienne.",
         "verdict": "bon",
-        "retour": "Si $(I_n + iH)X = 0$, alors $X^* X + i\\, X^* H X = 0$ : parties réelle et imaginaire s'annulent séparément."
+        "retour": "Si $(I_n + iH)X = 0$, alors $X^* X + i\\, X^* H X = 0$. Comme $X^*X$ et $X^*HX$ sont réels, ils sont tous les deux nuls."
       },
       {
         "titre": "Série géométrique $\\sum (-iH)^k$",
@@ -586,7 +586,7 @@
         "retour": "Le développement brut est inutilisable ; la formule par les valeurs propres conclut, mais seulement une fois connu que les $\\lambda_k$ sont réels."
       }
     ],
-    "direction": "Les valeurs propres de $H$ sont réelles, donc $i \\notin \\mathrm{Sp}(H)$ et $\\det(I_n + iH) = \\prod (1 + i\\lambda_k) \\ne 0$. Variante : $(I_n + iH)X = 0$ donne $X^*X = 0$ en prenant la partie réelle de $X^*X + iX^*HX = 0$, donc $X = 0$."
+    "direction": "Les valeurs propres de $H$ sont réelles, donc $i \\notin \\mathrm{Sp}(H)$ et $\\det(I_n + iH) = \\prod (1 + i\\lambda_k) \\ne 0$. On peut aussi partir de $(I_n + iH)X = 0$, d'où $X^*X + iX^*HX = 0$. Comme $X^*HX$ est réel, la partie réelle donne $X^*X = 0$, donc $X = 0$."
   },
   {
     "id": "quadratique-euclidien-piste-11", "ch": "quadratique-euclidien", "type": "piste",
@@ -617,7 +617,7 @@
         "retour": "$A$ et $B$ ne commutent pas en général. Et une même base de diagonalisation ne donne pas des relations de congruence."
       }
     ],
-    "direction": "$A = C^{\\mathsf T}C$ (par exemple $C = \\Delta^{1/2} Q^{\\mathsf T}$ si $A = Q\\Delta Q^{\\mathsf T}$). $S = (C^{-1})^{\\mathsf T} B C^{-1}$ est symétrique : $S = O D O^{\\mathsf T}$. Avec $P = O^{\\mathsf T} C$, on vérifie $P^{\\mathsf T}P = A$ et $P^{\\mathsf T} D P = C^{\\mathsf T} S C = B$."
+    "direction": "On écrit $A = C^{\\mathsf T}C$ avec $C$ inversible : si $A = Q\\Delta Q^{\\mathsf T}$ par le théorème spectral, $C = \\Delta^{1/2} Q^{\\mathsf T}$ convient. La matrice $S = (C^{-1})^{\\mathsf T} B C^{-1}$ est symétrique, donc $S = O D O^{\\mathsf T}$ avec $O$ orthogonale et $D$ diagonale. Avec $P = O^{\\mathsf T} C$, on vérifie $P^{\\mathsf T}P = A$ et $P^{\\mathsf T} D P = C^{\\mathsf T} S C = B$."
   },
   {
     "id": "quadratique-euclidien-piste-12", "ch": "quadratique-euclidien", "type": "piste",
@@ -633,7 +633,7 @@
         "titre": "Inégalité $t + \\frac1t \\ge 2$ ponctuelle",
         "info": "Pour tout $t > 0$, $t + \\frac1t \\ge 2$. On peut l'appliquer à $\\lambda f(x)$ pour tout réel $\\lambda > 0$.",
         "verdict": "possible",
-        "retour": "Intégrée, elle donne $\\lambda \\int f + \\frac1\\lambda \\int \\frac1f \\ge 2$ pour tout $\\lambda > 0$ ; en optimisant en $\\lambda$, on conclut. Correct, mais détourné."
+        "retour": "En l'intégrant, on obtient $\\lambda \\int_0^1 f + \\frac1\\lambda \\int_0^1 \\frac1f \\ge 2$ pour tout $\\lambda > 0$. On conclut en prenant $\\lambda = 1 / \\int_0^1 f$. C'est correct, mais plus long que Cauchy-Schwarz."
       },
       {
         "titre": "Inégalité de la moyenne",
@@ -648,7 +648,7 @@
         "retour": "$f$ est seulement continue, et aucune dérivée n'apparaît dans la question."
       }
     ],
-    "direction": "Avec $g = \\sqrt f$ et $h = \\frac{1}{\\sqrt f}$, continues sur $[0, 1]$ : $1 = \\left(\\int_0^1 gh\\right)^2 \\le \\int_0^1 f \\int_0^1 \\frac1f$. Égalité si et seulement si $f$ est constante."
+    "direction": "On applique l'inégalité de Cauchy-Schwarz à $g = \\sqrt f$ et $h = \\frac{1}{\\sqrt f}$, qui sont continues sur $[0, 1]$. Comme $gh = 1$, on obtient $1 = \\left(\\int_0^1 gh\\right)^2 \\le \\int_0^1 f \\int_0^1 \\frac1f$. Il y a égalité si et seulement si $g$ et $h$ sont proportionnelles, c'est-à-dire si $f$ est constante."
   },
   {
     "id": "quadratique-euclidien-piste-13", "ch": "quadratique-euclidien", "type": "piste",
@@ -664,13 +664,13 @@
         "titre": "Décomposer $A^{\\mathsf T}A$ sous la forme $R^{\\mathsf T}R$",
         "info": "$A^{\\mathsf T}A$ est symétrique définie positive. Si $A^{\\mathsf T}A = R^{\\mathsf T}R$ avec $R$ triangulaire supérieure inversible, alors $AR^{-1}$ est orthogonale.",
         "verdict": "possible",
-        "retour": "Correct, mais il faut d'abord établir la factorisation $R^{\\mathsf T}R$, ce qui revient à refaire Schmidt (ou Gauss) sur la forme $X \\mapsto \\|AX\\|^2$."
+        "retour": "C'est correct, mais il faut d'abord établir la factorisation $R^{\\mathsf T}R$, ce qui revient à refaire Schmidt (ou Gauss) sur la forme $X \\mapsto \\|AX\\|^2$."
       },
       {
         "titre": "Décomposition $LU$ par le pivot de Gauss",
         "info": "Si tous les mineurs principaux de $A$ sont non nuls, $A = LU$ avec $L$ triangulaire inférieure à diagonale unité et $U$ triangulaire supérieure.",
         "verdict": "impasse",
-        "retour": "$L$ n'est pas orthogonale, et $LU$ peut même ne pas exister pour $A$ inversible : $\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$."
+        "retour": "$L$ n'est pas orthogonale, et une matrice inversible peut même ne pas avoir de décomposition $LU$ : c'est le cas de $\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$."
       },
       {
         "titre": "Théorème spectral appliqué à $A$",
@@ -679,12 +679,12 @@
         "retour": "$A$ n'est pas supposée symétrique ; et un produit $PDP^{\\mathsf T}$ n'a pas la forme $QR$."
       }
     ],
-    "direction": "On applique Schmidt aux colonnes $C_1, \\dots, C_n$ de $A$ (base de $\\mathbb R^n$). Chaque $C_k$ est combinaison de $\\varepsilon_1, \\dots, \\varepsilon_k$, avec coefficient $\\langle \\varepsilon_k, C_k \\rangle > 0$ sur $\\varepsilon_k$. Donc $A = QR$, où $Q$ a pour colonnes les $\\varepsilon_k$."
+    "direction": "Comme $A$ est inversible, ses colonnes $C_1, \\dots, C_n$ forment une base de $\\mathbb R^n$, et on leur applique le procédé de Schmidt. Chaque $C_k$ est combinaison de $\\varepsilon_1, \\dots, \\varepsilon_k$, avec le coefficient $\\langle \\varepsilon_k, C_k \\rangle > 0$ sur $\\varepsilon_k$. Donc $A = QR$, où $Q$ a pour colonnes les $\\varepsilon_k$ et où la colonne $k$ de $R$ contient les coordonnées de $C_k$ dans la base $(\\varepsilon_i)$."
   },
   {
     "id": "quadratique-euclidien-cours-01", "ch": "quadratique-euclidien", "type": "cours",
     "titre": "Théorème spectral",
-    "enonce": "Toute matrice symétrique **réelle** est diagonalisable dans une base orthonormée : $A = PDP^{\\mathsf T}$ avec $P$ orthogonale ; ses sous-espaces propres sont deux à deux orthogonaux. C'est faux pour une matrice symétrique complexe. Conséquence : si $\\lambda_{\\min}$ et $\\lambda_{\\max}$ sont les valeurs propres extrêmes, $\\lambda_{\\min}\\|X\\|^2 \\le X^{\\mathsf T}AX \\le \\lambda_{\\max}\\|X\\|^2$.",
+    "enonce": "Toute matrice symétrique **réelle** est diagonalisable dans une base orthonormée : $A = PDP^{\\mathsf T}$ avec $P$ orthogonale ; ses sous-espaces propres sont deux à deux orthogonaux. C'est faux pour une matrice symétrique complexe. On en déduit que, si $\\lambda_{\\min}$ et $\\lambda_{\\max}$ sont les valeurs propres extrêmes, alors $\\lambda_{\\min}\\|X\\|^2 \\le X^{\\mathsf T}AX \\le \\lambda_{\\max}\\|X\\|^2$.",
     "question": "Soit $q(x, y) = 2x^2 + 2xy + 2y^2$. Pour tout $(x, y) \\in \\mathbb R^2$ :",
     "choix": ["$x^2 + y^2 \\le q(x, y) \\le 3(x^2 + y^2)$","$2(x^2 + y^2) \\le q(x, y) \\le 3(x^2 + y^2)$","$0 \\le q(x, y) \\le 2(x^2 + y^2)$","$q(x, y) \\ge 3(x^2 + y^2)$"],
     "bonne": 0,
@@ -693,7 +693,7 @@
   {
     "id": "quadratique-euclidien-cours-02", "ch": "quadratique-euclidien", "type": "cours",
     "titre": "Projection orthogonale et distance",
-    "enonce": "Si $F$ est un sous-espace de dimension finie, de base orthonormée $(e_1, \\dots, e_p)$ : $p_F(x) = \\sum \\langle x, e_i\\rangle e_i$ et $d(x, F) = \\|x - p_F(x)\\|$, avec $d(x, F)^2 = \\|x\\|^2 - \\|p_F(x)\\|^2$. Pour un hyperplan $F = a^\\perp$ : $d(x, F) = \\frac{|\\langle x, a\\rangle|}{\\|a\\|}$. **Réflexe** : un $\\inf_{a, b}\\int (f(t) - a - bt)^2\\,\\mathrm dt$ est le carré d'une distance à un sous-espace.",
+    "enonce": "Si $F$ est un sous-espace de dimension finie, de base orthonormée $(e_1, \\dots, e_p)$, alors $p_F(x) = \\sum \\langle x, e_i\\rangle e_i$ et $d(x, F) = \\|x - p_F(x)\\|$, avec $d(x, F)^2 = \\|x\\|^2 - \\|p_F(x)\\|^2$. Pour un hyperplan $F = a^\\perp$ : $d(x, F) = \\frac{|\\langle x, a\\rangle|}{\\|a\\|}$. **Réflexe** : un $\\inf_{a, b}\\int (f(t) - a - bt)^2\\,\\mathrm dt$ est le carré d'une distance à un sous-espace.",
     "question": "Dans $\\mathbb R^3$ euclidien usuel, la distance de $(1, 2, 3)$ au plan d'équation $x + y + z = 0$ vaut :",
     "choix": ["$2\\sqrt3$","$6$","$\\sqrt3$","$\\sqrt{14}$"],
     "bonne": 0,
@@ -706,6 +706,6 @@
     "question": "La signature de la forme quadratique $q(x, y, z) = xy + yz$ sur $\\mathbb R^3$ est :",
     "choix": ["$(1, 1)$","$(2, 0)$","$(2, 1)$","$(1, 2)$"],
     "bonne": 0,
-    "explication": "$q = y(x + z) = \\frac14\\left[(x + y + z)^2 - (x - y + z)^2\\right]$, et les deux formes linéaires sont indépendantes : signature $(1, 1)$, rang $2$. La forme est dégénérée : son noyau est la droite dirigée par $(1, 0, -1)$."
+    "explication": "$q = y(x + z) = \\frac14\\left[(x + y + z)^2 - (x - y + z)^2\\right]$, et les deux formes linéaires sont indépendantes, donc la signature est $(1, 1)$ et le rang vaut $2$. La forme est dégénérée : son noyau est la droite dirigée par $(1, 0, -1)$."
   }
 ]

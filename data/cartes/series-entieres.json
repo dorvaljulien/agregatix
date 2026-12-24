@@ -3,7 +3,7 @@
     "id": "series-entieres-vf-01", "ch": "series-entieres", "type": "vf",
     "enonce": "Toute série entière $\\sum a_n z^n$ de rayon $R \\in \\, ]0, +\\infty[$ converge normalement sur le disque ouvert $D(0, R)$.",
     "reponse": false,
-    "explication": "Contre-exemple : $\\sum z^n$, de rayon $1$. On a $\\sup_{|z| < 1} |z^n| = 1$, et $\\sum 1$ diverge. La convergence n'est même pas uniforme sur $]-1, 1[$ : le reste $\\frac{x^{n+1}}{1-x}$ n'est pas borné. La convergence normale a lieu sur tout disque fermé $\\overline D(0, r)$ avec $r < R$."
+    "explication": "La série $\\sum z^n$, de rayon $1$, est un contre-exemple : $\\sup_{|z| < 1} |z^n| = 1$ pour tout $n$, et $\\sum 1$ diverge. La convergence n'est même pas uniforme sur $]-1, 1[$ : le reste $\\frac{x^{n+1}}{1-x}$ n'est pas borné. La convergence normale a lieu sur tout disque fermé $\\overline D(0, r)$ avec $r < R$."
   },
   {
     "id": "series-entieres-vf-02", "ch": "series-entieres", "type": "vf",
@@ -15,7 +15,7 @@
     "id": "series-entieres-vf-03", "ch": "series-entieres", "type": "vf",
     "enonce": "Soit $\\sum a_n z^n$ de rayon $R \\in \\, ]0, +\\infty[$. Si $\\sum |a_n| R^n$ converge, alors la série converge normalement sur le disque fermé $\\overline D(0, R)$.",
     "reponse": true,
-    "explication": "Pour $|z| \\le R$, $|a_n z^n| \\le |a_n| R^n$. La somme est alors continue sur le disque fermé. Exemple : $\\sum \\frac{z^n}{n^2}$ sur $\\overline D(0, 1)$."
+    "explication": "Pour $|z| \\le R$, on a $|a_n z^n| \\le |a_n| R^n$. Ce majorant ne dépend pas de $z$ et sa série converge : la convergence est normale. La somme est alors continue sur le disque fermé. C'est le cas de $\\sum \\frac{z^n}{n^2}$ sur $\\overline D(0, 1)$."
   },
   {
     "id": "series-entieres-vf-04", "ch": "series-entieres", "type": "vf",
@@ -33,19 +33,19 @@
     "id": "series-entieres-vf-06", "ch": "series-entieres", "type": "vf",
     "enonce": "Une série entière et sa série dérivée convergent exactement aux mêmes points du cercle de convergence.",
     "reponse": false,
-    "explication": "Elles ont le même rayon, mais pas le même comportement au bord. Contre-exemple : $\\sum_{n \\ge 1} \\frac{z^n}{n}$ converge en $z = -1$ (série alternée), alors que sa dérivée $\\sum_{n \\ge 1} z^{n-1}$ diverge en $-1$ (terme général de module $1$)."
+    "explication": "Elles ont le même rayon, mais pas le même comportement au bord. Par exemple, $\\sum_{n \\ge 1} \\frac{z^n}{n}$ converge en $z = -1$ (série alternée), alors que sa dérivée $\\sum_{n \\ge 1} z^{n-1}$ diverge en $-1$ (terme général de module $1$)."
   },
   {
     "id": "series-entieres-vf-07", "ch": "series-entieres", "type": "vf",
     "enonce": "Si $\\sum a_n z^n$ et $\\sum b_n z^n$ ont pour rayons $R_a$ et $R_b$, leur produit de Cauchy a pour rayon exactement $\\min(R_a, R_b)$.",
     "reponse": false,
-    "explication": "On a seulement $R \\ge \\min(R_a, R_b)$. Contre-exemple : $1 - z$ (rayon $+\\infty$) et $\\sum z^n$ (rayon $1$). Le produit de Cauchy a pour coefficients $c_0 = 1$ et $c_n = 1 - 1 = 0$ pour $n \\ge 1$ : c'est la série $1$, de rayon $+\\infty$."
+    "explication": "On a seulement $R \\ge \\min(R_a, R_b)$. Prends $1 - z$, de rayon $+\\infty$, et $\\sum z^n$, de rayon $1$. Le produit de Cauchy a pour coefficients $c_0 = 1$ et $c_n = 1 - 1 = 0$ pour $n \\ge 1$ : c'est la série $1$, de rayon $+\\infty$."
   },
   {
     "id": "series-entieres-vf-08", "ch": "series-entieres", "type": "vf",
     "enonce": "Soit $f$ de classe $\\mathcal C^\\infty$ sur $\\mathbb R$ dont la série de Taylor en $0$ a un rayon $R > 0$. Alors $f(x) = \\sum_{n=0}^{+\\infty} \\frac{f^{(n)}(0)}{n!} x^n$ pour tout $x \\in \\, ]-R, R[$.",
     "reponse": false,
-    "explication": "Contre-exemple : $f(x) = e^{-1/x^2}$ pour $x \\ne 0$, $f(0) = 0$. Elle est $\\mathcal C^\\infty$ avec $f^{(n)}(0) = 0$ pour tout $n$ : sa série de Taylor est nulle, de rayon $+\\infty$, mais $f(x) \\ne 0$ pour $x \\ne 0$. L'égalité vaut si l'on sait que $f$ est développable en série entière."
+    "explication": "Prends $f(x) = e^{-1/x^2}$ pour $x \\ne 0$ et $f(0) = 0$. Cette fonction est $\\mathcal C^\\infty$ avec $f^{(n)}(0) = 0$ pour tout $n$ : sa série de Taylor est nulle, de rayon $+\\infty$, mais $f(x) \\ne 0$ pour $x \\ne 0$. L'égalité vaut si l'on sait que $f$ est développable en série entière."
   },
   {
     "id": "series-entieres-vf-09", "ch": "series-entieres", "type": "vf",
@@ -63,7 +63,7 @@
     "id": "series-entieres-vf-11", "ch": "series-entieres", "type": "vf",
     "enonce": "Soit $\\sum a_n x^n$ de rayon $1$. Si $\\sum_{n=0}^{+\\infty} a_n x^n$ admet une limite finie quand $x \\to 1^-$, alors la série $\\sum a_n$ converge.",
     "reponse": false,
-    "explication": "Contre-exemple : $a_n = (-1)^n$. Pour $x \\in \\, ]-1, 1[$, la somme vaut $\\frac{1}{1+x} \\to \\frac12$, mais $\\sum (-1)^n$ diverge. L'énoncé devient vrai si $a_n \\ge 0$ pour tout $n$ : les sommes partielles sont alors majorées par la limite."
+    "explication": "Prends $a_n = (-1)^n$. Pour $x \\in \\, ]-1, 1[$, la somme vaut $\\frac{1}{1+x} \\to \\frac12$, mais $\\sum (-1)^n$ diverge. L'énoncé devient vrai si $a_n \\ge 0$ pour tout $n$ : les sommes partielles de $\\sum a_n$ sont alors croissantes et majorées par la limite, donc elles convergent."
   },
   {
     "id": "series-entieres-vf-12", "ch": "series-entieres", "type": "vf",
@@ -75,13 +75,13 @@
     "id": "series-entieres-vf-13", "ch": "series-entieres", "type": "vf",
     "enonce": "Soit $X$ à valeurs dans $\\mathbb N$. Si la série génératrice $G_X(t) = \\sum P(X = n)\\, t^n$ a un rayon égal à $1$, alors $X$ n'admet pas d'espérance.",
     "reponse": false,
-    "explication": "Contre-exemple : $P(X = n) = \\frac{c}{n^3}$ pour $n \\ge 1$, avec $c = \\left(\\sum_{k \\ge 1} \\frac1{k^3}\\right)^{-1}$. Le rayon vaut $1$ (pour $t > 1$, $\\frac{t^n}{n^3} \\to +\\infty$) et pourtant $E(X) = c \\sum \\frac{1}{n^2}$ est fini. Le bon critère : $X$ admet une espérance si et seulement si $G_X$ est dérivable à gauche en $1$. Si le rayon est $> 1$, l'espérance existe."
+    "explication": "Prends $P(X = n) = \\frac{c}{n^3}$ pour $n \\ge 1$, avec $c = \\left(\\sum_{k \\ge 1} \\frac1{k^3}\\right)^{-1}$. Le rayon vaut $1$ (pour $t > 1$, $\\frac{t^n}{n^3} \\to +\\infty$) et pourtant $E(X) = c \\sum \\frac{1}{n^2}$ est fini. Le bon critère : $X$ admet une espérance si et seulement si $G_X$ est dérivable à gauche en $1$. Si le rayon est $> 1$, l'espérance existe."
   },
   {
     "id": "series-entieres-vf-14", "ch": "series-entieres", "type": "vf",
     "enonce": "Pour tout $z \\in \\mathbb C$, $|\\cos z| \\le 1$, où $\\cos z = \\frac{e^{iz} + e^{-iz}}{2}$.",
     "reponse": false,
-    "explication": "C'est vrai sur $\\mathbb R$ seulement. Contre-exemple : $\\cos(i) = \\frac{e^{-1} + e}{2} = \\mathrm{ch}\\,1 > 1$. Plus généralement $\\cos(iy) = \\mathrm{ch}\\,y \\to +\\infty$ : $\\cos$ n'est pas bornée sur $\\mathbb C$."
+    "explication": "C'est vrai pour $z$ réel, mais faux en général : $\\cos(i) = \\frac{e^{-1} + e}{2} = \\mathrm{ch}\\,1 > 1$. Plus généralement $\\cos(iy) = \\mathrm{ch}\\,y \\to +\\infty$ : $\\cos$ n'est pas bornée sur $\\mathbb C$."
   },
   {
     "id": "series-entieres-qcm-01", "ch": "series-entieres", "type": "qcm",
@@ -93,7 +93,7 @@
       "l'intégrale $\\int_0^1 \\frac{\\mathrm dt}{1 + t^2}$"
     ],
     "bonne": 0,
-    "explication": "On montre que $\\cos$ s'annule sur $]0, 2[$ et l'on note $\\frac\\pi2$ son plus petit zéro positif. Les leurres sont des caractérisations d'autres multiples : le premier zéro positif de $\\sin$ est $\\pi$, la période de $t \\mapsto e^{it}$ est $2\\pi$, et l'intégrale vaut $\\arctan 1 = \\frac\\pi4$."
+    "explication": "On montre que $\\cos$ s'annule sur $]0, 2[$ et l'on note $\\frac\\pi2$ son plus petit zéro positif. Les autres choix définissent d'autres multiples de $\\pi$ : le premier zéro positif de $\\sin$ est $\\pi$, la période de $t \\mapsto e^{it}$ est $2\\pi$, et l'intégrale vaut $\\arctan 1 = \\frac\\pi4$."
   },
   {
     "id": "series-entieres-qcm-02", "ch": "series-entieres", "type": "qcm",
@@ -153,7 +153,7 @@
       "$\\displaystyle\\sum_{n=0}^{+\\infty} \\frac{(-1)^n x^{2n}}{2n+1}$"
     ],
     "bonne": 0,
-    "explication": "On intègre terme à terme $\\frac{1}{1 + t^2} = \\sum (-1)^n t^{2n}$ sur $[0, x]$, avec $\\arctan 0 = 0$. Le deuxième choix est $\\sin x$, le troisième $\\frac12 \\ln\\frac{1+x}{1-x}$, et le dernier vaut $\\frac{\\arctan x}{x}$ pour $x \\ne 0$."
+    "explication": "On intègre terme à terme $\\frac{1}{1 + t^2} = \\sum (-1)^n t^{2n}$ sur $[0, x]$, avec $\\arctan 0 = 0$. Avec des factorielles au dénominateur, on obtient $\\sin x$. Sans le signe $(-1)^n$, on obtient $\\frac12 \\ln\\frac{1+x}{1-x}$. Avec $x^{2n}$ au lieu de $x^{2n+1}$, on obtient $\\frac{\\arctan x}{x}$ pour $x \\ne 0$."
   },
   {
     "id": "series-entieres-qcm-07", "ch": "series-entieres", "type": "qcm",
@@ -165,7 +165,7 @@
       "$+\\infty$"
     ],
     "bonne": 0,
-    "explication": "Avec $a_n = \\frac{n!}{n^n} > 0$, $\\frac{a_{n+1}}{a_n} = \\left(\\frac{n}{n+1}\\right)^n = \\left(1 + \\frac1n\\right)^{-n} \\to \\frac1e$. La règle de d'Alembert donne $R = e$. Piège classique : prendre la limite du quotient au lieu de son inverse."
+    "explication": "Avec $a_n = \\frac{n!}{n^n} > 0$, $\\frac{a_{n+1}}{a_n} = \\left(\\frac{n}{n+1}\\right)^n = \\left(1 + \\frac1n\\right)^{-n} \\to \\frac1e$. La règle de d'Alembert donne $R = e$. Le piège classique est de répondre la limite du quotient, $\\frac1e$, au lieu de son inverse."
   },
   {
     "id": "series-entieres-qcm-08", "ch": "series-entieres", "type": "qcm",
@@ -177,7 +177,7 @@
       "$\\frac1R$"
     ],
     "bonne": 0,
-    "explication": "On pose $w = z^2$ : la série converge absolument si $|z|^2 < R$, et son terme général n'est pas borné si $|z|^2 > R$. Donc le rayon vaut $\\sqrt R$. Exemple : $\\sum \\frac{z^{2n}}{2^n}$ a pour rayon $\\sqrt 2$, et non $2$."
+    "explication": "On pose $w = z^2$ : la série converge absolument si $|z|^2 < R$, et son terme général n'est pas borné si $|z|^2 > R$. Donc le rayon vaut $\\sqrt R$. Par exemple, $\\sum \\frac{z^{2n}}{2^n}$ a pour rayon $\\sqrt 2$, et non $2$."
   },
   {
     "id": "series-entieres-err-01", "ch": "series-entieres", "type": "erreur",
@@ -211,7 +211,7 @@
       "Comme $f$ est de classe $\\mathcal C^\\infty$, elle est égale sur $\\mathbb R$ à la somme de sa série de Taylor, donc $f = 0$."
     ],
     "fausse": 2,
-    "explication": "Une fonction $\\mathcal C^\\infty$ n'est pas forcément somme de sa série de Taylor. Contre-exemple : $f(x) = e^{-1/x^2}$, $f(0) = 0$, vérifie les hypothèses sans être nulle. Pour conclure, il faudrait savoir que $f$ est développable en série entière, ou montrer que le reste de Taylor tend vers $0$."
+    "explication": "Une fonction $\\mathcal C^\\infty$ n'est pas forcément somme de sa série de Taylor. Par exemple, la fonction définie par $f(x) = e^{-1/x^2}$ pour $x \\ne 0$ et $f(0) = 0$ vérifie les hypothèses sans être nulle. Pour conclure, il faudrait savoir que $f$ est développable en série entière, ou montrer que le reste de Taylor tend vers $0$."
   },
   {
     "id": "series-entieres-err-04", "ch": "series-entieres", "type": "erreur",
@@ -235,7 +235,7 @@
       "Ainsi $y(x) = \\displaystyle\\sum_{n \\ge 1} (n-1)!\\, x^n$ est solution sur un voisinage de $0$."
     ],
     "fausse": 3,
-    "explication": "L'analyse donne des conditions nécessaires ; la synthèse exige de vérifier que la série obtenue a un rayon $> 0$. Ici $\\frac{n!}{(n-1)!} = n \\to +\\infty$ : le rayon est nul. Conclusion juste : l'équation n'a **aucune** solution développable en série entière en $0$."
+    "explication": "L'analyse donne des conditions nécessaires ; la synthèse exige de vérifier que la série obtenue a un rayon $> 0$. Ici $\\frac{n!}{(n-1)!} = n \\to +\\infty$ : le rayon est nul. La bonne conclusion est que l'équation n'a **aucune** solution développable en série entière en $0$."
   },
   {
     "id": "series-entieres-err-06", "ch": "series-entieres", "type": "erreur",
@@ -275,7 +275,7 @@
         "titre": "Comparaison à $\\sum \\frac{z^n}{n}$",
         "info": "Si $|a_n| \\le |b_n|$ à partir d'un certain rang, le rayon de $\\sum a_n z^n$ est supérieur ou égal à celui de $\\sum b_n z^n$.",
         "verdict": "impasse",
-        "retour": "Ici $a_k = \\frac1n$ si $k = n^2$, $0$ sinon. En $k = n^2$, $a_k = \\frac1n > \\frac1{n^2}$ : la majoration par $\\frac1k$ est fausse, et la minoration l'est aux $k$ non carrés. Aucune comparaison ne s'applique."
+        "retour": "Ici $a_k = \\frac1n$ si $k = n^2$, $0$ sinon. En $k = n^2$, $a_k = \\frac1n > \\frac1{n^2}$ : $\\frac1k$ ne majore donc pas $a_k$. Il ne le minore pas non plus, puisque $a_k = 0$ quand $k$ n'est pas un carré. Aucune comparaison ne s'applique."
       }
     ],
     "direction": "Pour $|z| < 1$, $\\left|\\frac{z^{n^2}}{n}\\right| \\le |z|^n$ et la série converge. Pour $|z| > 1$, le terme général tend vers l'infini en module. Le rayon vaut $1$."
@@ -306,7 +306,7 @@
         "titre": "Sommes partielles explicites puis limite",
         "info": "On calcule $\\sum_{k=0}^N k^2 x^k$ sous forme close, puis on fait tendre $N$ vers $+\\infty$.",
         "verdict": "possible",
-        "retour": "Faisable (dériver la somme géométrique finie), mais les calculs sont lourds et le passage à la limite n'apporte rien."
+        "retour": "C'est faisable en dérivant la somme géométrique finie, mais les calculs sont lourds et le passage à la limite n'apporte rien."
       }
     ],
     "direction": "$\\sum n x^n = \\frac{x}{(1-x)^2}$ et $\\sum n(n-1) x^n = \\frac{2x^2}{(1-x)^3}$. En sommant : $\\sum n^2 x^n = \\frac{x(1+x)}{(1-x)^3}$."
@@ -340,7 +340,7 @@
         "retour": "Elle ne vaut que pour un exposant entier naturel, exclu ici."
       }
     ],
-    "direction": "Analyse : $(n+1)a_{n+1} + n a_n = \\alpha a_n$, d'où $a_n = \\frac{\\alpha(\\alpha-1)\\cdots(\\alpha-n+1)}{n!}$, tous non nuls. $\\left|\\frac{a_{n+1}}{a_n}\\right| = \\frac{|\\alpha - n|}{n+1} \\to 1$, donc $R = 1$. Synthèse : la somme et $f$ résolvent le même problème de Cauchy sur $]-1, 1[$, donc coïncident."
+    "direction": "Analyse : en reportant $y = \\sum a_n x^n$ dans $(1+x)y' = \\alpha y$, on obtient $(n+1)a_{n+1} + n a_n = \\alpha a_n$ avec $a_0 = 1$, d'où $a_n = \\frac{\\alpha(\\alpha-1)\\cdots(\\alpha-n+1)}{n!}$. Aucun n'est nul, car $\\alpha \\notin \\mathbb N$. On a $\\left|\\frac{a_{n+1}}{a_n}\\right| = \\frac{|\\alpha - n|}{n+1} \\to 1$, donc $R = 1$. Synthèse : la somme et $f$ résolvent le même problème de Cauchy sur $]-1, 1[$, donc coïncident."
   },
   {
     "id": "series-entieres-piste-04", "ch": "series-entieres", "type": "piste",
@@ -464,7 +464,7 @@
         "retour": "On obtient le développement de $\\arcsin$, mais pas celui du quotient."
       }
     ],
-    "direction": "Le produit de Cauchy assure que $f = \\sum a_n x^n$ avec $R \\ge 1$. L'équation donne $a_1 = 1$ et $(n+1) a_{n+1} = n\\, a_{n-1}$ ; comme $f$ est impaire, $a_{2p} = 0$ et $a_{2p+1} = \\frac{4^p (p!)^2}{(2p+1)!}$."
+    "direction": "Le produit de Cauchy assure que $f = \\sum a_n x^n$ avec $R \\ge 1$. L'équation $(1 - x^2)f' - xf = 1$ donne $a_1 = 1$ et $(n+1) a_{n+1} = n\\, a_{n-1}$ ; comme $f$ est impaire, $a_{2p} = 0$ et $a_{2p+1} = \\frac{4^p (p!)^2}{(2p+1)!}$."
   },
   {
     "id": "series-entieres-piste-08", "ch": "series-entieres", "type": "piste",
@@ -557,7 +557,7 @@
         "retour": "Il faudrait deux points où $\\sin$ prend la même valeur, ce qu'on ne sait pas encore."
       }
     ],
-    "direction": "$\\cos 2 = 1 - 2 + \\frac23 + R$ où $R = \\sum_{n \\ge 3} \\frac{(-1)^n 4^n}{(2n)!}$ est négatif (critère spécial). Donc $\\cos 2 < -\\frac13 < 0 < \\cos 0$, et le théorème des valeurs intermédiaires conclut."
+    "direction": "$\\cos 2 = 1 - 2 + \\frac23 + R$ où $R = \\sum_{n \\ge 3} \\frac{(-1)^n 4^n}{(2n)!}$ est du signe de son premier terme, donc négatif (critère spécial). Donc $\\cos 2 < -\\frac13 < 0 < \\cos 0$. Comme $\\cos$ est continue, le théorème des valeurs intermédiaires conclut."
   },
   {
     "id": "series-entieres-piste-11", "ch": "series-entieres", "type": "piste",
@@ -624,7 +624,7 @@
   {
     "id": "series-entieres-cours-01", "ch": "series-entieres", "type": "cours",
     "titre": "Rayon de convergence",
-    "enonce": "$R = \\sup\\{r \\ge 0 : (a_nr^n) \\text{ est bornée}\\}$. La série converge absolument pour $|z| < R$, diverge grossièrement pour $|z| > R$ ; sur le cercle, tout peut arriver. D'Alembert : si $\\left|\\frac{a_{n+1}}{a_n}\\right| \\to \\ell$, alors $R = \\frac1\\ell$. Si $a_n \\sim b_n$, les rayons sont égaux ; $\\sum a_nz^n$ et $\\sum na_nz^n$ ont le même rayon.",
+    "enonce": "$R = \\sup\\{r \\ge 0 : (a_nr^n) \\text{ est bornée}\\}$. La série converge absolument pour $|z| < R$, diverge grossièrement pour $|z| > R$ ; sur le cercle, tout peut arriver. Règle de d'Alembert : si $a_n \\neq 0$ à partir d'un certain rang et si $\\left|\\frac{a_{n+1}}{a_n}\\right| \\to \\ell$, alors $R = \\frac1\\ell$ (soit $+\\infty$ si $\\ell = 0$, et $0$ si $\\ell = +\\infty$). Si $a_n \\sim b_n$, les rayons sont égaux ; $\\sum a_nz^n$ et $\\sum na_nz^n$ ont le même rayon.",
     "question": "Le rayon de convergence de $\\displaystyle\\sum\\binom{2n}{n}z^n$ est :",
     "choix": ["$\\frac14$","$4$","$\\frac12$","$1$"],
     "bonne": 0,
@@ -642,7 +642,7 @@
   {
     "id": "series-entieres-cours-03", "ch": "series-entieres", "type": "cours",
     "titre": "Développements usuels et méthodes",
-    "enonce": "$e^x = \\sum\\frac{x^n}{n!}$ ($R = +\\infty$) ; $\\frac{1}{1 - x} = \\sum x^n$, $\\ln(1 + x) = \\sum_{n \\ge 1}\\frac{(-1)^{n-1}x^n}{n}$ et $(1 + x)^\\alpha = \\sum\\binom\\alpha nx^n$ ($R = 1$). **Méthodes** pour développer : dériver ou intégrer un développement connu, produit de Cauchy, équation différentielle. Une fonction $\\mathcal C^\\infty$ n'est pas toujours développable ($x \\mapsto e^{-1/x^2}$ prolongée par $0$).",
+    "enonce": "$e^x = \\sum\\frac{x^n}{n!}$ ($R = +\\infty$) ; $\\frac{1}{1 - x} = \\sum x^n$, $\\ln(1 + x) = \\sum_{n \\ge 1}\\frac{(-1)^{n-1}x^n}{n}$ et $(1 + x)^\\alpha = \\sum\\binom\\alpha nx^n$ ($R = 1$, sauf si $\\alpha \\in \\mathbb N$, où la somme est finie). **Méthodes** pour développer : dériver ou intégrer un développement connu, produit de Cauchy, équation différentielle. Une fonction $\\mathcal C^\\infty$ n'est pas toujours développable ($x \\mapsto e^{-1/x^2}$ prolongée par $0$).",
     "question": "Sur $]-1, 1[$, le développement en série entière de $\\arctan x$ est :",
     "choix": ["$\\displaystyle\\sum_{n \\ge 0}\\frac{(-1)^nx^{2n+1}}{2n+1}$","$\\displaystyle\\sum_{n \\ge 0}\\frac{(-1)^nx^{2n+1}}{(2n+1)!}$","$\\displaystyle\\sum_{n \\ge 0}\\frac{x^{2n+1}}{2n+1}$","$\\displaystyle\\sum_{n \\ge 0}(-1)^nx^{2n}$"],
     "bonne": 0,

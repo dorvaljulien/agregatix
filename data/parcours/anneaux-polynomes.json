@@ -18,7 +18,7 @@
       {
        "k": "thm",
        "titre": "Degré d'un produit, d'une somme",
-       "t": "$\\deg(PQ) = \\deg P + \\deg Q$, et le coefficient dominant de $PQ$ est le produit des coefficients dominants. $\\deg(P + Q) \\le \\max(\\deg P, \\deg Q)$, avec égalité si $\\deg P \\neq \\deg Q$."
+       "t": "On a $\\deg(PQ) = \\deg P + \\deg Q$, et le coefficient dominant de $PQ$ est le produit des coefficients dominants. Pour la somme, on a $\\deg(P + Q) \\le \\max(\\deg P, \\deg Q)$, avec égalité si $\\deg P \\neq \\deg Q$."
       },
       {
        "k": "att",
@@ -26,7 +26,7 @@
       },
       {
        "k": "ex",
-       "t": "$\\deg\\big((X^2 + 1)^3\\big) = 6$ ; le coefficient dominant de $(2X + 1)^5$ est $2^5 = 32$."
+       "t": "Le polynôme $(X^2 + 1)^3$ est de degré $3 \\times 2 = 6$. Le coefficient dominant de $(2X + 1)^5$ est $2^5 = 32$."
       }
      ],
      "quiz": [
@@ -40,19 +40,19 @@
         "$-2$"
        ],
        "bonne": 0,
-       "explication": "Produit des coefficients dominants : $3 \\times 2$. Le degré est $2 + 3 = 5$."
+       "explication": "C'est le produit des coefficients dominants, $3 \\times 2 = 6$. Le leurre $5$ est le degré du produit, $2 + 3$."
       },
       {
        "type": "vf",
        "enonce": "Si $\\deg P = \\deg Q = 4$, alors $\\deg(P + Q) = 4$.",
        "reponse": false,
-       "explication": "$P = X^4$ et $Q = -X^4 + 1$ donnent $P + Q = 1$. On a seulement $\\deg(P + Q) \\le 4$."
+       "explication": "Par exemple, $P = X^4$ et $Q = -X^4 + 1$ donnent $P + Q = 1$, de degré $0$. On peut seulement dire que $\\deg(P + Q) \\le 4$."
       },
       {
        "type": "vf",
        "enonce": "Si $PQ = 0$ dans $\\mathbb R[X]$, alors $P = 0$ ou $Q = 0$.",
        "reponse": true,
-       "explication": "Sinon, $\\deg(PQ) = \\deg P + \\deg Q \\ge 0$, et $PQ$ ne serait pas nul."
+       "explication": "Si $P$ et $Q$ étaient tous les deux non nuls, on aurait $\\deg(PQ) = \\deg P + \\deg Q \\ge 0$, et $PQ$ ne serait pas nul."
       }
      ]
     },
@@ -67,11 +67,11 @@
       {
        "k": "met",
        "titre": "Trouver le reste sans poser la division",
-       "t": "- Par $X - a$ : le reste est la constante $A(a)$ (remplacer $X$ par $a$ dans $A = (X - a)Q + R$).\n- Par un $B$ de degré $2$ à racines distinctes $a$ et $b$ : le reste s'écrit $R = \\alpha X + \\beta$, et on trouve $\\alpha, \\beta$ grâce à $A(a) = R(a)$ et $A(b) = R(b)$."
+       "t": "- Si on divise $A$ par $X - a$, le reste est la constante $A(a)$ : il suffit de remplacer $X$ par $a$ dans $A = (X - a)Q + R$.\n- Si on divise $A$ par un polynôme $B$ de degré $2$ à racines distinctes $a$ et $b$, le reste s'écrit $R = \\alpha X + \\beta$. Comme $B$ s'annule en $a$ et en $b$, on trouve $\\alpha$ et $\\beta$ grâce à $A(a) = R(a)$ et $A(b) = R(b)$."
       },
       {
        "k": "ex",
-       "t": "Reste de $X^n$ par $X^2 - 1$. On écrit $R = \\alpha X + \\beta$. En $X = 1$ : $1 = \\alpha + \\beta$. En $X = -1$ : $(-1)^n = -\\alpha + \\beta$. Si $n$ est pair, $R = 1$ ; si $n$ est impair, $R = X$."
+       "t": "Cherchons le reste de $X^n$ par $X^2 - 1$, dont les racines sont $1$ et $-1$. On écrit $R = \\alpha X + \\beta$. En remplaçant $X$ par $1$, on obtient $1 = \\alpha + \\beta$. En remplaçant $X$ par $-1$, on obtient $(-1)^n = -\\alpha + \\beta$. Si $n$ est pair, on trouve $\\alpha = 0$ et $\\beta = 1$, donc $R = 1$. Si $n$ est impair, on trouve $\\alpha = 1$ et $\\beta = 0$, donc $R = X$."
       }
      ],
      "quiz": [
@@ -85,7 +85,7 @@
         "$3$"
        ],
        "bonne": 0,
-       "explication": "C'est la valeur en $1$ : $1 + 2 + 1 = 4$."
+       "explication": "Le reste de la division par $X - 1$ est la valeur du polynôme en $1$, c'est-à-dire $1 + 2 + 1 = 4$."
       },
       {
        "type": "qcm",
@@ -97,13 +97,13 @@
         "$X^2$"
        ],
        "bonne": 0,
-       "explication": "$10$ est pair. Le leurre $X^2$ a le même degré que le diviseur : ce ne peut pas être un reste."
+       "explication": "Le reste de $X^n$ par $X^2 - 1$ est $1$ quand $n$ est pair, et $10$ est pair. Le leurre $X^2$ a le même degré que le diviseur : ce ne peut pas être un reste."
       },
       {
        "type": "vf",
        "enonce": "Le reste de la division d'un polynôme par un polynôme de degré $3$ est de degré au plus $2$.",
        "reponse": true,
-       "explication": "C'est la condition $\\deg R < \\deg B$."
+       "explication": "Le reste vérifie toujours $\\deg R < \\deg B$, et ici $\\deg B = 3$."
       }
      ]
     },
@@ -127,7 +127,7 @@
       },
       {
        "k": "p",
-       "t": "Deux conséquences très utilisées. Si $a \\neq b$ et si $X - a$ et $X - b$ divisent $P$, alors $(X - a)(X - b)$ divise $P$. Et deux polynômes de $\\mathbb C[X]$ sont premiers entre eux si et seulement s'ils n'ont **aucune racine commune** dans $\\mathbb C$."
+       "t": "Voici deux conséquences très utilisées. Si $a \\neq b$ et si $X - a$ et $X - b$ divisent $P$, alors $(X - a)(X - b)$ divise $P$. Et deux polynômes de $\\mathbb C[X]$ sont premiers entre eux si et seulement s'ils n'ont **aucune racine commune** dans $\\mathbb C$."
       },
       {
        "k": "ex",
@@ -139,7 +139,7 @@
        "type": "vf",
        "enonce": "$X^2 + 1$ et $X - 1$ sont premiers entre eux dans $\\mathbb R[X]$.",
        "reponse": true,
-       "explication": "Les racines de $X^2 + 1$ sont $\\pm i$, celle de $X - 1$ est $1$ : aucune racine commune."
+       "explication": "Les racines de $X^2 + 1$ dans $\\mathbb C$ sont $i$ et $-i$, et celle de $X - 1$ est $1$ : les deux polynômes n'ont aucune racine commune."
       },
       {
        "type": "qcm",
@@ -151,13 +151,13 @@
         "$(X - 1)(X - 2)$"
        ],
        "bonne": 0,
-       "explication": "Racines $\\pm 1$ d'un côté, $1$ et $2$ de l'autre : la seule racine commune est $1$."
+       "explication": "Les racines de $X^2 - 1$ sont $1$ et $-1$, celles de $X^2 - 3X + 2$ sont $1$ et $2$, et elles sont toutes simples. La seule racine commune est $1$, donc le PGCD unitaire est $X - 1$."
       },
       {
        "type": "vf",
        "enonce": "Si $X - 1$ et $X - 2$ divisent $P$, alors $(X - 1)(X - 2)$ divise $P$.",
        "reponse": true,
-       "explication": "$X - 1$ et $X - 2$ sont premiers entre eux, et le lemme de Gauss s'applique."
+       "explication": "On écrit $P = (X - 1)Q$. Comme $X - 2$ divise $(X - 1)Q$ et est premier avec $X - 1$, le lemme de Gauss montre que $X - 2$ divise $Q$. Donc $(X - 1)(X - 2)$ divise $P$."
       }
      ]
     }
@@ -183,7 +183,7 @@
       },
       {
        "k": "ex",
-       "t": "Si $\\deg P \\le 3$ et $P(k) = k^2$ pour $k = 0, 1, \\dots, 5$, alors $P - X^2$ est de degré au plus $3$ avec $6$ racines : il est nul, donc $P = X^2$."
+       "t": "Supposons $\\deg P \\le 3$ et $P(k) = k^2$ pour $k = 0, 1, \\dots, 5$. Alors $P - X^2$ est de degré au plus $3$ et a au moins $6$ racines : il est nul, donc $P = X^2$."
       }
      ],
      "quiz": [
@@ -191,13 +191,13 @@
        "type": "vf",
        "enonce": "Un polynôme de degré au plus $3$ qui s'annule en $0$, $1$, $2$ et $3$ est le polynôme nul.",
        "reponse": true,
-       "explication": "Quatre racines, degré au plus trois."
+       "explication": "Un polynôme non nul de degré au plus $3$ a au plus $3$ racines. Celui-ci en a au moins $4$, donc il est nul."
       },
       {
        "type": "vf",
        "enonce": "Si $P(n) = 0$ pour tout entier $n \\in \\mathbb N$, alors $P = 0$.",
        "reponse": true,
-       "explication": "$P$ a une infinité de racines."
+       "explication": "$P$ a une infinité de racines, or un polynôme non nul n'en a qu'un nombre fini."
       },
       {
        "type": "qcm",
@@ -228,7 +228,7 @@
       },
       {
        "k": "ex",
-       "t": "$P = X^3 - 3X + 2$ : $P(1) = 0$, $P' = 3X^2 - 3$ donne $P'(1) = 0$, et $P'' = 6X$ donne $P''(1) = 6 \\neq 0$. Donc $1$ est racine double : $P = (X - 1)^2(X + 2)$."
+       "t": "Soit $P = X^3 - 3X + 2$. On a $P(1) = 0$. Comme $P' = 3X^2 - 3$, on a aussi $P'(1) = 0$. Enfin $P'' = 6X$, donc $P''(1) = 6 \\neq 0$. Ainsi $1$ est racine double, et en effet $P = (X - 1)^2(X + 2)$."
       }
      ],
      "quiz": [
@@ -242,19 +242,19 @@
         "$1$"
        ],
        "bonne": 0,
-       "explication": "$X^5 - X^3 = X^3(X^2 - 1)$, et $X^2 - 1$ ne s'annule pas en $0$."
+       "explication": "On factorise $X^5 - X^3 = X^3(X^2 - 1)$, et $X^2 - 1$ ne s'annule pas en $0$. Donc $X^3$ divise le polynôme, mais pas $X^4$."
       },
       {
        "type": "vf",
        "enonce": "$1$ est racine double de $X^2 - 2X + 1$.",
        "reponse": true,
-       "explication": "$X^2 - 2X + 1 = (X - 1)^2$."
+       "explication": "On reconnaît l'identité remarquable $X^2 - 2X + 1 = (X - 1)^2$."
       },
       {
        "type": "vf",
        "enonce": "Si $P(a) = 0$ et $P'(a) = 0$, alors $a$ est racine double de $P$.",
        "reponse": false,
-       "explication": "Seulement **au moins** double. $0$ est racine triple de $X^3$, qui vérifie $P(0) = P'(0) = 0$."
+       "explication": "On sait seulement que $a$ est racine **au moins** double. Par exemple, $0$ est racine triple de $X^3$, qui vérifie $P(0) = P'(0) = 0$."
       }
      ]
     },
@@ -264,7 +264,7 @@
       {
        "k": "thm",
        "titre": "Racines conjuguées",
-       "t": "Si $P$ est à coefficients **réels** et si $z \\in \\mathbb C$ est racine de $P$, alors $\\overline z$ est aussi racine, avec la même multiplicité. (Conjuguer l'égalité $P(z) = 0$.)"
+       "t": "Si $P$ est à coefficients **réels** et si $z \\in \\mathbb C$ est racine de $P$, alors $\\overline z$ est aussi racine, avec la même multiplicité. Pour le voir, on conjugue l'égalité $P(z) = 0$ : comme les coefficients sont réels, on obtient $P(\\overline z) = 0$. On fait de même avec les dérivées de $P$ pour la multiplicité."
       },
       {
        "k": "p",
@@ -273,7 +273,7 @@
       {
        "k": "thm",
        "titre": "Rolle pour les polynômes",
-       "t": "Si $P \\in \\mathbb R[X]$ a $k$ racines réelles distinctes, alors $P'$ en a au moins $k - 1$, une entre deux racines consécutives de $P$. En particulier, si $P$ est scindé sur $\\mathbb R$ à racines simples, $P'$ l'est aussi."
+       "t": "Si $P \\in \\mathbb R[X]$ a $k$ racines réelles distinctes, alors $P'$ en a au moins $k - 1$, une entre deux racines consécutives de $P$. En particulier, si $P$ est de degré au moins $2$ et scindé sur $\\mathbb R$ à racines simples, $P'$ l'est aussi."
       },
       {
        "k": "ex",
@@ -285,7 +285,7 @@
        "type": "vf",
        "enonce": "Un polynôme réel de degré $3$ a au moins une racine réelle.",
        "reponse": true,
-       "explication": "Ses trois racines complexes ne peuvent pas toutes aller par paires conjuguées."
+       "explication": "Il a trois racines complexes, comptées avec multiplicité. Les racines non réelles vont par paires conjuguées, donc elles sont en nombre pair : au moins une des trois racines est réelle."
       },
       {
        "type": "vf",
@@ -303,7 +303,7 @@
         "peut-être aucune racine réelle"
        ],
        "bonne": 0,
-       "explication": "Rolle en donne au moins $4$, et $P'$ est de degré $4$ : exactement $4$."
+       "explication": "Le théorème de Rolle donne au moins une racine de $P'$ entre deux racines consécutives de $P$, soit au moins $4$. Comme $P'$ est de degré $4$, il en a exactement $4$."
       }
      ]
     }
@@ -338,19 +338,19 @@
         "$12$"
        ],
        "bonne": 0,
-       "explication": "Les six racines sixièmes de l'unité, toutes distinctes. Seules deux sont réelles : $\\pm 1$."
+       "explication": "Ce sont les six racines sixièmes de l'unité, et elles sont toutes distinctes. Deux seulement sont réelles : $1$ et $-1$."
       },
       {
        "type": "vf",
        "enonce": "$X^4 + 1$ a une racine réelle.",
        "reponse": false,
-       "explication": "$x^4 + 1 \\ge 1 > 0$ pour tout réel $x$."
+       "explication": "Pour tout réel $x$, on a $x^4 + 1 \\ge 1 > 0$, donc le polynôme ne s'annule jamais sur $\\mathbb R$."
       },
       {
        "type": "vf",
        "enonce": "Tout polynôme de $\\mathbb C[X]$ de degré $n \\ge 1$ a exactement $n$ racines, comptées avec multiplicité.",
        "reponse": true,
-       "explication": "C'est le théorème de d'Alembert-Gauss : il est scindé sur $\\mathbb C$."
+       "explication": "D'après le théorème de d'Alembert-Gauss, un tel polynôme est scindé sur $\\mathbb C$ : c'est un produit de $n$ facteurs de degré $1$, à une constante près."
       }
      ]
     },
@@ -365,11 +365,11 @@
       {
        "k": "met",
        "titre": "Factoriser sur $\\mathbb R$",
-       "t": "Factoriser sur $\\mathbb C$, puis regrouper chaque racine non réelle $z$ avec sa conjuguée : $$(X - z)(X - \\overline z) = X^2 - 2\\,\\mathrm{Re}(z)\\,X + |z|^2,$$ qui est réel et de discriminant négatif."
+       "t": "On factorise sur $\\mathbb C$, puis on regroupe chaque racine non réelle $z$ avec sa conjuguée : $$(X - z)(X - \\overline z) = X^2 - 2\\,\\mathrm{Re}(z)\\,X + |z|^2.$$ Ce polynôme est réel, et son discriminant est strictement négatif puisque ses racines ne sont pas réelles."
       },
       {
        "k": "ex",
-       "t": "$X^3 - 1 = (X - 1)(X^2 + X + 1)$. Et $X^4 + 1 = (X^2 + \\sqrt2 X + 1)(X^2 - \\sqrt2 X + 1)$."
+       "t": "On a $X^3 - 1 = (X - 1)(X^2 + X + 1)$. Pour $X^4 + 1$, on écrit $X^4 + 1 = (X^2 + 1)^2 - 2X^2$, et cette différence de deux carrés donne $$(X^2 + \\sqrt2 X + 1)(X^2 - \\sqrt2 X + 1).$$"
       },
       {
        "k": "att",
@@ -387,19 +387,19 @@
         "$X^2 + 2$"
        ],
        "bonne": 0,
-       "explication": "$\\mathrm{Re}(z) = 1$ et $|z|^2 = 1 + 1 = 2$."
+       "explication": "Pour $z = 1 + i$, le produit vaut $X^2 - 2\\,\\mathrm{Re}(z)X + |z|^2$, avec $\\mathrm{Re}(z) = 1$ et $|z|^2 = 1 + 1 = 2$."
       },
       {
        "type": "vf",
        "enonce": "$X^2 + X + 1$ est irréductible dans $\\mathbb R[X]$.",
        "reponse": true,
-       "explication": "Son discriminant vaut $1 - 4 = -3 < 0$."
+       "explication": "Il est de degré $2$ et son discriminant vaut $1 - 4 = -3 < 0$ : il n'a pas de racine réelle."
       },
       {
        "type": "vf",
        "enonce": "Un polynôme réel sans racine réelle est irréductible dans $\\mathbb R[X]$.",
        "reponse": false,
-       "explication": "$(X^2 + 1)^2$ n'a pas de racine réelle et n'est pas irréductible."
+       "explication": "Le polynôme $(X^2 + 1)^2$ n'a pas de racine réelle, et pourtant il n'est pas irréductible, car c'est un produit de deux facteurs de degré $2$."
       }
      ]
     },
@@ -418,7 +418,7 @@
       },
       {
        "k": "ex",
-       "t": "$X^3 - 6X^2 + 11X - 6 = (X - 1)(X - 2)(X - 3)$ : somme des racines $6$, produit $6$, et $\\sigma_2 = 1 \\cdot 2 + 1 \\cdot 3 + 2 \\cdot 3 = 11$. On retrouve bien les coefficients, aux signes près."
+       "t": "Le polynôme $X^3 - 6X^2 + 11X - 6$ est égal à $(X - 1)(X - 2)(X - 3)$. La somme de ses racines est $6$, leur produit est $6$, et $\\sigma_2 = 1 \\cdot 2 + 1 \\cdot 3 + 2 \\cdot 3 = 11$. On retrouve bien les coefficients, aux signes près."
       }
      ],
      "quiz": [
@@ -432,7 +432,7 @@
         "$\\frac72$"
        ],
        "bonne": 0,
-       "explication": "$-\\frac{a_2}{a_3} = -\\frac{-4}{2} = 2$."
+       "explication": "La somme des racines est $-\\frac{a_2}{a_3} = -\\frac{-4}{2} = 2$."
       },
       {
        "type": "qcm",
@@ -444,7 +444,7 @@
         "$3$"
        ],
        "bonne": 0,
-       "explication": "$(-1)^4\\frac{a_0}{a_4} = -5$. En degré pair, pas de changement de signe."
+       "explication": "Le produit des racines vaut $(-1)^4\\frac{a_0}{a_4} = -5$. En degré pair, il n'y a pas de changement de signe."
       },
       {
        "type": "qcm",
@@ -456,7 +456,7 @@
         "$1$"
        ],
        "bonne": 0,
-       "explication": "$\\sigma_1 = 3$, $\\sigma_2 = 1$, donc $9 - 2 = 7$. Le leurre $9$ oublie le double produit."
+       "explication": "On a $x_1 + x_2 = 3$ et $x_1x_2 = 1$, donc $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2 = 9 - 2 = 7$. Le leurre $9$ oublie le double produit."
       }
      ]
     }
@@ -472,12 +472,16 @@
      "blocs": [
       {
        "k": "p",
-       "t": "Par deux points d'abscisses distinctes passe une unique droite, par trois points une unique parabole (ou droite). En général : on se donne $n + 1$ abscisses **distinctes** $x_0, \\dots, x_n$ et des valeurs $y_0, \\dots, y_n$, et on cherche un polynôme $P$ de degré au plus $n$ tel que $P(x_i) = y_i$ pour tout $i$."
+       "t": "Par deux points d'abscisses distinctes passe une unique droite, par trois points une unique parabole (ou droite). En général, on se donne $n + 1$ abscisses **distinctes** $x_0, \\dots, x_n$ et des valeurs $y_0, \\dots, y_n$, et on cherche un polynôme $P$ de degré au plus $n$ tel que $P(x_i) = y_i$ pour tout $i$."
+      },
+      {
+       "k": "labo",
+       "id": "lagrange"
       },
       {
        "k": "thm",
        "titre": "Existence et unicité",
-       "t": "Un tel polynôme existe et il est **unique**. Unicité : la différence de deux solutions est de degré au plus $n$ et a $n + 1$ racines, donc elle est nulle."
+       "t": "Un tel polynôme existe et il est **unique**. L'unicité vient du nombre de racines : la différence de deux solutions est de degré au plus $n$ et s'annule en $n + 1$ points, donc elle est nulle. L'existence vient de la formule ci-dessous."
       },
       {
        "k": "def",
@@ -487,7 +491,7 @@
       {
        "k": "thm",
        "titre": "La formule",
-       "t": "Le polynôme cherché est $P = y_0L_0 + y_1L_1 + \\dots + y_nL_n$ : en $x_k$, seul le terme $y_kL_k(x_k) = y_k$ survit."
+       "t": "Le polynôme cherché est $P = y_0L_0 + y_1L_1 + \\dots + y_nL_n$. Il est de degré au plus $n$. En $x_k$, tous les $L_i$ s'annulent sauf $L_k$, qui vaut $1$ : il reste donc $P(x_k) = y_k$."
       },
       {
        "k": "ex",
@@ -523,7 +527,7 @@
        "type": "vf",
        "enonce": "Il existe un unique polynôme de degré au plus $2$ qui vaut $1$ en $0$, $3$ en $1$ et $5$ en $2$.",
        "reponse": true,
-       "explication": "Trois abscisses distinctes, degré au plus $2$ : existence et unicité. Ici c'est $2X + 1$, de degré $1$, ce qui est permis."
+       "explication": "Les trois abscisses sont distinctes et on demande un degré au plus $2$ : le théorème donne l'existence et l'unicité. Ici c'est $2X + 1$, de degré $1$, ce qui est permis."
       }
      ]
     },
@@ -537,11 +541,11 @@
       },
       {
        "k": "p",
-       "t": "C'est la formule d'interpolation appliquée à $P$ lui-même : $P$ est le seul polynôme de degré au plus $n$ qui prend ses propres valeurs aux $x_i$. Autrement dit, l'application $P \\mapsto \\big(P(x_0), \\dots, P(x_n)\\big)$ est un isomorphisme de $K_n[X]$ sur $K^{n+1}$ : injective par le nombre de racines, et les dimensions sont égales."
+       "t": "C'est la formule d'interpolation appliquée à $P$ lui-même : $P$ est le seul polynôme de degré au plus $n$ qui prend ses propres valeurs aux $x_i$. Autrement dit, l'application $P \\mapsto \\big(P(x_0), \\dots, P(x_n)\\big)$ est un isomorphisme de $K_n[X]$ sur $K^{n+1}$. Elle est injective, car un polynôme de degré au plus $n$ qui s'annule en $n + 1$ points est nul, et les deux espaces ont la même dimension $n + 1$."
       },
       {
        "k": "ex",
-       "t": "Avec $P = 1$ : $\\sum L_i = 1$. Avec $P = X$ (si $n \\ge 1$) : $\\sum x_iL_i = X$. Plus généralement, $\\sum x_i^kL_i = X^k$ pour tout $k \\le n$.",
+       "t": "On applique cette formule à des polynômes simples. Avec $P = 1$, on obtient $\\sum L_i = 1$. Avec $P = X$ (si $n \\ge 1$), on obtient $\\sum x_iL_i = X$. Plus généralement, $\\sum x_i^kL_i = X^k$ pour tout $k \\le n$.",
        "titre": "Identités classiques"
       }
      ],
@@ -550,7 +554,7 @@
        "type": "vf",
        "enonce": "Pour trois abscisses distinctes, $L_0 + L_1 + L_2 = 1$.",
        "reponse": true,
-       "explication": "On interpole le polynôme constant $1$, de degré $0 \\le 2$."
+       "explication": "On interpole le polynôme constant $1$, qui est bien de degré au plus $2$ et qui vaut $1$ en chacune des trois abscisses."
       },
       {
        "type": "qcm",
@@ -568,7 +572,7 @@
        "type": "vf",
        "enonce": "Pour trois abscisses distinctes, $x_0L_0 + x_1L_1 + x_2L_2 = X$.",
        "reponse": true,
-       "explication": "On interpole $P = X$, de degré $1 \\le 2$, dont les valeurs sont les $x_i$."
+       "explication": "On interpole $P = X$, qui est bien de degré au plus $2$ et dont les valeurs aux abscisses sont les $x_i$."
       }
      ]
     },
@@ -582,12 +586,12 @@
       {
        "k": "thm",
        "titre": "Déterminant de Vandermonde",
-       "t": "$\\det\\big(x_i^{\\,j}\\big)_{0 \\le i, j \\le n} = \\prod_{i < j} (x_j - x_i)$. Il est non nul si et seulement si les $x_i$ sont distincts : on retrouve l'existence et l'unicité de l'interpolation."
+       "t": "On a $\\det\\big(x_i^{\\,j}\\big)_{0 \\le i, j \\le n} = \\prod_{i < j} (x_j - x_i)$. Ce déterminant est non nul si et seulement si les $x_i$ sont distincts. Dans ce cas, le système a une solution et une seule : on retrouve l'existence et l'unicité de l'interpolation."
       },
       {
        "k": "thm",
        "titre": "Erreur d'interpolation",
-       "t": "Si $f$ est de classe $\\mathcal C^{n+1}$ sur $[a, b]$ et si $P$ interpole $f$ en $n + 1$ points $x_i$ de $[a, b]$, alors pour tout $x \\in [a, b]$, il existe $\\xi \\in [a, b]$ tel que $$f(x) - P(x) = \\frac{f^{(n+1)}(\\xi)}{(n + 1)!}\\prod_{i=0}^n (x - x_i).$$"
+       "t": "Si $f$ est de classe $\\mathcal C^{n+1}$ sur $[a, b]$ et si $P$ interpole $f$ en $n + 1$ points distincts $x_i$ de $[a, b]$, avec $\\deg P \\le n$, alors pour tout $x \\in [a, b]$, il existe $\\xi \\in [a, b]$ tel que $$f(x) - P(x) = \\frac{f^{(n+1)}(\\xi)}{(n + 1)!}\\prod_{i=0}^n (x - x_i).$$"
       },
       {
        "k": "p",
@@ -599,7 +603,7 @@
        "type": "vf",
        "enonce": "Si $f$ est un polynôme de degré $2$, son polynôme d'interpolation en $3$ abscisses distinctes est $f$ lui-même.",
        "reponse": true,
-       "explication": "$f$ est de degré au plus $2$ et prend les bonnes valeurs : par unicité, c'est lui."
+       "explication": "Le polynôme $f$ est de degré au plus $2$ et prend les bonnes valeurs aux trois abscisses. Par unicité, c'est donc lui le polynôme d'interpolation."
       },
       {
        "type": "qcm",
@@ -611,13 +615,13 @@
         "$1$"
        ],
        "bonne": 0,
-       "explication": "$(2 - 1)(3 - 1)(3 - 2) = 2$."
+       "explication": "On applique la formule avec $x_0 = 1$, $x_1 = 2$ et $x_2 = 3$ : le déterminant vaut $(2 - 1)(3 - 1)(3 - 2) = 2$."
       },
       {
        "type": "vf",
        "enonce": "L'erreur d'interpolation $f(x) - P(x)$ s'annule en chacune des abscisses $x_i$.",
        "reponse": true,
-       "explication": "Par construction $P(x_i) = f(x_i)$ ; dans la formule, le produit $\\prod (x - x_i)$ s'annule."
+       "explication": "Par construction, $P(x_i) = f(x_i)$. C'est cohérent avec la formule, où le produit $\\prod (x - x_i)$ s'annule en chaque $x_i$."
       }
      ]
     }

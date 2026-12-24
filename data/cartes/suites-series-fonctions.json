@@ -3,7 +3,7 @@
     "id": "suites-series-fonctions-vf-01", "ch": "suites-series-fonctions", "type": "vf",
     "enonce": "Soit $(f_n)$ une suite de fonctions continues sur $[0, 1]$ qui converge simplement vers $f$. Alors $f$ est continue sur $[0, 1]$.",
     "reponse": false,
-    "explication": "Contre-exemple : $f_n(x) = x^n$. La limite simple vaut $0$ sur $[0, 1[$ et $1$ en $1$ : elle est discontinue. L'énoncé devient vrai si la convergence est **uniforme**."
+    "explication": "La suite $f_n(x) = x^n$ est un contre-exemple : sa limite simple vaut $0$ sur $[0, 1[$ et $1$ en $1$, elle est donc discontinue. L'énoncé devient vrai si la convergence est **uniforme**."
   },
   {
     "id": "suites-series-fonctions-vf-02", "ch": "suites-series-fonctions", "type": "vf",
@@ -15,13 +15,13 @@
     "id": "suites-series-fonctions-vf-03", "ch": "suites-series-fonctions", "type": "vf",
     "enonce": "Soit $(f_n)$ une suite de fonctions continues sur $[0, 1]$ qui converge simplement vers une fonction $f$ **continue**. Alors la convergence est uniforme sur $[0, 1]$.",
     "reponse": false,
-    "explication": "La continuité de la limite est nécessaire à la convergence uniforme, pas suffisante. Contre-exemple : $f_n(x) = nx(1-x)^n$ converge simplement vers $0$, mais $f_n\\!\\left(\\frac1n\\right) = \\left(1 - \\frac1n\\right)^n \\to \\frac1e$, donc $\\|f_n\\|_\\infty \\not\\to 0$."
+    "explication": "La continuité de la limite est nécessaire à la convergence uniforme, mais elle ne suffit pas. Par exemple, $f_n(x) = nx(1-x)^n$ converge simplement vers $0$ par croissances comparées, mais $f_n\\!\\left(\\frac1n\\right) = \\left(1 - \\frac1n\\right)^n \\to \\frac1e$, donc $\\|f_n\\|_\\infty \\not\\to 0$."
   },
   {
     "id": "suites-series-fonctions-vf-04", "ch": "suites-series-fonctions", "type": "vf",
     "enonce": "La suite de fonctions $x \\mapsto x^n$ converge uniformément vers $0$ sur tout segment inclus dans $[0, 1[$, mais pas uniformément sur $[0, 1[$.",
     "reponse": true,
-    "explication": "Sur $[0, a]$ avec $a < 1$, $\\sup |x^n| = a^n \\to 0$. Sur $[0, 1[$, $\\sup_{x \\in [0,1[} x^n = 1$ pour tout $n$. C'est l'exemple type de convergence uniforme sur tout compact sans convergence uniforme."
+    "explication": "Sur $[0, a]$ avec $a < 1$, on a $\\sup |x^n| = a^n \\to 0$ : la convergence y est uniforme. Sur $[0, 1[$, elle ne l'est pas, car $\\sup_{x \\in [0,1[} x^n = 1$ pour tout $n$. C'est l'exemple type de convergence uniforme sur tout compact sans convergence uniforme."
   },
   {
     "id": "suites-series-fonctions-vf-05", "ch": "suites-series-fonctions", "type": "vf",
@@ -33,13 +33,13 @@
     "id": "suites-series-fonctions-vf-06", "ch": "suites-series-fonctions", "type": "vf",
     "enonce": "Soit $(f_n)$ une suite de fonctions continues et intégrables sur $[0, +\\infty[$ qui converge uniformément vers une fonction $f$ intégrable. Alors $\\int_0^{+\\infty} f_n \\to \\int_0^{+\\infty} f$.",
     "reponse": false,
-    "explication": "Hors d'un segment, la convergence uniforme ne suffit pas. Contre-exemple : $f_n(x) = \\frac1n e^{-x/n}$. On a $\\|f_n\\|_\\infty = \\frac1n \\to 0$, mais $\\int_0^{+\\infty} f_n = 1$ pour tout $n$. Il faut une domination par une fonction intégrable (convergence dominée)."
+    "explication": "Hors d'un segment, la convergence uniforme ne suffit pas. Prends $f_n(x) = \\frac1n e^{-x/n}$ : on a $\\|f_n\\|_\\infty = \\frac1n \\to 0$, mais $\\int_0^{+\\infty} f_n = 1$ pour tout $n$. Une domination par une fonction intégrable permettrait de conclure (convergence dominée)."
   },
   {
     "id": "suites-series-fonctions-vf-07", "ch": "suites-series-fonctions", "type": "vf",
     "enonce": "Si une suite de fonctions de classe $\\mathcal C^1$ sur $[-1, 1]$ converge uniformément vers $f$, alors $f$ est dérivable sur $[-1, 1]$.",
     "reponse": false,
-    "explication": "Contre-exemple : $f_n(x) = \\sqrt{x^2 + \\frac1n}$, de classe $\\mathcal C^1$. On a $0 \\le f_n(x) - |x| \\le \\frac{1}{\\sqrt n}$, donc $f_n \\to |x|$ uniformément, et $|x|$ n'est pas dérivable en $0$. Il faut la convergence uniforme de la suite des **dérivées**."
+    "explication": "Prends $f_n(x) = \\sqrt{x^2 + \\frac1n}$, qui est de classe $\\mathcal C^1$. On a $0 \\le f_n(x) - |x| \\le \\frac{1}{\\sqrt n}$, donc $f_n \\to |x|$ uniformément, et $|x|$ n'est pas dérivable en $0$. Pour conclure, on a besoin de la convergence uniforme de la suite des **dérivées**."
   },
   {
     "id": "suites-series-fonctions-vf-08", "ch": "suites-series-fonctions", "type": "vf",
@@ -57,7 +57,7 @@
     "id": "suites-series-fonctions-vf-10", "ch": "suites-series-fonctions", "type": "vf",
     "enonce": "Si une série de fonctions $\\sum f_n$ converge uniformément sur $A$, alors elle converge normalement sur $A$.",
     "reponse": false,
-    "explication": "Contre-exemple minimal : les fonctions constantes $f_n = \\frac{(-1)^n}{n}$. La série converge uniformément (ses restes sont des constantes qui tendent vers $0$), mais $\\sum \\|f_n\\|_\\infty = \\sum \\frac1n$ diverge. La convergence normale est plus forte que la convergence uniforme."
+    "explication": "Prends les fonctions constantes $f_n = \\frac{(-1)^n}{n}$. La série converge uniformément (ses restes sont des constantes qui tendent vers $0$), mais $\\sum \\|f_n\\|_\\infty = \\sum \\frac1n$ diverge. La convergence normale est plus forte que la convergence uniforme."
   },
   {
     "id": "suites-series-fonctions-vf-11", "ch": "suites-series-fonctions", "type": "vf",
@@ -69,13 +69,13 @@
     "id": "suites-series-fonctions-vf-12", "ch": "suites-series-fonctions", "type": "vf",
     "enonce": "Dans tout espace vectoriel normé, une série absolument convergente est convergente.",
     "reponse": false,
-    "explication": "Il faut que l'espace soit complet. Contre-exemple : $\\mathbb R[X]$ muni de $\\left\\|\\sum a_k X^k\\right\\| = \\sum |a_k|$. La série $\\sum_{k \\ge 1} \\frac{X^k}{k^2}$ est absolument convergente. Si elle convergeait vers $P$, comme $|a_k| \\le \\|\\cdot\\|$, le $k$-ième coefficient de $P$ vaudrait $\\frac1{k^2}$ pour tout $k \\ge 1$ : impossible pour un polynôme."
+    "explication": "C'est vrai si l'espace est complet, mais faux en général. Prends $\\mathbb R[X]$ muni de $\\left\\|\\sum a_k X^k\\right\\| = \\sum |a_k|$. La série $\\sum_{k \\ge 1} \\frac{X^k}{k^2}$ y est absolument convergente. Supposons qu'elle converge vers un polynôme $P$. Chaque coefficient d'un polynôme est majoré en valeur absolue par sa norme, donc la convergence a lieu coefficient par coefficient : celui de $X^k$ dans $P$ vaudrait $\\frac1{k^2}$ pour tout $k \\ge 1$, ce qui est impossible pour un polynôme."
   },
   {
     "id": "suites-series-fonctions-vf-13", "ch": "suites-series-fonctions", "type": "vf",
     "enonce": "Pour toutes matrices $A, B \\in M_n(\\mathbb R)$, $\\exp(A + B) = \\exp(A)\\exp(B)$.",
     "reponse": false,
-    "explication": "Vrai si $A$ et $B$ commutent, faux en général sinon. Avec $A = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ et $B = A^{\\mathsf T}$ : $\\exp(A)\\exp(B) = \\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}$, alors que $(A+B)^2 = I_2$ donne $\\exp(A+B) = \\begin{pmatrix} \\mathrm{ch}\\,1 & \\mathrm{sh}\\,1 \\\\ \\mathrm{sh}\\,1 & \\mathrm{ch}\\,1 \\end{pmatrix}$."
+    "explication": "L'égalité est vraie si $A$ et $B$ commutent, mais fausse en général. Prends $A = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ et $B = A^{\\mathsf T}$. Comme $A^2 = B^2 = 0$, on a $\\exp(A)\\exp(B) = (I_2 + A)(I_2 + B) = \\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}$, alors que $(A+B)^2 = I_2$ donne $\\exp(A+B) = \\begin{pmatrix} \\mathrm{ch}\\,1 & \\mathrm{sh}\\,1 \\\\ \\mathrm{sh}\\,1 & \\mathrm{ch}\\,1 \\end{pmatrix}$."
   },
   {
     "id": "suites-series-fonctions-vf-14", "ch": "suites-series-fonctions", "type": "vf",
@@ -93,7 +93,7 @@
       "uniformément sur tout segment inclus dans l'intérieur de $I$"
     ],
     "bonne": 0,
-    "explication": "La continuité est locale : l'uniformité sur tout segment suffit. Le dernier leurre ne donne la continuité qu'à l'intérieur de $I$ : $x \\mapsto x^n$ sur $I = [0, 1]$ converge uniformément sur tout segment de $]0, 1[$, mais la limite est discontinue en $1$. Avec $f_n(x) = -x^n$, la suite est croissante et la limite discontinue."
+    "explication": "La continuité est locale : l'uniformité sur tout segment suffit. Se limiter aux segments de l'intérieur ne donne la continuité qu'à l'intérieur de $I$ : sur $I = [0, 1]$, $x \\mapsto x^n$ converge uniformément sur tout segment de $]0, 1[$, mais la limite est discontinue en $1$. La croissance ne suffit pas non plus : sur $[0, 1]$, la suite $f_n(x) = -x^n$ est croissante pour tout $x$ et sa limite est discontinue."
   },
   {
     "id": "suites-series-fonctions-qcm-02", "ch": "suites-series-fonctions", "type": "qcm",
@@ -105,7 +105,7 @@
       "$(f_n)$ et $(f_n')$ sont uniformément bornées sur $[a, b]$"
     ],
     "bonne": 0,
-    "explication": "Un seul exemple élimine les trois leurres : $f_n(x) = \\sqrt{x^2 + \\frac1n}$ sur $[-1, 1]$. Elle converge uniformément vers $|x|$, $|f_n| \\le \\sqrt 2$, $f_n'(x) = \\frac{x}{\\sqrt{x^2 + 1/n}}$ est bornée par $1$ et converge simplement vers la fonction signe. Pourtant $|x|$ n'est pas dérivable en $0$."
+    "explication": "Un seul exemple élimine les trois leurres : $f_n(x) = \\sqrt{x^2 + \\frac1n}$ sur $[-1, 1]$. Cette suite converge uniformément vers $|x|$ et vérifie $|f_n| \\le \\sqrt 2$. Ses dérivées $f_n'(x) = \\frac{x}{\\sqrt{x^2 + 1/n}}$ sont bornées par $1$ et convergent simplement vers la fonction signe. Pourtant $|x|$ n'est pas dérivable en $0$."
   },
   {
     "id": "suites-series-fonctions-qcm-03", "ch": "suites-series-fonctions", "type": "qcm",
@@ -117,7 +117,7 @@
       "$\\sup_{x \\in A} \\sum_{n} |f_n(x)| < +\\infty$"
     ],
     "bonne": 0,
-    "explication": "Le deuxième choix définit la convergence uniforme, le troisième la convergence absolue en chaque point. Le dernier est plus faible que la convergence normale : sur $\\mathbb R$, $f_n = \\mathbf 1_{[n, n+1[}$ donne $\\sum_n |f_n(x)| \\le 1$ pour tout $x$, mais $\\sup |f_n| = 1$ pour tout $n$."
+    "explication": "Dire que la borne supérieure du reste tend vers $0$, c'est dire que la convergence est uniforme. Dire que $\\sum |f_n(x)|$ converge pour tout $x$, c'est dire qu'elle est absolue en chaque point. Ces deux conditions sont plus faibles que la convergence normale. Majorer $\\sum_n |f_n(x)|$ indépendamment de $x$ ne suffit pas non plus : sur $\\mathbb R$, $f_n = \\mathbf 1_{[n, n+1[}$ donne $\\sum_n |f_n(x)| \\le 1$ pour tout $x$, mais $\\sup |f_n| = 1$ pour tout $n$."
   },
   {
     "id": "suites-series-fonctions-qcm-04", "ch": "suites-series-fonctions", "type": "qcm",
@@ -129,7 +129,7 @@
       "simplement sur $]1, +\\infty[$, mais uniformément sur aucun intervalle $[a, +\\infty[$"
     ],
     "bonne": 0,
-    "explication": "Sur $[a, +\\infty[$, $\\frac1{n^x} \\le \\frac1{n^a}$, terme d'une série convergente. Sur $]1, +\\infty[$, le reste vérifie $R_n(x) \\ge \\int_{n+1}^{+\\infty} \\frac{\\mathrm dt}{t^x} = \\frac{(n+1)^{1-x}}{x-1}$, qui tend vers $+\\infty$ quand $x \\to 1^+$ : le reste n'est pas uniformément petit."
+    "explication": "Sur $[a, +\\infty[$, on a $\\frac1{n^x} \\le \\frac1{n^a}$, terme général d'une série convergente : la convergence y est normale. Sur $]1, +\\infty[$, on compare le reste à une intégrale, car $t \\mapsto \\frac1{t^x}$ décroît : $R_n(x) \\ge \\int_{n+1}^{+\\infty} \\frac{\\mathrm dt}{t^x} = \\frac{(n+1)^{1-x}}{x-1}$, qui tend vers $+\\infty$ quand $x \\to 1^+$ . Le reste n'est donc pas uniformément petit."
   },
   {
     "id": "suites-series-fonctions-qcm-05", "ch": "suites-series-fonctions", "type": "qcm",
@@ -141,7 +141,7 @@
       "simplement sur $\\mathbb R$, mais uniformément sur aucun segment non réduit à un point"
     ],
     "bonne": 0,
-    "explication": "Sur $[-a, a]$ et pour $n > a$, $n \\ln\\!\\left(1 + \\frac xn\\right) = x + O\\!\\left(\\frac{a^2}{n}\\right)$ uniformément en $x$, et $\\exp$ est lipschitzienne sur les bornés. Sur $[0, +\\infty[$, en revanche, $e^n - f_n(n) = e^n - 2^n \\to +\\infty$ : pas de convergence uniforme."
+    "explication": "Sur $[-a, a]$ et pour $n > a$, $n \\ln\\!\\left(1 + \\frac xn\\right) = x + O\\!\\left(\\frac{a^2}{n}\\right)$ uniformément en $x$. Comme $\\exp$ est lipschitzienne sur les bornés, $f_n$ converge uniformément vers $\\exp$ sur $[-a, a]$. Sur $[0, +\\infty[$, en revanche, $e^n - f_n(n) = e^n - 2^n \\to +\\infty$ : la convergence n'y est pas uniforme."
   },
   {
     "id": "suites-series-fonctions-qcm-06", "ch": "suites-series-fonctions", "type": "qcm",
@@ -153,7 +153,7 @@
       "il existe $M$ tel que $\\|f_n(x)\\| \\le M$ pour tout $n$ et tout $x \\in A$"
     ],
     "bonne": 0,
-    "explication": "Le rang $N$ doit être choisi avant $x$. Le deuxième choix caractérise la convergence simple. Le troisième échoue déjà pour des constantes : $f_n = \\ln n$ vérifie $f_{n+1} - f_n \\to 0$ sans converger. Le dernier échoue avec $x \\mapsto x^n$ sur $[0, 1]$."
+    "explication": "Le rang $N$ doit être choisi avant $x$. Si l'on demande seulement que chaque suite $(f_n(x))$ soit de Cauchy, on obtient la convergence simple. Comparer deux termes consécutifs ne suffit pas, même pour des constantes : $f_n = \\ln n$ vérifie $f_{n+1} - f_n \\to 0$ sans converger. Enfin, une suite uniformément bornée peut ne pas converger uniformément, comme $x \\mapsto x^n$ sur $[0, 1]$."
   },
   {
     "id": "suites-series-fonctions-qcm-07", "ch": "suites-series-fonctions", "type": "qcm",
@@ -165,7 +165,7 @@
       "$\\begin{pmatrix} \\mathrm{ch}\\,\\theta & -\\mathrm{sh}\\,\\theta \\\\ \\mathrm{sh}\\,\\theta & \\mathrm{ch}\\,\\theta \\end{pmatrix}$"
     ],
     "bonne": 0,
-    "explication": "$A^2 = -\\theta^2 I_2$. En séparant puissances paires et impaires dans la série, $\\exp(A) = \\cos\\theta\\, I_2 + \\frac{\\sin\\theta}{\\theta} A$ (pour $\\theta \\ne 0$) : c'est la rotation d'angle $\\theta$. Les fonctions hyperboliques apparaîtraient si $A^2 = \\theta^2 I_2$."
+    "explication": "On calcule $A^2 = -\\theta^2 I_2$. En séparant les puissances paires et impaires dans la série, on trouve $\\exp(A) = \\cos\\theta\\, I_2 + \\frac{\\sin\\theta}{\\theta} A$ (pour $\\theta \\ne 0$) : c'est la rotation d'angle $\\theta$. Les fonctions hyperboliques apparaîtraient si $A^2 = \\theta^2 I_2$."
   },
   {
     "id": "suites-series-fonctions-qcm-08", "ch": "suites-series-fonctions", "type": "qcm",
@@ -177,7 +177,7 @@
       "$E$ est un espace de Hilbert"
     ],
     "bonne": 0,
-    "explication": "C'est la complétude de l'espace d'arrivée qui compte : une suite de Cauchy $(u_n)$ donne, pour chaque $x$, une suite de Cauchy $(u_n(x))$ dans $F$. Les leurres échouent avec $E = \\mathbb R$ (Hilbert, de dimension finie) : $\\mathcal L_c(\\mathbb R, F)$ est isométrique à $F$, qui peut ne pas être complet."
+    "explication": "C'est la complétude de l'espace d'arrivée qui compte : une suite de Cauchy $(u_n)$ donne, pour chaque $x$, une suite de Cauchy $(u_n(x))$ dans $F$. Si $F$ est complet, elle converge, et l'on vérifie que la limite est linéaire, continue, et limite de $(u_n)$ en norme. Les leurres échouent avec $E = \\mathbb R$ (Hilbert, de dimension finie) : $\\mathcal L_c(\\mathbb R, F)$ est isométrique à $F$, qui peut ne pas être complet."
   },
   {
     "id": "suites-series-fonctions-err-01", "ch": "suites-series-fonctions", "type": "erreur",
@@ -211,7 +211,7 @@
       "Une limite uniforme de fonctions de classe $\\mathcal C^1$ est de classe $\\mathcal C^1$, donc $S$ est de classe $\\mathcal C^1$ sur $\\mathbb R$."
     ],
     "fausse": 2,
-    "explication": "La convergence uniforme ne transmet que la continuité. Pour dériver terme à terme, il faut la convergence uniforme de la série **dérivée** $\\sum \\frac{\\cos(nx)}{n}$, qui diverge en $x = 0$."
+    "explication": "La convergence uniforme ne transmet que la continuité. Pour dériver terme à terme, il faut la convergence uniforme de la série **dérivée** $\\sum \\frac{\\cos(nx)}{n}$. Or celle-ci diverge en $x = 0$ : le théorème ne s'applique pas sur $\\mathbb R$."
   },
   {
     "id": "suites-series-fonctions-err-04", "ch": "suites-series-fonctions", "type": "erreur",
@@ -222,7 +222,7 @@
       "Donc $\\exp(A) = \\exp(D)\\exp(N) = \\begin{pmatrix} e & e \\\\ 0 & e^2 \\end{pmatrix}$."
     ],
     "fausse": 2,
-    "explication": "$\\exp(D + N) = \\exp(D)\\exp(N)$ exige que $D$ et $N$ commutent. Or $DN = N$ et $ND = 2N$. Ici $A$ a deux valeurs propres distinctes, elle est diagonalisable (vecteurs propres $(1, 0)$ et $(1, 1)$), et l'on trouve $\\exp(A) = \\begin{pmatrix} e & e^2 - e \\\\ 0 & e^2 \\end{pmatrix}$."
+    "explication": "L'égalité $\\exp(D + N) = \\exp(D)\\exp(N)$ n'est garantie que si $D$ et $N$ commutent. Or $DN = N$ et $ND = 2N$. Ici $A$ a deux valeurs propres distinctes, donc elle est diagonalisable (vecteurs propres $(1, 0)$ et $(1, 1)$), et l'on trouve $\\exp(A) = \\begin{pmatrix} e & e^2 - e \\\\ 0 & e^2 \\end{pmatrix}$."
   },
   {
     "id": "suites-series-fonctions-err-05", "ch": "suites-series-fonctions", "type": "erreur",
@@ -233,7 +233,7 @@
       "Ainsi, pour tout $\\varepsilon > 0$, il existe $N$ tel que $|f_n(x)| \\le \\varepsilon$ pour tout $n \\ge N$ et tout $x \\ge 0$ : la convergence est uniforme."
     ],
     "fausse": 2,
-    "explication": "Inversion de quantificateurs : la convergence simple fournit un rang $N$ qui dépend de $x$. Ici $f_n\\!\\left(\\frac1n\\right) = \\frac1e$ pour tout $n$, donc $\\|f_n\\|_\\infty \\ge \\frac1e$ : pas de convergence uniforme sur $[0, +\\infty[$. Elle a lieu sur $[a, +\\infty[$ pour $a > 0$, car pour $n \\ge \\frac1a$ le sup y vaut $na\\,e^{-na}$."
+    "explication": "La copie inverse les quantificateurs : la convergence simple fournit un rang $N$ qui dépend de $x$. Ici $f_n\\!\\left(\\frac1n\\right) = \\frac1e$ pour tout $n$, donc $\\|f_n\\|_\\infty \\ge \\frac1e$ et la convergence n'est pas uniforme sur $[0, +\\infty[$. Elle l'est sur $[a, +\\infty[$ pour $a > 0$ : comme $t \\mapsto te^{-t}$ décroît sur $[1, +\\infty[$, la borne supérieure y vaut $na\\,e^{-na}$ dès que $n \\ge \\frac1a$, et elle tend vers $0$."
   },
   {
     "id": "suites-series-fonctions-err-06", "ch": "suites-series-fonctions", "type": "erreur",
@@ -307,7 +307,7 @@
         "retour": "$\\int_0^1 f_n = \\frac{\\ln(1 + n^2)}{2n} \\to 0$ : c'est compatible avec la limite nulle, on n'obtient aucune contradiction."
       }
     ],
-    "direction": "La limite simple est nulle. $f_n\\!\\left(\\frac1n\\right) = \\frac12$, donc pas de convergence uniforme sur $[0, +\\infty[$. Sur $[a, +\\infty[$, $\\|f_n\\|_\\infty \\le \\frac{1}{na} \\to 0$ : convergence uniforme."
+    "direction": "La limite simple est nulle. $f_n\\!\\left(\\frac1n\\right) = \\frac12$ pour tout $n$, donc la convergence n'est pas uniforme sur $[0, +\\infty[$. Sur $[a, +\\infty[$, $\\|f_n\\|_\\infty \\le \\frac{1}{na} \\to 0$, donc la convergence est uniforme."
   },
   {
     "id": "suites-series-fonctions-piste-03", "ch": "suites-series-fonctions", "type": "piste",
@@ -354,7 +354,7 @@
         "titre": "Convergence normale de $\\sum f_n$",
         "info": "La convergence normale de $\\sum f_n$ sur $I$ entraîne sa convergence uniforme sur $I$.",
         "verdict": "impasse",
-        "retour": "$\\sup_{x \\ge 0} |f_n(x)| = \\frac1n$ : pas de convergence normale. Et même uniforme, elle ne donnerait pas la dérivabilité."
+        "retour": "$\\sup_{x \\ge 0} |f_n(x)| = \\frac1n$, donc la convergence n'est pas normale. Et même la convergence uniforme de $\\sum f_n$ ne donnerait pas la dérivabilité."
       },
       {
         "titre": "Convergence uniforme de $\\sum f_n$ par le critère spécial",
@@ -431,7 +431,7 @@
         "retour": "L'énoncé mêle une série et une intégrale, mais il s'agit d'une égalité exacte, pas d'une question de nature."
       }
     ],
-    "direction": "$x^{-x} = \\sum_{k \\ge 0} \\frac{(-x\\ln x)^k}{k!}$ avec convergence normale sur $[0, 1]$, d'où l'interversion. Le changement de variable $x = e^{-t}$ donne $\\int_0^1 (-x \\ln x)^k\\,\\mathrm dx = \\int_0^{+\\infty} t^k e^{-(k+1)t}\\,\\mathrm dt = \\frac{k!}{(k+1)^{k+1}}$. On somme et on pose $n = k + 1$."
+    "direction": "On a $x^{-x} = \\sum_{k \\ge 0} \\frac{(-x\\ln x)^k}{k!}$. Comme $|x \\ln x| \\le \\frac1e$, cette série converge normalement sur $[0, 1]$, et on peut l'intégrer terme à terme. Le changement de variable $x = e^{-t}$ donne $\\int_0^1 (-x \\ln x)^k\\,\\mathrm dx = \\int_0^{+\\infty} t^k e^{-(k+1)t}\\,\\mathrm dt = \\frac{k!}{(k+1)^{k+1}}$ (poser $u = (k+1)t$ et utiliser $\\int_0^{+\\infty} u^k e^{-u}\\,\\mathrm du = k!$). On somme et on pose $n = k + 1$."
   },
   {
     "id": "suites-series-fonctions-piste-07", "ch": "suites-series-fonctions", "type": "piste",
@@ -493,7 +493,7 @@
         "retour": "En dimension quelconque, $A^2$ n'a pas de forme simple : le calcul ne se referme pas."
       }
     ],
-    "direction": "$\\exp(A)^{\\mathsf T}\\exp(A) = \\exp(-A)\\exp(A) = I_n$ car $A$ et $-A$ commutent. Puis $\\det \\exp(A) = e^{\\mathrm{tr}\\,A} = e^0 = 1$ (ou : $t \\mapsto \\det \\exp(tA)$ est continue, à valeurs dans $\\{-1, 1\\}$, et vaut $1$ en $0$)."
+    "direction": "$\\exp(A)^{\\mathsf T}\\exp(A) = \\exp(-A)\\exp(A) = I_n$ car $A$ et $-A$ commutent. La diagonale d'une matrice antisymétrique est nulle, donc $\\det \\exp(A) = e^{\\mathrm{tr}\\,A} = e^0 = 1$ (autre argument : $t \\mapsto \\det \\exp(tA)$ est continue, à valeurs dans $\\{-1, 1\\}$, et vaut $1$ en $0$)."
   },
   {
     "id": "suites-series-fonctions-piste-09", "ch": "suites-series-fonctions", "type": "piste",
@@ -509,7 +509,7 @@
         "titre": "Calculer $A^k$ puis sommer la série",
         "info": "Par définition, $\\exp(tA) = \\sum_{k \\ge 0} \\frac{t^k A^k}{k!}$. On calcule $A^k$ (récurrence) puis on somme coefficient par coefficient.",
         "verdict": "bon",
-        "retour": "$A^k = \\begin{pmatrix} 1 & k \\\\ 0 & 1 \\end{pmatrix}$, et $\\sum \\frac{k t^k}{k!} = t e^t$."
+        "retour": "On montre par récurrence que $A^k = \\begin{pmatrix} 1 & k \\\\ 0 & 1 \\end{pmatrix}$, puis on utilise $\\sum \\frac{k t^k}{k!} = t e^t$."
       },
       {
         "titre": "Diagonaliser $A$",
@@ -596,13 +596,13 @@
         "titre": "Théorème de la double limite",
         "info": "Si $\\sum f_n$ converge uniformément sur $[a, +\\infty[$ et si chaque $f_n$ a une limite finie $\\ell_n$ en $+\\infty$, alors $\\sum \\ell_n$ converge et la somme tend vers $\\sum \\ell_n$ en $+\\infty$.",
         "verdict": "bon",
-        "retour": "Convergence normale sur $[2, +\\infty[$, et $\\frac1{n^x}$ tend vers $1$ si $n = 1$, vers $0$ si $n \\ge 2$."
+        "retour": "La série converge normalement sur $[2, +\\infty[$, et $\\frac1{n^x}$ tend vers $1$ si $n = 1$, vers $0$ si $n \\ge 2$."
       },
       {
         "titre": "Comparaison série-intégrale",
         "info": "Si $f$ est positive et décroissante, $f(n) \\le \\int_{n-1}^{n} f$ pour $n \\ge 2$ ; en sommant, on majore un reste par une intégrale.",
         "verdict": "bon",
-        "retour": "$0 \\le \\zeta(x) - 1 = \\sum_{n \\ge 2} \\frac1{n^x} \\le \\int_1^{+\\infty} \\frac{\\mathrm dt}{t^x} = \\frac{1}{x - 1}$ : majoration explicite et immédiate."
+        "retour": "$0 \\le \\zeta(x) - 1 = \\sum_{n \\ge 2} \\frac1{n^x} \\le \\int_1^{+\\infty} \\frac{\\mathrm dt}{t^x} = \\frac{1}{x - 1}$, et ce majorant tend vers $0$."
       },
       {
         "titre": "Continuité de $\\zeta$",
@@ -617,12 +617,12 @@
         "retour": "Cet équivalent vaut au voisinage de $1$, pas de $+\\infty$ : il n'y donne pas la limite."
       }
     ],
-    "direction": "Pour $x \\ge 2$, $\\frac1{n^x} \\le \\frac1{n^2}$ : convergence normale sur $[2, +\\infty[$. La double limite donne $\\lim_{x \\to +\\infty} \\zeta(x) = 1 + 0 + 0 + \\cdots = 1$. Ou plus directement, $1 \\le \\zeta(x) \\le 1 + \\frac{1}{x-1}$."
+    "direction": "Pour $x \\ge 2$, $\\frac1{n^x} \\le \\frac1{n^2}$, donc la série converge normalement sur $[2, +\\infty[$. La double limite donne $\\lim_{x \\to +\\infty} \\zeta(x) = 1 + 0 + 0 + \\cdots = 1$. La comparaison à une intégrale est plus directe : $1 \\le \\zeta(x) \\le 1 + \\frac{1}{x-1}$ donne la même limite."
   },
   {
     "id": "suites-series-fonctions-cours-01", "ch": "suites-series-fonctions", "type": "cours",
     "titre": "Convergence uniforme",
-    "enonce": "$(f_n)$ converge uniformément vers $f$ sur $A$ si et seulement si $\\sup_A|f_n - f| \\to 0$. **Méthode** : calculer ou majorer ce sup (étude de fonction, majoration indépendante de $x$). Pour nier : trouver $(x_n)$ telle que $f_n(x_n) - f(x_n)$ ne tend pas vers $0$. Une limite uniforme de fonctions continues est continue.",
+    "enonce": "$(f_n)$ converge uniformément vers $f$ sur $A$ si et seulement si $\\sup_A|f_n - f| \\to 0$. **Méthode** : calculer ou majorer ce sup (étude de fonction, majoration indépendante de $x$). Pour montrer que la convergence n'est pas uniforme, trouver des points $x_n \\in A$ tels que $f_n(x_n) - f(x_n)$ ne tende pas vers $0$. Une limite uniforme de fonctions continues est continue.",
     "figure": {"x":[-0.12,1.2],"y":[-0.12,1.2],"legende":"$x^n$ pour $n = 1, 2, 5, 20$ : limite simple discontinue en $1$, donc pas de convergence uniforme.","el":[{"t":"f","e":"x","de":0,"a":1,"c":"d"},{"t":"f","e":"pow(x,2)","de":0,"a":1,"c":"b"},{"t":"f","e":"pow(x,5)","de":0,"a":1,"c":"m"},{"t":"f","e":"pow(x,20)","de":0,"a":1},{"t":"pt","p":[1,1]}]},
     "question": "Sur $[0, 1]$, la suite de fonctions $f_n(x) = x^n(1 - x)$ :",
     "choix": ["converge uniformément vers $0$, car $\\|f_n\\|_\\infty \\le \\frac{1}{n+1}$","converge simplement vers $0$, mais pas uniformément","ne converge pas simplement en $x = 1$","converge uniformément vers une fonction discontinue"],
@@ -632,16 +632,16 @@
   {
     "id": "suites-series-fonctions-cours-02", "ch": "suites-series-fonctions", "type": "cours",
     "titre": "Convergence normale",
-    "enonce": "$\\sum f_n$ converge normalement sur $A$ si la série numérique $\\sum\\|f_n\\|_{\\infty, A}$ converge. Normale $\\Rightarrow$ uniforme $\\Rightarrow$ simple, et normale $\\Rightarrow$ absolue en tout point ; aucune réciproque. Sans convergence normale, pour une série alternée : majorer le reste uniformément grâce à $|R_n(x)| \\le |f_{n+1}(x)|$.",
+    "enonce": "$\\sum f_n$ converge normalement sur $A$ si la série numérique $\\sum\\|f_n\\|_{\\infty, A}$ converge. La convergence normale entraîne la convergence uniforme, qui entraîne la convergence simple. Elle entraîne aussi la convergence absolue en tout point. Aucune de ces réciproques n'est vraie. Si la convergence n'est pas normale mais que la série vérifie le critère spécial des séries alternées en chaque $x$, on majore le reste uniformément grâce à $|R_n(x)| \\le |f_{n+1}(x)|$.",
     "question": "Sur $[0, +\\infty[$, la série de fonctions $\\displaystyle\\sum_{n \\ge 1}\\frac{(-1)^n}{n + x}$ :",
     "choix": ["converge uniformément, mais pas normalement","converge normalement","converge simplement, mais pas uniformément","diverge en $x = 0$"],
     "bonne": 0,
-    "explication": "$\\sup_{x \\ge 0}\\frac{1}{n + x} = \\frac1n$ : pas de convergence normale. Mais à $x$ fixé la série est alternée, de terme décroissant vers $0$, donc $|R_n(x)| \\le \\frac{1}{n + 1 + x} \\le \\frac{1}{n+1}$ : le reste tend vers $0$ uniformément."
+    "explication": "$\\sup_{x \\ge 0}\\frac{1}{n + x} = \\frac1n$ et $\\sum\\frac1n$ diverge : la convergence n'est pas normale. Mais à $x$ fixé, la série est alternée et la valeur absolue de son terme général décroît vers $0$, donc $|R_n(x)| \\le \\frac{1}{n + 1 + x} \\le \\frac{1}{n+1}$ : le reste tend vers $0$ uniformément."
   },
   {
     "id": "suites-series-fonctions-cours-03", "ch": "suites-series-fonctions", "type": "cours",
     "titre": "Intégrer et dériver terme à terme",
-    "enonce": "**Intégration sur un segment** : si les $f_n$ sont continues et si $\\sum f_n$ converge uniformément sur $[a, b]$, alors $\\displaystyle\\int_a^b\\sum f_n = \\sum\\int_a^bf_n$. **Dérivation** : si les $f_n$ sont $\\mathcal C^1$, si $\\sum f_n$ converge simplement et si $\\sum f_n'$ converge uniformément sur tout segment, la somme est $\\mathcal C^1$ et se dérive terme à terme. **Intervalle quelconque** : intégration terme à terme si $\\sum\\int_I|f_n| < +\\infty$.",
+    "enonce": "**Intégration sur un segment** : si les $f_n$ sont continues et si $\\sum f_n$ converge uniformément sur $[a, b]$, alors $\\displaystyle\\int_a^b\\sum f_n = \\sum\\int_a^bf_n$. **Dérivation** : si les $f_n$ sont $\\mathcal C^1$, si $\\sum f_n$ converge simplement et si $\\sum f_n'$ converge uniformément sur tout segment, la somme est $\\mathcal C^1$ et se dérive terme à terme. **Intervalle quelconque** : si les $f_n$ sont intégrables sur $I$, si $\\sum f_n$ converge simplement vers une fonction continue par morceaux et si $\\sum\\int_I|f_n|$ converge, on peut aussi intégrer terme à terme.",
     "question": "Pour dériver terme à terme $S(x) = \\displaystyle\\sum_{n \\ge 1}\\frac{\\sin(nx)}{n^3}$ sur $\\mathbb R$, l'hypothèse décisive est :",
     "choix": ["la convergence normale de $\\sum\\frac{\\cos(nx)}{n^2}$ sur $\\mathbb R$","la convergence normale de $\\sum\\frac{\\sin(nx)}{n^3}$ sur $\\mathbb R$","la continuité de chaque terme","la convergence simple de $\\sum\\frac{\\cos(nx)}{n^2}$"],
     "bonne": 0,

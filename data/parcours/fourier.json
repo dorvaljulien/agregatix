@@ -1,0 +1,233 @@
+{
+ "ch": "fourier",
+ "intro": "Toute fonction périodique raisonnable est une somme de sinus et de cosinus. Les séries de Fourier relient l'analyse (convergence) et la géométrie euclidienne (projection orthogonale). À l'écrit, on attend le calcul de coefficients, le bon théorème de convergence et la formule de Parseval.",
+ "niveaux": [
+  {
+   "id": "fourier-n1",
+   "titre": "Coefficients et formule de Parseval",
+   "objectif": "Calculer des coefficients de Fourier, exploiter la parité, et utiliser Parseval pour calculer des sommes.",
+   "etapes": [
+    {
+     "titre": "Décomposer un signal",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Un son est une superposition de vibrations simples. Le coefficient de Fourier $c_n$ dit quelle dose de la vibration $e^{inx}$ se trouve dans la fonction $f$. C'est un produit scalaire : on projette $f$ sur $e^{inx}$."
+      },
+      {
+       "k": "labo",
+       "id": "fourier"
+      },
+      {
+       "k": "def",
+       "titre": "Coefficients de Fourier",
+       "t": "Soit $f$ continue par morceaux et $2\\pi$-périodique. Pour $n \\in \\mathbb Z$ : $$c_n(f) = \\frac1{2\\pi}\\int_{-\\pi}^\\pi f(x)e^{-inx}\\,\\mathrm dx.$$ Pour une écriture réelle, on utilise $a_n = \\displaystyle\\frac1\\pi\\int_{-\\pi}^\\pi f(x)\\cos(nx)\\,\\mathrm dx$ et $b_n = \\displaystyle\\frac1\\pi\\int_{-\\pi}^\\pi f(x)\\sin(nx)\\,\\mathrm dx$. La somme partielle est $$S_N(f)(x) = \\sum_{n=-N}^Nc_ne^{inx} = \\frac{a_0}2 + \\sum_{n=1}^N\\big(a_n\\cos(nx) + b_n\\sin(nx)\\big).$$"
+      },
+      {
+       "k": "met",
+       "titre": "Avant de calculer",
+       "t": "- Si $f$ est **paire**, $b_n = 0$ et $a_n = \\displaystyle\\frac2\\pi\\int_0^\\pi f(x)\\cos(nx)\\,\\mathrm dx$.\n- Si $f$ est **impaire**, $a_n = 0$ et $b_n = \\displaystyle\\frac2\\pi\\int_0^\\pi f(x)\\sin(nx)\\,\\mathrm dx$.\n- On peut intégrer sur n'importe quel intervalle de longueur $2\\pi$.\n- $\\cos(n\\pi) = (-1)^n$ et $\\sin(n\\pi) = 0$."
+      },
+      {
+       "k": "ex",
+       "t": "Le créneau est défini par $f(x) = 1$ sur $]0, \\pi[$ et $f(x) = -1$ sur $]-\\pi, 0[$. Cette fonction est impaire, donc $a_n = 0$, et $b_n = \\displaystyle\\frac2\\pi\\int_0^\\pi\\sin(nx)\\,\\mathrm dx = \\frac{2(1 - (-1)^n)}{\\pi n}$. Donc $b_n = \\dfrac4{\\pi n}$ si $n$ est impair, et $b_n = 0$ si $n$ est pair."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "$f$ est $2\\pi$-périodique, impaire et continue par morceaux. Son coefficient $a_0$ vaut :",
+       "choix": [
+        "$0$",
+        "$f(0)$",
+        "$2$",
+        "cela dépend de $f$"
+       ],
+       "bonne": 0,
+       "explication": "$a_0 = \\displaystyle\\frac1\\pi\\int_{-\\pi}^\\pi f = 0$, par imparité."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Le terme constant de la série de Fourier, $\\frac{a_0}2 = c_0$, est :",
+       "choix": [
+        "la valeur moyenne de $f$ sur une période",
+        "$f(0)$",
+        "le maximum de $f$",
+        "l'intégrale de $f$ sur une période"
+       ],
+       "bonne": 0,
+       "explication": "On a $c_0 = \\displaystyle\\frac1{2\\pi}\\int_{-\\pi}^\\pi f$ : c'est l'intégrale de $f$ sur une période, divisée par la longueur de cette période."
+      },
+      {
+       "type": "vf",
+       "enonce": "Les coefficients de Fourier de $f(x) = 3\\cos(2x) - \\sin(5x)$ se lisent sans calcul.",
+       "reponse": true,
+       "explication": "On lit $a_2 = 3$ et $b_5 = -1$, et tous les autres coefficients sont nuls. En effet, $f$ est déjà un polynôme trigonométrique, et la décomposition est unique."
+      }
+     ]
+    },
+    {
+     "titre": "Parseval : l'énergie se conserve",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Pour le produit scalaire $\\langle f, g\\rangle = \\displaystyle\\frac1{2\\pi}\\int_{-\\pi}^\\pi\\overline{f}g$, les fonctions $e_n : x \\mapsto e^{inx}$ sont orthonormées, et $c_n(f) = \\langle e_n, f\\rangle$. La somme partielle $S_N(f)$ est la **projection orthogonale** de $f$ sur les polynômes trigonométriques de degré au plus $N$ : c'est la meilleure approximation en moyenne quadratique."
+      },
+      {
+       "k": "thm",
+       "titre": "Formule de Parseval",
+       "t": "Si $f$ est $2\\pi$-périodique et continue par morceaux, $\\displaystyle\\frac1{2\\pi}\\int_{-\\pi}^\\pi|f - S_N(f)|^2 \\to 0$ et $$\\frac1{2\\pi}\\int_{-\\pi}^\\pi|f|^2 = \\sum_{n \\in \\mathbb Z}|c_n|^2 = \\frac{|a_0|^2}4 + \\frac12\\sum_{n=1}^{+\\infty}\\big(|a_n|^2 + |b_n|^2\\big).$$"
+      },
+      {
+       "k": "ex",
+       "t": "Appliquons Parseval au créneau. Le carré de $f$ vaut $1$ (sauf en des points isolés), et les seuls coefficients non nuls sont $b_{2k+1} = \\frac4{\\pi(2k + 1)}$. Donc $1 = \\displaystyle\\frac12\\sum_{k \\ge 0}\\frac{16}{\\pi^2(2k + 1)^2}$, d'où $\\displaystyle\\sum_{k=0}^{+\\infty}\\frac1{(2k + 1)^2} = \\frac{\\pi^2}8$. On en tire $\\displaystyle\\sum_{n=1}^{+\\infty}\\frac1{n^2}$ : si $S$ est cette somme, la somme des termes d'indice pair est $\\sum\\frac1{(2k)^2} = \\frac S4$. Les termes d'indice impair donnent donc $\\frac34S = \\frac{\\pi^2}8$, et $S = \\frac{\\pi^2}6$."
+      },
+      {
+       "k": "met",
+       "titre": "Quand y penser",
+       "t": "- Quand la somme à calculer est faite de **carrés** de coefficients, applique Parseval.\n- « $f$ est continue et tous ses $c_n$ sont nuls » : alors $\\int|f|^2 = 0$, donc $f = 0$.\n- Toujours vrai : $c_n(f) \\to 0$, car $\\sum|c_n|^2$ converge."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "$f$ a pour coefficients $b_n = \\frac1{n^2}$ et $a_n = 0$. Alors $\\displaystyle\\frac1{2\\pi}\\int_{-\\pi}^\\pi f^2$ vaut :",
+       "choix": [
+        "$\\displaystyle\\frac12\\sum_{n \\ge 1}\\frac1{n^4}$",
+        "$\\displaystyle\\sum_{n \\ge 1}\\frac1{n^4}$",
+        "$\\displaystyle\\frac12\\sum_{n \\ge 1}\\frac1{n^2}$",
+        "$\\displaystyle\\left(\\sum_{n \\ge 1}\\frac1{n^2}\\right)^2$"
+       ],
+       "bonne": 0,
+       "explication": "Il ne faut pas oublier le facteur $\\frac12$ devant $\\sum(a_n^2 + b_n^2)$ : il vient de ce que la moyenne de $\\sin^2(nx)$ est $\\frac12$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Deux fonctions continues et $2\\pi$-périodiques qui ont les mêmes coefficients de Fourier sont égales.",
+       "reponse": true,
+       "explication": "Leur différence $g$ est continue et a tous ses coefficients nuls. Parseval donne $\\int|g|^2 = 0$, donc $g = 0$ puisque $|g|^2$ est continue et positive."
+      },
+      {
+       "type": "vf",
+       "enonce": "Parseval exige que $f$ soit continue.",
+       "reponse": false,
+       "explication": "Il suffit que $f$ soit continue par morceaux : on l'a utilisé avec le créneau, qui n'est pas continu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fourier-n2",
+   "titre": "Convergence ponctuelle et applications",
+   "objectif": "Choisir le bon théorème de convergence, et relier la régularité de $f$ à la décroissance de ses coefficients.",
+   "etapes": [
+    {
+     "titre": "Quel théorème pour quelle convergence ?",
+     "blocs": [
+      {
+       "k": "thm",
+       "titre": "Dirichlet",
+       "t": "Si $f$ est $2\\pi$-périodique et de classe $\\mathcal C^1$ **par morceaux**, alors pour tout $x$ : $$S_N(f)(x) \\to \\frac{f(x^+) + f(x^-)}2,$$ la demi-somme des limites à droite et à gauche. En un point de continuité, c'est $f(x)$."
+      },
+      {
+       "k": "thm",
+       "titre": "Convergence normale",
+       "t": "Si $f$ est $2\\pi$-périodique, **continue** et de classe $\\mathcal C^1$ par morceaux, sa série de Fourier converge **normalement** vers $f$ sur $\\mathbb R$."
+      },
+      {
+       "k": "met",
+       "titre": "Choisir",
+       "t": "- Pour calculer $\\sum\\frac1{n^2}$ à partir d'une valeur de $f$, utilise le théorème de Dirichlet ou la convergence normale.\n- Pour calculer $\\sum\\frac1{n^4}$ avec des coefficients en $\\frac1{n^2}$, utilise Parseval.\n- Pour intégrer terme à terme ou échanger des limites, il te faut la convergence normale."
+      },
+      {
+       "k": "att",
+       "t": "Vérifie la continuité **au raccord** : la fonction $2\\pi$-périodique égale à $x$ sur $]-\\pi, \\pi]$ n'est pas continue en $\\pi$. Et si $f$ n'est pas continue, sa série de Fourier ne peut pas converger uniformément vers $f$ : une limite uniforme de fonctions continues est continue."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "$f$ est $2\\pi$-périodique et $f(x) = x$ sur $]-\\pi, \\pi]$. En $x = \\pi$, sa série de Fourier converge vers :",
+       "choix": [
+        "$0$",
+        "$\\pi$",
+        "$-\\pi$",
+        "elle diverge"
+       ],
+       "bonne": 0,
+       "explication": "Le théorème de Dirichlet donne la demi-somme des limites à gauche et à droite : $\\frac{\\pi + (-\\pi)}2 = 0$."
+      },
+      {
+       "type": "vf",
+       "enonce": "La série de Fourier du créneau converge uniformément.",
+       "reponse": false,
+       "explication": "Les sommes partielles sont continues et la limite ne l'est pas, alors qu'une limite uniforme de fonctions continues est continue. Le phénomène de Gibbs montre ce défaut près du saut."
+      },
+      {
+       "type": "qcm",
+       "enonce": "$f$ est paire, $2\\pi$-périodique, $f(x) = x$ sur $[0, \\pi]$. Sa série de Fourier :",
+       "choix": [
+        "converge normalement vers $f$",
+        "converge simplement vers $f$, sans convergence uniforme",
+        "converge vers $f$ sauf en $\\pi$",
+        "diverge en $0$"
+       ],
+       "bonne": 0,
+       "explication": "On a $f(x) = |x|$ sur $[-\\pi, \\pi]$. Le raccord en $\\pi$ est continu et $f$ est $\\mathcal C^1$ par morceaux : le théorème de convergence normale s'applique."
+      }
+     ]
+    },
+    {
+     "titre": "Régularité et décroissance",
+     "blocs": [
+      {
+       "k": "thm",
+       "titre": "Coefficients de la dérivée",
+       "t": "Si $f$ est continue et de classe $\\mathcal C^1$ par morceaux, $2\\pi$-périodique : $c_n(f') = in\\,c_n(f)$. Si $f$ est de classe $\\mathcal C^k$ : $c_n(f^{(k)}) = (in)^kc_n(f)$. Comme $c_n(f^{(k)}) \\to 0$, on en déduit $c_n(f) = o\\left(\\dfrac1{|n|^k}\\right)$."
+      },
+      {
+       "k": "p",
+       "t": "La preuve est une intégration par parties où le crochet s'annule parce que $f$ est continue et périodique. Le message : plus $f$ est lisse, plus ses coefficients s'éteignent vite. Un saut donne du $\\frac1n$, un coin donne du $\\frac1{n^2}$."
+      },
+      {
+       "k": "met",
+       "titre": "Résoudre une équation avec Fourier",
+       "t": "Pour trouver les solutions $2\\pi$-périodiques de $y'' + ky = f$, on prend les coefficients de chaque côté : $(k - n^2)c_n(y) = c_n(f)$. On en déduit $c_n(y)$ si $k \\neq n^2$. Si $k = n^2$ pour un certain entier $n$, il faut $c_n(f) = c_{-n}(f) = 0$, sinon il n'y a aucune solution $2\\pi$-périodique : c'est le phénomène de **résonance**."
+      },
+      {
+       "k": "ex",
+       "t": "Pour $y'' - y = \\cos(2x)$, on cherche $y = \\alpha\\cos(2x)$. En reportant, $-4\\alpha - \\alpha = 1$, donc $\\alpha = -\\frac15$. Ici $k = -1$ n'est jamais égal à $n^2$, donc tous les $c_n(y)$ sont imposés : l'unique solution $2\\pi$-périodique est $y = -\\frac15\\cos(2x)$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "Si les coefficients de $f$ sont de l'ordre de $\\frac1n$, exactement, alors $f$ :",
+       "choix": [
+        "n'est pas à la fois continue et $\\mathcal C^1$ par morceaux",
+        "est de classe $\\mathcal C^1$",
+        "est nulle",
+        "est un polynôme trigonométrique"
+       ],
+       "bonne": 0,
+       "explication": "Si $f$ était continue et $\\mathcal C^1$ par morceaux, on aurait $c_n(f) = \\frac{c_n(f')}{in} = o\\left(\\frac1n\\right)$, car $c_n(f') \\to 0$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $\\sum|c_n|$ converge et si $f$ est continue, alors $f$ est la somme de sa série de Fourier.",
+       "reponse": true,
+       "explication": "La série converge normalement vers une fonction continue $g$ qui a les mêmes coefficients que $f$, donc $g = f$ par Parseval."
+      },
+      {
+       "type": "vf",
+       "enonce": "L'équation $y'' + 4y = \\cos(2x)$ a une solution $2\\pi$-périodique.",
+       "reponse": false,
+       "explication": "Pour $n = 2$, $(4 - n^2)c_2(y) = 0 \\neq c_2(\\cos(2x)) = \\frac12$. C'est la résonance : les solutions contiennent $x\\sin(2x)$ et ne sont pas bornées."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

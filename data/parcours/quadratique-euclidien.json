@@ -1,0 +1,756 @@
+{
+ "ch": "quadratique-euclidien",
+ "intro": "Un produit scalaire donne des longueurs, des angles et des projections à n'importe quel espace : des vecteurs, mais aussi des polynômes ou des fonctions. On part de la définition, on apprend à projeter, puis on arrive au théorème spectral et aux formes quadratiques, qui reviennent très souvent en première épreuve.",
+ "niveaux": [
+  {
+   "id": "quadratique-euclidien-n1",
+   "titre": "Produit scalaire et bases orthonormées",
+   "objectif": "Reconnaître un produit scalaire, utiliser Cauchy-Schwarz, calculer dans une base orthonormée et en construire une.",
+   "etapes": [
+    {
+     "titre": "Ce qu'est un produit scalaire",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Dans le plan, $\\langle x, y\\rangle = x_1y_1 + x_2y_2$ suffit à tout retrouver : la longueur ($\\sqrt{\\langle x, x\\rangle}$) et l'angle droit ($\\langle x, y\\rangle = 0$). On garde les propriétés qui font marcher les calculs et on les prend comme définition, pour pouvoir faire de la géométrie avec des fonctions."
+      },
+      {
+       "k": "def",
+       "titre": "Produit scalaire",
+       "t": "Soit $E$ un espace vectoriel **réel**. Un produit scalaire est une application $\\langle\\cdot, \\cdot\\rangle : E \\times E \\to \\mathbb R$ qui est :\n- **bilinéaire** : linéaire par rapport à chaque variable ;\n- **symétrique** : $\\langle x, y\\rangle = \\langle y, x\\rangle$ ;\n- **positive** : $\\langle x, x\\rangle \\ge 0$ ;\n- **définie** : $\\langle x, x\\rangle = 0$ entraîne $x = 0$.\n\nLa norme associée est $\\|x\\| = \\sqrt{\\langle x, x\\rangle}$. Un espace **euclidien** est un espace réel de dimension finie muni d'un produit scalaire."
+      },
+      {
+       "k": "ex",
+       "t": "- Sur $\\mathbb R^n$ : $\\langle x, y\\rangle = \\sum x_iy_i$.\n- Sur $M_n(\\mathbb R)$ : $\\langle A, B\\rangle = \\mathrm{tr}(A^{\\mathsf T}B)$, qui vaut $\\sum_{i,j}a_{ij}b_{ij}$.\n- Sur $\\mathcal C^0([0, 1], \\mathbb R)$ : $\\langle f, g\\rangle = \\displaystyle\\int_0^1fg$."
+      },
+      {
+       "k": "att",
+       "t": "Le caractère **défini** est le point à rédiger. Si $\\int_0^1f^2 = 0$, on écrit que $f^2$ est continue, positive et d'intégrale nulle, donc que $f^2 = 0$ et $f = 0$. Sans la continuité, c'est faux : une fonction nulle sauf en un point a une intégrale nulle."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Sur $\\mathbb R^2$, $\\langle x, y\\rangle = x_1y_1 - x_2y_2$ est un produit scalaire.",
+       "reponse": false,
+       "explication": "Avec $x = (0, 1)$, on obtient $\\langle x, x\\rangle = -1 < 0$, donc cette application n'est pas positive."
+      },
+      {
+       "type": "vf",
+       "enonce": "Sur $\\mathbb R^2$, $\\langle x, y\\rangle = x_1y_1$ est un produit scalaire.",
+       "reponse": false,
+       "explication": "Cette application est bilinéaire, symétrique et positive, mais elle n'est pas définie : $x = (0, 1)$ n'est pas nul et pourtant $\\langle x, x\\rangle = 0$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Sur $\\mathbb R_2[X]$, laquelle de ces formules définit un produit scalaire ?",
+       "choix": [
+        "$P(0)Q(0) + P(1)Q(1) + P(2)Q(2)$",
+        "$P(0)Q(0) + P(1)Q(1)$",
+        "$P(0)Q(0)$",
+        "$P(0)Q(1)$"
+       ],
+       "bonne": 0,
+       "explication": "Avec les trois points $0$, $1$ et $2$, $\\langle P, P\\rangle = 0$ donne trois racines à un polynôme de degré au plus $2$ : il est nul. Avec un ou deux points seulement, $P = X(X - 1)$ est non nul et vérifie $\\langle P, P\\rangle = 0$. Quant à $P(0)Q(1)$, elle n'est même pas symétrique."
+      }
+     ]
+    },
+    {
+     "titre": "Cauchy-Schwarz et orthogonalité",
+     "blocs": [
+      {
+       "k": "thm",
+       "titre": "Inégalité de Cauchy-Schwarz",
+       "t": "Pour tous $x, y \\in E$ : $|\\langle x, y\\rangle| \\le \\|x\\|\\,\\|y\\|$, avec égalité si et seulement si $x$ et $y$ sont **colinéaires**."
+      },
+      {
+       "k": "p",
+       "t": "L'idée de la preuve est à connaître. Si $y = 0$, les deux membres sont nuls. Si $y \\neq 0$, le trinôme $t \\mapsto \\|x + ty\\|^2 = \\|y\\|^2t^2 + 2t\\langle x, y\\rangle + \\|x\\|^2$ est positif ou nul pour tout $t$, donc son discriminant $4\\langle x, y\\rangle^2 - 4\\|x\\|^2\\|y\\|^2$ est négatif ou nul. C'est exactement l'inégalité."
+      },
+      {
+       "k": "thm",
+       "titre": "Pythagore",
+       "t": "Si $\\langle x, y\\rangle = 0$, alors $\\|x + y\\|^2 = \\|x\\|^2 + \\|y\\|^2$. En général, $\\|x + y\\|^2 = \\|x\\|^2 + 2\\langle x, y\\rangle + \\|y\\|^2$."
+      },
+      {
+       "k": "ex",
+       "t": "Avec $y = (1, \\dots, 1)$ dans $\\mathbb R^n$, l'inégalité donne $\\left(\\sum x_i\\right)^2 \\le n\\sum x_i^2$. Avec la fonction $g = 1$ sur $[0, 1]$, elle donne $\\left(\\int_0^1f\\right)^2 \\le \\int_0^1f^2$.",
+       "titre": "L'astuce du vecteur constant"
+      },
+      {
+       "k": "thm",
+       "titre": "Orthogonal d'une partie",
+       "t": "Pour un sous-espace $F$, $F^\\perp = \\{x \\in E \\mid \\forall y \\in F,\\ \\langle x, y\\rangle = 0\\}$ est un sous-espace. Si $F$ est de dimension finie, $E = F \\oplus F^\\perp$. Une famille orthogonale de vecteurs **non nuls** est libre."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "Si $x_1 + \\dots + x_{10} = 10$, la plus petite valeur possible de $\\sum x_i^2$ est :",
+       "choix": [
+        "$10$",
+        "$1$",
+        "$100$",
+        "$0$"
+       ],
+       "bonne": 0,
+       "explication": "L'inégalité de Cauchy-Schwarz donne $100 \\le 10\\sum x_i^2$. L'égalité a lieu quand tous les $x_i$ sont égaux, donc égaux à $1$ : le minimum $10$ est bien atteint."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $\\|x + y\\|^2 = \\|x\\|^2 + \\|y\\|^2$ dans un espace euclidien, alors $x \\perp y$.",
+       "reponse": true,
+       "explication": "En développant, il reste $2\\langle x, y\\rangle = 0$. (Dans le cadre complexe, on n'obtiendrait que la nullité de la partie réelle.)"
+      },
+      {
+       "type": "vf",
+       "enonce": "Une famille orthogonale est toujours libre.",
+       "reponse": false,
+       "explication": "Il faut que les vecteurs soient non nuls : la famille $(0, x)$ est orthogonale, mais elle est liée."
+      }
+     ]
+    },
+    {
+     "titre": "Bases orthonormées et Gram-Schmidt",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Une base est **orthonormée** quand ses vecteurs sont de norme $1$ et deux à deux orthogonaux. Tous les calculs deviennent alors ceux du lycée."
+      },
+      {
+       "k": "thm",
+       "titre": "Calculer dans une base orthonormée $(e_1, \\dots, e_n)$",
+       "t": "$$x = \\sum_{i=1}^n\\langle x, e_i\\rangle e_i, \\qquad \\|x\\|^2 = \\sum_{i=1}^n\\langle x, e_i\\rangle^2.$$ Les coordonnées s'obtiennent par de simples produits scalaires, sans système à résoudre."
+      },
+      {
+       "k": "met",
+       "titre": "Procédé de Gram-Schmidt",
+       "t": "À partir d'une famille libre $(v_1, v_2, \\dots)$ :\n- on norme : $e_1 = \\dfrac{v_1}{\\|v_1\\|}$ ;\n- on retire à $v_2$ sa composante sur $e_1$ : $w_2 = v_2 - \\langle v_2, e_1\\rangle e_1$, puis on norme ;\n- on retire à $v_3$ ses composantes sur $e_1$ **et** $e_2$, puis on norme, et ainsi de suite.\n\nÀ chaque étape, $\\mathrm{Vect}(e_1, \\dots, e_k) = \\mathrm{Vect}(v_1, \\dots, v_k)$."
+      },
+      {
+       "k": "fig",
+       "figure": {
+        "x": [
+         -0.4,
+         3.4
+        ],
+        "y": [
+         -0.5,
+         2.4
+        ],
+        "axes": false,
+        "legende": "On retire à $v_2$ sa projection sur la droite de $v_1$ : il reste $w_2$, orthogonal à $v_1$.",
+        "el": [
+         {
+          "t": "seg",
+          "a": [
+           0,
+           0
+          ],
+          "b": [
+           3,
+           0
+          ],
+          "fleche": true
+         },
+         {
+          "t": "seg",
+          "a": [
+           0,
+           0
+          ],
+          "b": [
+           2,
+           1.8
+          ],
+          "fleche": true,
+          "c": "m"
+         },
+         {
+          "t": "seg",
+          "a": [
+           2,
+           0
+          ],
+          "b": [
+           2,
+           1.8
+          ],
+          "c": "d",
+          "tirets": true
+         },
+         {
+          "t": "seg",
+          "a": [
+           0,
+           0
+          ],
+          "b": [
+           0,
+           1.8
+          ],
+          "fleche": true,
+          "c": "b"
+         },
+         {
+          "t": "seg",
+          "a": [
+           0,
+           1.8
+          ],
+          "b": [
+           2,
+           1.8
+          ],
+          "c": "d",
+          "tirets": true
+         },
+         {
+          "t": "txt",
+          "p": [
+           2.9,
+           0
+          ],
+          "s": "v₁",
+          "pos": "s"
+         },
+         {
+          "t": "txt",
+          "p": [
+           2,
+           1.8
+          ],
+          "s": "v₂",
+          "pos": "ne"
+         },
+         {
+          "t": "txt",
+          "p": [
+           0,
+           1.8
+          ],
+          "s": "w₂",
+          "pos": "ne"
+         }
+        ]
+       }
+      },
+      {
+       "k": "ex",
+       "t": "Dans $\\mathbb R^2$, prenons $v_1 = (3, 4)$ et $v_2 = (1, 0)$. La norme de $v_1$ est $5$, donc $e_1 = \\left(\\frac35, \\frac45\\right)$. Ensuite $\\langle v_2, e_1\\rangle = \\frac35$, donc $w_2 = (1, 0) - \\frac35\\left(\\frac35, \\frac45\\right) = \\left(\\frac{16}{25}, -\\frac{12}{25}\\right)$, de norme $\\frac45$, donc $e_2 = \\left(\\frac45, -\\frac35\\right)$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "$(e_1, e_2, e_3)$ est orthonormée et $x = 2e_1 - e_2 + 2e_3$. Que vaut $\\|x\\|$ ?",
+       "choix": [
+        "$3$",
+        "$9$",
+        "$5$",
+        "$\\sqrt3$"
+       ],
+       "bonne": 0,
+       "explication": "Dans une base orthonormée, $\\|x\\|^2$ est la somme des carrés des coordonnées : $4 + 1 + 4 = 9$. Donc $\\|x\\| = 3$. Le leurre $9$ oublie la racine carrée."
+      },
+      {
+       "type": "vf",
+       "enonce": "Tout espace euclidien possède une base orthonormée.",
+       "reponse": true,
+       "explication": "Il est de dimension finie : on applique Gram-Schmidt à une base quelconque."
+      },
+      {
+       "type": "qcm",
+       "enonce": "On applique Gram-Schmidt à $(1, X)$ avec $\\langle P, Q\\rangle = \\int_0^1PQ$. Avant de normer, le deuxième vecteur est :",
+       "choix": [
+        "$X - \\frac12$",
+        "$X$",
+        "$X - 1$",
+        "$X - \\frac13$"
+       ],
+       "bonne": 0,
+       "explication": "Le polynôme $1$ est de norme $1$. On retire donc à $X$ sa composante sur $1$, qui vaut $\\langle X, 1\\rangle = \\int_0^1t\\,\\mathrm dt = \\frac12$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quadratique-euclidien-n2",
+   "titre": "Projection orthogonale et distance",
+   "objectif": "Calculer un projeté orthogonal, en déduire une distance, et reconnaître ce problème derrière un minimum d'intégrale.",
+   "etapes": [
+    {
+     "titre": "Le projeté est le point le plus proche",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Tu es au-dessus d'un plan et tu veux le rejoindre au plus court : tu descends à la verticale. En algèbre, « à la verticale » veut dire que le déplacement est orthogonal au plan."
+      },
+      {
+       "k": "labo",
+       "id": "projection"
+      },
+      {
+       "k": "thm",
+       "titre": "Projection orthogonale",
+       "t": "Soit $F$ un sous-espace de **dimension finie**. Tout $x \\in E$ s'écrit de façon unique $x = p(x) + z$ avec $p(x) \\in F$ et $z \\in F^\\perp$. Pour tout $y \\in F$ : $$\\|x - y\\| \\ge \\|x - p(x)\\|,$$ avec égalité seulement pour $y = p(x)$. La distance de $x$ à $F$ est donc $d(x, F) = \\|x - p(x)\\|$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "Le projeté orthogonal $p(x)$ sur $F$ est caractérisé par :",
+       "choix": [
+        "$p(x) \\in F$ et $x - p(x) \\in F^\\perp$",
+        "$p(x) \\in F$ et $p(x) \\perp x$",
+        "$x - p(x) \\in F$",
+        "$p(x) \\in F$ et $\\|p(x)\\| = \\|x\\|$"
+       ],
+       "bonne": 0,
+       "explication": "Il y a deux conditions : le point appartient à $F$, et le reste $x - p(x)$ est orthogonal à $F$ tout entier."
+      },
+      {
+       "type": "vf",
+       "enonce": "Pour vérifier que $x - m \\in F^\\perp$, il suffit de tester les vecteurs d'une base de $F$.",
+       "reponse": true,
+       "explication": "Par linéarité, être orthogonal à chaque vecteur d'une base suffit pour être orthogonal à toutes leurs combinaisons linéaires."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $x \\in F$, alors $p(x) = x$ et $d(x, F) = 0$.",
+       "reponse": true,
+       "explication": "On écrit $x = x + 0$ avec $x \\in F$ et $0 \\in F^\\perp$. Par unicité de la décomposition, $p(x) = x$, et la distance vaut $\\|x - p(x)\\| = 0$."
+      }
+     ]
+    },
+    {
+     "titre": "Calculer un projeté",
+     "blocs": [
+      {
+       "k": "met",
+       "titre": "Avec une base orthonormée $(e_1, \\dots, e_k)$ de $F$",
+       "t": "$p(x) = \\displaystyle\\sum_{i=1}^k\\langle x, e_i\\rangle e_i$. Il faut que la base soit **orthonormée**."
+      },
+      {
+       "k": "met",
+       "titre": "Sans base orthonormée",
+       "t": "Écris $p(x) = \\sum a_jv_j$ avec $(v_j)$ une base quelconque de $F$, puis résous le système $\\langle x - p(x), v_i\\rangle = 0$ pour chaque $i$. C'est souvent plus rapide que Gram-Schmidt."
+      },
+      {
+       "k": "ex",
+       "t": "Le projeté de $x = (1, 2, 3)$ sur la droite dirigée par $v = (1, 1, 1)$ est $p(x) = \\dfrac{\\langle x, v\\rangle}{\\|v\\|^2}v = \\dfrac63v = (2, 2, 2)$. Le reste $x - p(x) = (-1, 0, 1)$ est bien orthogonal à $v$."
+      },
+      {
+       "k": "met",
+       "titre": "Passer par l'orthogonal",
+       "t": "Si $F$ est un **hyperplan** de vecteur normal unitaire $n$, alors $p(x) = x - \\langle x, n\\rangle n$ et $d(x, F) = |\\langle x, n\\rangle|$. On n'a ainsi qu'une projection sur une droite à calculer."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "La distance de $x = (1, 2, 3)$ au plan $x_1 + x_2 + x_3 = 0$ vaut :",
+       "choix": [
+        "$2\\sqrt3$",
+        "$6$",
+        "$\\sqrt{14}$",
+        "$\\sqrt2$"
+       ],
+       "bonne": 0,
+       "explication": "Le vecteur normal unitaire est $n = \\frac1{\\sqrt3}(1, 1, 1)$, et $|\\langle x, n\\rangle| = \\frac6{\\sqrt3} = 2\\sqrt3$. Le leurre $\\sqrt2$ est la distance à la droite dirigée par $(1, 1, 1)$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $(v_1, v_2)$ est une base quelconque de $F$, alors $p(x) = \\langle x, v_1\\rangle v_1 + \\langle x, v_2\\rangle v_2$.",
+       "reponse": false,
+       "explication": "Cette formule exige une base **orthonormée**. Déjà pour une droite, il faut diviser par $\\|v\\|^2$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "$p$ est une projection orthogonale. Alors toujours :",
+       "choix": [
+        "$\\|p(x)\\| \\le \\|x\\|$",
+        "$\\|p(x)\\| = \\|x\\|$",
+        "$\\|p(x)\\| \\ge \\|x\\|$",
+        "$p(x) \\perp x$"
+       ],
+       "bonne": 0,
+       "explication": "D'après le théorème de Pythagore, $\\|x\\|^2 = \\|p(x)\\|^2 + \\|x - p(x)\\|^2$, donc $\\|p(x)\\|^2 \\le \\|x\\|^2$."
+      }
+     ]
+    },
+    {
+     "titre": "Reconnaître une distance à l'écrit",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Une question du type « calculer $\\displaystyle\\min_{a, b}\\int_0^1(t^2 - at - b)^2\\,\\mathrm dt$ » cache une projection. L'expression à minimiser est $\\|f - g\\|^2$, où $f(t) = t^2$ et où $g : t \\mapsto at + b$ décrit $F = \\mathrm{Vect}(1, t)$."
+      },
+      {
+       "k": "met",
+       "titre": "Rédaction type",
+       "t": "1. On munit $E$ du produit scalaire adapté. 2. On reconnaît $d(f, F)^2$ avec $F$ de dimension finie : le minimum existe et il est atteint en un seul point, $p(f)$. 3. On écrit les équations d'orthogonalité et on résout. 4. On calcule $\\|f - p(f)\\|^2 = \\|f\\|^2 - \\|p(f)\\|^2$ ; on a aussi $\\|f - p(f)\\|^2 = \\langle f, f - p(f)\\rangle$."
+      },
+      {
+       "k": "ex",
+       "t": "Calculons $\\displaystyle\\min_a\\int_0^1(t^2 - at)^2\\,\\mathrm dt$. Le reste $t^2 - at$ doit être orthogonal à $t$ : $\\int_0^1(t^2 - at)t\\,\\mathrm dt = \\frac14 - \\frac a3 = 0$, donc $a = \\frac34$. Le minimum vaut alors $\\left\\langle t^2, t^2 - \\frac34t\\right\\rangle = \\frac15 - \\frac34 \\times \\frac14 = \\frac1{80}$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "Pour calculer $\\displaystyle\\min_{a, b, c}\\int_{-1}^1(t^3 - at^2 - bt - c)^2\\,\\mathrm dt$, on projette $t^3$ sur :",
+       "choix": [
+        "$\\mathbb R_2[X]$",
+        "$\\mathbb R_3[X]$",
+        "$\\mathrm{Vect}(t^3)$",
+        "$\\mathbb R_1[X]$"
+       ],
+       "bonne": 0,
+       "explication": "Quand $a$, $b$ et $c$ varient, $at^2 + bt + c$ décrit tous les polynômes de degré au plus $2$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Pour $\\displaystyle\\min_{a, b, c}\\int_{-1}^1(t^3 - at^2 - bt - c)^2\\,\\mathrm dt$, on peut prévoir sans calcul que le minimum est atteint avec $a = c = 0$.",
+       "reponse": true,
+       "explication": "Sur $[-1, 1]$, l'intégrale d'une fonction impaire est nulle. Donc $t^3$ et $t$, qui sont impairs, sont orthogonaux aux fonctions paires $1$ et $t^2$. Le projeté de $t^3$ est alors un multiple de $t$."
+      },
+      {
+       "type": "vf",
+       "enonce": "La distance $d(f, F)$ est toujours atteinte, même si $F$ est de dimension infinie.",
+       "reponse": false,
+       "explication": "Par exemple, les fonctions polynomiales sont denses dans $\\mathcal C^0([0, 1])$ pour cette norme : la distance de $\\exp$ à ce sous-espace est $0$, mais $\\exp$ n'est pas polynomiale."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quadratique-euclidien-n3",
+   "titre": "Matrices orthogonales et théorème spectral",
+   "objectif": "Reconnaître une isométrie, connaître les matrices orthogonales $2 \\times 2$, et utiliser le théorème spectral.",
+   "etapes": [
+    {
+     "titre": "Matrices orthogonales, isométries",
+     "blocs": [
+      {
+       "k": "def",
+       "titre": "Matrice orthogonale",
+       "t": "$O \\in M_n(\\mathbb R)$ est orthogonale si $O^{\\mathsf T}O = I_n$. De façon équivalente :\n- ses colonnes forment une base orthonormée de $\\mathbb R^n$ ;\n- $\\|OX\\| = \\|X\\|$ pour toute colonne $X$ : elle conserve les longueurs.\n\nAlors $O^{-1} = O^{\\mathsf T}$. Les matrices orthogonales forment un groupe, noté $O_n(\\mathbb R)$. Celles de déterminant $1$ forment le groupe $SO_n(\\mathbb R)$."
+      },
+      {
+       "k": "thm",
+       "titre": "Déterminant et valeurs propres",
+       "t": "Si $O$ est orthogonale, $\\det O = \\pm1$, et ses valeurs propres réelles éventuelles sont dans $\\{-1, 1\\}$. Dans $\\mathbb C$, elles sont toutes de module $1$."
+      },
+      {
+       "k": "thm",
+       "titre": "En dimension $2$",
+       "t": "$O_2(\\mathbb R)$ contient exactement :\n- les **rotations** $\\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix}$, de déterminant $1$ ;\n- les **réflexions** $\\begin{pmatrix} \\cos\\theta & \\sin\\theta \\\\ \\sin\\theta & -\\cos\\theta \\end{pmatrix}$, de déterminant $-1$, qui sont les symétries orthogonales par rapport à une droite."
+      },
+      {
+       "k": "thm",
+       "titre": "En dimension $3$",
+       "t": "Une matrice $O \\in SO_3(\\mathbb R)$ est celle d'une rotation autour d'un axe. Si $O \\neq I_3$, l'axe est la droite $\\ker(O - I_3)$. L'angle $\\theta$ vérifie $\\mathrm{tr}\\,O = 1 + 2\\cos\\theta$."
+      },
+      {
+       "k": "att",
+       "t": "$\\det O = \\pm1$ ne suffit pas : $\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ a pour déterminant $1$ et n'est pas orthogonale."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Le produit de deux réflexions du plan est une rotation.",
+       "reponse": true,
+       "explication": "C'est une matrice orthogonale de déterminant $(-1) \\times (-1) = 1$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Une rotation de $\\mathbb R^3$ a pour trace $0$. Son angle (non orienté) est :",
+       "choix": [
+        "$\\frac{2\\pi}3$",
+        "$\\frac\\pi2$",
+        "$\\frac\\pi3$",
+        "$\\pi$"
+       ],
+       "bonne": 0,
+       "explication": "L'égalité $1 + 2\\cos\\theta = 0$ donne $\\cos\\theta = -\\frac12$, donc un angle de $\\frac{2\\pi}3$. C'est le cas de la permutation circulaire des trois axes."
+      },
+      {
+       "type": "vf",
+       "enonce": "Une matrice dont les colonnes sont deux à deux orthogonales est orthogonale.",
+       "reponse": false,
+       "explication": "Il faut aussi que les colonnes soient de norme $1$. La matrice $2I_2$ est un contre-exemple : ses colonnes sont orthogonales, mais de norme $2$."
+      }
+     ]
+    },
+    {
+     "titre": "Endomorphismes symétriques",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Dans un espace euclidien, chaque endomorphisme $u$ a un **adjoint** $u^*$, défini par $\\langle u(x), y\\rangle = \\langle x, u^*(y)\\rangle$. Dans une base orthonormée, sa matrice est la transposée de celle de $u$. On s'intéresse ici aux endomorphismes égaux à leur adjoint."
+      },
+      {
+       "k": "def",
+       "titre": "Endomorphisme symétrique",
+       "t": "$u$ est symétrique (ou autoadjoint) si $\\langle u(x), y\\rangle = \\langle x, u(y)\\rangle$ pour tous $x, y$. Cela équivaut à dire que sa matrice dans une base **orthonormée** est symétrique."
+      },
+      {
+       "k": "thm",
+       "titre": "Deux faits clés",
+       "t": "Soit $u$ symétrique.\n- Des vecteurs propres associés à des valeurs propres **distinctes** sont **orthogonaux**.\n- Si $F$ est stable par $u$, alors $F^\\perp$ aussi."
+      },
+      {
+       "k": "ex",
+       "t": "Prouvons le premier point. Si $u(x) = \\lambda x$ et $u(y) = \\mu y$, alors $\\lambda\\langle x, y\\rangle = \\langle u(x), y\\rangle = \\langle x, u(y)\\rangle = \\mu\\langle x, y\\rangle$. Comme $\\lambda \\neq \\mu$, $\\langle x, y\\rangle = 0$.",
+       "titre": "À savoir refaire"
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Une projection orthogonale est un endomorphisme symétrique.",
+       "reponse": true,
+       "explication": "On a $\\langle p(x), y\\rangle = \\langle p(x), p(y)\\rangle = \\langle x, p(y)\\rangle$, car $y - p(y)$ et $x - p(x)$ sont orthogonaux à $F$, qui contient $p(x)$ et $p(y)$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si la matrice de $u$ dans une base quelconque est symétrique, alors $u$ est un endomorphisme symétrique.",
+       "reponse": false,
+       "explication": "La base doit être orthonormée. Dans une base quelconque, la transposée n'est plus la matrice de l'adjoint."
+      },
+      {
+       "type": "qcm",
+       "enonce": "$A$ est symétrique réelle, $\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$ est propre pour $3$. Si $A$ a une autre valeur propre, un vecteur propre associé est :",
+       "choix": [
+        "$\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$",
+        "$\\begin{pmatrix} -1 \\\\ -2 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}$"
+       ],
+       "bonne": 0,
+       "explication": "Il doit être orthogonal au premier, car les deux valeurs propres sont distinctes. C'est le cas de $(2, -1)$ : $1 \\times 2 + 2 \\times (-1) = 0$."
+      }
+     ]
+    },
+    {
+     "titre": "Le théorème spectral",
+     "blocs": [
+      {
+       "k": "thm",
+       "titre": "Théorème spectral",
+       "t": "Tout endomorphisme symétrique d'un espace euclidien est diagonalisable **dans une base orthonormée**. Pour une matrice $A$ symétrique **réelle**, il existe $P$ orthogonale et $D$ diagonale réelle telles que $$A = PDP^{\\mathsf T}.$$"
+      },
+      {
+       "k": "p",
+       "t": "Ce théorème donne trois choses d'un coup : les valeurs propres sont réelles, la matrice est diagonalisable, et on peut choisir des vecteurs propres orthonormés. Il n'y a pas d'inverse à calculer, puisque $P^{-1} = P^{\\mathsf T}$."
+      },
+      {
+       "k": "thm",
+       "titre": "Matrices symétriques positives",
+       "t": "Pour $A$ symétrique réelle :\n- $X^{\\mathsf T}AX \\ge 0$ pour tout $X$ $\\iff$ toutes les valeurs propres sont $\\ge 0$ ;\n- $X^{\\mathsf T}AX > 0$ pour tout $X \\neq 0$ $\\iff$ toutes les valeurs propres sont $> 0$.\n\nDe plus, si $\\lambda_{\\min}$ et $\\lambda_{\\max}$ sont les valeurs propres extrêmes : $\\lambda_{\\min}\\|X\\|^2 \\le X^{\\mathsf T}AX \\le \\lambda_{\\max}\\|X\\|^2$."
+      },
+      {
+       "k": "met",
+       "titre": "Le réflexe",
+       "t": "Dès que tu lis « symétrique réelle », écris : « D'après le théorème spectral, il existe une base orthonormée $(X_1, \\dots, X_n)$ de vecteurs propres ». Puis décompose $X = \\sum x_iX_i$ : $X^{\\mathsf T}AX = \\sum\\lambda_ix_i^2$ et $\\|X\\|^2 = \\sum x_i^2$."
+      },
+      {
+       "k": "att",
+       "t": "Le mot **réelle** est indispensable. $\\begin{pmatrix} 1 & i \\\\ i & -1 \\end{pmatrix}$ est symétrique complexe, non nulle et de carré nul : elle n'est pas diagonalisable."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Une matrice symétrique réelle dont la seule valeur propre est $0$ est nulle.",
+       "reponse": true,
+       "explication": "Elle est diagonalisable, donc semblable à la matrice nulle, donc nulle."
+      },
+      {
+       "type": "qcm",
+       "enonce": "$A$ est symétrique réelle de valeurs propres $1$, $2$ et $5$. Le maximum de $X^{\\mathsf T}AX$ pour $\\|X\\| = 1$ vaut :",
+       "choix": [
+        "$5$",
+        "$8$",
+        "$25$",
+        "$\\sqrt{30}$"
+       ],
+       "bonne": 0,
+       "explication": "Dans une base orthonormée de vecteurs propres, $X^{\\mathsf T}AX = \\sum\\lambda_ix_i^2 \\le 5\\sum x_i^2 = 5$. Cette valeur est atteinte pour $X$ vecteur propre unitaire associé à $5$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Pour toute matrice $M \\in M_n(\\mathbb R)$, $M^{\\mathsf T}M$ est diagonalisable à valeurs propres positives ou nulles.",
+       "reponse": true,
+       "explication": "Elle est symétrique réelle, donc diagonalisable d'après le théorème spectral. Et $X^{\\mathsf T}M^{\\mathsf T}MX = \\|MX\\|^2 \\ge 0$ pour tout $X$, donc ses valeurs propres sont positives ou nulles."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quadratique-euclidien-n4",
+   "titre": "Formes quadratiques",
+   "objectif": "Passer d'une forme quadratique à sa matrice, la réduire par la méthode de Gauss et lire sa signature.",
+   "etapes": [
+    {
+     "titre": "De la formule à la matrice",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Une forme quadratique est un polynôme dont tous les termes sont de degré $2$, comme $q(x, y) = x^2 + 4xy + 3y^2$. On la rencontre dans l'étude des extremums, des coniques et des produits scalaires."
+      },
+      {
+       "k": "def",
+       "titre": "Forme quadratique, forme polaire",
+       "t": "$q$ est une forme quadratique sur $E$ réel s'il existe une forme bilinéaire **symétrique** $b$ telle que $q(x) = b(x, x)$. Cette forme $b$, appelée forme polaire, est unique : $$b(x, y) = \\frac12\\big(q(x + y) - q(x) - q(y)\\big).$$ Dans une base, $q(x) = X^{\\mathsf T}AX$ avec $A$ symétrique."
+      },
+      {
+       "k": "met",
+       "titre": "Écrire la matrice",
+       "t": "Les coefficients des carrés vont sur la diagonale. Le coefficient de $x_ix_j$ se **partage en deux** entre les positions $(i, j)$ et $(j, i)$. Par exemple, la matrice de $x^2 + 4xy + 3y^2$ est $\\begin{pmatrix} 1 & 2 \\\\ 2 & 3 \\end{pmatrix}$."
+      },
+      {
+       "k": "att",
+       "t": "Changer de base transforme $A$ en $P^{\\mathsf T}AP$ (matrices **congruentes**), pas en $P^{-1}AP$. Les valeurs propres ne sont donc pas conservées, sauf si $P$ est orthogonale. Seuls leurs **signes** le sont."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "La matrice de $q(x, y) = x^2 - 6xy + 2y^2$ est :",
+       "choix": [
+        "$\\begin{pmatrix} 1 & -3 \\\\ -3 & 2 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 1 & -6 \\\\ -6 & 2 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 1 & -6 \\\\ 0 & 2 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 1 & 3 \\\\ 3 & 2 \\end{pmatrix}$"
+       ],
+       "bonne": 0,
+       "explication": "Le coefficient $-6$ se partage en deux moitiés $-3$."
+      },
+      {
+       "type": "vf",
+       "enonce": "$q(2x) = 2q(x)$ pour toute forme quadratique.",
+       "reponse": false,
+       "explication": "Pour tout réel $\\lambda$, on a $q(\\lambda x) = \\lambda^2q(x)$, donc $q(2x) = 4q(x)$."
+      },
+      {
+       "type": "vf",
+       "enonce": "$q(x, y) = xy$ est une forme quadratique.",
+       "reponse": true,
+       "explication": "Sa matrice est $\\begin{pmatrix} 0 & \\frac12 \\\\ \\frac12 & 0 \\end{pmatrix}$."
+      }
+     ]
+    },
+    {
+     "titre": "La réduction de Gauss",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Le but est d'écrire $q$ comme combinaison de carrés de formes linéaires **indépendantes**. C'est la mise sous forme canonique du lycée, répétée variable par variable."
+      },
+      {
+       "k": "met",
+       "titre": "S'il y a un carré",
+       "t": "Regroupe tous les termes contenant $x$ et complète le carré. Exemple :\n$$x^2 + 4xy + 3y^2 = (x + 2y)^2 - 4y^2 + 3y^2 = (x + 2y)^2 - y^2.$$"
+      },
+      {
+       "k": "met",
+       "titre": "S'il n'y a aucun carré",
+       "t": "Utilise $xy = \\frac14\\big((x + y)^2 - (x - y)^2\\big)$. S'il y a d'autres variables, écris d'abord $xy + xz + yz = (x + z)(y + z) - z^2$, puis applique la formule au produit."
+      },
+      {
+       "k": "thm",
+       "titre": "Loi d'inertie de Sylvester",
+       "t": "Quelle que soit la réduction en carrés de formes linéaires indépendantes, le nombre $s$ de coefficients strictement positifs et le nombre $t$ de coefficients strictement négatifs sont toujours les mêmes. Le couple $(s, t)$ est la **signature** ; le rang est $s + t$."
+      },
+      {
+       "k": "att",
+       "t": "L'indépendance des formes linéaires est essentielle. $x^2 + y^2 + (x + y)^2$ comporte trois carrés, mais en dimension $2$ la signature est $(2, 0)$, pas $(3, 0)$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "La signature de $q(x, y) = x^2 + 4xy + 3y^2$ est :",
+       "choix": [
+        "$(1, 1)$",
+        "$(2, 0)$",
+        "$(0, 2)$",
+        "$(1, 0)$"
+       ],
+       "bonne": 0,
+       "explication": "On a $q = (x + 2y)^2 - y^2$, avec un carré positif et un carré négatif. Tous les coefficients de $q$ sont positifs, et pourtant $q(-2, 1) = -1 < 0$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "La signature de $q(x, y, z) = xy + xz + yz$ est :",
+       "choix": [
+        "$(1, 2)$",
+        "$(2, 1)$",
+        "$(3, 0)$",
+        "$(1, 1)$"
+       ],
+       "bonne": 0,
+       "explication": "On écrit $q = (x + z)(y + z) - z^2 = \\frac14(x + y + 2z)^2 - \\frac14(x - y)^2 - z^2$. Les trois formes linéaires sont indépendantes, avec un coefficient positif et deux négatifs."
+      },
+      {
+       "type": "vf",
+       "enonce": "La signature d'une forme quadratique peut se lire sur les signes des valeurs propres de sa matrice.",
+       "reponse": true,
+       "explication": "Le théorème spectral donne $q = \\sum\\lambda_ix_i^2$ dans une base orthonormée : c'est une réduction en carrés indépendants."
+      }
+     ]
+    },
+    {
+     "titre": "Voir la signature",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "En dimension $2$, la signature se voit : il suffit de regarder dans quelles zones du plan $q$ est positive et dans lesquelles elle est négative."
+      },
+      {
+       "k": "labo",
+       "id": "quadratique"
+      },
+      {
+       "k": "met",
+       "titre": "En dimension $2$, sans calcul long",
+       "t": "Pour $A = \\begin{pmatrix} a & b \\\\ b & c \\end{pmatrix}$ : si $\\det A > 0$, les valeurs propres ont le même signe, celui de $a$. Si $\\det A < 0$, elles sont de signes contraires et la signature est $(1, 1)$. Si $\\det A = 0$, la forme est dégénérée. En effet, $\\det A$ est le produit des deux valeurs propres. C'est ce critère qui sert à classer les points critiques d'une fonction de deux variables, avec la matrice hessienne."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "$q(x, y) = 2x^2 + 2xy + y^2$ est :",
+       "choix": [
+        "définie positive",
+        "de signature $(1, 1)$",
+        "dégénérée",
+        "définie négative"
+       ],
+       "bonne": 0,
+       "explication": "On a $\\det\\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix} = 1 > 0$ et $a = 2 > 0$, donc les deux valeurs propres sont strictement positives. On peut aussi écrire $q = x^2 + (x + y)^2$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Une forme quadratique est définie positive si et seulement si c'est le carré de la norme associée à un produit scalaire.",
+       "reponse": true,
+       "explication": "Si $q$ est définie positive, sa forme polaire $b$ est bilinéaire, symétrique et définie positive : c'est un produit scalaire, et $q(x) = b(x, x)$. Réciproquement, $\\|x\\|^2$ est strictement positif pour $x \\neq 0$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si une forme quadratique sur $\\mathbb R^3$ a pour signature $(2, 0)$, elle est définie positive.",
+       "reponse": false,
+       "explication": "Son rang est $2 < 3$ : elle s'annule sur une droite. Par exemple $x^2 + y^2$ s'annule en $(0, 0, 1)$. Elle est positive, mais pas définie."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-import { r, chapitre, niveau, etape, p, def, thm, ex, att, met, fig, vf, qcm } from './_outils.mjs';
+import { r, chapitre, niveau, etape, p, def, thm, ex, att, met, fig, labo, vf, qcm } from './_outils.mjs';
 
 // f(x) = 0,2 + 2,4x − 2,4x² + 0,7x³ sur [0 ; 2,2] : la droite y = 0,85 est atteinte trois fois.
 const TVI = {
@@ -51,18 +51,18 @@ export default chapitre(
 
     etape(r`Limite d'une fonction en un point`, [
       p(r`L'idée est la même que pour les suites : $f(x)$ tend vers $\ell$ quand $x$ tend vers $a$ si $f(x)$ est aussi proche qu'on veut de $\ell$, pourvu que $x$ soit assez proche de $a$. « Aussi proche qu'on veut » : une tolérance $\varepsilon$. « Assez proche » : une distance $\delta$, qui dépend de $\varepsilon$.`),
-      def(r`Limite finie en un point`, r`Soit $f$ définie sur un intervalle $I$, et $a$ un point de $I$ ou une extrémité de $I$. $$f(x) \xrightarrow[x \to a]{} \ell \iff \forall \varepsilon > 0,\ \exists \delta > 0,\ \forall x \in I,\ |x - a| \le \delta \Rightarrow |f(x) - \ell| \le \varepsilon.$$ En $+\infty$, on remplace « $|x - a| \le \delta$ » par « $x \ge A$ ».`),
+      def(r`Limite finie en un point`, r`Soit $a$ un point ou une extrémité d'un intervalle, et $f$ définie sur $I$, qui est cet intervalle, éventuellement privé de $a$. $$f(x) \xrightarrow[x \to a]{} \ell \iff \forall \varepsilon > 0,\ \exists \delta > 0,\ \forall x \in I,\ |x - a| \le \delta \Rightarrow |f(x) - \ell| \le \varepsilon.$$ En $+\infty$, on remplace « $|x - a| \le \delta$ » par « $x \ge A$ ».`),
       def(r`Limites à droite et à gauche`, r`On parle de limite **à droite** en $a$ (notée $x \to a^+$) si l'on ne regarde que les $x > a$, et **à gauche** ($x \to a^-$) si l'on ne regarde que les $x < a$.`),
-      ex(r`$f(x) = \frac{x}{|x|}$ vaut $1$ pour $x > 0$ et $-1$ pour $x < 0$. Sa limite à droite en $0$ est $1$, sa limite à gauche est $-1$ : elle n'a pas de limite en $0$.`),
+      ex(r`La fonction $f(x) = \frac{x}{|x|}$ vaut $1$ pour $x > 0$ et $-1$ pour $x < 0$. Sa limite à droite en $0$ est $1$ et sa limite à gauche est $-1$, donc elle n'a pas de limite en $0$.`),
       thm(r`Outils de calcul`, r`- Opérations et composition : comme pour les suites, avec les mêmes formes indéterminées.
 - Croissances comparées : pour $\alpha, \beta > 0$, $\frac{(\ln x)^\beta}{x^\alpha} \to 0$ et $\frac{x^\alpha}{e^{\beta x}} \to 0$ en $+\infty$ ; $x^\alpha|\ln x|^\beta \to 0$ en $0^+$.
 - Limite monotone : si $f$ est croissante sur $]a, b[$, elle a une limite en $b^-$, finie si et seulement si $f$ est majorée.`),
     ], [
       qcm(r`$\lim_{x \to 0^+} x\ln x$ vaut :`,
         [r`$0$`, r`$-\infty$`, r`$1$`, r`elle n'existe pas`],
-        r`Croissances comparées : la puissance $x$ l'emporte sur le logarithme. Le leurre $-\infty$ vient de $\ln x \to -\infty$ ; mais il est multiplié par $x \to 0$.`),
+        r`Par croissances comparées, la puissance $x$ l'emporte sur le logarithme. Le leurre $-\infty$ vient de $\ln x \to -\infty$, mais ce logarithme est multiplié par $x$, qui tend vers $0$.`),
       vf(r`$x \mapsto \frac{x}{|x|}$ a une limite en $0$.`, false,
-        r`Limite à droite $1$, limite à gauche $-1$ : elles diffèrent, donc pas de limite.`),
+        r`La limite à droite vaut $1$ et la limite à gauche vaut $-1$. Elles sont différentes, donc la fonction n'a pas de limite en $0$.`),
       vf(r`Une fonction croissante et majorée sur $]0, 1[$ a une limite finie en $1^-$.`, true,
         r`C'est le théorème de la limite monotone, comme pour les suites croissantes majorées.`),
     ]),
@@ -79,7 +79,7 @@ export default chapitre(
         r`Elle n'a pas de limite en $0$ : elle prend une infinité de fois les valeurs $1$ et $-1$ dans tout voisinage de $0$.`),
       qcm(r`La fonction $x \mapsto x\sin\frac1x$, définie sur $\mathbb R^*$ :`,
         [r`se prolonge par continuité en posant $f(0) = 0$`, r`se prolonge par continuité en posant $f(0) = 1$`, r`ne se prolonge pas par continuité`, r`se prolonge avec n'importe quelle valeur en $0$`],
-        r`$\left|x\sin\frac1x\right| \le |x| \to 0$ : la limite est $0$. Le leurre $1$ confond avec $\frac{\sin x}{x}$.`),
+        r`Comme $\left|\sin\frac1x\right| \le 1$, on a $\left|x\sin\frac1x\right| \le |x| \to 0$ : la limite est $0$. Le leurre $1$ vient d'une confusion avec $\frac{\sin x}{x}$.`),
       vf(r`La partie entière est continue à droite en tout point de $\mathbb R$.`, true,
         r`Sur $[n, n + 1[$, elle est constante égale à $n$ : en chaque point, la valeur est celle qu'on trouve juste à droite.`),
     ]),
@@ -92,7 +92,7 @@ export default chapitre(
     ], [
       qcm(r`Pour montrer que $\cos x$ n'a pas de limite en $+\infty$, on peut :`,
         [r`utiliser $x_n = 2n\pi$ et $y_n = 2n\pi + \pi$, qui donnent $1$ et $-1$`, r`remarquer que $\cos$ n'est pas monotone`, r`remarquer que $\cos$ est bornée`, r`utiliser une seule suite $x_n = n$`],
-        r`Deux suites qui tendent vers $+\infty$ avec des images de limites différentes : c'est la méthode standard. Ne pas être monotone ne suffit pas ($\frac{\sin x}{x}$ n'est pas monotone et tend vers $0$).`),
+        r`Ces deux suites tendent vers $+\infty$ et leurs images ont des limites différentes : c'est la méthode standard. Ne pas être monotone ne suffit pas ($\frac{\sin x}{x}$ n'est pas monotone et tend vers $0$).`),
       vf(r`Si $f\left(\frac1n\right) \to \ell$, alors $f(x) \to \ell$ quand $x \to 0^+$.`, false,
         r`Il faut que ce soit vrai pour **toutes** les suites qui tendent vers $0$. $\sin\frac\pi x$ est nulle en chaque $\frac1n$ mais n'a pas de limite en $0$.`),
       vf(r`La fonction qui vaut $1$ sur $\mathbb Q$ et $0$ ailleurs est continue en $0$.`, false,
@@ -134,10 +134,10 @@ Exemple : $f(x) = x^n + x - 1$ sur $[0, 1]$ vaut $-1$ en $0$ et $1$ en $1$, et e
       vf(r`Une fonction continue et bornée sur $]0, 1[$ atteint ses bornes.`, false,
         r`$x \mapsto x$ est bornée sur $]0, 1[$ mais n'atteint ni $0$ ni $1$. Le théorème demande un segment.`),
       vf(r`Si $f$ est continue sur $[a, b]$, alors $f([a, b])$ est un segment.`, true,
-        r`Bornes atteintes et valeurs intermédiaires réunies : $f([a, b]) = [\min f, \max f]$.`),
+        r`En réunissant le théorème des bornes atteintes et celui des valeurs intermédiaires, on obtient $f([a, b]) = [\min f, \max f]$.`),
       qcm(r`Si $f$ est continue sur $\mathbb R$ et tend vers $+\infty$ en $-\infty$ et en $+\infty$, alors $f$ :`,
         [r`admet un minimum`, r`admet un maximum`, r`est bornée`, r`est monotone`],
-        r`On se ramène à un segment en dehors duquel $f$ est grande. Elle n'est évidemment pas majorée, donc ni maximum ni bornée.`),
+        r`On se ramène à un segment en dehors duquel $f$ dépasse $f(0)$. Comme $f$ tend vers $+\infty$, elle n'est pas majorée : elle n'a donc pas de maximum et n'est pas bornée. Elle n'est pas monotone non plus, puisqu'elle tend vers $+\infty$ des deux côtés.`),
     ]),
 
     etape(r`Fonctions réciproques`, [
@@ -163,14 +163,14 @@ Exemple : $f(x) = x^n + x - 1$ sur $[0, 1]$ vaut $-1$ en $0$ et $1$ en $1$, et e
 - $\frac1x$ n'est pas uniformément continue sur $]0, 1]$ : elle varie de plus en plus vite près de $0$.`),
       thm(r`Théorème de Heine`, r`Une fonction continue sur un **segment** est uniformément continue.`),
       thm(r`Théorème de Weierstrass`, r`Toute fonction continue sur un **segment** $[a, b]$ est limite uniforme sur $[a, b]$ d'une suite de polynômes. Elle est aussi limite uniforme de fonctions en escalier, et de fonctions affines par morceaux.`),
-      att(r`Weierstrass ne vaut que sur un segment. Sur $\mathbb R$, une limite uniforme de polynômes est un polynôme, car un polynôme borné sur $\mathbb R$ est constant. Ainsi $e^x$ n'est pas limite uniforme de polynômes sur $\mathbb R$.`),
+      att(r`Weierstrass ne vaut que sur un segment. Sur $\mathbb R$, une limite uniforme de polynômes est un polynôme : à partir d'un certain rang, la différence de deux d'entre eux est un polynôme borné sur $\mathbb R$, donc constant. La limite est alors égale à l'un d'eux plus une constante. Ainsi $e^x$ n'est pas limite uniforme de polynômes sur $\mathbb R$.`),
     ], [
       vf(r`Toute fonction continue sur $]0, 1]$ est uniformément continue sur $]0, 1]$.`, false,
-        r`$\frac1x$ est un contre-exemple. Heine demande un segment, et $]0, 1]$ n'en est pas un.`),
+        r`La fonction $\frac1x$ est un contre-exemple. Le théorème de Heine demande un segment, et $]0, 1]$ n'en est pas un.`),
       vf(r`Une fonction lipschitzienne est uniformément continue.`, true,
         r`On prend $\delta = \frac\varepsilon k$, qui ne dépend pas du point.`),
       vf(r`La fonction exponentielle est limite uniforme sur $\mathbb R$ d'une suite de polynômes.`, false,
-        r`Sur tout **segment**, oui (Weierstrass, ou les sommes partielles de la série). Sur $\mathbb R$ entier, la limite serait un polynôme.`),
+        r`C'est vrai sur tout **segment**, par Weierstrass ou avec les sommes partielles de la série. Mais sur $\mathbb R$ entier, une limite uniforme de polynômes est un polynôme, et $\exp$ n'en est pas un.`),
     ]),
   ),
 
@@ -179,19 +179,19 @@ Exemple : $f(x) = x^n + x - 1$ sur $[0, 1]$ vaut $-1$ en $0$ et $1$ en $1$, et e
 
     etape(r`Dérivée en un point`, [
       p(r`Le taux d'accroissement $\frac{f(x) - f(a)}{x - a}$ est la pente de la corde entre les points d'abscisses $a$ et $x$. Quand $x$ se rapproche de $a$, la corde pivote et tend vers la tangente : sa pente limite est la dérivée.`),
-      def(r`Dérivabilité`, r`$f$ est dérivable en $a$ si $\frac{f(x) - f(a)}{x - a}$ a une limite **finie** quand $x \to a$, notée $f'(a)$. De façon équivalente : $$f(a + h) = f(a) + f'(a)\,h + o(h) \quad (h \to 0).$$ Dérivée à droite, à gauche : même chose avec $x \to a^+$ ou $x \to a^-$.`),
+      def(r`Dérivabilité`, r`$f$ est dérivable en $a$ si $\frac{f(x) - f(a)}{x - a}$ a une limite **finie** quand $x \to a$, notée $f'(a)$. De façon équivalente : $$f(a + h) = f(a) + f'(a)\,h + o(h) \quad (h \to 0).$$ On définit de même la dérivée à droite, avec $x \to a^+$, et la dérivée à gauche, avec $x \to a^-$.`),
       thm(r`Dérivable entraîne continue`, r`Une fonction dérivable en $a$ est continue en $a$. La réciproque est fausse : $|x|$ est continue en $0$, avec une dérivée à droite $1$ et une dérivée à gauche $-1$ ; elle n'est pas dérivable en $0$.`),
       thm(r`Composée et réciproque`, r`- $(g \circ f)'(a) = f'(a)\,g'(f(a))$.
 - Si $f$ est continue, strictement monotone sur un intervalle, dérivable en $a$ avec $f'(a) \ne 0$, alors $f^{-1}$ est dérivable en $b = f(a)$ et $$(f^{-1})'(b) = \frac{1}{f'(a)} = \frac{1}{f'(f^{-1}(b))}.$$`),
       ex(r`$\arcsin$ est la réciproque de $\sin$ sur $\left[-\frac\pi2, \frac\pi2\right]$ : $\arcsin'(x) = \frac{1}{\cos(\arcsin x)} = \frac{1}{\sqrt{1 - x^2}}$ pour $|x| < 1$. Si $f'(a) = 0$, la réciproque a une tangente verticale : $\sqrt[3]{x}$, réciproque de $x^3$, n'est pas dérivable en $0$.`),
     ], [
       vf(r`Une fonction continue en $a$ est dérivable en $a$.`, false,
-        r`$|x|$ en $0$ est le contre-exemple de référence : un point anguleux.`),
+        r`Le contre-exemple de référence est $|x|$ en $0$ : la courbe y a un point anguleux.`),
       qcm(r`Par la formule de la réciproque, la dérivée de $\arctan$ en $x$ est :`,
         [r`$\frac{1}{1 + x^2}$`, r`$\frac{1}{\cos^2 x}$`, r`$1 + x^2$`, r`$\frac{1}{\sqrt{1 - x^2}}$`],
-        r`$\tan' = 1 + \tan^2$, donc $\arctan'(x) = \frac{1}{1 + \tan^2(\arctan x)} = \frac{1}{1 + x^2}$. Le leurre $\frac{1}{\cos^2 x}$ est la dérivée de $\tan$ en $x$, pas celle de $\arctan$.`),
+        r`On sait que $\tan' = 1 + \tan^2$, donc $\arctan'(x) = \frac{1}{1 + \tan^2(\arctan x)} = \frac{1}{1 + x^2}$. Le leurre $\frac{1}{\cos^2 x}$ est la dérivée de $\tan$ en $x$, pas celle de $\arctan$.`),
       vf(r`$x \mapsto \sqrt[3]{x}$ est dérivable en $0$.`, false,
-        r`C'est la réciproque de $x^3$, dont la dérivée est nulle en $0$ : tangente verticale. Le taux $\frac{\sqrt[3]{x}}{x} = x^{-2/3}$ tend vers $+\infty$.`),
+        r`C'est la réciproque de $x^3$, dont la dérivée est nulle en $0$ : sa courbe a donc une tangente verticale. Le taux $\frac{\sqrt[3]{x}}{x} = x^{-2/3}$ tend vers $+\infty$.`),
     ]),
 
     etape(r`Rolle et les accroissements finis`, [
@@ -201,14 +201,15 @@ Exemple : $f(x) = x^n + x - 1$ sur $[0, 1]$ vaut $-1$ en $0$ et $1$ en $1$, et e
       fig(TAF),
       att(r`C'est faux pour les fonctions à valeurs **complexes**. $f(t) = e^{it}$ vérifie $f(0) = f(2\pi)$, mais $f'(t) = ie^{it}$ ne s'annule jamais. Pour les fonctions complexes, il ne reste que l'**inégalité** des accroissements finis (étape suivante).`),
       met(r`Rolle en cascade`, r`Si un polynôme réel $P$ a $n$ racines réelles distinctes, Rolle appliqué entre deux racines consécutives fournit $n - 1$ racines distinctes de $P'$. C'est l'argument clé pour les racines des polynômes de Legendre.`),
+      labo('accroissements-finis'),
     ], [
       vf(r`Le théorème de Rolle est vrai pour les fonctions à valeurs complexes.`, false,
         r`$e^{it}$ prend la même valeur en $0$ et en $2\pi$, mais sa dérivée ne s'annule pas.`),
       vf(r`Si un polynôme réel a trois racines réelles distinctes, sa dérivée a au moins deux racines réelles distinctes.`, true,
-        r`Rolle entre la première et la deuxième racine, puis entre la deuxième et la troisième : deux points distincts, dans des intervalles disjoints.`),
+        r`On applique le théorème de Rolle entre la première et la deuxième racine, puis entre la deuxième et la troisième. On obtient deux points distincts, car ils sont dans des intervalles disjoints.`),
       qcm(r`Les accroissements finis appliqués à $\sin$ entre $0$ et $x > 0$ donnent un $c \in ]0, x[$ tel que :`,
         [r`$\sin x = x\cos c$`, r`$\sin x = \cos c$`, r`$\sin x = x\sin c$`, r`$\sin x = c\cos x$`],
-        r`$\sin x - \sin 0 = \sin'(c)\,(x - 0) = x\cos c$. On en tire par exemple $\sin x \le x$.`),
+        r`L'égalité s'écrit $\sin x - \sin 0 = \sin'(c)\,(x - 0) = x\cos c$. Comme $\cos c \le 1$, on en tire par exemple $\sin x \le x$.`),
     ]),
 
     etape(r`Variations, inégalité des accroissements finis`, [
@@ -220,12 +221,12 @@ Exemple : $f(x) = x^n + x - 1$ sur $[0, 1]$ vaut $-1$ en $0$ et $1$ en $1$, et e
 - Strictement croissante n'entraîne pas $f' > 0 $ : $x^3$ est strictement croissante et $f'(0) = 0$.`),
       thm(r`Inégalité des accroissements finis`, r`Si $f$ est dérivable sur un intervalle $I$ et si $|f'| \le M$ sur $I$, alors $$|f(x) - f(y)| \le M\,|x - y| \quad \text{pour tous } x, y \in I :$$ $f$ est $M$-lipschitzienne. C'est vrai aussi pour $f$ à **valeurs complexes**.`),
       ex(r`$|\sin x - \sin y| \le |x - y|$, car $|\cos| \le 1$. Et $|e^{ib} - e^{ia}| \le |b - a|$ pour $a, b$ réels, car la dérivée de $t \mapsto e^{it}$ est de module $1$.`),
-      thm(r`Limite de la dérivée`, r`Si $f$ est continue sur $[a, b]$, dérivable sur $]a, b]$, et si $f'(x) \to \ell$ (finie) quand $x \to a^+$, alors $f$ est dérivable en $a$ et $f'(a) = \ell$. La preuve : accroissements finis sur $[a, x]$.`),
+      thm(r`Limite de la dérivée`, r`Si $f$ est continue sur $[a, b]$, dérivable sur $]a, b]$, et si $f'(x) \to \ell$ (finie) quand $x \to a^+$, alors $f$ est dérivable en $a$ et $f'(a) = \ell$. Pour le prouver, on applique le théorème des accroissements finis sur $[a, x]$, puis on fait tendre $x$ vers $a$.`),
     ], [
       vf(r`Si $f$ est dérivable et strictement croissante sur $\mathbb R$, alors $f' > 0$ sur $\mathbb R$.`, false,
         r`$x^3$ est strictement croissante mais sa dérivée s'annule en $0$. On a seulement $f' \ge 0$.`),
       vf(r`Si $f' = 0$ sur $\mathbb R^*$, alors $f$ est constante sur $\mathbb R^*$.`, false,
-        r`$\mathbb R^*$ n'est pas un intervalle : $f$ peut prendre une constante sur $]-\infty, 0[$ et une autre sur $]0, +\infty[$.`),
+        r`$\mathbb R^*$ n'est pas un intervalle : $f$ peut être égale à une constante sur $]-\infty, 0[$ et à une autre sur $]0, +\infty[$.`),
       qcm(r`$f$ est continue sur $[0, 1]$, dérivable sur $]0, 1]$, et $f'(x) \to 2$ quand $x \to 0^+$. Alors :`,
         [r`$f$ est dérivable en $0$ et $f'(0) = 2$`, r`$f$ n'est pas dérivable en $0$`, r`$f$ est dérivable en $0$ et $f'(0) = 0$`, r`on ne peut rien dire sur $f'(0)$`],
         r`C'est le théorème de la limite de la dérivée. La continuité de $f$ en $0$ est indispensable, et elle est donnée.`),
@@ -241,7 +242,7 @@ Exemple : $f(x) = x^n + x - 1$ sur $[0, 1]$ vaut $-1$ en $0$ et $1$ en $1$, et e
         r`$x^2\sin\frac1x$ (prolongée par $0$) est dérivable partout, mais sa dérivée n'est pas continue en $0$.`),
       qcm(r`La dérivée $n$-ième de $x \mapsto xe^x$ est :`,
         [r`$(x + n)e^x$`, r`$xe^x$`, r`$nxe^x$`, r`$(x + 1)^n e^x$`],
-        r`Leibniz : seuls deux termes restent, $x\,e^x$ et $\binom n1 \times 1 \times e^x$.`),
+        r`Dans la formule de Leibniz, seuls deux termes restent, car $x$ a une dérivée seconde nulle : ce sont $x\,e^x$ et $\binom n1 \times 1 \times e^x = ne^x$.`),
       vf(r`La composée de deux fonctions de classe $\mathcal C^k$ est de classe $\mathcal C^k$.`, true,
         r`C'est un résultat du programme ; il se démontre par récurrence sur $k$ avec la formule $(g \circ f)' = f' \times g' \circ f$.`),
     ]),
@@ -252,7 +253,7 @@ Exemple : $f(x) = x^n + x - 1$ sur $[0, 1]$ vaut $-1$ en $0$ et $1$ en $1$, et e
 
     etape(r`Comparer des fonctions au voisinage d'un point`, [
       def(r`Négligeable, équivalent`, r`Au voisinage de $a$ (réel ou infini), et pour $g$ qui ne s'annule pas près de $a$ (sauf peut-être en $a$) : $f = o(g)$ si $\frac fg \to 0$ ; $f \sim g$ si $\frac fg \to 1$. Ce sont les mêmes notions que pour les suites, et les mêmes règles : on multiplie et on divise les équivalents, on ne les **additionne** pas, on ne les **compose** pas.`),
-      thm(r`Équivalents usuels en $0$`, r`$$\sin x \sim x, \quad \tan x \sim x, \quad \arctan x \sim x, \quad \ln(1 + x) \sim x, \quad e^x - 1 \sim x,$$ $$1 - \cos x \sim \frac{x^2}{2}, \qquad (1 + x)^\alpha - 1 \sim \alpha x.$$`),
+      thm(r`Équivalents usuels en $0$`, r`$$\sin x \sim x, \quad \tan x \sim x, \quad \arctan x \sim x, \quad \ln(1 + x) \sim x, \quad e^x - 1 \sim x,$$ $$1 - \cos x \sim \frac{x^2}{2}, \qquad (1 + x)^\alpha - 1 \sim \alpha x \quad (\alpha \ne 0).$$`),
       met(r`En un point $a \ne 0$`, r`On se ramène en $0$ en posant $x = a + h$. Par exemple, en $1$ : $\ln x = \ln(1 + h)$ avec $h = x - 1 \to 0$, donc $\ln x \sim x - 1$.`),
       att(r`Le terme qui domine dépend du point. En $0$, $x + x^2 \sim x$ (le plus petit exposant gagne) ; en $+\infty$, $x + x^2 \sim x^2$ (le plus grand gagne).`),
     ], [
@@ -260,9 +261,9 @@ Exemple : $f(x) = x^n + x - 1$ sur $[0, 1]$ vaut $-1$ en $0$ et $1$ en $1$, et e
         [r`$x - 1$`, r`$x$`, r`$1$`, r`$\frac1x$`],
         r`On pose $h = x - 1 \to 0$ : $\ln(1 + h) \sim h$. Les autres choix ne tendent pas vers $0$, alors que $\ln x \to 0$.`),
       vf(r`$x + x^2 \sim x$ quand $x \to 0$.`, true,
-        r`$\frac{x + x^2}{x} = 1 + x \to 1$.`),
+        r`Le quotient $\frac{x + x^2}{x} = 1 + x$ tend vers $1$ quand $x \to 0$.`),
       vf(r`$x + x^2 \sim x^2$ quand $x \to 0$.`, false,
-        r`C'est vrai en $+\infty$. En $0$, $\frac{x + x^2}{x^2} = \frac1x + 1$ explose.`),
+        r`C'est vrai en $+\infty$. En $0$, le quotient $\frac{x + x^2}{x^2} = \frac1x + 1$ n'est pas borné, donc il ne tend pas vers $1$.`),
     ]),
 
     etape(r`Les trois formules de Taylor`, [
@@ -270,15 +271,15 @@ Exemple : $f(x) = x^n + x - 1$ sur $[0, 1]$ vaut $-1$ en $0$ et $1$ en $1$, et e
       thm(r`Taylor-Young : une information locale`, r`Si $f$ est de classe $\mathcal C^n$ (il suffit même $n$ fois dérivable en $a$) : $$f(x) = T_n(x) + o\left((x - a)^n\right) \quad (x \to a).$$ C'est l'outil des **limites** et des **développements limités**. Il ne dit rien sur la taille de l'erreur pour un $x$ donné.`),
       thm(r`Taylor-Lagrange : une majoration`, r`Si $f$ est de classe $\mathcal C^{n+1}$ sur un intervalle $I$ contenant $a$ et $x$, et si $|f^{(n+1)}| \le M$ sur $I$ : $$|f(x) - T_n(x)| \le \frac{M\,|x - a|^{n+1}}{(n + 1)!}.$$ C'est l'outil des **inégalités** et des **erreurs d'approximation**.`),
       thm(r`Reste intégral : une égalité exacte`, r`Si $f$ est de classe $\mathcal C^{n+1}$ sur $I$ : $$f(x) = T_n(x) + \int_a^x \frac{(x - t)^n}{n!}\,f^{(n+1)}(t)\,\mathrm dt.$$ C'est le plus précis : il donne par exemple le **signe** de l'erreur. On le démontre par intégrations par parties successives.`),
-      ex(r`$e^x = \lim_n \sum_{k=0}^n \frac{x^k}{k!}$ pour tout réel $x$. Taylor-Lagrange en $a = 0$, avec $M = e^{|x|}$ : $$\left|e^x - \sum_{k=0}^n \frac{x^k}{k!}\right| \le \frac{e^{|x|}\,|x|^{n+1}}{(n + 1)!} \to 0.$$`),
+      ex(r`$e^x = \lim_n \sum_{k=0}^n \frac{x^k}{k!}$ pour tout réel $x$. On applique Taylor-Lagrange en $a = 0$, avec $M = e^{|x|}$, car toutes les dérivées de $\exp$ valent $\exp$ : $$\left|e^x - \sum_{k=0}^n \frac{x^k}{k!}\right| \le \frac{e^{|x|}\,|x|^{n+1}}{(n + 1)!} \to 0.$$`),
     ], [
       qcm(r`Pour montrer que $e^x = \sum_{k=0}^{+\infty} \frac{x^k}{k!}$ pour **tout** réel $x$, on utilise :`,
         [r`une formule globale : Taylor-Lagrange ou le reste intégral`, r`Taylor-Young`, r`le théorème de Rolle`, r`le théorème des valeurs intermédiaires`],
         r`Il faut contrôler l'erreur pour un $x$ fixé, même loin de $0$, quand $n \to +\infty$. Taylor-Young ne parle que de $x \to 0$, à $n$ fixé.`),
       vf(r`Taylor-Young donne une majoration de l'erreur $|f(x) - T_n(x)|$ sur tout un intervalle.`, false,
-        r`Il ne dit que : l'erreur est négligeable devant $(x - a)^n$ quand $x \to a$. Pour une majoration chiffrée, c'est Taylor-Lagrange.`),
+        r`Cette formule dit seulement que l'erreur est négligeable devant $(x - a)^n$ quand $x \to a$. Pour une majoration chiffrée, c'est Taylor-Lagrange.`),
       vf(r`Pour tout réel $x$, $|\sin x - x| \le \frac{|x|^3}{6}$.`, true,
-        r`Taylor-Lagrange à l'ordre $2$ en $0$ : $T_2(x) = x$ (car $\sin''(0) = 0$), et $|\sin'''| \le 1$, d'où l'erreur au plus $\frac{|x|^3}{3!}$.`),
+        r`On applique Taylor-Lagrange à l'ordre $2$ en $0$. On a $T_2(x) = x$, car $\sin''(0) = 0$, et $|\sin'''| \le 1$, donc l'erreur est au plus $\frac{|x|^3}{3!}$.`),
     ]),
 
     etape(r`Développements limités usuels et opérations`, [
@@ -290,15 +291,16 @@ Exemple : $f(x) = x^n + x - 1$ sur $[0, 1]$ vaut $-1$ en $0$ et $1$ en $1$, et e
 Exemple : $e^{\sin x}$ à l'ordre $3$. Avec $u = \sin x = x - \frac{x^3}{6} + o(x^3)$ : $$e^u = 1 + u + \frac{u^2}{2} + \frac{u^3}{6} + o(u^3) = 1 + x + \frac{x^2}{2} + o(x^3),$$ les termes en $x^3$ se compensant ($-\frac16 + \frac16$).`),
       ex(r`$\lim_{x \to 0}\left(\frac{1}{\sin^2 x} - \frac{1}{x^2}\right) = \frac13$. En effet $\sin^2 x = x^2\left(1 - \frac{x^2}{3} + o(x^2)\right)$, donc $\frac{1}{\sin^2 x} = \frac{1}{x^2}\left(1 + \frac{x^2}{3} + o(x^2)\right) = \frac{1}{x^2} + \frac13 + o(1)$.`),
       att(r`Un développement limité à l'ordre $2$ n'entraîne pas la dérivabilité seconde. $x^3\sin\frac1x$ (prolongée par $0$) vérifie $f(x) = o(x^2)$, donc a un développement limité à l'ordre $2$ (nul), mais $f''(0)$ n'existe pas. L'ordre $1$, en revanche, équivaut à la dérivabilité.`),
+      labo('taylor'),
     ], [
       qcm(r`$\lim_{x \to 0} \dfrac{e^x - 1 - x}{x^2}$ vaut :`,
         [r`$\frac12$`, r`$0$`, r`$1$`, r`$+\infty$`],
-        r`$e^x - 1 - x = \frac{x^2}{2} + o(x^2)$.`),
+        r`Le développement limité de $e^x$ donne $e^x - 1 - x = \frac{x^2}{2} + o(x^2)$, et on divise par $x^2$.`),
       qcm(r`$\lim_{x \to 0} \dfrac{\sin x - x}{x^3}$ vaut :`,
         [r`$-\frac16$`, r`$\frac16$`, r`$0$`, r`$-\frac13$`],
-        r`$\sin x - x = -\frac{x^3}{6} + o(x^3)$. Le leurre $-\frac13$ vient du développement de $\arctan$ ou de $\tan$.`),
+        r`$\sin x - x = -\frac{x^3}{6} + o(x^3)$. Le leurre $-\frac13$ vient du développement de $\arctan$.`),
       vf(r`Si $f$ admet un développement limité à l'ordre $2$ en $0$, alors $f$ est deux fois dérivable en $0$.`, false,
-        r`$x^3\sin\frac1x$ est le contre-exemple : $o(x^2)$ en $0$, mais $f'$ n'est pas dérivable en $0$.`),
+        r`Le contre-exemple est $f(x) = x^3\sin\frac1x$, prolongée par $f(0) = 0$ : on a $f(x) = o(x^2)$ en $0$, mais $f'$ n'est pas dérivable en $0$.`),
     ]),
 
     etape(r`Étude locale et extremums`, [
@@ -310,15 +312,15 @@ Exemple : $e^{\sin x}$ à l'ordre $3$. Avec $u = \sin x = x - \frac{x^3}{6} + o(
 - $p$ impair : pas d'extremum, $f(x) - f(a)$ change de signe en $a$.
 
 Cas particulier : $f'(a) = 0$ et $f''(a) > 0$ donnent un minimum local strict. Le même raisonnement, appliqué à $f(x) - f(a) - f'(a)(x - a)$, donne la position de la courbe par rapport à sa tangente.`),
-      ex(r`$f(x) = \sin x - x = -\frac{x^3}{6} + o(x^3)$ : $f'(0) = 0$ mais l'exposant $3$ est impair, donc pas d'extremum en $0$. Et $\cos x - 1 + \frac{x^2}{2} = \frac{x^4}{24} + o(x^4)$ : minimum local strict en $0$.`),
+      ex(r`Pour $f(x) = \sin x - x = -\frac{x^3}{6} + o(x^3)$, on a $f'(0) = 0$, mais l'exposant $3$ est impair : il n'y a pas d'extremum en $0$. Au contraire, $\cos x - 1 + \frac{x^2}{2} = \frac{x^4}{24} + o(x^4)$ a un minimum local strict en $0$, car l'exposant $4$ est pair et le coefficient positif.`),
     ], [
       vf(r`Si $f'(a) = 0$, alors $f$ a un extremum local en $a$.`, false,
-        r`$x^3$ en $0$ : dérivée nulle, mais la fonction change de signe.`),
+        r`La fonction $x^3$ a une dérivée nulle en $0$, mais elle change de signe en $0$ : elle n'y a pas d'extremum.`),
       qcm(r`En $0$, la fonction $x \mapsto x^4$ :`,
         [r`a un minimum local strict, bien que $f''(0) = 0$`, r`n'a pas d'extremum, car $f''(0) = 0$`, r`a un maximum local`, r`a un point d'inflexion`],
         r`Le premier terme non nul est $x^4$, d'exposant pair et de coefficient positif. Le critère « $f''(a) > 0$ » est suffisant, pas nécessaire.`),
       vf(r`Si $f$ est dérivable sur $[0, 1]$ et atteint son minimum en $0$, alors $f'(0) = 0$.`, false,
-        r`$0$ est une extrémité, pas un point intérieur. On a seulement $f'(0) \ge 0$.`),
+        r`Le point $0$ est une extrémité, pas un point intérieur. On a seulement $f'(0) \ge 0$. Par exemple, $f(x) = x$ atteint son minimum en $0$ et $f'(0) = 1$.`),
     ]),
   ),
 
@@ -327,6 +329,7 @@ Cas particulier : $f'(a) = 0$ et $f''(a) > 0$ donnent un minimum local strict. L
 
     etape(r`Définition : la courbe sous ses cordes`, [
       p(r`Une fonction convexe a une courbe « en forme de bol » : quand on relie deux points de la courbe par un segment (une corde), la courbe reste en dessous de ce segment entre ces deux points.`),
+      labo('convexite'),
       def(r`Fonction convexe`, r`$f$ est convexe sur l'intervalle $I$ si, pour tous $x, y \in I$ et tout $\lambda \in [0, 1]$ : $$f(\lambda x + (1 - \lambda)y) \le \lambda f(x) + (1 - \lambda)f(y).$$ Cela revient à dire que l'**épigraphe** (la région au-dessus de la courbe) est convexe. $f$ est concave si $-f$ est convexe.`),
       thm(r`Inégalité des pentes`, r`$f$ est convexe si et seulement si, pour tout $a \in I$, la pente $x \mapsto \frac{f(x) - f(a)}{x - a}$ est croissante sur $I$ privé de $a$.`),
       fig(CONVEXE),
@@ -335,7 +338,7 @@ Cas particulier : $f'(a) = 0$ et $f''(a) > 0$ donnent un minimum local strict. L
       vf(r`$x \mapsto |x|$ est convexe sur $\mathbb R$.`, true,
         r`Sa courbe est un « V » : toute corde reste au-dessus. Elle n'est pas dérivable en $0$, ce qui n'empêche pas la convexité.`),
       vf(r`Le produit de deux fonctions convexes sur $\mathbb R$ est convexe.`, false,
-        r`$x$ (affine, donc convexe) et $x^2$ sont convexes, mais leur produit $x^3$ ne l'est pas sur $]-\infty, 0]$. La **somme** de fonctions convexes, elle, est convexe.`),
+        r`Les fonctions $x$ (affine, donc convexe) et $x^2$ sont convexes, mais leur produit $x^3$ ne l'est pas sur $]-\infty, 0]$. La **somme** de fonctions convexes, elle, est convexe.`),
       qcm(r`Laquelle de ces fonctions est concave sur $]0, +\infty[$ ?`,
         [r`$\ln$`, r`$\exp$`, r`$x \mapsto x^2$`, r`$x \mapsto \frac1x$`],
         r`$\ln'' (x) = -\frac{1}{x^2} < 0$. Les trois autres ont une dérivée seconde positive sur $]0, +\infty[$.`),
@@ -348,13 +351,15 @@ Cas particulier : $f'(a) = 0$ et $f''(a) > 0$ donnent un minimum local strict. L
 - la courbe est **au-dessus de chacune de ses tangentes** : $f(x) \ge f(a) + f'(a)(x - a)$ pour tous $a, x$.
 
 Si $f$ est deux fois dérivable : $f$ est convexe si et seulement si $f'' \ge 0$.`),
-      ex(r`$\exp'' = \exp > 0$ : convexe. $\ln''(x) = -\frac1{x^2} < 0$ : concave. $\sin'' = -\sin \le 0$ sur $[0, \pi]$ : $\sin$ est concave sur $[0, \pi]$.`),
-      ex(r`Une fonction convexe de classe $\mathcal C^1$ et majorée sur $\mathbb R$ est constante. Sinon, il y a un point $a$ où $f'(a) \ne 0$ ; la tangente en $a$ tend vers $+\infty$ d'un côté, et la courbe, au-dessus, aussi.`, r`Un argument type`),
+      ex(r`- $\exp'' = \exp > 0$, donc $\exp$ est convexe.
+- $\ln''(x) = -\frac1{x^2} < 0$, donc $\ln$ est concave.
+- $\sin'' = -\sin \le 0$ sur $[0, \pi]$, donc $\sin$ est concave sur $[0, \pi]$.`),
+      ex(r`Une fonction convexe de classe $\mathcal C^1$ et majorée sur $\mathbb R$ est constante. Sinon, il y a un point $a$ où $f'(a) \ne 0$ ; la tangente en $a$ tend vers $+\infty$ d'un côté, et la courbe, qui est au-dessus, aussi. C'est impossible, puisque la fonction est majorée.`, r`Un argument type`),
     ], [
       vf(r`Si $f$ est convexe et dérivable, alors $f(x) \ge f(a) + f'(a)(x - a)$ pour tous $a, x$.`, true,
-        r`C'est la position au-dessus des tangentes.`),
+        r`La fonction $x \mapsto f(a) + f'(a)(x - a)$ a pour courbe la tangente en $a$, et une fonction convexe est au-dessus de ses tangentes.`),
       vf(r`Une fonction convexe de classe $\mathcal C^1$ et majorée sur $\mathbb R$ est constante.`, true,
-        r`Une tangente non horizontale part vers $+\infty$ d'un côté, et la courbe reste au-dessus d'elle.`),
+        r`Une tangente non horizontale part vers $+\infty$ d'un côté, et la courbe reste au-dessus d'elle : la fonction ne serait pas majorée. Donc $f' = 0$ partout.`),
       qcm(r`La fonction $x \mapsto x^3$ :`,
         [r`est convexe sur $[0, +\infty[$ et concave sur $]-\infty, 0]$`, r`est convexe sur $\mathbb R$`, r`est concave sur $\mathbb R$`, r`n'est ni convexe ni concave sur aucun intervalle`],
         r`Sa dérivée seconde $6x$ est positive pour $x \ge 0$ et négative pour $x \le 0$. Le point $0$ est un point d'inflexion.`),
@@ -364,18 +369,18 @@ Si $f$ est deux fois dérivable : $f$ est convexe si et seulement si $f'' \ge 0$
       met(r`Inégalités de tangente`, r`Une fonction convexe est au-dessus de ses tangentes, une fonction concave en dessous. On obtient ainsi, en $0$ :
 - $e^x \ge 1 + x$ pour tout réel $x$ ;
 - $\ln(1 + x) \le x$ pour tout $x > -1$ ;
-- $\sin x \le x$ pour tout $x \ge 0$.`),
+- $\sin x \le x$ pour $x \in [0, \pi]$, où $\sin$ est concave. L'inégalité reste vraie pour $x > \pi$, car alors $\sin x \le 1 < x$.`),
       met(r`Inégalités de corde`, r`Une fonction concave est **au-dessus** de ses cordes. $\sin$ est concave sur $\left[0, \frac\pi2\right]$, et la corde entre $(0, 0)$ et $\left(\frac\pi2, 1\right)$ est la droite $y = \frac2\pi x$, d'où $$\sin x \ge \frac2\pi x \quad \text{sur } \left[0, \tfrac\pi2\right].$$`),
       thm(r`Inégalité de Jensen`, r`Si $f$ est convexe sur $I$, si $x_1, \dots, x_n \in I$ et si $\lambda_1, \dots, \lambda_n \ge 0$ avec $\sum \lambda_i = 1$ : $$f\left(\sum_{i=1}^n \lambda_i x_i\right) \le \sum_{i=1}^n \lambda_i f(x_i).$$`),
       ex(r`Inégalité arithmético-géométrique : $\ln$ est concave, donc Jensen (inversé) avec $\lambda_i = \frac1n$ donne $\ln\frac{x_1 + \dots + x_n}{n} \ge \frac{\ln x_1 + \dots + \ln x_n}{n}$. En passant à l'exponentielle : $$\sqrt[n]{x_1 \cdots x_n} \le \frac{x_1 + \dots + x_n}{n}.$$`),
     ], [
       vf(r`$e^x \ge 1 + x$ pour tout réel $x$.`, true,
-        r`$1 + x$ est la tangente en $0$ de la fonction convexe $\exp$.`),
+        r`La droite $y = 1 + x$ est la tangente en $0$ à la courbe de $\exp$, qui est convexe, donc au-dessus de ses tangentes.`),
       qcm(r`On a $\sin x \ge \frac2\pi x$ sur $\left[0, \frac\pi2\right]$ parce que :`,
         [r`$\sin$ est concave sur cet intervalle, donc au-dessus de sa corde`, r`$\sin$ est convexe sur cet intervalle`, r`$\sin$ est croissante sur cet intervalle`, r`$\sin x \le x$`],
         r`Pour une fonction concave, la courbe est au-dessus des cordes. La croissance ne suffit pas, et $\sin x \le x$ va dans l'autre sens.`),
       vf(r`L'inégalité arithmético-géométrique se déduit de la concavité de $\ln$.`, true,
-        r`Jensen pour la fonction concave $\ln$, avec des poids égaux à $\frac1n$, puis on passe à l'exponentielle, qui est croissante.`),
+        r`On applique Jensen à la fonction concave $\ln$, avec des poids égaux à $\frac1n$, puis on passe à l'exponentielle, qui est croissante.`),
     ]),
   ),
 
@@ -395,10 +400,10 @@ Si $f$ est deux fois dérivable : $f$ est convexe si et seulement si $f'' \ge 0$
         [r`$(1 + \ln x)\,x^x$`, r`$x \cdot x^{x-1}$`, r`$x^x\ln x$`, r`$x^x$`],
         r`On écrit $x^x = e^{x\ln x}$ et on dérive l'exposant : $\ln x + 1$. Le leurre $x \cdot x^{x-1}$ applique à tort la formule de $x^\alpha$ avec un exposant qui varie.`),
       vf(r`Une fonction continue $f : \mathbb R \to \mathbb R$ telle que $f(x + y) = f(x) + f(y)$ pour tous $x, y$ est de la forme $x \mapsto ax$.`, true,
-        r`Linéarité sur les rationnels, puis continuité et densité de $\mathbb Q$.`),
+        r`On montre d'abord que $f(q) = qf(1)$ pour tout rationnel $q$, puis on conclut pour tous les réels grâce à la continuité de $f$ et à la densité de $\mathbb Q$.`),
       qcm(r`Les fonctions continues $f : \mathbb R \to \mathbb R$ telles que $f(x + y) = f(x)f(y)$ sont :`,
         [r`la fonction nulle et les $x \mapsto e^{ax}$`, r`seulement $\exp$`, r`les $x \mapsto ax$`, r`les fonctions constantes`],
-        r`Si $f$ ne s'annule pas, $f = f\left(\frac x2\right)^2 > 0$ et $\ln f$ vérifie l'équation additive. Et la fonction nulle convient aussi.`),
+        r`Si $f$ s'annule en un point $x_0$, alors $f(x) = f(x_0)f(x - x_0) = 0$ pour tout $x$. Sinon, $f(x) = f\left(\frac x2\right)^2 > 0$, et $\ln f$ est continue et vérifie l'équation additive, donc $\ln f(x) = ax$.`),
     ]),
 
     etape(r`Fonctions hyperboliques`, [
@@ -419,9 +424,9 @@ Si $f$ est deux fois dérivable : $f$ est convexe si et seulement si $f'' \ge 0$
     ]),
 
     etape(r`Fonctions circulaires réciproques`, [
-      def(r`$\arcsin$, $\arccos$, $\arctan$`, r`- $\arcsin$ : réciproque de $\sin$ restreinte à $\left[-\frac\pi2, \frac\pi2\right]$ ; de $[-1, 1]$ dans $\left[-\frac\pi2, \frac\pi2\right]$.
-- $\arccos$ : réciproque de $\cos$ restreinte à $[0, \pi]$ ; de $[-1, 1]$ dans $[0, \pi]$.
-- $\arctan$ : réciproque de $\tan$ restreinte à $\left]-\frac\pi2, \frac\pi2\right[$ ; de $\mathbb R$ dans $\left]-\frac\pi2, \frac\pi2\right[$.`),
+      def(r`$\arcsin$, $\arccos$, $\arctan$`, r`- $\arcsin$ est la réciproque de $\sin$ restreinte à $\left[-\frac\pi2, \frac\pi2\right]$. Elle va de $[-1, 1]$ dans $\left[-\frac\pi2, \frac\pi2\right]$.
+- $\arccos$ est la réciproque de $\cos$ restreinte à $[0, \pi]$. Elle va de $[-1, 1]$ dans $[0, \pi]$.
+- $\arctan$ est la réciproque de $\tan$ restreinte à $\left]-\frac\pi2, \frac\pi2\right[$. Elle va de $\mathbb R$ dans $\left]-\frac\pi2, \frac\pi2\right[$.`),
       thm(r`Dérivées`, r`$$\arcsin'(x) = \frac{1}{\sqrt{1 - x^2}}, \qquad \arccos'(x) = -\frac{1}{\sqrt{1 - x^2}} \quad (|x| < 1), \qquad \arctan'(x) = \frac{1}{1 + x^2}.$$`),
       att(r`$\arcsin(\sin x) = x$ seulement pour $x \in \left[-\frac\pi2, \frac\pi2\right]$. Par exemple, $\arcsin(\sin \pi) = \arcsin 0 = 0$, et non $\pi$. Dans l'autre sens, $\sin(\arcsin y) = y$ est toujours vrai pour $y \in [-1, 1]$.`),
       thm(r`Deux relations à connaître`, r`- $\arcsin x + \arccos x = \frac\pi2$ pour $x \in [-1, 1]$.

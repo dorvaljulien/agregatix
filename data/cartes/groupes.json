@@ -3,19 +3,19 @@
     "id": "groupes-vf-01", "ch": "groupes", "type": "vf",
     "enonce": "Soit $g$ un élément d'un groupe et $k \\ge 1$ un entier tel que $g^k = e$. Alors $g$ est d'ordre $k$.",
     "reponse": false,
-    "explication": "On a seulement : l'ordre de $g$ **divise** $k$. Contre-exemple : dans $(\\mathbb C^*, \\times)$, $(-1)^4 = 1$ mais $-1$ est d'ordre $2$. Pour conclure que l'ordre vaut $k$, il faut aussi vérifier la minimalité."
+    "explication": "On peut seulement dire que l'ordre de $g$ **divise** $k$. Par exemple, dans $(\\mathbb C^*, \\times)$, on a $(-1)^4 = 1$, mais $-1$ est d'ordre $2$. Pour conclure que l'ordre vaut $k$, il faut aussi vérifier qu'aucun exposant plus petit ne convient."
   },
   {
     "id": "groupes-vf-02", "ch": "groupes", "type": "vf",
     "enonce": "Soit $g$ un élément d'un groupe et $n \\ge 2$ un entier tels que $g^n = e$ et $g^{n/p} \\ne e$ pour tout nombre premier $p$ divisant $n$. Alors $g$ est d'ordre $n$.",
     "reponse": true,
-    "explication": "L'ordre $d$ de $g$ divise $n$. Si $d < n$, un nombre premier $p$ divise $\\frac nd$, donc $d$ divise $\\frac np$ et $g^{n/p} = e$ : contradiction. C'est la façon économique de vérifier la minimalité."
+    "explication": "Comme $g^n = e$, l'ordre $d$ de $g$ divise $n$. Si $d < n$, un nombre premier $p$ divise $\\frac nd$, donc $\\frac np$ est un multiple de $d$ et $g^{n/p} = e$, ce qui contredit l'hypothèse. Cette méthode est la plus économique pour vérifier la minimalité."
   },
   {
     "id": "groupes-vf-03", "ch": "groupes", "type": "vf",
     "enonce": "Dans un groupe, si $g$ et $h$ sont d'ordres finis $a$ et $b$ premiers entre eux, alors $gh$ est d'ordre $ab$.",
     "reponse": false,
-    "explication": "Il faut que $g$ et $h$ commutent. Contre-exemple dans $\\mathfrak S_3$ : $(1\\,2)$ est d'ordre $2$, $(1\\,2\\,3)$ d'ordre $3$, mais leur produit est une transposition, d'ordre $2$ (et $\\mathfrak S_3$ n'a d'ailleurs aucun élément d'ordre $6$). Si $gh = hg$, le résultat est vrai."
+    "explication": "Il faut que $g$ et $h$ commutent. Dans $\\mathfrak S_3$, $(1\\,2)$ est d'ordre $2$ et $(1\\,2\\,3)$ est d'ordre $3$, mais leur produit est une transposition, d'ordre $2$. D'ailleurs, $\\mathfrak S_3$ n'a aucun élément d'ordre $6$. Si $gh = hg$, le résultat est vrai."
   },
   {
     "id": "groupes-vf-04", "ch": "groupes", "type": "vf",
@@ -27,7 +27,7 @@
     "id": "groupes-vf-05", "ch": "groupes", "type": "vf",
     "enonce": "Si $G$ est un groupe fini et $d$ un diviseur de $|G|$, alors $G$ possède un sous-groupe d'ordre $d$.",
     "reponse": false,
-    "explication": "La réciproque du théorème de Lagrange est fausse. Contre-exemple : $\\mathfrak A_4$, d'ordre $12$, n'a pas de sous-groupe $H$ d'ordre $6$. Sinon $H$ serait d'indice $2$, donc contiendrait tous les carrés ; or chaque 3-cycle $c$ est un carré ($c = (c^2)^2$), et il y a $8 > 6$ 3-cycles. C'est vrai pour un groupe cyclique."
+    "explication": "La réciproque du théorème de Lagrange est fausse. Le groupe $\\mathfrak A_4$, d'ordre $12$, n'a pas de sous-groupe d'ordre $6$. Un tel sous-groupe $H$ serait d'indice $2$, donc distingué, et le quotient d'ordre $2$ montre que $H$ contiendrait tous les carrés. Or chaque 3-cycle $c$ est un carré, car $c = (c^2)^2$, et il y a huit 3-cycles : c'est trop pour $H$. L'énoncé est vrai pour un groupe cyclique."
   },
   {
     "id": "groupes-vf-06", "ch": "groupes", "type": "vf",
@@ -45,13 +45,13 @@
     "id": "groupes-vf-08", "ch": "groupes", "type": "vf",
     "enonce": "Pour tout corps commutatif $K$ et tout $n \\ge 1$, le groupe quotient $GL_n(K)/SL_n(K)$ est isomorphe à $(K^*, \\times)$.",
     "reponse": true,
-    "explication": "Le déterminant est un morphisme de $GL_n(K)$ dans $K^*$, de noyau $SL_n(K)$, et surjectif : $\\det \\mathrm{diag}(\\lambda, 1, \\dots, 1) = \\lambda$. Le théorème d'isomorphisme conclut."
+    "explication": "Le déterminant est un morphisme de $GL_n(K)$ dans $K^*$, de noyau $SL_n(K)$. Il est surjectif, car $\\mathrm{diag}(\\lambda, 1, \\dots, 1)$ a pour déterminant $\\lambda$. Le théorème d'isomorphisme permet de conclure."
   },
   {
     "id": "groupes-vf-09", "ch": "groupes", "type": "vf",
     "enonce": "Si $H$ est un sous-groupe distingué de $K$ et $K$ un sous-groupe distingué de $G$, alors $H$ est distingué dans $G$.",
     "reponse": false,
-    "explication": "La relation « est distingué dans » n'est pas transitive. Dans $\\mathfrak A_4$, $K = \\{\\mathrm{id}, (1\\,2)(3\\,4), (1\\,3)(2\\,4), (1\\,4)(2\\,3)\\}$ est distingué, $H = \\{\\mathrm{id}, (1\\,2)(3\\,4)\\}$ est distingué dans $K$ (abélien), mais en composant de droite à gauche, $(1\\,2\\,3)(1\\,2)(3\\,4)(1\\,2\\,3)^{-1} = (2\\,3)(1\\,4) \\notin H$."
+    "explication": "La relation « est distingué dans » n'est pas transitive. Dans $\\mathfrak A_4$, le sous-groupe $K = \\{\\mathrm{id}, (1\\,2)(3\\,4), (1\\,3)(2\\,4), (1\\,4)(2\\,3)\\}$ est distingué. Comme $K$ est abélien, $H = \\{\\mathrm{id}, (1\\,2)(3\\,4)\\}$ est distingué dans $K$. Mais $H$ n'est pas distingué dans $\\mathfrak A_4$ : en composant de droite à gauche, $(1\\,2\\,3)(1\\,2)(3\\,4)(1\\,2\\,3)^{-1} = (2\\,3)(1\\,4) \\notin H$."
   },
   {
     "id": "groupes-vf-10", "ch": "groupes", "type": "vf",
@@ -63,19 +63,19 @@
     "id": "groupes-vf-11", "ch": "groupes", "type": "vf",
     "enonce": "Pour $n \\ge 2$, le groupe $\\mathfrak S_n$ est engendré par les transpositions $(1\\,k)$, $2 \\le k \\le n$.",
     "reponse": true,
-    "explication": "Les transpositions engendrent $\\mathfrak S_n$, et pour $i \\ne j$ distincts de $1$ on a $(i\\,j) = (1\\,i)(1\\,j)(1\\,i)$."
+    "explication": "On sait que les transpositions engendrent $\\mathfrak S_n$. Il suffit donc d'écrire chacune d'elles avec les $(1\\,k)$ : pour $i \\ne j$ distincts de $1$, on a $(i\\,j) = (1\\,i)(1\\,j)(1\\,i)$."
   },
   {
     "id": "groupes-vf-12", "ch": "groupes", "type": "vf",
     "enonce": "Dans un plan affine réel, la composée de deux homothéties de rapports non nuls est une homothétie.",
     "reponse": false,
-    "explication": "Si le produit des rapports vaut $1$, la partie linéaire est l'identité : c'est une translation. Avec $A \\ne B$, $h_{A,2} \\circ h_{B,1/2}$ envoie tout point $M$ sur $M + \\overrightarrow{AB}$ : c'est une translation non triviale. Le bon énoncé : la composée est une homothétie ou une translation."
+    "explication": "Si le produit des rapports vaut $1$, la partie linéaire de la composée est l'identité : c'est une translation. Par exemple, avec $A \\ne B$, $h_{A,2} \\circ h_{B,1/2}$ envoie tout point $M$ sur $M + \\overrightarrow{AB}$ : c'est une translation qui n'est pas l'identité. En général, la composée est une homothétie ou une translation."
   },
   {
     "id": "groupes-vf-13", "ch": "groupes", "type": "vf",
     "enonce": "Deux permutations de $\\mathfrak S_n$ sont conjuguées dans $\\mathfrak S_n$ si et seulement si leurs décompositions en cycles à supports disjoints comportent, pour chaque longueur, le même nombre de cycles.",
     "reponse": true,
-    "explication": "Clé : $\\sigma (a_1\\,\\dots\\,a_k) \\sigma^{-1} = (\\sigma(a_1)\\,\\dots\\,\\sigma(a_k))$, donc la conjugaison conserve le type. Réciproquement, si deux permutations ont même type, on construit $\\sigma$ en envoyant les éléments des cycles de l'une sur ceux de l'autre, dans l'ordre (points fixes compris)."
+    "explication": "Tout repose sur la formule $\\sigma (a_1\\,\\dots\\,a_k) \\sigma^{-1} = (\\sigma(a_1)\\,\\dots\\,\\sigma(a_k))$, qui montre que la conjugaison conserve les longueurs des cycles. Réciproquement, si deux permutations ont les mêmes longueurs de cycles, on construit $\\sigma$ en envoyant les éléments des cycles de l'une sur ceux de l'autre, dans l'ordre (points fixes compris)."
   },
   {
     "id": "groupes-vf-14", "ch": "groupes", "type": "vf",
@@ -129,7 +129,7 @@
       "$\\dfrac{|G|}{r}$"
     ],
     "bonne": 0,
-    "explication": "$X$ est réunion disjointe des orbites, et $|\\mathrm{Orb}(x)| = \\frac{|G|}{|\\mathrm{Stab}(x)|}$ car $g\\,\\mathrm{Stab}(x) \\mapsto g \\cdot x$ est une bijection des classes à gauche sur l'orbite. Les orbites n'ont pas toutes le cardinal de $G$ : penser à un point fixe."
+    "explication": "$X$ est la réunion disjointe des orbites. De plus, $|\\mathrm{Orb}(x)| = \\frac{|G|}{|\\mathrm{Stab}(x)|}$, car $g\\,\\mathrm{Stab}(x) \\mapsto g \\cdot x$ est une bijection des classes à gauche sur l'orbite. Les orbites n'ont pas toutes le cardinal de $G$ : celle d'un point fixe, par exemple, n'a qu'un élément."
   },
   {
     "id": "groupes-qcm-05", "ch": "groupes", "type": "qcm",
@@ -177,7 +177,7 @@
       "$u \\circ u = \\mathrm{id}_E$"
     ],
     "bonne": 0,
-    "explication": "$-u \\in SO(E)$ est une rotation, donc fixe un vecteur non nul $x$ : $u(x) = -x$. Contre-exemples aux leurres : $u = -\\mathrm{id}_E$ n'est pas une réflexion et n'a pas la valeur propre $1$ ; la composée d'un quart de tour et de la réflexion orthogonale à son axe vérifie $u \\circ u \\ne \\mathrm{id}_E$."
+    "explication": "En dimension $3$, $\\det(-u) = (-1)^3 \\det u = 1$, donc $-u$ est une rotation. Elle fixe un vecteur non nul $x$, et alors $u(x) = -x$. Les autres choix sont faux : $u = -\\mathrm{id}_E$ n'est pas une réflexion et n'a pas la valeur propre $1$, et la composée d'un quart de tour et de la réflexion orthogonale à son axe vérifie $u \\circ u \\ne \\mathrm{id}_E$."
   },
   {
     "id": "groupes-err-01", "ch": "groupes", "type": "erreur",
@@ -188,7 +188,7 @@
       "Donc $\\bar 8$ est d'ordre $6$."
     ],
     "fausse": 2,
-    "explication": "$6 \\cdot \\bar 8 = \\bar 0$ montre seulement que l'ordre divise $6$ : il manque la minimalité. Ici $3 \\cdot \\bar 8 = \\overline{24} = \\bar 0$ alors que $\\bar 8 \\ne \\bar 0$ et $2 \\cdot \\bar 8 = \\bar 4 \\ne \\bar 0$ : l'ordre est $3 = \\frac{12}{8 \\wedge 12}$."
+    "explication": "L'égalité $6 \\cdot \\bar 8 = \\bar 0$ montre seulement que l'ordre divise $6$ : il reste à chercher si un entier plus petit convient. Ici $3 \\cdot \\bar 8 = \\overline{24} = \\bar 0$, alors que $\\bar 8 \\ne \\bar 0$ et $2 \\cdot \\bar 8 = \\bar 4 \\ne \\bar 0$. L'ordre est donc $3 = \\frac{12}{8 \\wedge 12}$."
   },
   {
     "id": "groupes-err-02", "ch": "groupes", "type": "erreur",
@@ -199,7 +199,7 @@
       "Donc $H = \\{\\mathrm{id}, a, b, ab\\}$ est d'ordre $4$."
     ],
     "fausse": 2,
-    "explication": "Rien ne dit que cet ensemble est stable par produit : il contient aussi $ba$, l'autre 3-cycle. D'ailleurs $4$ ne divise pas $6$ (Lagrange). Correctement : $|H| \\ge 4$ et $|H|$ divise $6$, donc $H = \\mathfrak S_3$."
+    "explication": "Rien ne dit que cet ensemble est stable par produit : $H$ contient aussi $ba$, qui est l'autre 3-cycle. D'ailleurs, un sous-groupe d'ordre $4$ est impossible, car $4$ ne divise pas $6$ (Lagrange). Le bon raisonnement est le suivant : $|H| \\ge 4$ et $|H|$ divise $6$, donc $|H| = 6$ et $H = \\mathfrak S_3$."
   },
   {
     "id": "groupes-err-03", "ch": "groupes", "type": "erreur",
@@ -210,7 +210,7 @@
       "Elle induit donc un morphisme $\\varphi : \\mathbb Z/4\\mathbb Z \\to \\mathbb Z/6\\mathbb Z$, $\\bar k \\mapsto \\dot k$."
     ],
     "fausse": 2,
-    "explication": "$\\psi$ passe au quotient par $4\\mathbb Z$ si et seulement si $4\\mathbb Z \\subset \\ker \\psi = 6\\mathbb Z$, ce qui est faux : $\\bar 0 = \\bar 4$ mais $\\dot 0 \\ne \\dot 4$, donc $\\varphi$ n'est pas bien définie. Il faut partir de $k \\mapsto \\dot{(3k)}$, de noyau $2\\mathbb Z \\supset 4\\mathbb Z$."
+    "explication": "$\\psi$ passe au quotient par $4\\mathbb Z$ si et seulement si $4\\mathbb Z \\subset \\ker \\psi = 6\\mathbb Z$, ce qui est faux. En effet, $\\bar 0 = \\bar 4$ mais $\\dot 0 \\ne \\dot 4$, donc $\\varphi$ n'est pas bien définie. Il faut partir de $k \\mapsto \\dot{(3k)}$ : son noyau est $2\\mathbb Z$, qui contient bien $4\\mathbb Z$."
   },
   {
     "id": "groupes-err-04", "ch": "groupes", "type": "erreur",
@@ -221,7 +221,7 @@
       "Donc $gh = hg$."
     ],
     "fausse": 2,
-    "explication": "$gh \\in Hg$ donne seulement $gh = h'g$ pour un certain $h' \\in H$, en général différent de $h$. Contre-exemple : $\\mathfrak A_3$ est distingué dans $\\mathfrak S_3$, mais $(1\\,2)(1\\,2\\,3)$ et $(1\\,2\\,3)(1\\,2)$ sont deux transpositions distinctes."
+    "explication": "De $gh \\in Hg$, on tire seulement $gh = h'g$ pour un certain $h' \\in H$, en général différent de $h$. Par exemple, $\\mathfrak A_3$ est distingué dans $\\mathfrak S_3$, mais $(1\\,2)(1\\,2\\,3)$ et $(1\\,2\\,3)(1\\,2)$ sont deux transpositions distinctes."
   },
   {
     "id": "groupes-err-05", "ch": "groupes", "type": "erreur",
@@ -233,7 +233,7 @@
       "Donc $\\sigma$ est d'ordre $4 \\times 2 = 8$."
     ],
     "fausse": 3,
-    "explication": "Pour des cycles disjoints, $\\sigma^m = \\mathrm{id}$ si et seulement si $m$ est multiple de chaque longueur : l'ordre est le PPCM, ici $4$. D'ailleurs $\\sigma^4 = (1\\,2\\,3\\,4)^4 (5\\,6)^4 = \\mathrm{id}$."
+    "explication": "Pour des cycles disjoints, $\\sigma^m = \\mathrm{id}$ si et seulement si $m$ est multiple de chaque longueur. L'ordre est donc le PPCM des longueurs, ici $\\mathrm{ppcm}(4, 2) = 4$. On vérifie : $\\sigma^4 = (1\\,2\\,3\\,4)^4 (5\\,6)^4 = \\mathrm{id}$."
   },
   {
     "id": "groupes-err-06", "ch": "groupes", "type": "erreur",
@@ -245,7 +245,7 @@
       "Seules les rotations d'axe la grande diagonale issue de $A$ conviennent, donc $|\\mathrm{Stab}(A)| = 3$ et $|G| = 8 \\times 3 = 24$."
     ],
     "fausse": 3,
-    "explication": "Le stabilisateur contient aussi des réflexions : le plan contenant la grande diagonale issue de $A$ et un voisin $B$ fixe $A$ et $B$ et échange les deux autres voisins. Toutes les permutations des voisins sont réalisées : $|\\mathrm{Stab}(A)| = 6$ et $|G| = 48$. Le nombre $24$ est l'ordre du sous-groupe des déplacements."
+    "explication": "Le stabilisateur contient aussi des réflexions. Prenons le plan qui contient la grande diagonale issue de $A$ et un voisin $B$ de $A$ : la réflexion par rapport à ce plan fixe $A$ et $B$ et échange les deux autres voisins. Toutes les permutations des trois voisins sont donc réalisées : $|\\mathrm{Stab}(A)| = 6$ et $|G| = 8 \\times 6 = 48$. Le nombre $24$ est l'ordre du sous-groupe des déplacements."
   },
   {
     "id": "groupes-piste-01", "ch": "groupes", "type": "piste",
@@ -255,7 +255,7 @@
         "titre": "Théorème de Lagrange appliqué à $\\langle g \\rangle$",
         "info": "Si $H$ est un sous-groupe d'un groupe fini $G$, alors $|H|$ divise $|G|$. L'ordre d'un élément $g$ est le cardinal du sous-groupe $\\langle g \\rangle$ qu'il engendre, et $g^m = e$ si et seulement si cet ordre divise $m$.",
         "verdict": "bon",
-        "retour": "L'ordre $d$ de $g$ divise $n$, et $g^n = (g^d)^{n/d} = e$. Deux lignes."
+        "retour": "L'ordre $d$ de $g$ divise $n$, et $g^n = (g^d)^{n/d} = e$. La preuve tient en deux lignes."
       },
       {
         "titre": "Produit de tous les éléments",
@@ -369,7 +369,7 @@
         "retour": "Il faudrait connaître les classes de conjugaison, donc déjà le groupe."
       }
     ],
-    "direction": "En composant des quarts de tour d'axes passant par les centres de faces opposées, on envoie un sommet sur n'importe quel autre : l'orbite a $8$ éléments. Un déplacement fixant un sommet $A$ fixe aussi le centre $O$ : c'est une rotation d'axe $(OA)$, qui permute circulairement les trois voisins de $A$ : $3$ éléments. D'où $|G| = 8 \\times 3 = 24$."
+    "direction": "En composant des quarts de tour d'axes passant par les centres de faces opposées, on envoie un sommet $A$ sur n'importe quel autre : son orbite a $8$ éléments. Un déplacement du groupe qui fixe $A$ fixe aussi le centre $O$ du cube, donc c'est une rotation d'axe $(OA)$. Elle permute circulairement les trois voisins de $A$, ce qui laisse $3$ possibilités : le stabilisateur a $3$ éléments. Donc $|G| = 8 \\times 3 = 24$."
   },
   {
     "id": "groupes-piste-05", "ch": "groupes", "type": "piste",
@@ -400,7 +400,7 @@
         "retour": "Aucune action naturelle ici ne fait apparaître $\\mathfrak A_n$ comme orbite ou stabilisateur sans connaître déjà la signature."
       }
     ],
-    "direction": "$\\mathfrak A_n = \\ker \\varepsilon$ est un sous-groupe distingué. Comme $\\varepsilon((1\\,2)) = -1$, $\\varepsilon$ est surjective, donc $\\mathfrak S_n / \\mathfrak A_n \\simeq \\{-1, 1\\}$ et $|\\mathfrak A_n| = \\frac{n!}{2}$."
+    "direction": "$\\mathfrak A_n = \\ker \\varepsilon$ est un sous-groupe distingué, car c'est le noyau d'un morphisme. Comme $\\varepsilon((1\\,2)) = -1$, $\\varepsilon$ est surjective, donc $\\mathfrak S_n / \\mathfrak A_n \\simeq \\{-1, 1\\}$. En comparant les cardinaux, on obtient $|\\mathfrak A_n| = \\frac{n!}{2}$."
   },
   {
     "id": "groupes-piste-06", "ch": "groupes", "type": "piste",
@@ -416,7 +416,7 @@
         "titre": "Calculer l'ordre de $\\bar k$",
         "info": "Dans $\\mathbb Z/n\\mathbb Z$, l'ordre de $\\bar k$ est $\\frac{n}{k \\wedge n}$. Un élément d'un groupe fini d'ordre $n$ l'engendre si et seulement s'il est d'ordre $n$.",
         "verdict": "bon",
-        "retour": "Il faut d'abord établir la formule de l'ordre (via $n \\mid mk \\iff \\frac{n}{d} \\mid m\\frac kd$, avec $d = k \\wedge n$), puis tout est immédiat."
+        "retour": "Il faut d'abord établir la formule de l'ordre. Avec $d = k \\wedge n$, $n$ divise $mk$ si et seulement si $\\frac nd$ divise $m\\frac kd$, donc si et seulement si $\\frac nd$ divise $m$ (théorème de Gauss). La conclusion est ensuite immédiate."
       },
       {
         "titre": "Théorème de Lagrange",
@@ -431,7 +431,7 @@
         "retour": "$n$ n'est pas supposé premier, et c'est un énoncé multiplicatif alors que le groupe est additif."
       }
     ],
-    "direction": "Si $uk + vn = 1$, alors $u \\cdot \\bar k = \\bar 1$, qui engendre tout. Réciproquement, si $\\bar 1 = u \\cdot \\bar k$, alors $n$ divise $uk - 1$ : on obtient une relation de Bézout, donc $k \\wedge n = 1$."
+    "direction": "Si $uk + vn = 1$, alors $u \\cdot \\bar k = \\bar 1$. Le sous-groupe engendré par $\\bar k$ contient donc $\\bar 1$, qui engendre $\\mathbb Z/n\\mathbb Z$. Réciproquement, si $\\bar k$ engendre le groupe, il existe $u$ tel que $\\bar 1 = u \\cdot \\bar k$. Alors $n$ divise $uk - 1$, ce qui donne une relation de Bézout, donc $k \\wedge n = 1$."
   },
   {
     "id": "groupes-piste-07", "ch": "groupes", "type": "piste",
@@ -452,8 +452,8 @@
       {
         "titre": "Déterminant et $SL_2$",
         "info": "$\\det : GL_2(K) \\to K^*$ est un morphisme surjectif de noyau $SL_2(K)$, donc $|GL_2(K)| = (|K| - 1)\\,|SL_2(K)|$ pour $K$ fini.",
-        "verdict": "impasse",
-        "retour": "On se ramène au cardinal de $SL_2(\\mathbb Z/p\\mathbb Z)$, qui n'est pas plus facile à obtenir directement."
+        "verdict": "possible",
+        "retour": "On se ramène au cardinal de $SL_2(\\mathbb Z/p\\mathbb Z)$, qu'il faut encore calculer. On y arrive en comptant, pour chaque première colonne non nulle, les $p$ secondes colonnes qui donnent un déterminant égal à $1$. C'est un détour par rapport au comptage des bases."
       },
       {
         "titre": "Théorème de Lagrange",
@@ -462,7 +462,7 @@
         "retour": "Une divisibilité ne donne pas un cardinal."
       }
     ],
-    "direction": "$|GL_2(\\mathbb Z/p\\mathbb Z)| = (p^2 - 1)(p^2 - p) = p(p-1)^2(p+1)$. Pour $p = 2$, on trouve $6$ : ce groupe est isomorphe à $\\mathfrak S_3$ (il permute les trois vecteurs non nuls)."
+    "direction": "Il y a $p^2 - 1$ choix pour la première colonne, qui doit être non nulle. La seconde doit être hors de la droite engendrée par la première, ce qui laisse $p^2 - p$ choix. Donc $|GL_2(\\mathbb Z/p\\mathbb Z)| = (p^2 - 1)(p^2 - p) = p(p-1)^2(p+1)$. Pour $p = 2$, on trouve $6$ : ce groupe est isomorphe à $\\mathfrak S_3$, car il permute les trois vecteurs non nuls."
   },
   {
     "id": "groupes-piste-08", "ch": "groupes", "type": "piste",
@@ -490,10 +490,10 @@
         "titre": "Le centre est distingué",
         "info": "Le centre d'un groupe est un sous-groupe distingué, noyau du morphisme $g \\mapsto i_g$ vers $\\mathrm{Aut}(G)$.",
         "verdict": "impasse",
-        "retour": "C'est vrai mais ne dit rien sur ses éléments."
+        "retour": "C'est vrai, mais cela ne dit rien sur les éléments du centre."
       }
     ],
-    "direction": "Les homothéties $\\lambda I_n$ commutent avec tout. Réciproquement, si $A$ est centrale, $A(I_n + E_{ij}) = (I_n + E_{ij})A$ donne $AE_{ij} = E_{ij}A$ pour tous $i \\ne j$, d'où $A$ diagonale à coefficients diagonaux égaux : $A = \\lambda I_n$ avec $\\lambda \\ne 0$."
+    "direction": "Les matrices $\\lambda I_n$ commutent avec toutes les matrices. Réciproquement, soit $A$ dans le centre. Pour $i \\ne j$, l'égalité $A(I_n + E_{ij}) = (I_n + E_{ij})A$ donne $AE_{ij} = E_{ij}A$. En comparant les coefficients, on obtient $a_{ki} = 0$ pour $k \\ne i$ et $a_{ii} = a_{jj}$. Donc $A$ est diagonale à coefficients diagonaux égaux : $A = \\lambda I_n$, avec $\\lambda \\ne 0$ car $A$ est inversible."
   },
   {
     "id": "groupes-piste-09", "ch": "groupes", "type": "piste",
@@ -524,7 +524,7 @@
         "retour": "$1 + i$ n'est pas réel : il y a une composante de rotation."
       }
     ],
-    "direction": "$f$ est une similitude directe avec $a = 1 + i \\ne 1$. Point fixe : $\\omega = \\frac{1}{1 - (1+i)} = i$. C'est la similitude de centre $i$, de rapport $|1+i| = \\sqrt 2$ et d'angle $\\frac{\\pi}{4}$."
+    "direction": "$f$ est une similitude directe avec $a = 1 + i \\ne 1$, donc elle a un unique point fixe. En résolvant $\\omega = (1+i)\\omega + 1$, on trouve $\\omega = \\frac{1}{1 - (1+i)} = -\\frac1i = i$. Ainsi $f$ est la similitude de centre $i$, de rapport $|1+i| = \\sqrt 2$ et d'angle $\\arg(1+i) = \\frac{\\pi}{4}$."
   },
   {
     "id": "groupes-piste-10", "ch": "groupes", "type": "piste",
@@ -555,7 +555,7 @@
         "retour": "Une translation non triviale n'a aucun point fixe, et deux homothéties de centres distincts n'en ont pas en commun."
       }
     ],
-    "direction": "Si $\\vec f = \\lambda\\,\\mathrm{id}$ : pour $\\lambda = 1$, $f$ est une translation ; pour $\\lambda \\ne 1$, $f$ a un unique point fixe $\\Omega$ et $f$ est l'homothétie de centre $\\Omega$ de rapport $\\lambda$. Donc $HT(E)$ est l'image réciproque du sous-groupe $\\{\\lambda\\,\\mathrm{id},\\ \\lambda \\ne 0\\}$ de $GL(\\vec E)$."
+    "direction": "Une translation a pour partie linéaire $\\mathrm{id}$, et une homothétie de rapport $\\lambda$ a pour partie linéaire $\\lambda\\,\\mathrm{id}$. Réciproquement, soit $f$ telle que $\\vec f = \\lambda\\,\\mathrm{id}$ avec $\\lambda \\ne 0$. Si $\\lambda = 1$, $f$ est une translation. Si $\\lambda \\ne 1$, $f$ a un unique point fixe $\\Omega$, et c'est l'homothétie de centre $\\Omega$ et de rapport $\\lambda$. Donc $HT(E)$ est l'image réciproque du sous-groupe $\\{\\lambda\\,\\mathrm{id},\\ \\lambda \\ne 0\\}$ de $GL(\\vec E)$."
   },
   {
     "id": "groupes-piste-11", "ch": "groupes", "type": "piste",
@@ -586,7 +586,7 @@
         "retour": "Sans connaître les classes de conjugaison, elle ne détermine pas $Z(G)$ ; et $D_n$ n'est pas un $p$-groupe en général."
       }
     ],
-    "direction": "$r^k$ commute avec $s$ si et seulement si $r^{-k} = r^k$, soit $n \\mid 2k$. Et $s r^k$ ne commute jamais avec $r$ : ce serait $r^2 = \\mathrm{id}$, exclu pour $n \\ge 3$. Donc $Z(D_n) = \\{\\mathrm{id}\\}$ si $n$ est impair, et $\\{\\mathrm{id}, r^{n/2}\\}$ (le demi-tour) si $n$ est pair."
+    "direction": "Comme $s r^k s^{-1} = r^{-k}$, $r^k$ commute avec $s$ si et seulement si $r^{-k} = r^k$, c'est-à-dire $n \\mid 2k$. Par ailleurs, $s r^k$ ne commute jamais avec $r$ : sinon $s$ commuterait avec $r$, donc $r = r^{-1}$ et $r^2 = \\mathrm{id}$, ce qui est exclu pour $n \\ge 3$. Donc $Z(D_n) = \\{\\mathrm{id}\\}$ si $n$ est impair, et $Z(D_n) = \\{\\mathrm{id}, r^{n/2}\\}$ si $n$ est pair, où $r^{n/2}$ est le demi-tour."
   },
   {
     "id": "groupes-piste-12", "ch": "groupes", "type": "piste",
@@ -617,7 +617,7 @@
         "retour": "$SO(E)$ n'est pas commutatif en dimension $3$, et le résultat attendu change d'ailleurs l'axe."
       }
     ],
-    "direction": "$grg^{-1}(g(u)) = g(r(u)) = g(u)$. Pour $(u, v, w)$ orthonormée directe, $(g(u), g(v), g(w))$ l'est aussi, et $grg^{-1}(g(x)) = g(r(x))$ montre que la matrice de $grg^{-1}$ dans cette base est celle de $r$ dans $(u, v, w)$."
+    "direction": "On a $grg^{-1}(g(u)) = g(r(u)) = g(u)$, donc $g(u)$ dirige l'axe. Soit $(u, v, w)$ une base orthonormée directe. Alors $(g(u), g(v), g(w))$ en est une aussi, car $g \\in SO(E)$. L'égalité $grg^{-1}(g(x)) = g(r(x))$ montre que la matrice de $grg^{-1}$ dans cette base est celle de $r$ dans $(u, v, w)$ : l'angle est donc bien $\\theta$."
   },
   {
     "id": "groupes-cours-01", "ch": "groupes", "type": "cours",
@@ -635,7 +635,7 @@
     "question": "Dans $\\mathbb Z/12\\mathbb Z$, le nombre d'éléments d'ordre $6$ est :",
     "choix": ["$2$","$6$","$1$","$4$"],
     "bonne": 0,
-    "explication": "Il y en a $\\varphi(6) = 2$. Directement : l'ordre de $\\bar k$ vaut $6$ quand $12 \\wedge k = 2$, soit $k = 2$ ou $k = 10$."
+    "explication": "D'après le cours, il y en a $\\varphi(6) = 2$. On peut aussi les trouver directement : l'ordre de $\\bar k$ vaut $6$ quand $12 \\wedge k = 2$, c'est-à-dire pour $k = 2$ ou $k = 10$."
   },
   {
     "id": "groupes-cours-03", "ch": "groupes", "type": "cours",

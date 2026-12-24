@@ -3,7 +3,7 @@
     "id": "reels-suites-vf-01", "ch": "reels-suites", "type": "vf",
     "enonce": "Soient $A$ et $B$ deux parties non vides et majorées de $\\mathbb R$, et $A + B = \\{a + b : a \\in A,\\ b \\in B\\}$. Alors $\\sup(A + B) = \\sup A + \\sup B$.",
     "reponse": true,
-    "explication": "$\\sup A + \\sup B$ majore $A + B$. Pour $\\varepsilon > 0$, il existe $a \\in A$ et $b \\in B$ avec $a > \\sup A - \\frac\\varepsilon2$ et $b > \\sup B - \\frac\\varepsilon2$, donc $a + b > \\sup A + \\sup B - \\varepsilon$ : c'est le plus petit majorant."
+    "explication": "$\\sup A + \\sup B$ majore $A + B$. Pour $\\varepsilon > 0$, il existe $a \\in A$ et $b \\in B$ avec $a > \\sup A - \\frac\\varepsilon2$ et $b > \\sup B - \\frac\\varepsilon2$, donc $a + b > \\sup A + \\sup B - \\varepsilon$ : aucun réel plus petit que $\\sup A + \\sup B$ ne majore $A + B$."
   },
   {
     "id": "reels-suites-vf-02", "ch": "reels-suites", "type": "vf",
@@ -27,7 +27,7 @@
     "id": "reels-suites-vf-05", "ch": "reels-suites", "type": "vf",
     "enonce": "Soient $(u_n)$ et $(v_n)$ deux suites strictement positives telles que $u_n \\sim v_n$ et $v_n \\to +\\infty$. Alors $\\ln u_n \\sim \\ln v_n$.",
     "reponse": true,
-    "explication": "$\\ln u_n = \\ln v_n + \\ln\\frac{u_n}{v_n}$ et $\\ln\\frac{u_n}{v_n} \\to 0$. Comme $\\ln v_n \\to +\\infty$, ce terme est $o(\\ln v_n)$. L'hypothèse $v_n \\to +\\infty$ compte : $1 + \\frac1n \\sim 1 + \\frac1{n^2}$, mais leurs logarithmes ne sont pas équivalents."
+    "explication": "On écrit $\\ln u_n = \\ln v_n + \\ln\\frac{u_n}{v_n}$, où $\\ln\\frac{u_n}{v_n} \\to 0$. Comme $\\ln v_n \\to +\\infty$, ce terme est $o(\\ln v_n)$. L'hypothèse $v_n \\to +\\infty$ compte : $1 + \\frac1n \\sim 1 + \\frac1{n^2}$, mais leurs logarithmes, équivalents à $\\frac1n$ et à $\\frac1{n^2}$, ne sont pas équivalents entre eux."
   },
   {
     "id": "reels-suites-vf-06", "ch": "reels-suites", "type": "vf",
@@ -39,7 +39,7 @@
     "id": "reels-suites-vf-07", "ch": "reels-suites", "type": "vf",
     "enonce": "Toute suite réelle $(u_n)$ telle que $u_{n+1} - u_n \\to 0$ est convergente.",
     "reponse": false,
-    "explication": "Contre-exemple : $u_n = \\ln n$, pour laquelle $u_{n+1} - u_n = \\ln\\left(1 + \\frac1n\\right) \\to 0$ alors que $u_n \\to +\\infty$. Il faut contrôler $u_p - u_q$ pour **tous** $p, q \\ge N$ (critère de Cauchy), par exemple via $|u_{n+1} - u_n| \\le k^n$ avec $0 < k < 1$."
+    "explication": "Contre-exemple : $u_n = \\ln n$, pour laquelle $u_{n+1} - u_n = \\ln\\left(1 + \\frac1n\\right) \\to 0$ alors que $u_n \\to +\\infty$. Il faut contrôler $u_p - u_q$ pour **tous** $p, q \\ge N$ (critère de Cauchy), par exemple grâce à une majoration $|u_{n+1} - u_n| \\le k^n$ avec $0 < k < 1$."
   },
   {
     "id": "reels-suites-vf-08", "ch": "reels-suites", "type": "vf",
@@ -51,13 +51,13 @@
     "id": "reels-suites-vf-09", "ch": "reels-suites", "type": "vf",
     "enonce": "Si les suites $(u_{2n})$ et $(u_{3n})$ convergent, alors $(u_n)$ converge.",
     "reponse": false,
-    "explication": "Contre-exemple : $u_n = 1$ si $n$ est premier, $u_n = 0$ sinon. Pour $n \\ge 2$, $2n$ et $3n$ ne sont pas premiers, donc $(u_{2n})$ et $(u_{3n})$ tendent vers $0$, mais $u_p = 1$ pour une infinité de $p$. C'est vrai si $(u_{2n})$, $(u_{2n+1})$ et $(u_{3n})$ convergent : $(u_{6n})$ et $(u_{6n+3})$ forcent l'égalité des limites."
+    "explication": "Contre-exemple : $u_n = 1$ si $n$ est premier, $u_n = 0$ sinon. Pour $n \\ge 2$, $2n$ et $3n$ ne sont pas premiers, donc $(u_{2n})$ et $(u_{3n})$ tendent vers $0$, mais $u_p = 1$ pour une infinité de $p$. L'énoncé devient vrai si $(u_{2n})$, $(u_{2n+1})$ et $(u_{3n})$ convergent : $(u_{6n})$ est extraite de $(u_{2n})$ et de $(u_{3n})$, $(u_{6n+3})$ est extraite de $(u_{2n+1})$ et de $(u_{3n})$, donc les trois limites sont égales."
   },
   {
     "id": "reels-suites-vf-10", "ch": "reels-suites", "type": "vf",
     "enonce": "Une suite réelle **bornée** qui admet une unique valeur d'adhérence est convergente.",
     "reponse": true,
-    "explication": "Soit $\\ell$ cette valeur. Si $u_n \\not\\to \\ell$, il existe $\\varepsilon > 0$ et une suite extraite vérifiant $|u_{\\varphi(n)} - \\ell| \\ge \\varepsilon$. Elle est bornée : par Bolzano-Weierstrass, elle a une valeur d'adhérence, distincte de $\\ell$, qui en est aussi une de $(u_n)$. Contradiction."
+    "explication": "Soit $\\ell$ cette valeur. Si $u_n \\not\\to \\ell$, il existe $\\varepsilon > 0$ et une suite extraite vérifiant $|u_{\\varphi(n)} - \\ell| \\ge \\varepsilon$. Elle est bornée : par Bolzano-Weierstrass, elle a une valeur d'adhérence $\\ell'$, et $|\\ell' - \\ell| \\ge \\varepsilon$. Alors $\\ell'$ est aussi une valeur d'adhérence de $(u_n)$, distincte de $\\ell$ : c'est une contradiction."
   },
   {
     "id": "reels-suites-vf-11", "ch": "reels-suites", "type": "vf",
@@ -69,13 +69,13 @@
     "id": "reels-suites-vf-12", "ch": "reels-suites", "type": "vf",
     "enonce": "Tout réel $x \\in [0, 1[$ s'écrit de façon unique $x = \\displaystyle\\sum_{k=1}^{+\\infty} a_k 10^{-k}$ avec $a_k \\in \\{0, \\dots, 9\\}$ pour tout $k$.",
     "reponse": false,
-    "explication": "$\\frac1{10} = 0{,}1000\\ldots = 0{,}0999\\ldots$, car $\\sum_{k \\ge 2} 9 \\cdot 10^{-k} = \\frac1{10}$. L'unicité vaut si l'on impose que $(a_k)$ ne soit pas stationnaire à $9$ (développement propre). Seuls les nombres décimaux ont deux écritures."
+    "explication": "Le réel $\\frac1{10}$ a deux écritures, $0{,}1000\\ldots$ et $0{,}0999\\ldots$, car $\\sum_{k \\ge 2} 9 \\cdot 10^{-k} = \\frac1{10}$. L'unicité est vraie si l'on impose que $(a_k)$ ne soit pas stationnaire à $9$ (développement propre). Les seuls réels de $[0, 1[$ qui ont deux écritures sont les nombres décimaux non nuls."
   },
   {
     "id": "reels-suites-vf-13", "ch": "reels-suites", "type": "vf",
     "enonce": "Soit $I$ un intervalle, $f : I \\to I$ croissante, $u_0 \\in I$ et $u_{n+1} = f(u_n)$. Alors la suite $(u_n)$ est monotone.",
     "reponse": true,
-    "explication": "Si $u_1 \\ge u_0$, la croissance de $f$ donne $u_2 = f(u_1) \\ge f(u_0) = u_1$, et par récurrence $u_{n+1} \\ge u_n$ pour tout $n$. Même raisonnement si $u_1 \\le u_0$. Le sens de monotonie se lit sur le signe de $u_1 - u_0$."
+    "explication": "Si $u_1 \\ge u_0$, la croissance de $f$ donne $u_2 = f(u_1) \\ge f(u_0) = u_1$, et par récurrence $u_{n+1} \\ge u_n$ pour tout $n$. Le même raisonnement s'applique si $u_1 \\le u_0$, en renversant les inégalités. Le sens de monotonie se lit sur le signe de $u_1 - u_0$."
   },
   {
     "id": "reels-suites-vf-14", "ch": "reels-suites", "type": "vf",
@@ -105,7 +105,7 @@
       "telle que $u_{n+1} - u_n \\to 0$"
     ],
     "bonne": 0,
-    "explication": "La suite $u_n = n$ est minorée et monotone, et la suite $u_n = \\sqrt n$ vérifie $u_{n+1} - u_n \\to 0$ : aucune n'a de sous-suite convergente, car toutes leurs suites extraites tendent vers $+\\infty$."
+    "explication": "La suite $u_n = n$ est minorée et monotone, et la suite $u_n = \\sqrt n$ vérifie $u_{n+1} - u_n \\to 0$. Aucune des deux n'a de sous-suite convergente, car toutes leurs suites extraites tendent vers $+\\infty$."
   },
   {
     "id": "reels-suites-qcm-03", "ch": "reels-suites", "type": "qcm",
@@ -129,7 +129,7 @@
       "$(n+1)! \\sim n!$"
     ],
     "bonne": 0,
-    "explication": "Croissances comparées : toute puissance de $n$ est négligeable devant $q^n$ dès que $q > 1$. En revanche $\\ln(n!) \\sim n \\ln n$, $\\frac{e^{\\sqrt n}}{n^5} = e^{\\sqrt n - 5 \\ln n} \\to +\\infty$, et $\\frac{(n+1)!}{n!} = n + 1 \\to +\\infty$."
+    "explication": "Par croissances comparées, toute puissance de $n$ est négligeable devant $q^n$ dès que $q > 1$. Les trois autres relations sont fausses, car $\\ln(n!) \\sim n \\ln n$, $\\frac{e^{\\sqrt n}}{n^5} = e^{\\sqrt n - 5 \\ln n} \\to +\\infty$, et $\\frac{(n+1)!}{n!} = n + 1 \\to +\\infty$."
   },
   {
     "id": "reels-suites-qcm-05", "ch": "reels-suites", "type": "qcm",
@@ -153,7 +153,7 @@
       "n'est pas bornée"
     ],
     "bonne": 0,
-    "explication": "Les racines de $r^2 - r + 1$ sont $e^{\\pm i\\pi/3}$, racines sixièmes de l'unité. Directement : $u_{n+3} = u_{n+2} - u_{n+1} = -u_n$, donc $u_{n+6} = u_n$. Avec $u_0 = u_1 = 1$ on obtient $1, 1, 0, -1, -1, 0, 1, \\ldots$ : $u_3 \\ne u_0$, et pas de limite nulle."
+    "explication": "Les racines de $r^2 - r + 1$ sont $e^{\\pm i\\pi/3}$, qui sont des racines sixièmes de l'unité. On le vérifie directement : $u_{n+3} = u_{n+2} - u_{n+1} = -u_n$, donc $u_{n+6} = u_n$. Avec $u_0 = u_1 = 1$ on obtient $1, 1, 0, -1, -1, 0, 1, \\ldots$ : on voit que $u_3 \\ne u_0$ et que la suite ne tend pas vers $0$."
   },
   {
     "id": "reels-suites-qcm-07", "ch": "reels-suites", "type": "qcm",
@@ -165,7 +165,7 @@
       "$\\big((u_n - \\alpha)(u_n - \\beta)\\big)$"
     ],
     "bonne": 0,
-    "explication": "On calcule $u_{n+1} - \\alpha = \\frac{(ad - bc)(u_n - \\alpha)}{(cu_n + d)(c\\alpha + d)}$, et de même pour $\\beta$ ; le quotient élimine le facteur $cu_n + d$. La suite $\\left(\\frac1{u_n - \\alpha}\\right)$ est arithmético-géométrique ici ; elle n'est arithmétique que dans le cas d'un point fixe double."
+    "explication": "On calcule $u_{n+1} - \\alpha = \\frac{(ad - bc)(u_n - \\alpha)}{(cu_n + d)(c\\alpha + d)}$, et on a la même formule pour $\\beta$. Dans le quotient, le facteur $cu_n + d$ se simplifie, et il reste une raison constante, $\\frac{c\\beta + d}{c\\alpha + d}$. La suite $\\left(\\frac1{u_n - \\alpha}\\right)$ est arithmético-géométrique ici ; elle n'est arithmétique que dans le cas d'un point fixe double."
   },
   {
     "id": "reels-suites-qcm-08", "ch": "reels-suites", "type": "qcm",
@@ -177,7 +177,7 @@
       "$\\exists N,\\ \\forall \\varepsilon > 0,\\ \\forall p, q \\ge N,\\ |u_p - u_q| \\le \\varepsilon$"
     ],
     "bonne": 0,
-    "explication": "Les conditions portant sur $u_{n+1} - u_n$ et sur $u_{n+p} - u_n$ à $p$ fixé sont vérifiées par $u_n = \\ln n$, qui n'est pas de Cauchy : l'écart entre les indices doit pouvoir dépendre de $n$. La condition où $N$ ne dépend pas de $\\varepsilon$ caractérise les suites stationnaires : $\\left(\\frac1n\\right)$ est de Cauchy sans l'être."
+    "explication": "Les conditions portant sur $u_{n+1} - u_n$ et sur $u_{n+p} - u_n$ à $p$ fixé sont vérifiées par $u_n = \\ln n$, qui n'est pas de Cauchy : l'écart entre les indices doit pouvoir dépendre de $n$. La condition où $N$ ne dépend pas de $\\varepsilon$ caractérise les suites stationnaires ; or $\\left(\\frac1n\\right)$ est de Cauchy sans être stationnaire."
   },
   {
     "id": "reels-suites-err-01", "ch": "reels-suites", "type": "erreur",
@@ -188,7 +188,7 @@
       "Donc $\\left(1 + \\frac1n\\right)^n \\sim 1^n = 1$, et $u_n \\to 1$."
     ],
     "fausse": 2,
-    "explication": "L'exposant $n$ n'est pas fixé : il varie avec $n$, et le résultat de la ligne précédente ne s'applique pas. On écrit $u_n = \\exp\\left(n \\ln\\left(1 + \\frac1n\\right)\\right) = \\exp\\left(1 + O\\left(\\frac1n\\right)\\right)$, donc $u_n \\to e$."
+    "explication": "L'exposant $n$ n'est pas fixé : il varie avec $n$, donc le résultat de la ligne précédente ne s'applique pas. On écrit $u_n = \\exp\\left(n \\ln\\left(1 + \\frac1n\\right)\\right) = \\exp\\left(1 + O\\left(\\frac1n\\right)\\right)$, donc $u_n \\to e$."
   },
   {
     "id": "reels-suites-err-02", "ch": "reels-suites", "type": "erreur",
@@ -223,7 +223,7 @@
       "Donc $u_n \\to \\ell$."
     ],
     "fausse": 3,
-    "explication": "Le rang à partir duquel $u_{\\varphi(n)+k}$ est proche de $\\ell$ dépend de $k$ : on ne peut pas en déduire la convergence de toute la suite. Contre-exemple : $u_n = \\cos(\\ln n)$ est bornée, $|u_{n+1} - u_n| \\le \\ln\\left(1 + \\frac1n\\right) \\to 0$, et elle prend des valeurs proches de $1$ et de $-1$ pour une infinité de $n$."
+    "explication": "Le rang à partir duquel $u_{\\varphi(n)+k}$ est proche de $\\ell$ dépend de $k$ : on ne peut pas en déduire la convergence de toute la suite. Contre-exemple : $u_n = \\cos(\\ln n)$ est bornée et $|u_{n+1} - u_n| \\le \\ln\\left(1 + \\frac1n\\right) \\to 0$, car $\\cos$ est $1$-lipschitzienne. Elle prend pourtant des valeurs proches de $1$ et de $-1$ pour une infinité de $n$, car $\\ln n$ tend vers $+\\infty$ par pas de plus en plus petits."
   },
   {
     "id": "reels-suites-err-05", "ch": "reels-suites", "type": "erreur",
@@ -235,7 +235,7 @@
       "Comme $u_n < 2$ pour tout $n$, on obtient par passage à la limite $\\ell < 2$."
     ],
     "fausse": 3,
-    "explication": "Le passage à la limite ne conserve que les inégalités **larges** : $\\ell \\le 2$. Exemple : $1 - \\frac1n < 1$ et la limite vaut $1$. Ici, $\\ell = \\sqrt{2 + \\ell}$ et $\\ell \\ge 0$ donnent $\\ell = 2$."
+    "explication": "Le passage à la limite ne conserve que les inégalités **larges** : $\\ell \\le 2$. Par exemple, $1 - \\frac1n < 1$ pour tout $n$, et pourtant la limite vaut $1$. Ici, $\\ell = \\sqrt{2 + \\ell}$ et $\\ell \\ge 0$ donnent $\\ell = 2$."
   },
   {
     "id": "reels-suites-err-06", "ch": "reels-suites", "type": "erreur",
@@ -247,7 +247,7 @@
       "Donc $1$ est le plus grand élément de $A$."
     ],
     "fausse": 3,
-    "explication": "Confusion entre borne supérieure et maximum, que le jury relève souvent. $1 \\notin A$ puisque $1 - \\frac1n < 1$ : la borne supérieure n'est pas atteinte et $A$ n'a pas de plus grand élément. Le maximum existe exactement quand $\\sup A \\in A$."
+    "explication": "La copie confond borne supérieure et maximum, une erreur que le jury relève souvent. Le réel $1$ n'appartient pas à $A$, puisque $1 - \\frac1n < 1$ pour tout $n$ : la borne supérieure n'est pas atteinte et $A$ n'a pas de plus grand élément. Le maximum existe exactement quand $\\sup A \\in A$."
   },
   {
     "id": "reels-suites-piste-01", "ch": "reels-suites", "type": "piste",
@@ -278,7 +278,7 @@
         "retour": "$\\mathbb Q$ est dense et pourtant dénombrable : la densité ne dit rien sur la taille de l'ensemble."
       }
     ],
-    "direction": "On part d'un segment $I_0$ de longueur $1$ ne contenant pas $x_0$. On le coupe en trois segments de même longueur : l'un d'eux, $I_1$, évite $x_1$. On itère : $I_n$ est de longueur $3^{-n}$ et évite $x_n$. L'unique point de $\\bigcap I_n$ est différent de tous les $x_n$."
+    "direction": "On part d'un segment $I_0$ de longueur $1$ ne contenant pas $x_0$. On le coupe en trois segments de même longueur : comme $x_1$ appartient à deux d'entre eux au plus, l'un des trois, noté $I_1$, évite $x_1$. On recommence avec $x_2$, et ainsi de suite : $I_n$ est de longueur $3^{-n}$ et évite $x_n$. L'unique point de $\\bigcap I_n$ est dans chaque $I_n$, donc il est différent de tous les $x_n$."
   },
   {
     "id": "reels-suites-piste-02", "ch": "reels-suites", "type": "piste",
@@ -294,13 +294,13 @@
         "titre": "Caractérisation des rationnels par le développement décimal",
         "info": "Un réel est rationnel si et seulement si son développement décimal propre est périodique à partir d'un certain rang.",
         "verdict": "impasse",
-        "retour": "On ne connaît pas les décimales de $e$ : impossible de contrôler leur périodicité."
+        "retour": "On ne connaît pas toutes les décimales de $e$ : il est impossible de contrôler leur périodicité."
       },
       {
         "titre": "Passage à la limite",
         "info": "Si $u_n \\to \\ell$ et $u_n \\in F$ pour tout $n$, avec $F$ fermé, alors $\\ell \\in F$.",
         "verdict": "impasse",
-        "retour": "Les $u_n$ sont rationnels, mais $\\mathbb Q$ n'est pas fermé : une limite de rationnels peut être irrationnelle, ou rationnelle."
+        "retour": "Les $u_n$ sont rationnels, mais $\\mathbb Q$ n'est pas fermé : une limite de rationnels peut être rationnelle ou irrationnelle."
       },
       {
         "titre": "Théorème de Bolzano-Weierstrass",
@@ -309,7 +309,7 @@
         "retour": "Les suites convergent déjà : extraire n'apporte rien sur la nature de la limite."
       }
     ],
-    "direction": "$v_{n+1} - v_n = -\\frac{1}{n(n+1)(n+1)!} < 0$, donc $u_n < e < v_n$. Si $e = \\frac pq$, on multiplie l'encadrement au rang $q$ par $q!$ : $N < p\\,(q-1)! < N + \\frac1q$ où $N = q!\\,u_q$ est entier. Un entier strictement entre $N$ et $N + 1$ : contradiction."
+    "direction": "On calcule $v_{n+1} - v_n = -\\frac{1}{n(n+1)(n+1)!} < 0$ ; comme $(u_n)$ est strictement croissante, on a $u_n < e < v_n$ pour tout $n$. Supposons $e = \\frac pq$. On multiplie l'encadrement au rang $q$ par $q!$ : $N < p\\,(q-1)! < N + \\frac1q$, où $N = q!\\,u_q$ est entier. L'entier $p\\,(q-1)!$ serait strictement compris entre $N$ et $N + 1$, ce qui est absurde."
   },
   {
     "id": "reels-suites-piste-03", "ch": "reels-suites", "type": "piste",
@@ -325,7 +325,7 @@
         "titre": "Lien suite-série",
         "info": "$(u_n)$ converge si et seulement si la série $\\sum (u_{n+1} - u_n)$ converge ; une série absolument convergente converge.",
         "verdict": "bon",
-        "retour": "La série $\\sum (u_{n+1} - u_n)$ est absolument convergente par comparaison à $\\sum k^n$. C'est la même idée, déjà empaquetée."
+        "retour": "La série $\\sum (u_{n+1} - u_n)$ est absolument convergente par comparaison à $\\sum k^n$. C'est la même idée, mais le travail est déjà fait par le théorème."
       },
       {
         "titre": "Théorème de la limite monotone",
@@ -371,7 +371,7 @@
         "retour": "$(\\cos n)$ n'est pas monotone, mais une suite non monotone peut très bien converger (penser à $\\frac{(-1)^n}{n}$)."
       }
     ],
-    "direction": "Si $\\cos n \\to \\ell$, alors $2\\ell = 2\\ell \\cos 1$, et $\\cos 1 \\ne 1$ donne $\\ell = 0$. Mais $\\cos(2n) = 2\\cos^2 n - 1 \\to -1$, alors que $(\\cos 2n)$ est extraite de $(\\cos n)$ et devrait tendre vers $0$. Contradiction."
+    "direction": "Si $\\cos n \\to \\ell$, l'identité $\\cos(n+1) + \\cos(n-1) = 2\\cos n \\cos 1$ donne à la limite $2\\ell = 2\\ell \\cos 1$. Comme $\\cos 1 \\ne 1$, on a $\\ell = 0$. Mais $\\cos(2n) = 2\\cos^2 n - 1 \\to -1$, alors que $(\\cos 2n)$ est extraite de $(\\cos n)$ et devrait tendre vers $0$ : c'est une contradiction."
   },
   {
     "id": "reels-suites-piste-05", "ch": "reels-suites", "type": "piste",
@@ -402,7 +402,7 @@
         "retour": "On obtient seulement une sous-suite convergente, pas la convergence de la suite."
       }
     ],
-    "direction": "Par récurrence, $u_n \\in \\,]0, \\frac\\pi2]$ ; comme $\\sin x < x$ pour $x > 0$, la suite est décroissante. Minorée par $0$, elle converge vers $\\ell \\in [0, \\frac\\pi2]$, et la continuité de $\\sin$ donne $\\sin \\ell = \\ell$, donc $\\ell = 0$."
+    "direction": "Par récurrence, $u_n \\in \\,]0, \\frac\\pi2]$ ; comme $\\sin x < x$ pour $x > 0$, la suite est décroissante. Minorée par $0$, elle converge vers $\\ell \\in [0, \\frac\\pi2]$, et la continuité de $\\sin$ donne $\\sin \\ell = \\ell$, donc $\\ell = 0$, puisque $\\sin x < x$ pour $x > 0$."
   },
   {
     "id": "reels-suites-piste-06", "ch": "reels-suites", "type": "piste",
@@ -424,7 +424,7 @@
         "titre": "Comparaison à une suite géométrique",
         "info": "Si $u_n > 0$ et $\\frac{u_{n+1}}{u_n} \\to q < 1$, alors $u_n = O(r^n)$ pour tout $r \\in \\,]q, 1[$.",
         "verdict": "impasse",
-        "retour": "Ici $\\frac{u_{n+1}}{u_n} = \\frac{\\sin u_n}{u_n} \\to 1$ : aucune information, la décroissance n'est pas géométrique."
+        "retour": "Ici $\\frac{u_{n+1}}{u_n} = \\frac{\\sin u_n}{u_n} \\to 1$ : la décroissance n'est pas géométrique, et le résultat ne s'applique pas."
       },
       {
         "titre": "Calcul explicite de $u_n$",
@@ -433,7 +433,7 @@
         "retour": "On ne dispose d'aucune formule close pour les itérées de $\\sin$."
       }
     ],
-    "direction": "$\\frac1{\\sin^2 x} = \\frac1{x^2}\\left(1 - \\frac{x^2}{6} + o(x^2)\\right)^{-2} = \\frac1{x^2} + \\frac13 + o(1)$. Donc $\\frac1{u_{n+1}^2} - \\frac1{u_n^2} \\to \\frac13$, Cesàro donne $\\frac1{u_n^2} \\sim \\frac n3$, et $u_n \\sim \\sqrt{\\frac3n}$."
+    "direction": "Le développement limité $\\sin x = x\\left(1 - \\frac{x^2}6 + o(x^2)\\right)$ donne $\\frac1{\\sin^2 x} = \\frac1{x^2}\\left(1 - \\frac{x^2}{6} + o(x^2)\\right)^{-2} = \\frac1{x^2} + \\frac13 + o(1)$. En prenant $x = u_n$, on obtient $\\frac1{u_{n+1}^2} - \\frac1{u_n^2} \\to \\frac13$. Le lemme de Cesàro donne alors $\\frac1{u_n^2} \\sim \\frac n3$, et comme $u_n > 0$, $u_n \\sim \\sqrt{\\frac3n}$."
   },
   {
     "id": "reels-suites-piste-07", "ch": "reels-suites", "type": "piste",
@@ -449,13 +449,13 @@
         "titre": "Méthode homographique",
         "info": "Si $x = f(x)$ a deux solutions distinctes $\\alpha$ et $\\beta$, la suite $\\left(\\frac{u_n - \\alpha}{u_n - \\beta}\\right)$ est géométrique.",
         "verdict": "bon",
-        "retour": "Les points fixes sont $\\frac{-1 \\pm \\sqrt5}{2}$ et la raison, de valeur absolue $< 1$, se calcule explicitement."
+        "retour": "Les points fixes sont $\\frac{-1 \\pm \\sqrt5}{2}$ et la raison se calcule explicitement ; sa valeur absolue est strictement inférieure à $1$."
       },
       {
         "titre": "Étudier $(u_{2n})$ et $(u_{2n+1})$ avec $f \\circ f$",
         "info": "Si $f$ est décroissante sur un intervalle stable, $f \\circ f$ est croissante, et les suites $(u_{2n})$ et $(u_{2n+1})$ sont monotones.",
         "verdict": "possible",
-        "retour": "Ça aboutit : les deux sous-suites convergent vers des points fixes de $f \\circ f$, qui n'en a qu'un sur $[0, +\\infty[$. Mais c'est plus long."
+        "retour": "Cette piste aboutit : les deux sous-suites convergent vers des points fixes de $f \\circ f$, qui n'en a qu'un sur $[0, +\\infty[$. Mais c'est plus long."
       },
       {
         "titre": "Théorème de la limite monotone",
@@ -474,7 +474,7 @@
         "titre": "Équation caractéristique",
         "info": "Si $r^2 = ar + b$ a deux racines réelles distinctes $r_1, r_2$, les solutions de $u_{n+2} = a u_{n+1} + b u_n$ sont les suites $\\lambda r_1^n + \\mu r_2^n$, $(\\lambda, \\mu) \\in \\mathbb R^2$.",
         "verdict": "bon",
-        "retour": "Les racines sont $\\varphi = \\frac{1 + \\sqrt5}2 > 1$ et $\\psi = \\frac{1 - \\sqrt5}2 \\in \\,]-1, 0[$ : tout se joue sur le coefficient de $\\varphi^n$."
+        "retour": "Les racines sont $\\varphi = \\frac{1 + \\sqrt5}2 > 1$ et $\\psi = \\frac{1 - \\sqrt5}2 \\in \\,]-1, 0[$. La suite est bornée ou non selon le coefficient de $\\varphi^n$."
       },
       {
         "titre": "Écriture matricielle $X_{n+1} = AX_n$",
@@ -495,7 +495,7 @@
         "retour": "Une sous-suite convergente ne se combine pas avec la récurrence, qui relie des termes consécutifs."
       }
     ],
-    "direction": "$u_n = \\lambda \\varphi^n + \\mu \\psi^n$. Si $\\lambda \\ne 0$, $|u_n| \\ge |\\lambda| \\varphi^n - |\\mu| \\to +\\infty$. Les solutions bornées sont donc les suites $\\mu \\psi^n$, c'est-à-dire celles avec $u_1 = \\psi u_0$ ; elles tendent vers $0$."
+    "direction": "Toute solution s'écrit $u_n = \\lambda \\varphi^n + \\mu \\psi^n$. Si $\\lambda \\ne 0$, comme $|\\psi| < 1$, on a $|u_n| \\ge |\\lambda| \\varphi^n - |\\mu| \\to +\\infty$, et la suite n'est pas bornée. Les solutions bornées sont donc les suites $(\\mu \\psi^n)$, c'est-à-dire celles qui vérifient $u_1 = \\psi u_0$ ; elles tendent vers $0$."
   },
   {
     "id": "reels-suites-piste-09", "ch": "reels-suites", "type": "piste",
@@ -517,7 +517,7 @@
         "titre": "Développement limité de $\\tan$ au voisinage de $n\\pi + \\frac\\pi2$",
         "info": "Une fonction de classe $\\mathcal C^p$ au voisinage de $a$ admet un développement limité d'ordre $p$ en $a$.",
         "verdict": "impasse",
-        "retour": "$\\tan$ n'est pas définie en $n\\pi + \\frac\\pi2$ : elle y a une asymptote, pas de développement limité."
+        "retour": "$\\tan$ n'est pas définie en $n\\pi + \\frac\\pi2$ : elle y a une asymptote verticale, et n'y admet donc pas de développement limité."
       },
       {
         "titre": "S'arrêter à l'équivalent $x_n \\sim n\\pi$",
@@ -526,7 +526,7 @@
         "retour": "La question demande une précision $o\\left(\\frac1n\\right)$ : il manque deux termes."
       }
     ],
-    "direction": "$\\tan x_n = x_n > 0$ donne $x_n \\in \\,]n\\pi, n\\pi + \\frac\\pi2[$ et $x_n = n\\pi + \\arctan x_n$. Comme $x_n \\to +\\infty$, $x_n = n\\pi + \\frac\\pi2 + o(1)$, puis $\\arctan x_n = \\frac\\pi2 - \\frac1{x_n} + O\\left(\\frac1{x_n^3}\\right)$ donne $x_n = n\\pi + \\frac\\pi2 - \\frac1{n\\pi} + o\\left(\\frac1n\\right)$."
+    "direction": "$\\tan x_n = x_n > 0$ donne $x_n \\in \\,]n\\pi, n\\pi + \\frac\\pi2[$ et $x_n = n\\pi + \\arctan x_n$. Comme $x_n \\to +\\infty$, $x_n = n\\pi + \\frac\\pi2 + o(1)$, puis $\\arctan x_n = \\frac\\pi2 - \\frac1{x_n} + O\\left(\\frac1{x_n^3}\\right)$ donne $x_n = n\\pi + \\frac\\pi2 - \\frac1{x_n} + o\\left(\\frac1n\\right)$. Enfin $\\frac1{x_n} = \\frac1{n\\pi} + o\\left(\\frac1n\\right)$ car $x_n \\sim n\\pi$, d'où $x_n = n\\pi + \\frac\\pi2 - \\frac1{n\\pi} + o\\left(\\frac1n\\right)$."
   },
   {
     "id": "reels-suites-piste-10", "ch": "reels-suites", "type": "piste",
@@ -536,7 +536,7 @@
         "titre": "Caractérisation des rationnels par la périodicité",
         "info": "Un réel est rationnel si et seulement si son développement décimal propre est périodique à partir d'un certain rang.",
         "verdict": "bon",
-        "retour": "Le développement est propre (aucun $9$) et les écarts entre deux $1$ consécutifs tendent vers l'infini : incompatible avec une période."
+        "retour": "Le développement est propre (aucun $9$) et les écarts entre deux $1$ consécutifs tendent vers l'infini, ce qui est incompatible avec une période."
       },
       {
         "titre": "Montrer que $x$ n'est pas décimal",
@@ -557,7 +557,7 @@
         "retour": "Les approximations décimales par défaut et par excès de $x$ sont adjacentes, mais cela montre seulement que $x$ existe."
       }
     ],
-    "direction": "Si le développement était périodique de période $P$ à partir du rang $Q$, un $1$ en position $k \\ge Q$ entraînerait un $1$ en position $k + P$ : deux $1$ consécutifs seraient séparés d'au plus $P$ positions. Or l'écart entre $\\frac{m(m+1)}2$ et $\\frac{(m+1)(m+2)}2$ vaut $m + 1 \\to +\\infty$."
+    "direction": "Si le développement était périodique de période $P$ à partir du rang $Q$, un $1$ en position $k \\ge Q$ entraînerait un $1$ en position $k + P$ : deux $1$ consécutifs seraient séparés d'au plus $P$ positions. Or l'écart entre $\\frac{m(m+1)}2$ et $\\frac{(m+1)(m+2)}2$ vaut $m + 1$, qui tend vers $+\\infty$ : c'est une contradiction, donc $x$ est irrationnel."
   },
   {
     "id": "reels-suites-piste-11", "ch": "reels-suites", "type": "piste",
@@ -588,7 +588,7 @@
         "retour": "Les dérivées partielles ne s'annulent jamais, et la borne supérieure n'est atteinte en aucun point : le calcul différentiel ne dit rien."
       }
     ],
-    "direction": "Pour tous $n, p \\ge 1$, $\\frac1n - \\frac1p < \\frac1n \\le 1$ : $1$ majore $A$. La suite $1 - \\frac1p$, d'éléments de $A$, tend vers $1$. Donc $\\sup A = 1$, non atteinte. De même, $\\inf A = -1$."
+    "direction": "Pour tous $n, p \\ge 1$, $\\frac1n - \\frac1p < \\frac1n \\le 1$, donc $1$ majore $A$. La suite $\\left(1 - \\frac1p\\right)$, formée d'éléments de $A$, tend vers $1$. Donc $\\sup A = 1$, et cette borne n'est pas atteinte puisque l'inégalité est stricte. En échangeant les rôles de $n$ et $p$, on obtient $\\inf A = -1$."
   },
   {
     "id": "reels-suites-piste-12", "ch": "reels-suites", "type": "piste",
@@ -619,7 +619,7 @@
         "retour": "Une double extraction sur $(r_n)$ puis $(\\theta_n)$ aboutit aussi, mais c'est plus lourd que les coordonnées cartésiennes."
       }
     ],
-    "direction": "$(\\mathrm{Re}\\, z_n)$ est bornée : il existe $\\varphi$ avec $\\mathrm{Re}\\, z_{\\varphi(n)} \\to a$. Puis $(\\mathrm{Im}\\, z_{\\varphi(n)})$ est bornée : il existe $\\psi$ avec $\\mathrm{Im}\\, z_{\\varphi(\\psi(n))} \\to b$. La suite $(z_{\\varphi \\circ \\psi(n)})$ converge vers $a + ib$."
+    "direction": "La suite $(\\mathrm{Re}\\, z_n)$ est bornée : par Bolzano-Weierstrass, il existe une extraction $\\varphi$ telle que $\\mathrm{Re}\\, z_{\\varphi(n)} \\to a$. La suite $(\\mathrm{Im}\\, z_{\\varphi(n)})$ est bornée à son tour : il existe une extraction $\\psi$ telle que $\\mathrm{Im}\\, z_{\\varphi(\\psi(n))} \\to b$. La partie réelle converge toujours vers $a$ le long de cette seconde extraction, donc $(z_{\\varphi \\circ \\psi(n)})$ converge vers $a + ib$."
   },
   {
     "id": "reels-suites-cours-01", "ch": "reels-suites", "type": "cours",
@@ -628,7 +628,7 @@
     "question": "Soit $A = \\left\\{\\frac{n}{n+1} - \\frac1m\\ :\\ n, m \\in \\mathbb N^*\\right\\}$. Alors :",
     "choix": ["$\\sup A = 1$ n'est pas atteint, et $\\min A = -\\frac12$","$\\max A = 1$ et $\\min A = -\\frac12$","$\\sup A = 1$ et $\\inf A = -1$, aucun des deux n'étant atteint","$\\sup A = 1$ n'est pas atteint, et $\\inf A = 0$"],
     "bonne": 0,
-    "explication": "Chaque élément est $< 1$, et $\\frac{n}{n+1} - \\frac1n \\to 1$ : $\\sup A = 1$, non atteint. À l'inverse $\\frac{n}{n+1} \\ge \\frac12$ et $\\frac1m \\le 1$ : le minimum $-\\frac12$ est atteint pour $n = m = 1$."
+    "explication": "Chaque élément est strictement inférieur à $1$, et la suite $\\frac{n}{n+1} - \\frac1n$, formée d'éléments de $A$, tend vers $1$ : donc $\\sup A = 1$, et cette borne n'est pas atteinte. À l'inverse, $\\frac{n}{n+1} \\ge \\frac12$ et $\\frac1m \\le 1$, donc tout élément est supérieur ou égal à $-\\frac12$, et cette valeur est atteinte pour $n = m = 1$."
   },
   {
     "id": "reels-suites-cours-02", "ch": "reels-suites", "type": "cours",
@@ -643,10 +643,10 @@
   {
     "id": "reels-suites-cours-03", "ch": "reels-suites", "type": "cours",
     "titre": "Équivalents et croissances comparées",
-    "enonce": "$u_n \\sim v_n$ signifie $u_n - v_n = o(v_n)$. On multiplie et on divise des équivalents, mais on **ne les ajoute pas** et on ne les compose pas par $\\exp$ ; pour une puissance variable, passer au logarithme avec un développement limité. Croissances comparées : $(\\ln n)^a \\ll n^b \\ll c^n \\ll n! \\ll n^n$ pour $b > 0$, $c > 1$. Stirling : $n! \\sim \\sqrt{2\\pi n}\\left(\\frac ne\\right)^n$.",
+    "enonce": "$u_n \\sim v_n$ signifie $u_n - v_n = o(v_n)$. On multiplie et on divise des équivalents, mais on **ne les ajoute pas** et on ne les compose pas par $\\exp$ ; pour une puissance variable, passer au logarithme avec un développement limité. Croissances comparées, où $a_n \\ll b_n$ signifie $a_n = o(b_n)$ : $(\\ln n)^a \\ll n^b \\ll c^n \\ll n! \\ll n^n$ pour $b > 0$, $c > 1$. Stirling : $n! \\sim \\sqrt{2\\pi n}\\left(\\frac ne\\right)^n$.",
     "question": "La suite $u_n = \\left(1 + \\frac1n\\right)^{n^2} e^{-n}$ a pour limite :",
     "choix": ["$e^{-1/2}$","$1$","$0$","$e^{1/2}$"],
     "bonne": 0,
-    "explication": "$\\ln u_n = n^2\\ln\\left(1 + \\frac1n\\right) - n = n^2\\left(\\frac1n - \\frac1{2n^2} + o\\left(\\frac1{n^2}\\right)\\right) - n \\to -\\frac12$. Répondre $1$, c'est composer l'équivalent $\\left(1 + \\frac1n\\right)^n \\sim e$ par la puissance $n$."
+    "explication": "On passe au logarithme : $\\ln u_n = n^2\\ln\\left(1 + \\frac1n\\right) - n = n^2\\left(\\frac1n - \\frac1{2n^2} + o\\left(\\frac1{n^2}\\right)\\right) - n \\to -\\frac12$. Répondre $1$, c'est élever à la puissance $n$ l'équivalent $\\left(1 + \\frac1n\\right)^n \\sim e$, ce qui est interdit car l'exposant varie avec $n$."
   }
 ]

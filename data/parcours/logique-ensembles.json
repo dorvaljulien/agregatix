@@ -1,0 +1,770 @@
+{
+ "ch": "logique-ensembles",
+ "intro": "Ce chapitre fournit la grammaire de toutes tes copies : nier une phrase, organiser une preuve, dire qu'une application est injective, passer au quotient. Aucun sujet ne porte dessus en entier, mais beaucoup de premières questions s'y ramènent. En 2026, la première épreuve s'ouvrait par une série d'affirmations à déclarer vraies ou fausses, **en justifiant**.",
+ "niveaux": [
+  {
+   "id": "logique-ensembles-n1",
+   "titre": "Raisonner et rédiger",
+   "objectif": "Nier une phrase, choisir un type de preuve et justifier un « vrai ou faux ».",
+   "etapes": [
+    {
+     "titre": "Lire et nier une phrase",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "« Tous les élèves ont réussi. » Pour contredire cette phrase, il ne faut pas montrer que tous ont échoué : il suffit d'en trouver **un** qui a échoué. Toute la négation tient dans cette remarque."
+      },
+      {
+       "k": "thm",
+       "titre": "Règles de négation",
+       "t": "- La négation de « pour tout $x$, $P(x)$ » est « il existe $x$ tel que $P(x)$ soit fausse ».\n- La négation de « il existe $x$ tel que $P(x)$ » est « pour tout $x$, $P(x)$ est fausse ».\n- La négation de « $P$ et $Q$ » est « non $P$ **ou** non $Q$ ».\n- La négation de « si $P$, alors $Q$ » est « $P$ est vraie **et** $Q$ est fausse »."
+      },
+      {
+       "k": "ex",
+       "t": "La phrase « $f$ est croissante sur $\\mathbb R$ » signifie : pour tous réels $x$ et $y$, si $x \\le y$, alors $f(x) \\le f(y)$. Sa négation est donc : il existe deux réels $x \\le y$ tels que $f(x) > f(y)$. Une fonction qui n'est pas croissante n'est pas forcément décroissante : par exemple, $\\sin$ n'est ni l'une ni l'autre sur $\\mathbb R$."
+      },
+      {
+       "k": "att",
+       "t": "L'ordre des quantificateurs compte. « Pour tout $x$, il existe $y$ tel que $x < y$ » est vrai dans $\\mathbb R$ : on choisit $y$ après $x$. « Il existe $y$ tel que, pour tout $x$, $x < y$ » est faux : ce $y$ devrait être plus grand que tous les réels, donc plus grand que lui-même."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "La négation de « $f$ s'annule au moins une fois sur $\\mathbb R$ » est :",
+       "choix": [
+        "pour tout $x \\in \\mathbb R$, $f(x) \\neq 0$",
+        "il existe $x \\in \\mathbb R$ tel que $f(x) \\neq 0$",
+        "pour tout $x \\in \\mathbb R$, $f(x) = 0$",
+        "$f$ s'annule plusieurs fois"
+       ],
+       "bonne": 0,
+       "explication": "La phrase dit « il existe $x$ tel que $f(x) = 0$ ». Sa négation commence donc par « pour tout $x$ »."
+      },
+      {
+       "type": "vf",
+       "enonce": "La négation de « si $n$ est multiple de $4$, alors $n$ est pair » est « si $n$ est multiple de $4$, alors $n$ est impair ».",
+       "reponse": false,
+       "explication": "La phrase sous-entend « pour tout entier $n$ », et la négation d'une implication n'est pas une implication. La bonne négation est donc : « il existe un entier $n$ multiple de $4$ **et** impair »."
+      },
+      {
+       "type": "vf",
+       "enonce": "Une suite réelle qui n'est pas majorée tend vers $+\\infty$.",
+       "reponse": false,
+       "explication": "Dire que $(u_n)$ n'est pas majorée, c'est dire que pour tout réel $M$ il existe **un** rang $n$ avec $u_n > M$. Cela n'impose rien aux autres rangs. Par exemple, posons $u_n = n$ si $n$ est pair et $u_n = 0$ si $n$ est impair. Cette suite n'est pas majorée, et elle n'a pas de limite."
+      }
+     ]
+    },
+    {
+     "titre": "Choisir sa preuve",
+     "blocs": [
+      {
+       "k": "met",
+       "titre": "Cinq façons de prouver « si $P$, alors $Q$ »",
+       "t": "- **Directement** : on suppose $P$ et on aboutit à $Q$.\n- **Par contraposée** : on suppose que $Q$ est fausse et on montre que $P$ est fausse. Les deux implications sont équivalentes, donc prouver l'une, c'est prouver l'autre.\n- **Par l'absurde** : on suppose $P$ vraie et $Q$ fausse, et on cherche une contradiction.\n- **Par disjonction de cas** : on partage la situation en plusieurs cas, et on les traite tous, sans en oublier.\n- **Par récurrence**, quand l'énoncé dépend d'un entier."
+      },
+      {
+       "k": "ex",
+       "t": "Montrons que si $n^2$ est pair, alors $n$ est pair. La contraposée est : si $n$ est impair, alors $n^2$ est impair. Soit $n$ un entier impair. Il existe un entier $k$ tel que $n = 2k + 1$. Alors $n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$, donc $n^2$ est impair. La contraposée est démontrée, donc l'énoncé de départ aussi.",
+       "titre": "Une contraposée"
+      },
+      {
+       "k": "met",
+       "titre": "Rédiger une récurrence",
+       "t": "1. Écris la propriété $\\mathcal P(n)$ sans « pour tout $n$ » dedans. 2. Vérifie le premier rang. 3. Prends **un** entier $n$, au moins égal au premier rang, pour lequel $\\mathcal P(n)$ est vraie, et montre $\\mathcal P(n + 1)$. 4. Conclus en une phrase.\n\nSi la preuve de $\\mathcal P(n + 1)$ a besoin de plusieurs rangs précédents, suppose que $\\mathcal P(0), \\dots, \\mathcal P(n)$ sont toutes vraies : c'est la récurrence forte."
+      },
+      {
+       "k": "att",
+       "t": "Ne confonds pas la **contraposée** et la **réciproque**. La réciproque de « si $P$, alors $Q$ » est « si $Q$, alors $P$ », et elle peut être fausse alors que l'énoncé de départ est vrai. Par exemple, « si $x = 2$, alors $x^2 = 4$ » est vrai pour tout réel $x$, mais la réciproque est fausse pour $x = -2$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "La contraposée de « si $\\sum u_n$ converge, alors $u_n \\to 0$ » est :",
+       "choix": [
+        "si $(u_n)$ ne tend pas vers $0$, alors $\\sum u_n$ diverge",
+        "si $u_n \\to 0$, alors $\\sum u_n$ converge",
+        "si $\\sum u_n$ diverge, alors $(u_n)$ ne tend pas vers $0$",
+        "$\\sum u_n$ converge et $(u_n)$ ne tend pas vers $0$"
+       ],
+       "bonne": 0,
+       "explication": "On nie les deux membres et on échange leur place. « Si $u_n \\to 0$, alors $\\sum u_n$ converge » est la réciproque : elle est fausse, comme le montre $\\sum\\frac1n$. « Si $\\sum u_n$ diverge, alors $(u_n)$ ne tend pas vers $0$ » est la contraposée de cette réciproque, donc elle est fausse aussi. « $\\sum u_n$ converge et $(u_n)$ ne tend pas vers $0$ » est la négation."
+      },
+      {
+       "type": "vf",
+       "enonce": "Pour montrer que $A \\iff B$, on peut montrer « si $A$, alors $B$ », puis « si $A$ est fausse, alors $B$ est fausse ».",
+       "reponse": true,
+       "explication": "« Si $A$ est fausse, alors $B$ est fausse » est la contraposée de « si $B$, alors $A$ ». On a donc bien les deux sens."
+      },
+      {
+       "type": "vf",
+       "enonce": "Une récurrence dont l'hérédité est correcte prouve la propriété, même sans vérifier le premier rang.",
+       "reponse": false,
+       "explication": "La propriété « $n = n + 1$ » est héréditaire : si $n = n + 1$, alors, en ajoutant $1$ aux deux membres, $n + 1 = n + 2$. Pourtant elle est fausse pour tout $n$."
+      }
+     ]
+    },
+    {
+     "titre": "Répondre à un « vrai ou faux »",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Dans ce type de question, la réponse seule ne rapporte rien : c'est la justification qui compte. Il faut donc d'abord décider quelle sorte de justification tu dois écrire."
+      },
+      {
+       "k": "met",
+       "titre": "Que faut-il écrire ?",
+       "t": "- Si l'affirmation dit « pour tout… » et que tu la crois **vraie**, il faut une **preuve générale**. Un exemple ne prouve rien.\n- Si elle dit « pour tout… » et que tu la crois **fausse**, un seul **contre-exemple** suffit. Choisis-le le plus simple possible et vérifie-le par écrit.\n- Si elle dit « il existe… », c'est l'inverse : un exemple prouve qu'elle est vraie, et il faut une preuve générale pour montrer qu'elle est fausse."
+      },
+      {
+       "k": "met",
+       "titre": "Où chercher un contre-exemple ?",
+       "t": "Essaie d'abord les objets les plus simples.\n- Pour les matrices : $0$, $I_2$, $\\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ et $\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$.\n- Pour les suites : $(-1)^n$, $\\frac1n$ et $\\frac{(-1)^n}{\\sqrt n}$.\n- Pour les fonctions : $|x|$, $x^3$, $\\sqrt x$ et une fonction nulle sauf en un point.\n- Pour les groupes et les anneaux : $\\mathbb Z/4\\mathbb Z$, $\\mathbb Z/2\\mathbb Z \\times \\mathbb Z/2\\mathbb Z$ et $\\mathbb Z/6\\mathbb Z$."
+      },
+      {
+       "k": "ex",
+       "t": "« Si $A$ et $B$ sont diagonalisables, alors $A + B$ l'est aussi. » C'est **faux**. Prenons $A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 0 \\end{pmatrix}$ et $B = \\begin{pmatrix} -1 & 0 \\\\ 0 & 0 \\end{pmatrix}$. La matrice $A$ a deux valeurs propres distinctes, $1$ et $0$ : elle est diagonalisable. La matrice $B$ est diagonale, donc diagonalisable. Mais $A + B = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ a $0$ pour seule valeur propre et n'est pas nulle : elle n'est pas diagonalisable, car une matrice diagonalisable dont la seule valeur propre est $0$ est semblable à la matrice nulle, donc nulle.",
+       "titre": "Une réponse complète"
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "On veut réfuter : « toute matrice $A \\in M_2(\\mathbb R)$ telle que $A^2 = 0$ est nulle ». Il suffit :",
+       "choix": [
+        "de donner une matrice non nulle dont le carré est nul",
+        "de montrer que la matrice nulle ne convient pas",
+        "de prouver que $A^2 = 0$ n'a pas de solution",
+        "de vérifier que $0^2 = 0$"
+       ],
+       "bonne": 0,
+       "explication": "L'affirmation commence par « toute » : un seul contre-exemple suffit donc à la réfuter. La matrice $\\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ convient, car elle n'est pas nulle et son carré est nul."
+      },
+      {
+       "type": "vf",
+       "enonce": "Pour toutes matrices $A, B \\in M_2(\\mathbb R)$, $(A + B)^2 = A^2 + 2AB + B^2$.",
+       "reponse": false,
+       "explication": "On a $(A + B)^2 = A^2 + AB + BA + B^2$. L'égalité est donc vraie si et seulement si $AB = BA$. Prenons $A = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ et $B = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix}$. Alors $AB = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}$ et $BA = \\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix}$ : l'égalité est fausse."
+      },
+      {
+       "type": "vf",
+       "enonce": "Tester une formule pour $n = 1, 2, \\dots, 100$ suffit à la démontrer pour tout $n \\ge 1$.",
+       "reponse": false,
+       "explication": "Il reste une infinité de cas à démontrer. Par exemple, $n^2 + n + 41$ est premier pour tous les entiers de $0$ à $39$, mais pas pour $n = 40$ : on trouve $40 \\times 41 + 41 = 41^2$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "logique-ensembles-n2",
+   "titre": "Applications injectives, surjectives, bijectives",
+   "objectif": "Reconnaître et démontrer une injectivité ou une surjectivité, et manier les images d'ensembles.",
+   "etapes": [
+    {
+     "titre": "Les définitions, vues avec des flèches",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Une application $f : E \\to F$ fait partir une flèche, et une seule, de **chaque** élément de $E$. Regardons comment ces flèches arrivent dans $F$. Est-ce que deux flèches peuvent arriver au même endroit ? Est-ce que tous les points de $F$ sont atteints ?"
+      },
+      {
+       "k": "labo",
+       "id": "applications"
+      },
+      {
+       "k": "def",
+       "titre": "Injective, surjective, bijective",
+       "t": "Soit $f : E \\to F$.\n- $f$ est **injective** si deux éléments différents ont toujours des images différentes. Pour le prouver, on suppose $f(x) = f(x')$ et on montre que $x = x'$.\n- $f$ est **surjective** si tout élément de $F$ a au moins un antécédent. Pour le prouver, on prend $y \\in F$ et on trouve $x \\in E$ tel que $f(x) = y$.\n- $f$ est **bijective** si elle est injective et surjective : tout $y \\in F$ a exactement un antécédent, noté $f^{-1}(y)$."
+      },
+      {
+       "k": "att",
+       "t": "Ces mots dépendent des ensembles choisis, pas seulement de la formule. L'application $x \\mapsto x^2$ n'est ni injective ni surjective de $\\mathbb R$ dans $\\mathbb R$. De $[0, +\\infty[$ dans $[0, +\\infty[$, elle est bijective."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "L'application $n \\mapsto n + 1$, de $\\mathbb N$ dans $\\mathbb N$, est :",
+       "choix": [
+        "injective, mais pas surjective",
+        "surjective, mais pas injective",
+        "bijective",
+        "ni injective ni surjective"
+       ],
+       "bonne": 0,
+       "explication": "Si $n + 1 = m + 1$, alors $n = m$ : l'application est injective. Mais $0$ n'a pas d'antécédent, car $n + 1 \\ge 1$ pour tout $n \\in \\mathbb N$ : elle n'est pas surjective."
+      },
+      {
+       "type": "vf",
+       "enonce": "La fonction $\\exp : \\mathbb R \\to \\mathbb R$ est surjective.",
+       "reponse": false,
+       "explication": "Elle ne prend que des valeurs strictement positives, donc $-1$ n'a pas d'antécédent. Elle devient bijective si l'on prend $]0, +\\infty[$ pour ensemble d'arrivée."
+      },
+      {
+       "type": "vf",
+       "enonce": "L'application $P \\mapsto P'$, de $\\mathbb R[X]$ dans $\\mathbb R[X]$, est surjective.",
+       "reponse": true,
+       "explication": "Tout polynôme a une primitive qui est un polynôme, donc il a un antécédent. L'application n'est pas injective, car toutes les constantes ont pour dérivée $0$."
+      }
+     ]
+    },
+    {
+     "titre": "Composer et compter",
+     "blocs": [
+      {
+       "k": "thm",
+       "titre": "Composition",
+       "t": "Soient $f : E \\to F$ et $g : F \\to G$.\n- Si $g \\circ f$ est injective, alors $f$ est injective.\n- Si $g \\circ f$ est surjective, alors $g$ est surjective.\n- $f$ est bijective si et seulement s'il existe $h : F \\to E$ telle que $h \\circ f = \\mathrm{id}_E$ et $f \\circ h = \\mathrm{id}_F$. Alors $h = f^{-1}$."
+      },
+      {
+       "k": "ex",
+       "t": "Montrons le premier point. On suppose que $g \\circ f$ est injective. Soient $x, x' \\in E$ tels que $f(x) = f(x')$. En appliquant $g$, on obtient $g(f(x)) = g(f(x'))$. Comme $g \\circ f$ est injective, $x = x'$. Donc $f$ est injective.",
+       "titre": "À savoir refaire"
+      },
+      {
+       "k": "thm",
+       "titre": "Ensembles finis",
+       "t": "Soient $E$ et $F$ deux ensembles finis.\n- S'il existe une injection de $E$ dans $F$, alors $|E| \\le |F|$.\n- S'il existe une surjection de $E$ sur $F$, alors $|E| \\ge |F|$.\n- Si $|E| = |F|$, alors $f : E \\to F$ est injective si et seulement si elle est surjective."
+      },
+      {
+       "k": "p",
+       "t": "Le dernier point ressemble à une conséquence du théorème du rang : en dimension finie, un endomorphisme est injectif si et seulement s'il est surjectif. Dans les deux cas, l'hypothèse « fini » est indispensable. Par exemple, $n \\mapsto n + 1$ est injective de $\\mathbb N$ dans $\\mathbb N$ sans être surjective, et $P \\mapsto P'$ est surjective de $\\mathbb R[X]$ dans $\\mathbb R[X]$ sans être injective."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Si $g \\circ f$ est bijective, alors $f$ et $g$ sont bijectives.",
+       "reponse": false,
+       "explication": "On sait seulement que $f$ est injective et que $g$ est surjective. Prenons par exemple $f : \\{1\\} \\to \\{1, 2\\}$ avec $f(1) = 1$, et $g : \\{1, 2\\} \\to \\{1\\}$ constante. La composée est l'identité de $\\{1\\}$, mais ni $f$ ni $g$ n'est bijective."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $f : E \\to E$ vérifie $f \\circ f = \\mathrm{id}_E$, alors $f$ est bijective.",
+       "reponse": true,
+       "explication": "Avec $h = f$, on a $h \\circ f = f \\circ h = \\mathrm{id}_E$. D'après le théorème sur la composition, $f$ est bijective et $f^{-1} = f$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Soit $A$ un anneau commutatif intègre **fini**, et $a \\in A$ non nul. L'application $x \\mapsto ax$ de $A$ dans $A$ est :",
+       "choix": [
+        "bijective, donc $a$ est inversible",
+        "injective, mais peut-être pas surjective",
+        "surjective, mais peut-être pas injective",
+        "constante"
+       ],
+       "bonne": 0,
+       "explication": "Si $ax = ax'$, alors $a(x - x') = 0$, donc $x = x'$ car $A$ est intègre et $a \\neq 0$. L'application est injective d'un ensemble fini dans lui-même, donc bijective. En particulier, $1$ est atteint : il existe $x$ tel que $ax = 1$. C'est ainsi que l'on montre que tout anneau commutatif intègre fini est un corps."
+      }
+     ]
+    },
+    {
+     "titre": "Image directe, image réciproque",
+     "blocs": [
+      {
+       "k": "def",
+       "titre": "Images d'une partie",
+       "t": "Soient $f : E \\to F$, $A \\subset E$ et $B \\subset F$.\n- L'**image directe** $f(A)$ est l'ensemble des $f(x)$ pour $x \\in A$.\n- L'**image réciproque** $f^{-1}(B)$ est l'ensemble des $x \\in E$ tels que $f(x) \\in B$."
+      },
+      {
+       "k": "att",
+       "t": "La notation $f^{-1}(B)$ a un sens même si $f$ n'est **pas** bijective. Pour $f(x) = x^2$ sur $\\mathbb R$, $f^{-1}(\\{4\\}) = \\{-2, 2\\}$ et $f^{-1}(\\{-1\\}) = \\varnothing$."
+      },
+      {
+       "k": "thm",
+       "titre": "Ce qui se conserve",
+       "t": "Soit $f : E \\to F$. L'image réciproque respecte toutes les opérations : $f^{-1}(B \\cap B') = f^{-1}(B) \\cap f^{-1}(B')$, et de même pour la réunion et le complémentaire.\n\nL'image directe respecte la réunion : $f(A \\cup A') = f(A) \\cup f(A')$. Pour l'intersection, on a seulement $f(A \\cap A') \\subset f(A) \\cap f(A')$. L'égalité est vraie pour toutes les parties $A$ et $A'$ de $E$ si et seulement si $f$ est injective."
+      },
+      {
+       "k": "p",
+       "t": "C'est l'image **réciproque** qui sert en topologie : une application est continue si et seulement si l'image réciproque de tout ouvert est un ouvert. De même, l'image réciproque d'un fermé par une application continue est un fermé. C'est pourquoi on prouve souvent qu'un ensemble est fermé en l'écrivant $f^{-1}(\\{0\\})$, où $f$ est une fonction **continue** à valeurs réelles."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "qcm",
+       "enonce": "Pour $f(x) = x^2$ sur $\\mathbb R$, $f^{-1}([1, 4])$ est :",
+       "choix": [
+        "$[-2, -1] \\cup [1, 2]$",
+        "$[1, 2]$",
+        "$[1, 16]$",
+        "$[-2, 2]$"
+       ],
+       "bonne": 0,
+       "explication": "On cherche tous les réels $x$ tels que $1 \\le x^2 \\le 4$, y compris les négatifs. Cela revient à $1 \\le |x| \\le 2$. Le leurre $[1, 16]$ est l'image directe $f([1, 4])$."
+      },
+      {
+       "type": "vf",
+       "enonce": "On a toujours $f(A \\cap A') = f(A) \\cap f(A')$.",
+       "reponse": false,
+       "explication": "Prenons $f(x) = x^2$ sur $\\mathbb R$, $A = \\{-1\\}$ et $A' = \\{1\\}$. L'intersection $A \\cap A'$ est vide, donc $f(A \\cap A')$ aussi, mais $f(A) \\cap f(A') = \\{1\\}$."
+      },
+      {
+       "type": "vf",
+       "enonce": "Pour toute partie $A$ de $E$, $A \\subset f^{-1}(f(A))$.",
+       "reponse": true,
+       "explication": "Si $x \\in A$, alors $f(x) \\in f(A)$, donc $x \\in f^{-1}(f(A))$. L'inclusion peut être stricte si $f$ n'est pas injective : pour $f(x) = x^2$ sur $\\mathbb R$ et $A = \\{1\\}$, on a $f^{-1}(f(A)) = \\{-1, 1\\}$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "logique-ensembles-n3",
+   "titre": "Quotients et ensembles dénombrables",
+   "objectif": "Travailler avec des classes d'équivalence, vérifier qu'une application est bien définie, et reconnaître un ensemble dénombrable.",
+   "etapes": [
+    {
+     "titre": "Ranger dans des cases",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "On peut classer les entiers selon leur reste modulo $3$, ou ranger ensemble les matrices semblables, ou encore les vecteurs dont la différence est dans un sous-espace $F$. C'est toujours la même idée : on décide que certains objets « comptent pour un seul »."
+      },
+      {
+       "k": "def",
+       "titre": "Relation d'équivalence",
+       "t": "Une relation $\\sim$ sur $E$ est une relation d'équivalence si elle est :\n- **réflexive** : $x \\sim x$ pour tout $x$ ;\n- **symétrique** : si $x \\sim y$, alors $y \\sim x$ ;\n- **transitive** : si $x \\sim y$ et $y \\sim z$, alors $x \\sim z$.\n\nLa **classe** de $x$ est $\\overline x = \\{y \\in E \\mid y \\sim x\\}$. L'ensemble des classes s'appelle l'**ensemble quotient** et se note $E/{\\sim}$."
+      },
+      {
+       "k": "fig",
+       "figure": {
+        "x": [
+         -3.2,
+         3.2
+        ],
+        "y": [
+         -1.7,
+         1.7
+        ],
+        "axes": false,
+        "legende": "Les entiers de $0$ à $8$, rangés par leur reste modulo $3$. Chaque élément est dans une case et une seule : les classes forment une **partition**. L'ensemble quotient a ici trois éléments : les trois cases.",
+        "el": [
+         {
+          "t": "poly",
+          "pts": [
+           [
+            -3,
+            -1.4
+           ],
+           [
+            3,
+            -1.4
+           ],
+           [
+            3,
+            1.4
+           ],
+           [
+            -3,
+            1.4
+           ]
+          ]
+         },
+         {
+          "t": "seg",
+          "a": [
+           -1,
+           -1.4
+          ],
+          "b": [
+           -1,
+           1.4
+          ],
+          "c": "m"
+         },
+         {
+          "t": "seg",
+          "a": [
+           1,
+           -1.4
+          ],
+          "b": [
+           1,
+           1.4
+          ],
+          "c": "m"
+         },
+         {
+          "t": "pt",
+          "p": [
+           -2.1,
+           0.85
+          ],
+          "n": "0",
+          "pos": "e"
+         },
+         {
+          "t": "pt",
+          "p": [
+           -2,
+           0
+          ],
+          "n": "3",
+          "pos": "e"
+         },
+         {
+          "t": "pt",
+          "p": [
+           -1.9,
+           -0.85
+          ],
+          "n": "6",
+          "pos": "e"
+         },
+         {
+          "t": "pt",
+          "p": [
+           -0.1,
+           0.85
+          ],
+          "n": "1",
+          "pos": "e"
+         },
+         {
+          "t": "pt",
+          "p": [
+           0,
+           0
+          ],
+          "n": "4",
+          "pos": "e"
+         },
+         {
+          "t": "pt",
+          "p": [
+           0.1,
+           -0.85
+          ],
+          "n": "7",
+          "pos": "e"
+         },
+         {
+          "t": "pt",
+          "p": [
+           1.9,
+           0.85
+          ],
+          "n": "2",
+          "pos": "e"
+         },
+         {
+          "t": "pt",
+          "p": [
+           2,
+           0
+          ],
+          "n": "5",
+          "pos": "e"
+         },
+         {
+          "t": "pt",
+          "p": [
+           2.1,
+           -0.85
+          ],
+          "n": "8",
+          "pos": "e"
+         }
+        ]
+       }
+      },
+      {
+       "k": "thm",
+       "titre": "Partition",
+       "t": "Les classes sont non vides, deux classes distinctes sont disjointes, et leur réunion est $E$ tout entier. Réciproquement, supposons $E$ découpé en cases non vides, de sorte que chaque élément soit dans une case et une seule. Alors la relation « être dans la même case » est une relation d'équivalence, et ses classes sont les cases."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "Sur $\\mathbb R$, la relation « $|x - y| \\le 1$ » est une relation d'équivalence.",
+       "reponse": false,
+       "explication": "Elle est réflexive et symétrique, mais pas transitive : $0$ est en relation avec $1$, et $1$ avec $2$, mais $0$ n'est pas en relation avec $2$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Sur $M_n(\\mathbb C)$, on considère la relation « avoir le même rang ». Le nombre de classes est :",
+       "choix": [
+        "$n + 1$",
+        "$n$",
+        "$n^2$",
+        "infini"
+       ],
+       "bonne": 0,
+       "explication": "Le rang peut prendre toutes les valeurs entières de $0$ à $n$, soit $n + 1$ valeurs. Il y a une classe pour chacune."
+      },
+      {
+       "type": "vf",
+       "enonce": "Si $\\overline x \\cap \\overline y \\neq \\varnothing$, alors $\\overline x = \\overline y$.",
+       "reponse": true,
+       "explication": "Soit $z$ dans les deux classes. Alors $z \\sim x$ et $z \\sim y$, donc $x \\sim y$ par symétrie et transitivité. Par transitivité encore, un élément est en relation avec $x$ si et seulement s'il est en relation avec $y$ : les deux classes sont égales."
+      }
+     ]
+    },
+    {
+     "titre": "Une application bien définie sur un quotient",
+     "blocs": [
+      {
+       "k": "p",
+       "t": "Quand on définit une application sur des classes, on choisit souvent un représentant : « à la classe de $x$, j'associe… ». Il faut alors vérifier que le résultat ne change pas si l'on choisit un autre représentant."
+      },
+      {
+       "k": "met",
+       "titre": "Vérifier qu'une application est bien définie",
+       "t": "Pour définir $\\overline f : E/{\\sim} \\to F$ par $\\overline f(\\overline x) = f(x)$, on prend deux éléments $x$ et $x'$ tels que $x \\sim x'$, et on montre que $f(x) = f(x')$. Écris cette vérification dans ta copie, même si elle est courte."
+      },
+      {
+       "k": "ex",
+       "t": "Peut-on définir $\\varphi : \\mathbb Z/6\\mathbb Z \\to \\mathbb Z/3\\mathbb Z$ en envoyant la classe de $k$ modulo $6$ sur la classe de $k$ modulo $3$ ? Oui : si $k \\equiv k' \\pmod 6$, alors $6$ divise $k - k'$, donc $3$ divise aussi $k - k'$, c'est-à-dire $k \\equiv k' \\pmod 3$.\n\nEn sens inverse, l'application $\\mathbb Z/3\\mathbb Z \\to \\mathbb Z/6\\mathbb Z$ qui enverrait la classe de $k$ sur la classe de $k$ n'est **pas** bien définie : $0$ et $3$ sont dans la même classe modulo $3$, mais pas modulo $6$. La même classe aurait donc deux images différentes."
+      },
+      {
+       "k": "thm",
+       "titre": "Factorisation",
+       "t": "Soit $f : E \\to F$. La relation « $f(x) = f(x')$ » est une relation d'équivalence sur $E$, et $f$ induit une **bijection** de l'ensemble quotient sur $f(E)$, qui envoie la classe de $x$ sur $f(x)$. Elle est bien définie et injective, car $x$ et $x'$ ont la même classe exactement quand $f(x) = f(x')$. C'est l'idée du premier théorème d'isomorphisme : pour un morphisme de groupes $f : G \\to G'$, le groupe $G/\\ker f$ est isomorphe à $\\mathrm{Im}\\,f$."
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "On définit bien une application $\\mathbb Z/4\\mathbb Z \\to \\mathbb C^*$ en envoyant la classe de $k$ sur $i^k$.",
+       "reponse": true,
+       "explication": "Si $k' = k + 4m$ avec $m \\in \\mathbb Z$, alors $i^{k'} = i^k(i^4)^m = i^k$. Le résultat ne dépend pas du représentant."
+      },
+      {
+       "type": "vf",
+       "enonce": "On définit bien une application $\\mathbb Q \\to \\mathbb Z$ en envoyant $\\frac ab$ sur $a + b$.",
+       "reponse": false,
+       "explication": "Un rationnel a plusieurs écritures, et le résultat dépend de celle que l'on choisit : $\\frac12 = \\frac24$, mais $1 + 2 = 3$ et $2 + 4 = 6$."
+      },
+      {
+       "type": "qcm",
+       "enonce": "La fonction $t \\mapsto e^{2i\\pi t}$, de $\\mathbb R$ dans $\\mathbb C$, induit une bijection de $\\mathbb R/\\mathbb Z$ sur :",
+       "choix": [
+        "l'ensemble des complexes de module $1$",
+        "$\\mathbb C^*$",
+        "$[0, 1]$",
+        "$\\mathbb Z$"
+       ],
+       "bonne": 0,
+       "explication": "Deux réels ont la même image si et seulement si leur différence est un entier, et l'image de l'application est le cercle unité. On conclut avec le théorème de factorisation."
+      }
+     ]
+    },
+    {
+     "titre": "Compter l'infini",
+     "blocs": [
+      {
+       "k": "def",
+       "titre": "Ensemble dénombrable",
+       "t": "Un ensemble $E$ est **dénombrable** s'il existe une bijection de $\\mathbb N$ sur $E$, c'est-à-dire si l'on peut numéroter tous ses éléments : $E = \\{x_0, x_1, x_2, \\dots\\}$. On dit qu'un ensemble est « au plus dénombrable » s'il est fini ou dénombrable."
+      },
+      {
+       "k": "fig",
+       "figure": {
+        "x": [
+         -0.6,
+         4.4
+        ],
+        "y": [
+         -0.6,
+         3.6
+        ],
+        "axes": false,
+        "legende": "On parcourt $\\mathbb N \\times \\mathbb N$ diagonale après diagonale : d'abord $(0, 0)$, puis les deux couples de somme $1$, puis les trois couples de somme $2$, et ainsi de suite. Chaque diagonale est finie, donc chaque couple est atteint au bout d'un nombre fini d'étapes.",
+        "el": [
+         {
+          "t": "seg",
+          "a": [
+           1,
+           0
+          ],
+          "b": [
+           0,
+           1
+          ],
+          "fleche": true,
+          "c": "m"
+         },
+         {
+          "t": "seg",
+          "a": [
+           2,
+           0
+          ],
+          "b": [
+           0,
+           2
+          ],
+          "fleche": true,
+          "c": "m"
+         },
+         {
+          "t": "seg",
+          "a": [
+           3,
+           0
+          ],
+          "b": [
+           0,
+           3
+          ],
+          "fleche": true,
+          "c": "m"
+         },
+         {
+          "t": "pt",
+          "p": [
+           0,
+           0
+          ],
+          "n": "(0 ; 0)",
+          "pos": "ne"
+         },
+         {
+          "t": "pt",
+          "p": [
+           0,
+           1
+          ],
+          "n": "(0 ; 1)",
+          "pos": "ne"
+         },
+         {
+          "t": "pt",
+          "p": [
+           0,
+           2
+          ]
+         },
+         {
+          "t": "pt",
+          "p": [
+           0,
+           3
+          ]
+         },
+         {
+          "t": "pt",
+          "p": [
+           1,
+           0
+          ],
+          "n": "(1 ; 0)",
+          "pos": "ne"
+         },
+         {
+          "t": "pt",
+          "p": [
+           1,
+           1
+          ]
+         },
+         {
+          "t": "pt",
+          "p": [
+           1,
+           2
+          ]
+         },
+         {
+          "t": "pt",
+          "p": [
+           1,
+           3
+          ]
+         },
+         {
+          "t": "pt",
+          "p": [
+           2,
+           0
+          ]
+         },
+         {
+          "t": "pt",
+          "p": [
+           2,
+           1
+          ]
+         },
+         {
+          "t": "pt",
+          "p": [
+           2,
+           2
+          ]
+         },
+         {
+          "t": "pt",
+          "p": [
+           3,
+           0
+          ]
+         },
+         {
+          "t": "pt",
+          "p": [
+           3,
+           1
+          ]
+         },
+         {
+          "t": "pt",
+          "p": [
+           4,
+           0
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "k": "thm",
+       "titre": "Ce qu'il faut savoir",
+       "t": "- Toute partie infinie de $\\mathbb N$ est dénombrable.\n- $\\mathbb N \\times \\mathbb N$, $\\mathbb Z$ et $\\mathbb Q$ sont dénombrables.\n- Une réunion finie ou dénombrable d'ensembles au plus dénombrables est au plus dénombrable.\n- $\\mathbb R$ **n'est pas** dénombrable."
+      },
+      {
+       "k": "met",
+       "titre": "Prouver qu'un ensemble infini est dénombrable",
+       "t": "Il suffit de construire une injection de cet ensemble dans un ensemble dénombrable, ou de l'écrire comme une réunion dénombrable d'ensembles finis. Par exemple, l'ensemble des polynômes à coefficients entiers est la réunion, pour $N \\in \\mathbb N$, des polynômes de degré au plus $N$ dont les coefficients sont compris entre $-N$ et $N$. Chacun de ces ensembles est fini, donc leur réunion est au plus dénombrable. Comme elle est infinie, elle est dénombrable."
+      },
+      {
+       "k": "ex",
+       "t": "Un réel est **algébrique** s'il est racine d'un polynôme non nul à coefficients entiers. Ces polynômes forment un ensemble dénombrable, et chacun a un nombre fini de racines. L'ensemble des réels algébriques est donc une réunion dénombrable d'ensembles finis. Comme il contient $\\mathbb Z$, il est infini, donc dénombrable. Or $\\mathbb R$ ne l'est pas : il existe donc des réels **transcendants**, c'est-à-dire non algébriques. Ils forment même un ensemble non dénombrable, sinon $\\mathbb R$ serait la réunion de deux ensembles au plus dénombrables.",
+       "titre": "L'application classique"
+      }
+     ],
+     "quiz": [
+      {
+       "type": "vf",
+       "enonce": "L'ensemble $\\mathbb Q$ est dénombrable.",
+       "reponse": true,
+       "explication": "Tout rationnel s'écrit de façon unique $\\frac ab$ avec $b \\ge 1$ et $a \\wedge b = 1$. L'application $\\frac ab \\mapsto (a, b)$ est donc une injection de $\\mathbb Q$ dans $\\mathbb Z \\times \\mathbb N$. Cet ensemble est dénombrable, car $\\mathbb Z$ l'est et $\\mathbb N \\times \\mathbb N$ aussi. Comme $\\mathbb Q$ est infini, il est dénombrable."
+      },
+      {
+       "type": "vf",
+       "enonce": "L'ensemble $\\mathbb R \\setminus \\mathbb Q$ des irrationnels est dénombrable.",
+       "reponse": false,
+       "explication": "Sinon $\\mathbb R$, qui est la réunion de $\\mathbb Q$ et de l'ensemble des irrationnels, serait dénombrable comme réunion de deux ensembles dénombrables. Or il ne l'est pas."
+      },
+      {
+       "type": "qcm",
+       "enonce": "Une fonction croissante $f : \\mathbb R \\to \\mathbb R$ a un ensemble de points de discontinuité :",
+       "choix": [
+        "fini ou dénombrable",
+        "toujours fini",
+        "toujours vide",
+        "qui peut être $\\mathbb R$ tout entier"
+       ],
+       "bonne": 0,
+       "explication": "En un point de discontinuité $a$, la limite à gauche de $f$ est strictement inférieure à sa limite à droite, car $f$ est croissante. On choisit un rationnel strictement compris entre ces deux limites. En deux points de discontinuité différents, les intervalles ouverts ainsi formés sont disjoints, toujours parce que $f$ est croissante, donc les rationnels choisis sont différents. On obtient une injection dans $\\mathbb Q$. L'ensemble n'est pas toujours fini : la fonction partie entière est discontinue en chaque entier."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

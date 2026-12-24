@@ -1,5 +1,7 @@
 'use strict';
-/* Agrégatix — moteur. Aucune dépendance hormis KaTeX (vendor/). */
+/* Agrégatix : moteur des cartes et des cours. Aucune dépendance hormis KaTeX (vendor/).
+   Les autres fichiers : labo.js et labos.js (animations), accueil.js (mission du jour, parcours, bilan),
+   ecrit.js (problèmes à rédiger, kit de survie, stratégie). Tous partagent la même portée globale. */
 
 const CLE = 'agregatix.v1';
 const TAILLE_SESSION = 10;
@@ -7,7 +9,7 @@ const INTERVALLES = [0, 1, 3, 7, 16, 35];          // jours avant de revoir, par
 const BOITE_MAX = INTERVALLES.length - 1;
 const MODES = { vf: 'Vrai ou faux ?', qcm: 'Le bon énoncé', erreur: "Traque à l'erreur", piste: 'Par où partir ?', cours: 'Rappel de cours' };
 const FREQ = { 3: 'Très fréquent', 2: 'Régulier', 1: 'Occasionnel' };   // présence du chapitre aux écrits (index.json, champ poids)
-const TIRAGE = { 3: 4, 2: 2, 1: 1 };                // chances relatives d'une carte neuve en session du jour
+const TIRAGE = { 3: 6, 2: 3, 1: 0.2 };              // chances relatives d'une carte neuve en session du jour
 const MEMOIRE = 8;                                  // dernières réponses retenues par chapitre
 const ECHECS_ALERTE = 3;                            // échecs parmi elles à partir desquels les rappels de cours passent devant
 const RAPPELS_MAX = 3;                              // rappels prioritaires par session
@@ -44,15 +46,18 @@ function fmt(texte) {
   }).join('');
 }
 function fmtTexte(texte) {
-  return texte.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/g).map(bout => {
-    const bloc = bout.startsWith('$$');
-    if (bout.startsWith('$') && bout.length > 2) {
-      const tex = bloc ? bout.slice(2, -2) : bout.slice(1, -1);
-      try { return katex.renderToString(tex, { displayMode: bloc, throwOnError: false }); }
-      catch (e) { return echapper(bout); }
-    }
-    return echapper(bout).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+  // Les formules sont mises de côté pendant le traitement du gras, qui peut ainsi en contenir.
+  const formules = [];
+  const t = texte.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/g).map(bout => {
+    if (!bout.startsWith('$') || bout.length < 3) return echapper(bout);
+    const affiche = bout.startsWith('$$');
+    let h;
+    try { h = katex.renderToString(affiche ? bout.slice(2, -2) : bout.slice(1, -1), { displayMode: affiche, throwOnError: false }); }
+    catch (e) { h = echapper(bout); }
+    if (!affiche && bout.length <= 20) h = `<span class="insec">${h}</span>`;      // une formule courte ne se coupe pas en fin de ligne
+    return `\u0001${formules.push(h) - 1}\u0001`;
   }).join('');
+  return t.replace(/ (?=[:;?!»])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>').replace(/\u0001(\d+)\u0001/g, (_, i) => formules[i]);
 }
 
 /* ---------- Figures ----------
@@ -122,9 +127,20 @@ function figure(f) {
 
 /* ---------- Sauvegarde ---------- */
 function charger() {
-  const vide = { xp: 0, serie: 0, dernierJour: null, cartes: {}, signalements: [], chap: {}, tri: 'programme', parcours: {} };
+  const vide = { xp: 0, serie: 0, dernierJour: null, cartes: {}, signalements: [], chap: {}, tri: 'priorite', parcours: {},
+    labo: {}, pb: {}, kit: {}, temps: {}, reglages: {}, mission: null };
   try { return Object.assign(vide, JSON.parse(localStorage.getItem(CLE)) || {}); }
   catch (e) { return vide; }
+}
+/* Avant la première écriture de la nouvelle version, on garde une copie de l'ancienne progression. */
+function garderCopie() {
+  if (etat.v2) return;
+  try {
+    const ancien = localStorage.getItem(CLE);
+    if (ancien && !localStorage.getItem(CLE + '.avant-refonte')) localStorage.setItem(CLE + '.avant-refonte', ancien);
+    if (ancien && Object.keys(etat.cartes).length + Object.keys(etat.parcours).length) etat.accueilRefonte = true;
+  } catch (e) { /* stockage indisponible */ }
+  etat.v2 = 1; etat.tri = 'priorite'; sauver();
 }
 function sauver() { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) { /* stockage indisponible */ } }
 
@@ -149,14 +165,17 @@ function reprendreSession() {
     if (file.some(c => !c) || !file[o.i] || file[o.i].id !== o.vue.id) return false;
     session = { file, i: o.i, total: o.total, faits: o.faits, bons: o.bons, xp: o.xp, combo: o.combo, libre: o.libre, ch: o.ch || null, revues: new Set(o.revues), vue: null, rappels: new Set(o.rappels || []), echecs: o.echecs || {} };
     session.vue = { carte: file[o.i], repondu: o.vue.repondu, choisi: o.vue.choisi, ordre: o.vue.ordre, revue: o.vue.revue, verdict: o.vue.verdict };
-    dessiner();
+    noterRoute({ v: 'session' }); dessiner();
     return true;
   } catch (e) { session = null; return false; }
 }
 
 /* ---------- Progression ---------- */
 const suivi = id => etat.cartes[id];
-const estDue = c => { const s = suivi(c.id); return s && s.d <= aujourdhui(); };
+/* Avant l'écrit, une carte ne disparaît jamais plus longtemps que la moitié du temps restant : elle repasse au moins une fois. */
+const plafonner = (depuis, intervalle) => { const reste = jourEcrit() - depuis; return reste > 1 ? Math.min(intervalle, Math.max(1, Math.floor(reste / 2))) : intervalle; };
+const echeance = s => { const vu = s.v ?? s.d - INTERVALLES[s.b]; return s.d >= jourEcrit() && vu < jourEcrit() ? vu + plafonner(vu, s.d - vu) : s.d; };
+const estDue = c => { const s = suivi(c.id); return s && echeance(s) <= aujourdhui(); };
 const estNeuve = c => !suivi(c.id);
 function maitrise(liste) {
   if (!liste.length) return 0;
@@ -172,7 +191,7 @@ function noter(carte, verdict) {
   const s = suivi(carte.id) || { b: 0, d: j, n: 0 };
   if (verdict === 'bon') s.b = Math.min(BOITE_MAX, s.b + 1);
   else if (verdict === 'faux') s.b = Math.max(0, Math.min(s.b - 2, 1));
-  s.d = j + (verdict === 'bon' ? INTERVALLES[s.b] : 1);
+  s.d = j + (verdict === 'bon' ? plafonner(j, INTERVALLES[s.b]) : 1);
   s.n++;
   s.v = j;                                          // dernier jour où la carte a été vue
   etat.cartes[carte.id] = s;
@@ -208,7 +227,10 @@ function composer(liste, pondere) {
   const place = TAILLE_SESSION - rappels.length;
   const dues = melanger(reste.filter(estDue)).sort((a, b) => suivi(a.id).d - suivi(b.id).d);
   // Session du jour : les cartes neuves des chapitres fréquents aux écrits sortent plus souvent.
-  const cle = c => pondere ? Math.random() ** (1 / TIRAGE[chapitres[c.ch].poids || 1]) : Math.random();
+  // et celles des chapitres déjà ouverts (cours commencé ou cartes vues) passent devant.
+  const ouvert = {};
+  if (pondere) for (const id in chapitres) ouvert[id] = niveauxFaits(chapitres[id]) > 0 || (parChapitre[id] || []).some(c => suivi(c.id)) ? 4 : 1;
+  const cle = c => pondere ? Math.random() ** (1 / (TIRAGE[chapitres[c.ch].poids || 1] * ouvert[c.ch])) : Math.random();
   const neuves = reste.filter(estNeuve).map(c => [cle(c), c]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
   let choix = dues.slice(0, place);
   choix = choix.concat(neuves.slice(0, place - choix.length));
@@ -225,47 +247,7 @@ function lancer(idChapitre, seulementCours) {
   afficherCarte();
 }
 
-/* ---------- Écran d'accueil ---------- */
-function accueil() {
-  const revenir = !!lecon || document.querySelector('.haut-ch');
-  session = null; lecon = null; sauverSession();
-  const mg = maitrise(cartes);
-  const nv = niveau(mg);
-  const dues = cartes.filter(estDue).length;
-  const neuves = cartes.filter(estNeuve).length;
-  const serieVivante = etat.dernierJour !== null && etat.dernierJour >= aujourdhui() - 1 ? etat.serie : 0;
-  let h = `
-    <div class="entete"><h1>Agré<span>gatix</span></h1><button class="roue" data-a="reglages" aria-label="Réglages">⚙</button></div>
-    <div class="stats">
-      <div class="stat"><b>🔥 ${serieVivante}</b><small>jour${serieVivante > 1 ? 's' : ''} de suite</small></div>
-      <div class="stat"><b>${etat.xp}</b><small>XP</small></div>
-      <div class="stat"><b>${Math.round(100 * mg)} %</b><small>maîtrise</small></div>
-    </div>
-    <div class="niveau">
-      <div class="ligne"><span>Niveau ${nv.n} · <b>${nv.titre}</b></span><span>${Math.round(100 * mg)} % → ${Math.round(100 * nv.haut)} %</span></div>
-      <div class="barre"><i style="width:${100 * (mg - nv.bas) / (nv.haut - nv.bas)}%"></i></div>
-    </div>
-    <button class="gros" data-a="lancer" data-ch="">Session du jour</button>
-    <p class="sous-gros">${dues} à revoir · ${neuves} nouvelles · ${cartes.length} cartes en tout</p>`;
-  const parPriorite = etat.tri === 'priorite';
-  h += `<div class="tri"><button class="${parPriorite ? '' : 'actif'}" data-a="tri" data-t="programme">Par domaine</button>
-    <button class="${parPriorite ? 'actif' : ''}" data-a="tri" data-t="priorite">Par priorité</button>
-    <button class="aide" data-a="aide-priorites" aria-label="Comment la priorité est calculée">?</button></div>`;
-  if (parPriorite) {
-    const tous = Object.values(chapitres);
-    for (const p of [3, 2, 1]) {
-      const lot = tous.filter(ch => (ch.poids || 1) === p)
-        .sort((a, b) => (b.sujets || 0) - (a.sujets || 0) || maitrise(parChapitre[a.id] || []) - maitrise(parChapitre[b.id] || []));
-      if (!lot.length) continue;
-      h += `<section class="domaine"><h2>${pips(p)} ${FREQ[p]} aux écrits</h2>${lot.map(tuile).join('')}</section>`;
-    }
-  } else {
-    for (const d of programme.domaines)
-      h += `<section class="domaine"><h2 style="color:${d.couleur}">${d.nom}</h2>${d.chapitres.map(tuile).join('')}</section>`;
-  }
-  $app.innerHTML = h;
-  window.scrollTo(0, revenir ? accueilY : 0);
-}
+/* ---------- Tuile de chapitre ---------- */
 const pips = p => `<span class="pips p${p || 1}" aria-hidden="true"><i></i><i></i><i></i></span>`;
 function tuile(ch) {
   const liste = parChapitre[ch.id] || [];
@@ -289,7 +271,6 @@ function tuile(ch) {
    Progression dans etat.parcours[id du niveau] = { q: { "étape-question": { ok, c } }, e: meilleur nombre d'étoiles }. */
 const parcours = {};                                  // id chapitre -> contenu, chargé à la première ouverture
 let lecon = null;                                     // niveau affiché : { ch, k, ordres }
-let accueilY = 0;
 async function chargerParcours(ch) {
   if (!parcours[ch]) parcours[ch] = await (await fetch(`data/parcours/${ch}.json`)).json();
   return parcours[ch];
@@ -300,33 +281,63 @@ const niveauxFaits = ch => Array.from({ length: ch.parcours || 0 }, (_, i) => et
 const etoiles = (e, total = 3) => `<span class="etoiles" aria-label="${e} étoile${e > 1 ? 's' : ''} sur ${total}">${'★'.repeat(e)}<i>${'★'.repeat(total - e)}</i></span>`;
 const ETIQUETTES = { def: 'Définition', thm: 'À retenir', ex: 'Exemple', att: 'Piège', met: 'Méthode' };
 
-/* Texte de cours : ligne vide = nouveau paragraphe, lignes « - » = liste. */
+/* Étapes numérotées écrites à la suite (« 1. … 2. … 3. … ») : renvoie [introduction, étapes], ou null. Les formules sont protégées. */
+function etapesNumerotees(l) {
+  const f = [], m = l.replace(/\$[^$]+\$/g, x => `\u0002${f.push(x) - 1}\u0002`), pos = [];
+  for (let n = 1, de = 0; ; n++) {
+    const r = new RegExp(`(^|\\s)${n}\\. (?=\\S)`, 'g'); r.lastIndex = de; const x = r.exec(m);
+    if (!x) break; pos.push([x.index, x.index + x[0].length]); de = x.index + x[0].length;
+  }
+  if (pos.length < 2) return null;
+  const rendre = x => x.replace(/\u0002(\d+)\u0002/g, (_, i) => f[i]).trim();
+  return [rendre(m.slice(0, pos[0][0])), pos.map((p, i) => rendre(m.slice(p[1], i + 1 < pos.length ? pos[i + 1][0] : undefined)))];
+}
+/* Texte de cours : ligne vide = nouveau paragraphe, lignes « - » = liste, « 1. … 2. … » = étapes numérotées. */
 function fmtLecon(t) {
   const out = []; let para = [], liste = [];
   const fermerPara = () => { if (para.length) out.push(`<p>${fmt(para.join(' '))}</p>`); para = []; };
   const fermerListe = () => { if (liste.length) out.push(`<ul>${liste.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>`); liste = []; };
   for (const brut of String(t).split('\n')) {
-    const l = brut.trim();
-    if (!l) { fermerPara(); fermerListe(); }
+    const l = brut.trim(), num = l.startsWith('- ') ? null : etapesNumerotees(l);
+    if (num) { fermerListe(); if (num[0]) para.push(num[0]); fermerPara(); out.push(`<ol>${num[1].map(x => `<li>${fmt(x)}</li>`).join('')}</ol>`); }
+    else if (!l) { fermerPara(); fermerListe(); }
     else if (l.startsWith('- ')) { fermerPara(); liste.push(l.slice(2)); }
     else { fermerListe(); para.push(l); }
   }
   fermerPara(); fermerListe();
   return out.join('');
 }
+/* Chapitres volontairement sans cours : dire pourquoi, et ce qu'il faut faire à la place. */
+const A_LA_PLACE = {
+  'theoremes-limites': 'La loi des grands nombres et le théorème central limite, qui en sont le cœur, sont expliqués dans le niveau 3 du chapitre « Probabilités et variables aléatoires ».',
+  'algorithmique': 'Le programme n\'exige aucun développement théorique. Il suffit de savoir écrire une boucle, une condition et une fonction récursive.',
+  'coniques': 'Retiens surtout qu\'une conique se reconnaît en réduisant une forme quadratique, ce qui se travaille dans le chapitre « Formes quadratiques, espaces euclidiens ».',
+  'courbes': 'Retiens surtout comment étudier et tracer une courbe paramétrée.',
+  'integrales-multiples': 'Retiens le théorème de Fubini et le passage en coordonnées polaires, résumés dans les rappels express.',
+  'analyse-numerique': 'Les suites récurrentes se travaillent dans le chapitre « Réels et suites », et la méthode de Newton dans l\'animation ci-dessous.'
+};
+function sansCours(ch) {
+  const n = ch.sujets || 0, total = programme.ecrits.sujetsLus;
+  return `<div class="bloc b-met"><span class="etq">À laisser de côté pour l'instant</span>
+    <p>Ce chapitre n'a pas de cours dans l'appli, et c'est un choix. D'après une estimation par mots-clés, ${n ? `il ne compte vraiment que dans ${n === 1 ? 'un seul' : n} des ${total} sujets étudiés` : `il ne compte vraiment dans aucun des ${total} sujets étudiés`} : d'ici aux écrits, ton temps te rapportera davantage ailleurs.</p>
+    <p>${A_LA_PLACE[ch.id] || ''} S'il te reste une demi-heure, lis les rappels express de la partie 2.</p></div>`.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»');
+}
+
 function bloc(b) {
   if (b.k === 'fig') return figure(b.figure);
+  if (b.k === 'labo') return htmlLabo(b.id, true);
   if (b.k === 'p') return `<div class="b-p">${fmtLecon(b.t)}</div>`;
   return `<div class="bloc b-${b.k}"><span class="etq">${ETIQUETTES[b.k]}</span>${b.titre ? `<b class="titre">${fmt(b.titre)}</b>` : ''}${fmtLecon(b.t)}</div>`;
 }
 
 async function ecranChapitre(id) {
-  if (!lecon && !session) accueilY = window.scrollY;
-  session = null; lecon = null; sauverSession();
+  noterRoute({ v: 'chapitre', id });
+  session = null; lecon = null;
   const ch = chapitres[id], liste = parChapitre[id] || [];
   const p = ch.parcours ? await chargerParcours(id) : null;
+  if (routeActuelle !== JSON.stringify({ v: 'chapitre', id })) return;   // on a changé d'écran pendant le chargement
   const m = Math.round(100 * maitrise(liste)), dues = liste.filter(estDue).length, neuves = liste.filter(estNeuve).length;
-  let h = `<div class="haut-ch"><button class="retour" data-a="accueil" aria-label="Retour">←</button>
+  let h = `<div class="haut-ch"><button class="retour" data-a="reculer" aria-label="Retour">←</button>
     <div><h1>${ch.nom}</h1><small>§ ${ch.ref} · ${pips(ch.poids)} ${FREQ[ch.poids || 1]} aux écrits</small></div></div>`;
   h += `<section class="partie"><h2><span>Partie 1</span> Reprendre le cours</h2>`;
   if (p) {
@@ -342,34 +353,36 @@ async function ecranChapitre(id) {
           <span class="rond">${s && s.e ? '✓' : k + 1}</span>
           <span class="txt"><b>${fmt(n.titre)}</b><small>${fmt(n.objectif)}</small></span>${etat_}</button></li>`;
       }).join('')}</ol>`;
-  } else h += `<p class="intro">Le cours progressif de ce chapitre n'est pas encore écrit. En attendant, les rappels express de la partie 2 résument l'essentiel.</p>`;
+  } else h += sansCours(ch);
   h += `</section><section class="partie"><h2><span>Partie 2</span> S'entraîner sur les questions d'écrit</h2>
     <p class="intro">Vrai ou faux, bon énoncé, traque à l'erreur et « par où partir ? », avec répétition espacée.${enDifficulte(id) && p ? ' <b>Plusieurs erreurs récentes ici : un détour par la partie 1 peut aider.</b>' : ''}</p>
     <div class="ligne-pc"><span>Maîtrise ${m} %</span><span>${dues} à revoir · ${neuves} nouvelles</span></div>
     <div class="barre"><i style="width:${m}%"></i></div>
     <button class="gros" data-a="lancer" data-ch="${id}">Lancer une session</button>
     ${liste.some(estCours) ? `<button class="gros calme" data-a="rappels" data-ch="${id}">📖 Rappels express</button>` : ''}</section>`;
-  $app.innerHTML = h;
-  window.scrollTo(0, 0);
+  const labs = labosDe(id), pbs = problemesDe(id);
+  if (labs.length || pbs.length) h += `<section class="partie"><h2><span>Aller plus loin</span> Voir et rédiger</h2><div class="liste">${labs.map(ligneLabo).join('')}${pbs.map(ligneProbleme).join('')}</div></section>`;
+  poser(h);
 }
 
 async function ecranNiveau(id, k) {
+  noterRoute({ v: 'niveau', id, k });
   const p = await chargerParcours(id), niv = p.niveaux[k];
+  if (routeActuelle !== JSON.stringify({ v: 'niveau', id, k })) return;
   lecon = { ch: id, k, ordres: {} };
   const tot = nbQuestions(niv);
-  let h = `<div class="haut-ch collant"><button class="retour" data-a="chapitre" data-ch="${id}" aria-label="Retour au chapitre">←</button>
+  let h = `<div class="haut-ch collant"><button class="retour" data-a="reculer" aria-label="Retour">←</button>
     <div class="avance"><small>${chapitres[id].nom} · niveau ${k + 1}/${p.niveaux.length}</small>
     <div class="barre"><i id="avance" style="width:0"></i></div></div><span class="compte" id="compte"></span></div>
     <h1 class="titre-niv">${fmt(niv.titre)}</h1><p class="objectif"><b>Objectif.</b> ${fmt(niv.objectif)}</p>
     <nav class="sommaire">${niv.etapes.map((e, j) => `<button data-a="relire" data-e="${j}">${j + 1}. ${fmt(e.titre)}</button>`).join('')}</nav>`;
   niv.etapes.forEach((e, j) => {
-    h += `<section class="etape" id="etape-${j}"><h2><span>${j + 1}</span>${fmt(e.titre)}</h2>${e.blocs.map(bloc).join('')}
+    h += `<section class="etape" id="etape-${j}"><h2><span>${j + 1}</span><b>${fmt(e.titre)}</b></h2>${e.blocs.map(bloc).join('')}
       <div class="quiz"><h3>Vérifie que c'est clair</h3>${e.quiz.map((q, m) => question(niv, j, m)).join('')}</div></section>`;
   });
   h += `<div id="bilan"></div>`;
-  $app.innerHTML = h;
-  majAvance(niv, tot);
-  window.scrollTo(0, 0);
+  poser(h);
+  majAvance(niv, tot); animerLabos($app);
 }
 function question(niv, j, m) {
   const q = niv.etapes[j].quiz[m], cle = `${j}-${m}`, st = suiviNiveau(niv.id).q[cle];
@@ -399,7 +412,8 @@ function majAvance(niv, tot) {
   document.getElementById('bilan').innerHTML = `<div class="bilan"><div class="grand">${etoiles(e)}</div>
     <h2>${e === 3 ? 'Sans faute !' : e === 2 ? 'Niveau validé' : 'Niveau terminé'}</h2>
     <p>${bons}/${tot} réponses justes du premier coup.${e < 3 ? ' Relis les passages des questions ratées, puis refais le quiz quand tu veux.' : ''}</p>
-    ${suivant ? `<button class="gros" data-a="niveau" data-ch="${lecon.ch}" data-k="${lecon.k + 1}">Niveau suivant</button>` : ''}
+    ${boutonSuite()}
+    ${suivant ? `<button class="gros calme" data-a="niveau" data-ch="${lecon.ch}" data-k="${lecon.k + 1}">Niveau suivant du chapitre</button>` : ''}
     <button class="gros calme" data-a="chapitre" data-ch="${lecon.ch}">Retour au chapitre</button>
     <button class="gros calme" data-a="refaire">Refaire le quiz de ce niveau</button></div>`;
 }
@@ -416,6 +430,8 @@ function repondreQuiz(cle, choix) {
     const e = bons === tot ? 3 : bons >= 0.7 * tot ? 2 : 1;
     if (!s.e) etat.xp += 20;
     s.e = Math.max(s.e || 0, e);
+    if (e === 3) confettis();
+    surProgres();
   }
   marquerJour(); sauver();
   const ancien = document.getElementById('q-' + cle);
@@ -432,6 +448,7 @@ function afficherCarte() {
   const v = s.vue = { carte: c, repondu: false, choisi: null, ordre: null, revue: s.revues.has(c.id) };
   if (c.type === 'qcm' || c.type === 'piste' || c.type === 'cours') v.ordre = melanger(c.choix.map((_, k) => k));
   if (c.type === 'erreur') v.ordre = c.lignes.map((_, k) => k);
+  noterRoute({ v: 'session' });
   sauverSession(); dessiner();
   window.scrollTo(0, 0);
 }
@@ -482,6 +499,10 @@ function dessiner() {
     if (!v.repondu) h += `<div class="pied"><button class="gros${v.choisi === null ? ' calme' : ''}" data-a="valider">Valider</button></div>`;
   }
 
+  if (v.repondu && v.verdict === 'faux') {
+    const l = labosDe(c.ch).find(id => !laboFait(id)) || labosDe(c.ch)[0];
+    if (l) h += `<button class="lien-labo" data-a="labo-feuille" data-id="${l}">🔬 Voir en mouvement : ${LABOS[l].titre}</button>`;
+  }
   if (v.repondu) {
     if (c.direction) h += `<div class="direction"><b>La direction</b>${fmt(c.direction)}</div>`;
     const signale = etat.signalements.some(x => x.id === c.id);
@@ -525,6 +546,9 @@ function repondre(verdict) {
 
 function fin() {
   const s = session;
+  noterRoute({ v: 'fin' }, true);
+  if (!s.ch) { etat.sessionJour = aujourdhui(); sauver(); }
+  surProgres();
   try { localStorage.removeItem(CLE_SESSION); } catch (e) { /* sans stockage */ }
   const pc = Math.round(100 * s.bons / s.total);
   const emoji = pc === 100 ? '🏆' : pc >= 70 ? '🎯' : pc >= 40 ? '💪' : '🌱';
@@ -533,13 +557,15 @@ function fin() {
     <p>${s.libre ? 'Entraînement libre : tout était déjà à jour.' : 'Les cartes ratées reviendront demain.'}</p>
     <div class="stats"><div class="stat"><b>${s.bons}/${s.total}</b><small>du premier coup</small></div>
     <div class="stat"><b>+${s.xp}</b><small>XP</small></div><div class="stat"><b>🔥 ${etat.serie}</b><small>série</small></div></div>
-    ${s.ch ? `<button class="gros" data-a="chapitre" data-ch="${s.ch}">Retour au chapitre</button>` : ''}
-    <button class="gros${s.ch ? ' calme' : ''}" data-a="accueil">Retour à l'accueil</button></div>`;
+    ${boutonSuite()}
+    ${s.ch ? `<button class="gros calme" data-a="chapitre" data-ch="${s.ch}">Retour au chapitre</button>` : ''}
+    <button class="gros calme" data-a="accueil">Retour à l'accueil</button></div>`;
+  session = null;
 }
 
 /* ---------- Feuille du bas ---------- */
 function ouvrir(html) { $feuille.innerHTML = html; $feuille.hidden = false; $voile.hidden = false; }
-function fermer() { $feuille.hidden = true; $voile.hidden = true; }
+function fermer() { $feuille.querySelectorAll('[data-labo]').forEach(el => { labosVivants = labosVivants.filter(l => l.el !== el || l.stop()); }); $feuille.hidden = true; $voile.hidden = true; $feuille.innerHTML = ''; }
 $voile.addEventListener('click', fermer);
 
 function feuilleInfo(k) {
@@ -552,7 +578,7 @@ function feuillePriorites() {
   ouvrir(`<h3>Présence aux écrits</h3>
     <small>Estimation par mots-clés sur ${e.sujetsLus || '?'} sujets (${e.periode || ''}) : le nombre de sujets où le vocabulaire du chapitre apparaît nettement.
     Ce n'est pas un étiquetage question par question, et les notions écrites en symboles (intégrales, séries) sont sous-comptées : leur niveau a été relevé à la main.
-    En session du jour, les cartes neuves des chapitres fréquents sortent plus souvent.</small>
+    La mission du jour, le parcours et les cartes neuves suivent cet ordre.</small>
     <table class="rangs">${rangs.map(ch => `<tr><td>${pips(ch.poids)}</td><td>${ch.nom}</td><td>${ch.sujets || 0}/${e.sujetsLus || '?'}</td></tr>`).join('')}</table>
     <button class="gros" data-a="fermer">Fermer</button>`);
 }
@@ -565,12 +591,15 @@ function feuilleSignaler() {
 }
 function feuilleReglages() {
   ouvrir(`<h3>Réglages</h3>
+    <label class="champ"><span>Date du premier écrit</span><input type="date" id="r-date" value="${reglages().date}"></label>
+    <label class="champ"><span>Heures de travail par semaine</span><input type="number" id="r-heures" min="1" max="60" step="0.5" value="${reglages().heures}"></label>
+    <button class="gros" data-a="regler">Recalculer mon plan</button>
     <small>${etat.signalements.length} carte(s) signalée(s) · ${Object.keys(etat.cartes).length} carte(s) déjà vues</small>
     <button class="gros calme" data-a="copier-signalements">Copier les signalements</button>
     <button class="gros calme" data-a="copier-sauvegarde">Copier la sauvegarde</button>
     <button class="gros calme" data-a="restaurer">Restaurer une sauvegarde</button>
     <button class="gros calme danger" data-a="effacer">Tout remettre à zéro</button>
-    <button class="gros" data-a="fermer">Fermer</button>`);
+    <button class="gros calme" data-a="fermer">Fermer</button>`);
 }
 async function copier(texte, quoi) {
   try { await navigator.clipboard.writeText(texte); alert(quoi + ' : copié dans le presse-papiers.'); }
@@ -585,10 +614,18 @@ document.addEventListener('click', ev => {
   switch (a) {
     case 'lancer': lancer(b.dataset.ch || null); break;
     case 'rappels': lancer(b.dataset.ch, true); break;
-    case 'tri': { etat.tri = b.dataset.t; sauver(); const y = window.scrollY; accueil(); window.scrollTo(0, y); break; }
+    case 'tri': { etat.tri = b.dataset.t; sauver(); const y = window.scrollY; ecranParcours(); window.scrollTo(0, y); break; }
     case 'aide-priorites': feuillePriorites(); break;
     case 'accueil': accueil(); break;
-    case 'quitter': if (!session.faits || confirm('Quitter la session ? Les réponses déjà données sont gardées.')) { if (session.ch) ecranChapitre(session.ch); else accueil(); } break;
+    case 'reculer': reculer(); break;
+    case 'quitter': if (!session.faits || confirm('Quitter la session ? Les réponses déjà données sont gardées.')) { session = null; sauverSession(); reculer(); } break;
+    case 'labo-feuille': ouvrir(`${htmlLabo(b.dataset.id, true)}<button class="gros calme" data-a="fermer">Fermer</button>`); animerLabos($feuille); break;
+    case 'regler': {
+      const d = document.getElementById('r-date').value, n = Number(document.getElementById('r-heures').value);
+      if (/^\d{4}-\d\d-\d\d$/.test(d)) etat.reglages.date = d;
+      if (n >= 1 && n <= 60) etat.reglages.heures = n;
+      etat.mission = null; sauver(); fermer(); accueil(); break;
+    }
     case 'chapitre': ecranChapitre(b.dataset.ch); break;
     case 'niveau': ecranNiveau(b.dataset.ch, Number(b.dataset.k)); break;
     case 'q-vf': repondreQuiz(b.dataset.q, Number(b.dataset.r)); break;
@@ -620,24 +657,40 @@ document.addEventListener('click', ev => {
     case 'restaurer': {
       const t = prompt('Colle ici une sauvegarde :');
       if (!t) break;
-      try { const o = JSON.parse(t); if (typeof o.xp !== 'number' || !o.cartes) throw 0; etat = Object.assign(charger(), o); sauver(); fermer(); accueil(); }
+      try { const o = JSON.parse(t); if (typeof o.xp !== 'number' || !o.cartes) throw 0; etat = Object.assign(charger(), o); etat.v2 = 1; etat.mission = null; sauver(); fermer(); accueil(); }
       catch (e) { alert('Sauvegarde illisible.'); }
       break;
     }
-    case 'effacer': if (confirm('Effacer toute la progression ? Action définitive.')) { localStorage.removeItem(CLE); localStorage.removeItem(CLE_SESSION); etat = charger(); fermer(); accueil(); } break;
+    case 'effacer': if (confirm('Effacer toute la progression ? Action définitive.')) { localStorage.removeItem(CLE); localStorage.removeItem(CLE_SESSION); etat = charger(); etat.v2 = 1; fermer(); accueil(); } break;
+    default: clicAccueil(a, b) || clicEcrit(a, b);
   }
 });
+
+/* Formules affichées trop larges pour l'écran : réduites jusqu'à 70 %, au-delà elles défilent. */
+function ajusterFormules() {
+  document.querySelectorAll('.katex-display:not([data-aj])').forEach(e => {
+    const k = e.querySelector('.katex'); if (!k || !e.clientWidth) return;
+    e.dataset.aj = 1;
+    const r = e.clientWidth / e.scrollWidth;
+    if (r < .995) k.style.fontSize = `${(1.05 * Math.max(.7, r * .985)).toFixed(3)}em`;
+  });
+}
+let ajustement = 0;
+new MutationObserver(() => { if (!ajustement) ajustement = requestAnimationFrame(() => { ajustement = 0; ajusterFormules(); }); }).observe(document.body, { childList: true, subtree: true });
 
 /* ---------- Démarrage ---------- */
 async function demarrer() {
   try {
     programme = await (await fetch('data/index.json')).json();
     const ids = programme.domaines.flatMap(d => d.chapitres).filter(ch => ch.cartes).map(ch => ch.id);
+    const [pbs, reflexes, titres] = await Promise.all(['problemes', 'kit', 'niveaux'].map(n => fetch(`data/${n}.json`).then(r => r.json())));
+    PROBLEMES = pbs; KIT = reflexes; TITRES_NIVEAUX = titres;
     const lots = await Promise.all(ids.map(id => fetch(`data/cartes/${id}.json`).then(r => r.json())));
     cartes = lots.flat();
     for (const d of programme.domaines) for (const ch of d.chapitres) chapitres[ch.id] = Object.assign(ch, { couleur: d.couleur });
     for (const c of cartes) (parChapitre[c.ch] = parChapitre[c.ch] || []).push(c);
-    if (!reprendreSession()) accueil();
+    garderCopie();
+    accueil(); reprendreSession();                        // l'accueil reste derrière la session : la touche Retour y ramène
   } catch (e) {
     $app.innerHTML = '<p class="chargement">Impossible de charger les cartes. Vérifie la connexion puis recharge la page.</p>';
   }

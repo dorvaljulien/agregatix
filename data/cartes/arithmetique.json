@@ -9,67 +9,67 @@
     "id": "arithmetique-vf-02", "ch": "arithmetique", "type": "vf",
     "enonce": "Tout sous-groupe $H$ de $(\\mathbb Z, +)$ est de la forme $n\\mathbb Z$ pour un unique $n \\in \\mathbb N$.",
     "reponse": true,
-    "explication": "Si $H \\ne \\{0\\}$, on prend $n$ le plus petit élément strictement positif de $H$. Pour $a \\in H$, la division $a = nq + r$ donne $r = a - nq \\in H$ avec $0 \\le r < n$, donc $r = 0$. L'unicité vient de ce que $n$ est le plus petit élément strictement positif de $n\\mathbb Z$."
+    "explication": "Si $H = \\{0\\}$, alors $n = 0$ convient. Sinon, $H$ contient des entiers strictement positifs, car il contient l'opposé de chacun de ses éléments : on note $n$ le plus petit d'entre eux. Pour $a \\in H$, la division euclidienne $a = nq + r$ donne $r = a - nq \\in H$ avec $0 \\le r < n$, donc $r = 0$ puisque $n$ est minimal. L'entier $n$ est unique, car c'est le plus petit élément strictement positif de $n\\mathbb Z$ si $n \\ne 0$."
   },
   {
     "id": "arithmetique-vf-03", "ch": "arithmetique", "type": "vf",
     "enonce": "Soient $m, n \\ge 1$ et $\\mathbb U_k$ le groupe des racines $k$-ièmes de l'unité. On a $\\mathbb U_m \\subset \\mathbb U_n$ si et seulement si $m$ divise $n$.",
     "reponse": true,
-    "explication": "Si $n = mq$ et $z^m = 1$, alors $z^n = (z^m)^q = 1$. Réciproquement, si $e^{2i\\pi/m} \\in \\mathbb U_n$, alors $e^{2i\\pi n/m} = 1$, donc $\\frac nm \\in \\mathbb Z$. On a aussi $\\mathbb U_m \\cap \\mathbb U_n = \\mathbb U_{\\mathrm{pgcd}(m,n)}$."
+    "explication": "Si $n = mq$ et $z^m = 1$, alors $z^n = (z^m)^q = 1$. Réciproquement, si $\\mathbb U_m \\subset \\mathbb U_n$, alors $e^{2i\\pi/m} \\in \\mathbb U_n$, donc $e^{2i\\pi n/m} = 1$ et $\\frac nm$ est un entier. On montre de même que $\\mathbb U_m \\cap \\mathbb U_n = \\mathbb U_{\\mathrm{pgcd}(m,n)}$."
   },
   {
     "id": "arithmetique-vf-04", "ch": "arithmetique", "type": "vf",
     "enonce": "Soient $a, b, c \\in \\mathbb Z$. Si $a \\mid bc$ et si $a \\nmid b$, alors $a \\mid c$.",
     "reponse": false,
-    "explication": "Contre-exemple : $a = 4$, $b = 2$, $c = 6$. On a $4 \\mid 12$, $4 \\nmid 2$ et $4 \\nmid 6$. Le théorème de Gauss demande $\\mathrm{pgcd}(a, b) = 1$ ; le lemme d'Euclide donne le résultat si $a$ est premier."
+    "explication": "Prenons $a = 4$, $b = 2$ et $c = 6$ : $4$ divise $bc = 12$, mais $4$ ne divise ni $2$ ni $6$. Le théorème de Gauss demande $\\mathrm{pgcd}(a, b) = 1$. Si $a$ est premier, l'énoncé devient vrai : c'est le lemme d'Euclide."
   },
   {
     "id": "arithmetique-vf-05", "ch": "arithmetique", "type": "vf",
     "enonce": "Pour tous entiers $a, b$ non nuls, $\\mathrm{pgcd}(a, b) \\times \\mathrm{ppcm}(a, b) = |ab|$.",
     "reponse": true,
-    "explication": "Avec les décompositions en facteurs premiers, l'exposant de $p$ dans le PGCD est $\\min(\\alpha_p, \\beta_p)$, dans le PPCM $\\max(\\alpha_p, \\beta_p)$, et $\\min + \\max = \\alpha_p + \\beta_p$."
+    "explication": "On décompose $a$ et $b$ en facteurs premiers et on note $\\alpha_p$ et $\\beta_p$ les exposants de $p$. Cet exposant vaut $\\min(\\alpha_p, \\beta_p)$ dans le PGCD et $\\max(\\alpha_p, \\beta_p)$ dans le PPCM. La somme de ces deux nombres est $\\alpha_p + \\beta_p$, qui est l'exposant de $p$ dans $|ab|$."
   },
   {
     "id": "arithmetique-vf-06", "ch": "arithmetique", "type": "vf",
     "enonce": "Soient $a, b \\in \\mathbb Z$ et $d \\in \\mathbb N^*$. S'il existe $u, v \\in \\mathbb Z$ tels que $au + bv = d$, alors $d = \\mathrm{pgcd}(a, b)$.",
     "reponse": false,
-    "explication": "Contre-exemple : $2 \\times 2 + 3 \\times 0 = 4$, alors que $\\mathrm{pgcd}(2, 3) = 1$. On peut seulement dire que le PGCD divise $d$. La conclusion devient vraie si $d = 1$ (théorème de Bézout) ou si l'on sait en plus que $d$ divise $a$ et $b$."
+    "explication": "Par exemple, $2 \\times 2 + 3 \\times 0 = 4$, alors que $\\mathrm{pgcd}(2, 3) = 1$. On peut seulement dire que le PGCD divise $d$. La conclusion devient vraie si $d = 1$ (théorème de Bézout) ou si l'on sait en plus que $d$ divise $a$ et $b$."
   },
   {
     "id": "arithmetique-vf-07", "ch": "arithmetique", "type": "vf",
     "enonce": "Soit $n \\ge 2$. L'anneau $\\mathbb Z/n\\mathbb Z$ est un corps si et seulement si $n$ est premier.",
     "reponse": true,
-    "explication": "La classe de $a$ est inversible si et seulement si $\\mathrm{pgcd}(a, n) = 1$ (Bézout). Si $n$ est premier, toute classe non nulle l'est. Si $n = rs$ avec $1 < r, s < n$, alors $\\bar r \\bar s = \\bar 0$ : l'anneau n'est même pas intègre."
+    "explication": "D'après le théorème de Bézout, la classe de $a$ est inversible si et seulement si $\\mathrm{pgcd}(a, n) = 1$. Si $n$ est premier, c'est le cas de toute classe non nulle, car $n$ ne divise pas $a$. Si $n = rs$ avec $1 < r, s < n$, alors $\\bar r \\bar s = \\bar 0$ : l'anneau n'est même pas intègre."
   },
   {
     "id": "arithmetique-vf-08", "ch": "arithmetique", "type": "vf",
     "enonce": "Soit $p$ un nombre premier. Dans $\\mathbb Z/p\\mathbb Z$, les solutions de $x^2 = \\bar 1$ sont exactement $\\bar 1$ et $-\\bar 1$.",
     "reponse": true,
-    "explication": "$x^2 - \\bar 1 = (x - \\bar 1)(x + \\bar 1)$ et $\\mathbb Z/p\\mathbb Z$ est un corps, donc intègre. C'est faux pour $n$ non premier : dans $\\mathbb Z/8\\mathbb Z$, $\\bar 1, \\bar 3, \\bar 5, \\bar 7$ sont tous solutions."
+    "explication": "On factorise : $x^2 - \\bar 1 = (x - \\bar 1)(x + \\bar 1)$. Comme $\\mathbb Z/p\\mathbb Z$ est un corps, il est intègre, donc l'un des deux facteurs est nul. C'est parfois faux pour $n$ non premier : dans $\\mathbb Z/8\\mathbb Z$, les quatre classes $\\bar 1, \\bar 3, \\bar 5, \\bar 7$ sont solutions."
   },
   {
     "id": "arithmetique-vf-09", "ch": "arithmetique", "type": "vf",
     "enonce": "Soit $n \\ge 2$. Si $a^{n-1} \\equiv 1 \\pmod n$ pour tout entier $a$ premier avec $n$, alors $n$ est premier.",
     "reponse": false,
-    "explication": "La réciproque du petit théorème de Fermat est fausse. Contre-exemple : $n = 561 = 3 \\times 11 \\times 17$. Pour $a$ premier avec $n$, Fermat donne $a^2 \\equiv 1 \\pmod 3$, $a^{10} \\equiv 1 \\pmod{11}$, $a^{16} \\equiv 1 \\pmod{17}$ ; comme $2$, $10$ et $16$ divisent $560$, on obtient $a^{560} \\equiv 1$ modulo $3$, $11$ et $17$, donc modulo $561$."
+    "explication": "La réciproque du petit théorème de Fermat est fausse, comme le montre $n = 561 = 3 \\times 11 \\times 17$. Pour $a$ premier avec $n$, Fermat donne $a^2 \\equiv 1 \\pmod 3$, $a^{10} \\equiv 1 \\pmod{11}$ et $a^{16} \\equiv 1 \\pmod{17}$. Comme $2$, $10$ et $16$ divisent $560$, on obtient $a^{560} \\equiv 1$ modulo $3$, $11$ et $17$. Ces trois nombres sont premiers et distincts, donc la congruence vaut aussi modulo $561$."
   },
   {
     "id": "arithmetique-vf-10", "ch": "arithmetique", "type": "vf",
     "enonce": "Pour tous entiers $m, n \\ge 1$, l'indicatrice d'Euler vérifie $\\varphi(mn) = \\varphi(m)\\varphi(n)$.",
     "reponse": false,
-    "explication": "Contre-exemple : $\\varphi(4) = 2$ alors que $\\varphi(2)^2 = 1$. L'égalité est vraie si $m$ et $n$ sont premiers entre eux : c'est le théorème chinois, qui donne $(\\mathbb Z/mn\\mathbb Z)^\\times \\simeq (\\mathbb Z/m\\mathbb Z)^\\times \\times (\\mathbb Z/n\\mathbb Z)^\\times$."
+    "explication": "Pour $m = n = 2$, on a $\\varphi(4) = 2$ alors que $\\varphi(2)^2 = 1$. L'égalité est vraie si $m$ et $n$ sont premiers entre eux : c'est le théorème chinois, qui donne $(\\mathbb Z/mn\\mathbb Z)^\\times \\simeq (\\mathbb Z/m\\mathbb Z)^\\times \\times (\\mathbb Z/n\\mathbb Z)^\\times$."
   },
   {
     "id": "arithmetique-vf-11", "ch": "arithmetique", "type": "vf",
     "enonce": "Pour tout $n \\ge 2$, le groupe $(\\mathbb Z/n\\mathbb Z)^\\times$ des inversibles de $\\mathbb Z/n\\mathbb Z$ est cyclique.",
     "reponse": false,
-    "explication": "Contre-exemple : $(\\mathbb Z/8\\mathbb Z)^\\times = \\{\\bar 1, \\bar 3, \\bar 5, \\bar 7\\}$ est de cardinal $4$, mais chaque élément vérifie $x^2 = \\bar 1$ : aucun n'est d'ordre $4$. Le groupe est cyclique quand $n$ est premier, par exemple."
+    "explication": "Le groupe $(\\mathbb Z/8\\mathbb Z)^\\times = \\{\\bar 1, \\bar 3, \\bar 5, \\bar 7\\}$ a $4$ éléments, mais chacun vérifie $x^2 = \\bar 1$ : aucun n'est d'ordre $4$, donc le groupe n'est pas cyclique. En revanche, le groupe est cyclique dès que $n$ est premier."
   },
   {
     "id": "arithmetique-vf-12", "ch": "arithmetique", "type": "vf",
     "enonce": "Soit $n \\ge 1$. Si $2^n - 1$ est premier, alors $n$ est premier.",
     "reponse": true,
-    "explication": "Si $n = ab$ avec $1 < a < n$, alors $2^a - 1$ divise $(2^a)^b - 1$ et vérifie $1 < 2^a - 1 < 2^n - 1$. Le cas $n = 1$ ne se présente pas car $2^1 - 1 = 1$. La réciproque est fausse : $2^{11} - 1 = 2047 = 23 \\times 89$."
+    "explication": "On raisonne par contraposée. Si $n = ab$ avec $1 < a < n$, alors $2^a - 1$ divise $(2^a)^b - 1 = 2^n - 1$ et vérifie $1 < 2^a - 1 < 2^n - 1$, donc $2^n - 1$ n'est pas premier. Le cas $n = 1$ ne se présente pas car $2^1 - 1 = 1$. La réciproque est fausse : $2^{11} - 1 = 2047 = 23 \\times 89$."
   },
   {
     "id": "arithmetique-vf-13", "ch": "arithmetique", "type": "vf",
@@ -93,7 +93,7 @@
       "$a$ et $b$ sont deux nombres premiers distincts"
     ],
     "bonne": 0,
-    "explication": "Les coefficients de Bézout sont des entiers relatifs : $2$ et $3$ sont premiers entre eux, mais $2u + 3v = 1$ n'a pas de solution dans $\\mathbb N$. Le leurre « ne se divisent pas » échoue avec $6$ et $9$ ; le dernier avec $8$ et $9$, premiers entre eux sans être premiers."
+    "explication": "Les coefficients de Bézout sont des entiers relatifs : $2$ et $3$ sont premiers entre eux, mais $2u + 3v = 1$ n'a pas de solution dans $\\mathbb N$. Les entiers $6$ et $9$ ne se divisent pas l'un l'autre et ont pourtant $3$ pour diviseur commun. Enfin, $8$ et $9$ sont premiers entre eux sans être des nombres premiers."
   },
   {
     "id": "arithmetique-qcm-02", "ch": "arithmetique", "type": "qcm",
@@ -105,7 +105,7 @@
       "$m$ divise $n$"
     ],
     "bonne": 0,
-    "explication": "L'application est bien définie et c'est un morphisme dans tous les cas. Son noyau est $\\mathrm{ppcm}(m,n)\\mathbb Z / mn\\mathbb Z$, nul si et seulement si $\\mathrm{ppcm}(m,n) = mn$, c'est-à-dire $\\mathrm{pgcd}(m,n) = 1$ ; les cardinaux étant égaux, l'injectivité suffit. Pour $m = n = 2$ (deux premiers), $\\mathbb Z/4\\mathbb Z$ n'est pas isomorphe à $(\\mathbb Z/2\\mathbb Z)^2$."
+    "explication": "L'application est bien définie et c'est un morphisme dans tous les cas. Son noyau est formé des classes des multiples communs de $m$ et $n$. Il est nul si et seulement si $\\mathrm{ppcm}(m,n) = mn$, c'est-à-dire $\\mathrm{pgcd}(m,n) = 1$. L'injectivité suffit, car les deux anneaux ont $mn$ éléments. Pour $m = n = 2$, qui sont premiers, $\\mathbb Z/4\\mathbb Z$ n'est pas isomorphe à $(\\mathbb Z/2\\mathbb Z)^2$."
   },
   {
     "id": "arithmetique-qcm-03", "ch": "arithmetique", "type": "qcm",
@@ -117,21 +117,21 @@
       "$(a + b)\\,\\mathbb Z$"
     ],
     "bonne": 0,
-    "explication": "C'est un sous-groupe de $\\mathbb Z$, donc de la forme $d\\mathbb Z$, et $d$ est le PGCD : c'est la définition par les idéaux, qui contient le théorème de Bézout. Ne pas confondre avec l'intersection : $a\\mathbb Z \\cap b\\mathbb Z = \\mathrm{ppcm}(a,b)\\,\\mathbb Z$. Exemple : $2\\mathbb Z + 3\\mathbb Z = \\mathbb Z \\ne 5\\mathbb Z$."
+    "explication": "C'est un sous-groupe de $\\mathbb Z$, donc il est de la forme $d\\mathbb Z$ avec $d \\in \\mathbb N$, et cet entier $d$ est le PGCD : on retrouve ainsi le théorème de Bézout. Il ne faut pas confondre la somme avec l'intersection, qui vaut $a\\mathbb Z \\cap b\\mathbb Z = \\mathrm{ppcm}(a,b)\\,\\mathbb Z$. Par exemple, $2\\mathbb Z + 3\\mathbb Z = \\mathbb Z$, et non $5\\mathbb Z$."
   },
   {
     "id": "arithmetique-qcm-04", "ch": "arithmetique", "type": "qcm",
     "enonce": "Quel est le chiffre des unités de $7^{2026}$ en écriture décimale ?",
     "choix": ["$9$", "$1$", "$3$", "$7$"],
     "bonne": 0,
-    "explication": "Modulo $10$ : $7^2 \\equiv 9$, $7^3 \\equiv 3$, $7^4 \\equiv 1$. Comme $2026 = 4 \\times 506 + 2$, on a $7^{2026} \\equiv 7^2 \\equiv 9 \\pmod{10}$. On peut aussi invoquer $\\varphi(10) = 4$ et le théorème d'Euler, $7$ étant premier avec $10$."
+    "explication": "On calcule modulo $10$ : $7^2 \\equiv 9$, $7^3 \\equiv 3$ et $7^4 \\equiv 1$. Comme $2026 = 4 \\times 506 + 2$, on a $7^{2026} \\equiv 7^2 \\equiv 9 \\pmod{10}$. On obtient aussi $7^4 \\equiv 1$ par le théorème d'Euler, car $7$ est premier avec $10$ et $\\varphi(10) = 4$."
   },
   {
     "id": "arithmetique-qcm-05", "ch": "arithmetique", "type": "qcm",
     "enonce": "Le 1er janvier 2027 est un vendredi. Quel jour de la semaine sera le 1er janvier 2030 ?",
     "choix": ["mardi", "lundi", "mercredi", "samedi"],
     "bonne": 0,
-    "explication": "Il s'écoule $365 + 366 + 365 = 1096$ jours (2028 est bissextile), et $1096 = 7 \\times 156 + 4$. On avance donc de $4$ jours : vendredi $\\to$ mardi. Oublier l'année bissextile donne lundi."
+    "explication": "Il s'écoule $365 + 366 + 365 = 1096$ jours, car 2028 est bissextile, et $1096 = 7 \\times 156 + 4$. On avance donc de $4$ jours dans la semaine, et on passe de vendredi à mardi. Si l'on oublie l'année bissextile, on trouve lundi."
   },
   {
     "id": "arithmetique-qcm-06", "ch": "arithmetique", "type": "qcm",
@@ -143,7 +143,7 @@
       "$d \\equiv e \\pmod{(p-1)(q-1)}$"
     ],
     "bonne": 0,
-    "explication": "Avec $ed = 1 + k(p-1)(q-1)$, le petit théorème de Fermat donne $m^{ed} \\equiv m$ modulo $p$ et modulo $q$ (y compris si $p$ ou $q$ divise $m$), donc modulo $n$. Le module pertinent est $\\varphi(n) = (p-1)(q-1)$, pas $n$ : ce sont les exposants qu'on réduit."
+    "explication": "On écrit $ed = 1 + k(p-1)(q-1)$. Le petit théorème de Fermat donne alors $m^{ed} \\equiv m$ modulo $p$ et modulo $q$, y compris si $p$ ou $q$ divise $m$, donc modulo $n$. On travaille modulo $\\varphi(n) = (p-1)(q-1)$ et non modulo $n$, parce que ce sont les exposants que l'on réduit."
   },
   {
     "id": "arithmetique-qcm-07", "ch": "arithmetique", "type": "qcm",
@@ -155,7 +155,7 @@
       "$k \\in \\{1, 2, \\dots, 11\\}$"
     ],
     "bonne": 0,
-    "explication": "$e^{2ik\\pi/n}$ est d'ordre $\\frac{n}{\\mathrm{pgcd}(k, n)}$ : il faut $k$ premier avec $12$, ce qui donne $\\varphi(12) = 4$ racines. Pour $k = 3$, on obtient $i$, d'ordre $4$ ; pour $k = 2$, $e^{i\\pi/3}$, d'ordre $6$."
+    "explication": "Le nombre $e^{2ik\\pi/n}$ est d'ordre $\\frac{n}{\\mathrm{pgcd}(k, n)}$. Il faut donc que $k$ soit premier avec $12$, ce qui donne $\\varphi(12) = 4$ racines. Par exemple, $k = 3$ donne $i$, qui est d'ordre $4$, et $k = 2$ donne $e^{i\\pi/3}$, qui est d'ordre $6$."
   },
   {
     "id": "arithmetique-qcm-08", "ch": "arithmetique", "type": "qcm",
@@ -167,7 +167,7 @@
       "$\\{(-2 + 3k,\\ 2 - 5k),\\ k \\in \\mathbb Z\\}$"
     ],
     "bonne": 0,
-    "explication": "On divise par $\\mathrm{pgcd}(6, 10) = 2$ : $3x + 5y = 4$, de solution particulière $(-2, 2)$. Alors $3(x + 2) = -5(y - 2)$ et Gauss donne $5 \\mid x + 2$. Le piège : garder $10$ et $6$ comme pas, ce qui ne décrit qu'une solution sur deux (on perd par exemple $(3, -1)$)."
+    "explication": "On divise par $\\mathrm{pgcd}(6, 10) = 2$ et on obtient $3x + 5y = 4$, dont $(-2, 2)$ est une solution particulière. L'équation équivaut alors à $3(x + 2) = -5(y - 2)$, et le théorème de Gauss donne $5 \\mid x + 2$. Le piège est de garder $10$ et $6$ comme pas : on ne décrit alors qu'une solution sur deux, et on perd par exemple $(3, -1)$."
   },
   {
     "id": "arithmetique-err-01", "ch": "arithmetique", "type": "erreur",
@@ -178,7 +178,7 @@
       "Comme $4 \\mid n \\cdot n$, le lemme d'Euclide donne $4 \\mid n$ ; $3$ et $4$ étant premiers entre eux, $12 \\mid n$."
     ],
     "fausse": 2,
-    "explication": "Le lemme d'Euclide ne vaut que pour un diviseur premier, et $4$ ne l'est pas. Contre-exemple : $n = 6$, avec $12 \\mid 36$ mais $12 \\nmid 6$. De $4 \\mid n^2$ on tire seulement $2 \\mid n$ ; la conclusion correcte est $6 \\mid n$."
+    "explication": "Le lemme d'Euclide ne vaut que pour un diviseur premier, et $4$ ne l'est pas. D'ailleurs l'énoncé est faux : pour $n = 6$, $12$ divise $36$ mais ne divise pas $6$. De $4 \\mid n^2$, on tire seulement $2 \\mid n$, et la conclusion correcte est $6 \\mid n$."
   },
   {
     "id": "arithmetique-err-02", "ch": "arithmetique", "type": "erreur",
@@ -189,7 +189,7 @@
       "En simplifiant par $2$ : $10 \\mid 3x - 2$, donc les solutions sont les $x \\equiv 4 \\pmod{10}$."
     ],
     "fausse": 2,
-    "explication": "On simplifie par $2$ des **deux** côtés : $10 \\mid 2(3x-2)$ équivaut à $5 \\mid 3x - 2$, soit $x \\equiv 4 \\pmod 5$. Les solutions sont $x \\equiv 4$ ou $x \\equiv 9 \\pmod{10}$ ; la copie perd $x = 9$, qui vérifie $54 \\equiv 4 \\pmod{10}$."
+    "explication": "On simplifie par $2$ des **deux** côtés : $10 \\mid 2(3x-2)$ équivaut à $5 \\mid 3x - 2$, c'est-à-dire à $x \\equiv 4 \\pmod 5$. Les solutions sont donc les $x$ congrus à $4$ ou à $9$ modulo $10$. La copie perd par exemple $x = 9$, qui vérifie $54 \\equiv 4 \\pmod{10}$."
   },
   {
     "id": "arithmetique-err-03", "ch": "arithmetique", "type": "erreur",
@@ -211,7 +211,7 @@
       "Comme $72 = 6 \\times 12$, on obtient $\\varphi(72) = \\varphi(6)\\varphi(12) = 8$."
     ],
     "fausse": 2,
-    "explication": "La multiplicativité exige des facteurs premiers entre eux, ce que ne sont pas $6$ et $12$. Avec $72 = 8 \\times 9$ : $\\varphi(72) = \\varphi(8)\\varphi(9) = 4 \\times 6 = 24$, ce que confirme $72\\left(1 - \\frac12\\right)\\left(1 - \\frac13\\right) = 24$."
+    "explication": "On a $\\varphi(mn) = \\varphi(m)\\varphi(n)$ quand $m$ et $n$ sont premiers entre eux, ce qui n'est pas le cas de $6$ et $12$. On écrit plutôt $72 = 8 \\times 9$, d'où $\\varphi(72) = \\varphi(8)\\varphi(9) = 4 \\times 6 = 24$. La formule $72\\left(1 - \\frac12\\right)\\left(1 - \\frac13\\right) = 24$ le confirme."
   },
   {
     "id": "arithmetique-err-05", "ch": "arithmetique", "type": "erreur",
@@ -234,7 +234,7 @@
       "Donc $\\omega$ est d'ordre $15$, et il engendre $\\mathbb U_{15}$."
     ],
     "fausse": 2,
-    "explication": "$\\omega^{15} = 1$ montre seulement que l'ordre **divise** $15$ ; il faut vérifier la minimalité. Ici $\\frac{6}{15} = \\frac25$, donc $\\omega = e^{4i\\pi/5}$ est d'ordre $5$, conformément à la formule $\\frac{15}{\\mathrm{pgcd}(6, 15)}$."
+    "explication": "L'égalité $\\omega^{15} = 1$ montre seulement que l'ordre **divise** $15$ : il reste à vérifier qu'aucun exposant plus petit ne convient. Ici $\\frac{6}{15} = \\frac25$, donc $\\omega = e^{4i\\pi/5}$ est d'ordre $5$, conformément à la formule $\\frac{15}{\\mathrm{pgcd}(6, 15)}$."
   },
   {
     "id": "arithmetique-piste-01", "ch": "arithmetique", "type": "piste",
@@ -244,13 +244,13 @@
         "titre": "Calcul modulo $7$",
         "info": "Les congruences modulo $n$ sont compatibles avec l'addition, la multiplication et les puissances : si $a \\equiv b \\pmod n$, alors $a^k \\equiv b^k \\pmod n$ pour tout $k \\in \\mathbb N$.",
         "verdict": "bon",
-        "retour": "On écrit $3^{2n+1} = 3 \\cdot 9^n$ et $9 \\equiv 2$ : tout s'exprime avec $2^n$."
+        "retour": "On écrit $3^{2n+1} = 3 \\cdot 9^n$. Comme $9 \\equiv 2 \\pmod 7$, les deux termes s'expriment avec $2^n$."
       },
       {
         "titre": "Récurrence sur $n$",
         "info": "On vérifie la propriété pour $n = 0$, puis on montre que si elle est vraie au rang $n$, elle l'est au rang $n + 1$.",
         "verdict": "bon",
-        "retour": "En notant $u_n$ l'entier étudié, on trouve $u_{n+1} = 9u_n - 7 \\cdot 2^{n+2}$, ce qui conclut."
+        "retour": "En notant $u_n$ l'entier étudié, on trouve $u_{n+1} = 9u_n - 7 \\cdot 2^{n+2}$. Si $7$ divise $u_n$, il divise donc aussi $u_{n+1}$."
       },
       {
         "titre": "Petit théorème de Fermat",
@@ -265,7 +265,7 @@
         "retour": "On ne connaît pas la décomposition d'une somme : celles de $3^{2n+1}$ et $2^{n+2}$ ne disent rien de celle de leur somme."
       }
     ],
-    "direction": "Modulo $7$ : $3^{2n+1} = 3 \\cdot 9^n \\equiv 3 \\cdot 2^n$ et $2^{n+2} = 4 \\cdot 2^n$. La somme est congrue à $7 \\cdot 2^n \\equiv 0 \\pmod 7$."
+    "direction": "On calcule modulo $7$, avec $9 \\equiv 2$ : $3^{2n+1} = 3 \\cdot 9^n \\equiv 3 \\cdot 2^n$ et $2^{n+2} = 4 \\cdot 2^n$. La somme est donc congrue à $7 \\cdot 2^n$, c'est-à-dire à $0$ modulo $7$."
   },
   {
     "id": "arithmetique-piste-02", "ch": "arithmetique", "type": "piste",
@@ -281,22 +281,22 @@
         "titre": "Réduire l'équation modulo $17$",
         "info": "Si $(x, y)$ est solution, alors $40y \\equiv 3 \\pmod{17}$. Une classe $\\bar a$ est inversible dans $\\mathbb Z/17\\mathbb Z$ dès que $17 \\nmid a$.",
         "verdict": "bon",
-        "retour": "$40 \\equiv 6$ et $6 \\times 3 = 18 \\equiv 1 \\pmod{17}$ : on trouve directement $y \\equiv 9 \\pmod{17}$, puis $x$."
+        "retour": "Comme $40 \\equiv 6$ et $6 \\times 3 = 18 \\equiv 1 \\pmod{17}$, on multiplie $6y \\equiv 3$ par $3$ et on trouve directement $y \\equiv 9 \\pmod{17}$, puis $x$."
       },
       {
         "titre": "Petit théorème de Fermat modulo $40$",
         "info": "Si $p$ est premier et $p \\nmid a$, alors $a^{p-1} \\equiv 1 \\pmod p$, de sorte que $a^{p-2}$ est un inverse de $a$ modulo $p$.",
         "verdict": "impasse",
-        "retour": "$40$ n'est pas premier : par exemple $17^{39} \\equiv 33 \\pmod{40}$, et $17^{38}$ n'est pas l'inverse de $17$."
+        "retour": "Le théorème ne s'applique pas, car $40$ n'est pas premier. On a par exemple $17^{39} \\equiv 33 \\pmod{40}$, donc $17^{38}$ n'est pas l'inverse de $17$."
       },
       {
         "titre": "Essais systématiques",
         "info": "On teste les valeurs de $y$ de $0$ à $16$ jusqu'à trouver $40y - 3$ divisible par $17$.",
         "verdict": "possible",
-        "retour": "On finit par trouver $y = 9$, mais il reste à décrire toutes les solutions, ce qui demande de toute façon Gauss."
+        "retour": "On finit par trouver $y = 9$, mais il reste à décrire toutes les solutions, ce qui demande de toute façon le théorème de Gauss."
       }
     ],
-    "direction": "Euclide : $40 = 2 \\times 17 + 6$, $17 = 2 \\times 6 + 5$, $6 = 5 + 1$, d'où $3 \\times 40 - 7 \\times 17 = 1$ et la solution $(-21, 9)$. Gauss donne $(x, y) = (-21 + 40k,\\ 9 - 17k)$, $k \\in \\mathbb Z$."
+    "direction": "L'algorithme d'Euclide donne $40 = 2 \\times 17 + 6$, $17 = 2 \\times 6 + 5$ et $6 = 5 + 1$. En remontant, on obtient $3 \\times 40 - 7 \\times 17 = 1$, puis la solution $(-21, 9)$ en multipliant par $3$. Si $(x, y)$ est une autre solution, alors $17(x + 21) = -40(y - 9)$, et le théorème de Gauss donne $(x, y) = (-21 + 40k,\\ 9 - 17k)$ avec $k \\in \\mathbb Z$. On vérifie que ces couples conviennent tous."
   },
   {
     "id": "arithmetique-piste-03", "ch": "arithmetique", "type": "piste",
@@ -306,7 +306,7 @@
         "titre": "Théorème chinois avec des coefficients de Bézout",
         "info": "Si $m_1, \\dots, m_r$ sont deux à deux premiers entre eux, le système $x \\equiv a_i \\pmod{m_i}$ a une unique solution modulo $m_1 \\cdots m_r$, qu'on construit avec des relations de Bézout entre $m_i$ et $\\prod_{j \\ne i} m_j$.",
         "verdict": "bon",
-        "retour": "Les modules $3, 5, 7$ sont premiers entre eux deux à deux : existence et unicité modulo $105$, et une méthode de calcul."
+        "retour": "Les modules $3$, $5$ et $7$ sont premiers entre eux deux à deux. Le théorème donne l'existence et l'unicité modulo $105$, ainsi qu'une méthode de calcul."
       },
       {
         "titre": "Regrouper les congruences de même reste",
@@ -327,7 +327,7 @@
         "retour": "Ça aboutit, mais c'est long à la main ; on peut le réduire en ne testant que les $x \\equiv 2 \\pmod{21}$."
       }
     ],
-    "direction": "$x \\equiv 2 \\pmod{21}$, donc $x = 2 + 21k$. Alors $2 + 21k \\equiv 2 + k \\equiv 3 \\pmod 5$, soit $k \\equiv 1 \\pmod 5$. Les solutions sont les $x \\equiv 23 \\pmod{105}$."
+    "direction": "La première et la troisième congruence donnent $x \\equiv 2 \\pmod{21}$, donc $x = 2 + 21k$ avec $k \\in \\mathbb Z$. Comme $21 \\equiv 1 \\pmod 5$, la deuxième devient $2 + k \\equiv 3 \\pmod 5$, soit $k \\equiv 1 \\pmod 5$. Les solutions sont donc les $x \\equiv 23 \\pmod{105}$."
   },
   {
     "id": "arithmetique-piste-04", "ch": "arithmetique", "type": "piste",
@@ -337,7 +337,7 @@
         "titre": "Petit théorème de Fermat pour $2$, $3$ et $7$",
         "info": "Si $p$ est premier, alors $n^p \\equiv n \\pmod p$ pour **tout** $n \\in \\mathbb Z$. Si des entiers deux à deux premiers entre eux divisent $N$, leur produit divise $N$.",
         "verdict": "bon",
-        "retour": "$42 = 2 \\times 3 \\times 7$ : on montre la divisibilité par chacun des trois premiers, puis on recolle."
+        "retour": "Comme $42 = 2 \\times 3 \\times 7$, on montre la divisibilité par chacun des trois nombres premiers, puis on conclut avec la seconde propriété."
       },
       {
         "titre": "Théorème d'Euler modulo $42$",
@@ -349,16 +349,16 @@
         "titre": "Factoriser $n^7 - n$",
         "info": "$n^7 - n = (n-1)n(n+1)(n^2 + n + 1)(n^2 - n + 1)$, et un produit de $k$ entiers consécutifs est divisible par $k$.",
         "verdict": "possible",
-        "retour": "Les trois entiers consécutifs donnent la divisibilité par $6$ ; pour $7$, il faut une étude des restes modulo $7$, plus longue."
+        "retour": "Parmi les trois entiers consécutifs, l'un est multiple de $3$ et l'un au moins est pair, d'où la divisibilité par $6$. Pour $7$, il faut étudier les restes modulo $7$, ce qui est plus long."
       },
       {
         "titre": "Récurrence sur $n \\ge 0$ avec la formule du binôme",
         "info": "$(n+1)^7 - (n+1) - (n^7 - n) = \\sum_{k=1}^{6} \\binom 7k n^k$.",
         "verdict": "possible",
-        "retour": "Les $\\binom 7k$, $1 \\le k \\le 6$, sont divisibles par $7$, mais pas par $6$ : on n'obtient que la divisibilité par $7$, et il faut traiter $n < 0$ à part."
+        "retour": "Les coefficients $\\binom 7k$ avec $1 \\le k \\le 6$ sont divisibles par $7$, mais pas tous par $6$. On n'obtient donc que la divisibilité par $7$, et il faut traiter $n < 0$ à part."
       }
     ],
-    "direction": "Pour $p \\in \\{2, 3, 7\\}$, $n^p \\equiv n$ entraîne $n^7 \\equiv n \\pmod p$ (pour $p = 3$ : $n^7 = n^3 \\cdot n^3 \\cdot n \\equiv n^3 \\equiv n$ ; pour $p = 2$ : $n^2 \\equiv n$). Les trois premiers étant distincts, leur produit $42$ divise $n^7 - n$."
+    "direction": "Pour $p = 7$, le petit théorème de Fermat donne directement $n^7 \\equiv n$. Pour $p = 3$, on a $n^7 = n^3 \\cdot n^3 \\cdot n \\equiv n^3 \\equiv n$. Pour $p = 2$, on a $n^2 \\equiv n$, donc toutes les puissances de $n$ d'exposant au moins $1$ sont congrues à $n$. Ainsi $2$, $3$ et $7$ divisent $n^7 - n$ ; comme ils sont premiers et distincts, leur produit $42$ le divise aussi."
   },
   {
     "id": "arithmetique-piste-05", "ch": "arithmetique", "type": "piste",
@@ -389,7 +389,7 @@
         "retour": "$(m+1)^{ed}$ ne s'exprime pas simplement à partir de $m^{ed}$ : le binôme fait apparaître une somme incontrôlable."
       }
     ],
-    "direction": "On écrit $ed = 1 + k(p-1)(q-1)$ avec $k \\in \\mathbb N$. Si $p \\nmid m$, $m^{ed} = m \\left(m^{p-1}\\right)^{k(q-1)} \\equiv m \\pmod p$ ; si $p \\mid m$, les deux membres sont nuls modulo $p$. Idem modulo $q$, et $p, q$ premiers distincts donnent la congruence modulo $pq$."
+    "direction": "On écrit $ed = 1 + k(p-1)(q-1)$ avec $k \\in \\mathbb N$. Si $p \\nmid m$, le petit théorème de Fermat donne $m^{ed} = m \\left(m^{p-1}\\right)^{k(q-1)} \\equiv m \\pmod p$. Si $p \\mid m$, les deux membres sont nuls modulo $p$. On procède de même modulo $q$. Ainsi $p$ et $q$ divisent $m^{ed} - m$ ; comme ce sont deux nombres premiers distincts, leur produit $n$ le divise aussi."
   },
   {
     "id": "arithmetique-piste-06", "ch": "arithmetique", "type": "piste",
@@ -405,7 +405,7 @@
         "titre": "Algorithme d'Euclide étendu",
         "info": "Si $a = bq + r$, alors $\\mathrm{pgcd}(a, b) = \\mathrm{pgcd}(b, r)$. Les restes successifs décroissent strictement jusqu'à $0$ ; le dernier reste non nul est le PGCD.",
         "verdict": "bon",
-        "retour": "Chaque reste est combinaison entière de $a$ et $b$ : par récurrence, le dernier reste non nul l'est aussi. Preuve constructive."
+        "retour": "Chaque reste est combinaison entière de $a$ et $b$ : par récurrence, le dernier reste non nul l'est aussi. Cette preuve a l'avantage de donner un moyen de calculer $u$ et $v$."
       },
       {
         "titre": "Théorème de Gauss",
@@ -415,12 +415,12 @@
       },
       {
         "titre": "Décompositions en facteurs premiers",
-        "info": "$\\delta = \\prod p^{\\min(\\alpha_p, \\beta_p)}$ où $\\alpha_p, \\beta_p$ sont les exposants de $p$ dans $a$ et $b$.",
+        "info": "Si $a$ et $b$ sont non nuls, $\\delta = \\prod p^{\\min(\\alpha_p, \\beta_p)}$ où $\\alpha_p, \\beta_p$ sont les exposants de $p$ dans $a$ et $b$.",
         "verdict": "impasse",
         "retour": "Elles calculent $\\delta$ mais ne donnent aucun moyen d'écrire $\\delta$ comme combinaison de $a$ et $b$."
       }
     ],
-    "direction": "$a\\mathbb Z + b\\mathbb Z$ est un sous-groupe non nul, donc égal à $d\\mathbb Z$ avec $d \\ge 1$ et $d = au + bv$. Comme $a, b \\in d\\mathbb Z$, $d$ divise $a$ et $b$, donc $d \\mid \\delta$ ; et $\\delta$ divise $au + bv = d$. Donc $d = \\delta$."
+    "direction": "$a\\mathbb Z + b\\mathbb Z$ est un sous-groupe non nul de $\\mathbb Z$, donc il est égal à $d\\mathbb Z$ avec $d \\ge 1$, et on peut écrire $d = au + bv$. Comme $a$ et $b$ appartiennent à $d\\mathbb Z$, $d$ est un diviseur commun de $a$ et $b$, donc $d$ divise $\\delta$. Inversement, $\\delta$ divise $a$ et $b$, donc il divise $au + bv = d$. Ces deux entiers positifs se divisent l'un l'autre : $d = \\delta$."
   },
   {
     "id": "arithmetique-piste-07", "ch": "arithmetique", "type": "piste",
@@ -430,7 +430,7 @@
         "titre": "Somme géométrique de raison $\\omega^p$",
         "info": "Pour $q \\ne 1$, $\\sum_{k=0}^{n-1} q^k = \\frac{1 - q^n}{1 - q}$ ; pour $q = 1$, la somme vaut $n$.",
         "verdict": "bon",
-        "retour": "Tout repose sur la distinction $\\omega^p = 1$ ou non, c'est-à-dire $n \\mid p$ ou non."
+        "retour": "Il suffit de distinguer deux cas : $\\omega^p = 1$, c'est-à-dire $n \\mid p$, et $\\omega^p \\ne 1$."
       },
       {
         "titre": "Relations coefficients-racines pour $X^n - 1$",
@@ -442,16 +442,16 @@
         "titre": "Inégalité triangulaire",
         "info": "Pour tous complexes $z_1, \\dots, z_n$, $\\left|\\sum z_k\\right| \\le \\sum |z_k|$.",
         "verdict": "impasse",
-        "retour": "Elle donne $|S_p| \\le n$, une majoration, pas la valeur."
+        "retour": "Elle donne $|S_p| \\le n$ : c'est une majoration, pas la valeur de la somme."
       },
       {
         "titre": "Récurrence sur $n$",
         "info": "On établit la formule pour $n = 2$, puis on passe de $n$ à $n + 1$.",
         "verdict": "impasse",
-        "retour": "$\\omega$ dépend de $n$ : les racines $(n+1)$-ièmes n'ont rien à voir avec les racines $n$-ièmes, la récurrence n'a pas de prise."
+        "retour": "Le nombre $\\omega$ dépend de $n$ : on ne sait pas exprimer les racines $(n+1)$-ièmes à partir des racines $n$-ièmes, donc l'hypothèse de récurrence ne sert à rien."
       }
     ],
-    "direction": "Si $n \\mid p$, alors $\\omega^p = 1$ et $S_p = n$. Sinon $\\omega^p \\ne 1$ et $S_p = \\frac{1 - \\omega^{np}}{1 - \\omega^p} = 0$ car $\\omega^{np} = 1$."
+    "direction": "Si $n \\mid p$, alors $\\omega^p = 1$ : tous les termes valent $1$ et $S_p = n$. Sinon $\\omega^p \\ne 1$, et la formule de la somme géométrique donne $S_p = \\frac{1 - \\omega^{np}}{1 - \\omega^p} = 0$, car $\\omega^{np} = (\\omega^n)^p = 1$."
   },
   {
     "id": "arithmetique-piste-08", "ch": "arithmetique", "type": "piste",
@@ -467,13 +467,13 @@
         "titre": "Développer $\\cos 5\\theta$ en fonction de $\\cos\\theta$",
         "info": "$\\cos 5\\theta = 16\\cos^5\\theta - 20\\cos^3\\theta + 5\\cos\\theta$.",
         "verdict": "possible",
-        "retour": "Avec $\\theta = \\frac{2\\pi}5$, $c = \\cos\\theta$ est racine de $16c^5 - 20c^3 + 5c - 1 = (c - 1)(4c^2 + 2c - 1)^2$. Ça aboutit, mais la factorisation est à trouver."
+        "retour": "Pour $\\theta = \\frac{2\\pi}5$, on a $\\cos 5\\theta = 1$, donc $c = \\cos\\theta$ est racine de $16c^5 - 20c^3 + 5c - 1 = (c - 1)(4c^2 + 2c - 1)^2$. La méthode aboutit, mais il faut trouver la factorisation."
       },
       {
         "titre": "Triangle isocèle d'angles $36°, 72°, 72°$",
         "info": "Dans ce triangle, la bissectrice d'un angle de la base découpe un triangle semblable au premier, ce qui fournit une équation sur le rapport des côtés.",
         "verdict": "possible",
-        "retour": "On obtient $\\cos 36°$ par le nombre d'or, puis $\\cos 72° = 2\\cos^2 36° - 1$. Joli mais plus long à rédiger proprement."
+        "retour": "On obtient $\\cos 36°$ par le nombre d'or, puis $\\cos 72° = 2\\cos^2 36° - 1$. La méthode est jolie, mais plus longue à rédiger proprement."
       },
       {
         "titre": "Théorème des valeurs intermédiaires",
@@ -482,7 +482,7 @@
         "retour": "Il prouve l'existence d'une racine, sans en donner l'expression par radicaux."
       }
     ],
-    "direction": "En divisant par $\\omega^2$ : $(\\omega^2 + \\omega^{-2}) + (\\omega + \\omega^{-1}) + 1 = 0$, soit $x^2 + x - 1 = 0$. Comme $x = 2\\cos\\frac{2\\pi}5 > 0$, $x = \\frac{\\sqrt5 - 1}{2}$ et $\\cos\\frac{2\\pi}5 = \\frac{\\sqrt5 - 1}{4}$."
+    "direction": "On divise $1 + \\omega + \\omega^2 + \\omega^3 + \\omega^4 = 0$ par $\\omega^2$ : $(\\omega^2 + \\omega^{-2}) + (\\omega + \\omega^{-1}) + 1 = 0$. Comme $\\omega^2 + \\omega^{-2} = x^2 - 2$, on obtient $x^2 + x - 1 = 0$. Or $x = 2\\cos\\frac{2\\pi}5$ est strictement positif, donc $x = \\frac{\\sqrt5 - 1}{2}$ et $\\cos\\frac{2\\pi}5 = \\frac{\\sqrt5 - 1}{4}$."
   },
   {
     "id": "arithmetique-piste-09", "ch": "arithmetique", "type": "piste",
@@ -504,7 +504,7 @@
         "titre": "Densité de $\\mathbb Q$ dans $\\mathbb R$",
         "info": "Tout intervalle ouvert non vide de $\\mathbb R$ contient un rationnel.",
         "verdict": "impasse",
-        "retour": "La densité est une propriété topologique ; elle ne dit rien du cardinal de $\\mathbb R$."
+        "retour": "La densité est une propriété topologique, qui ne dit rien du cardinal de $\\mathbb R$ : $\\mathbb Q$ est dense dans $\\mathbb R$, et pourtant il est dénombrable."
       },
       {
         "titre": "Union dénombrable d'ensembles dénombrables",
@@ -513,7 +513,7 @@
         "retour": "Ce théorème sert à prouver qu'un ensemble **est** dénombrable. Écrire $\\mathbb R = \\bigcup_n [n, n+1[$ ne fait que déplacer la question."
       }
     ],
-    "direction": "Soit $(x_n)_{n \\ge 1}$ une suite de $[0,1[$. On pose $x = 0{,}d_1d_2\\dots$ avec $d_n = 5$ si le $n$-ième chiffre propre de $x_n$ vaut $4$, et $d_n = 4$ sinon. Ce développement est propre et diffère de celui de $x_n$ au rang $n$ : $x \\ne x_n$ pour tout $n$. Aucune suite n'épuise $[0,1[$."
+    "direction": "Soit $(x_n)_{n \\ge 1}$ une suite de $[0,1[$. On pose $x = 0{,}d_1d_2\\dots$ avec $d_n = 5$ si le $n$-ième chiffre propre de $x_n$ vaut $4$, et $d_n = 4$ sinon. Ce développement est propre, car il ne contient aucun $9$, et il diffère de celui de $x_n$ au rang $n$. Par unicité du développement propre, $x \\ne x_n$ pour tout $n$. Aucune suite ne parcourt donc tout $[0,1[$, et $\\mathbb R$, qui contient $[0,1[$, n'est pas dénombrable."
   },
   {
     "id": "arithmetique-piste-10", "ch": "arithmetique", "type": "piste",
@@ -523,19 +523,19 @@
         "titre": "Théorème chinois",
         "info": "Si $\\mathrm{pgcd}(m, n) = 1$, l'isomorphisme d'anneaux $\\mathbb Z/mn\\mathbb Z \\simeq \\mathbb Z/m\\mathbb Z \\times \\mathbb Z/n\\mathbb Z$ induit un isomorphisme de groupes entre leurs inversibles.",
         "verdict": "bon",
-        "retour": "On se ramène à $(\\mathbb Z/3\\mathbb Z)^\\times \\times (\\mathbb Z/5\\mathbb Z)^\\times$, où tout élément vérifie $x^4 = 1$."
+        "retour": "On se ramène à $(\\mathbb Z/3\\mathbb Z)^\\times \\times (\\mathbb Z/5\\mathbb Z)^\\times$. Le premier groupe a $2$ éléments et le second en a $4$, donc tout élément du produit vérifie $x^4 = 1$."
       },
       {
         "titre": "Calculer l'ordre de chaque inversible",
         "info": "Les inversibles sont les classes de $1, 2, 4, 7, 8, 11, 13, 14$ ; l'ordre de $x$ est le plus petit $k \\ge 1$ tel que $x^k = \\bar 1$.",
         "verdict": "possible",
-        "retour": "Huit calculs courts montrent qu'aucun ordre ne vaut $8$. Correct, mais sans idée de structure."
+        "retour": "Huit calculs courts montrent qu'aucun ordre ne vaut $8$. C'est correct, mais cela n'explique pas pourquoi."
       },
       {
         "titre": "Théorème de Lagrange",
         "info": "Dans un groupe fini, l'ordre de tout élément divise le cardinal du groupe.",
         "verdict": "impasse",
-        "retour": "Il dit que les ordres divisent $8$, ce qui n'exclut pas un élément d'ordre $8$."
+        "retour": "Il dit que les ordres divisent $8$, ce qui n'exclut pas l'existence d'un élément d'ordre $8$."
       },
       {
         "titre": "Cyclicité de $(\\mathbb Z/p\\mathbb Z)^\\times$",
@@ -544,7 +544,7 @@
         "retour": "$15$ n'est pas premier, et le résultat dit qu'un groupe **est** cyclique, pas qu'il ne l'est pas."
       }
     ],
-    "direction": "$(\\mathbb Z/15\\mathbb Z)^\\times$ a $\\varphi(15) = 8$ éléments. Par le théorème chinois, $x^4 \\equiv 1$ modulo $3$ et modulo $5$ pour tout $x$ premier avec $15$, donc modulo $15$ : aucun élément n'est d'ordre $8$."
+    "direction": "Le groupe $(\\mathbb Z/15\\mathbb Z)^\\times$ a $\\varphi(15) = 8$ éléments. Pour $x$ premier avec $15$, le petit théorème de Fermat donne $x^2 \\equiv 1 \\pmod 3$ et $x^4 \\equiv 1 \\pmod 5$, donc $x^4 \\equiv 1$ modulo $3$ et modulo $5$. Par le théorème chinois, $x^4 \\equiv 1 \\pmod{15}$ : aucun élément n'est d'ordre $8$."
   },
   {
     "id": "arithmetique-piste-11", "ch": "arithmetique", "type": "piste",
@@ -572,10 +572,10 @@
         "titre": "Division de $P$ par $X - \\frac pq$",
         "info": "Si $\\alpha$ est racine de $P$, il existe $Q$ tel que $P = (X - \\alpha)Q$.",
         "verdict": "impasse",
-        "retour": "Le quotient $Q$ est à coefficients rationnels, pas entiers : on ne peut rien en tirer sur la divisibilité."
+        "retour": "Le quotient $Q$ est a priori à coefficients rationnels, pas entiers. Sans résultat supplémentaire sur les coefficients de $Q$, on ne peut rien en tirer sur la divisibilité."
       }
     ],
-    "direction": "On obtient $a_np^n + a_{n-1}p^{n-1}q + \\dots + a_0q^n = 0$. Donc $p \\mid a_0q^n$ et $\\mathrm{pgcd}(p, q^n) = 1$ : $p \\mid a_0$. De même $q \\mid a_np^n$, donc $q \\mid a_n$."
+    "direction": "En multipliant $P\\left(\\frac pq\\right) = 0$ par $q^n$, on obtient $a_np^n + a_{n-1}p^{n-1}q + \\dots + a_0q^n = 0$. Tous les termes sauf le dernier sont multiples de $p$, donc $p \\mid a_0q^n$. Comme $\\mathrm{pgcd}(p, q^n) = 1$, le théorème de Gauss donne $p \\mid a_0$. De même, tous les termes sauf le premier sont multiples de $q$, donc $q \\mid a_np^n$ et $q \\mid a_n$."
   },
   {
     "id": "arithmetique-piste-12", "ch": "arithmetique", "type": "piste",
@@ -597,7 +597,7 @@
         "titre": "Passer en revue les $14$ types d'années",
         "info": "Une année est déterminée, du point de vue du calendrier, par le jour du 1er janvier et son caractère bissextile : $14$ cas.",
         "verdict": "possible",
-        "retour": "Ça aboutit, mais c'est sept fois plus long que l'étude des décalages, qui traite tous les jours de départ à la fois."
+        "retour": "La méthode aboutit, mais elle est sept fois plus longue que l'étude des décalages, qui traite tous les jours de départ à la fois."
       },
       {
         "titre": "Périodicité du calendrier grégorien",
@@ -606,33 +606,33 @@
         "retour": "Elle montre que les calendriers se répètent tous les $400$ ans, pas que chaque année contient un vendredi 13."
       }
     ],
-    "direction": "Année ordinaire : les décalages des 13 depuis janvier sont, modulo $7$, $0, 3, 3, 6, 1, 4, 6, 2, 5, 0, 3, 5$, qui prennent les sept valeurs. Année bissextile : $0, 3, 4, 0, 2, 5, 0, 3, 6, 1, 4, 6$, idem. Un des 13 tombe donc un vendredi."
+    "direction": "On calcule les décalages des douze 13 par rapport au 13 janvier, modulo $7$. Pour une année ordinaire, on trouve $0, 3, 3, 6, 1, 4, 6, 2, 5, 0, 3, 5$. Pour une année bissextile, on trouve $0, 3, 4, 0, 2, 5, 0, 3, 6, 1, 4, 6$. Dans les deux cas, les sept valeurs de $0$ à $6$ apparaissent : les 13 tombent donc sur tous les jours de la semaine, et l'un d'eux est un vendredi."
   },
   {
     "id": "arithmetique-cours-01", "ch": "arithmetique", "type": "cours",
     "titre": "Bézout et Gauss",
-    "enonce": "$a \\wedge b = 1$ si et seulement s'il existe $(u, v) \\in \\mathbb Z^2$ tel que $au + bv = 1$. Lemme de Gauss : si $a \\mid bc$ et $a \\wedge b = 1$, alors $a \\mid c$. **Méthode** pour $ax + by = c$ : vérifier que $a \\wedge b$ divise $c$, trouver une solution particulière (Euclide étendu), puis obtenir toutes les autres par Gauss.",
+    "enonce": "$a \\wedge b = 1$ si et seulement s'il existe $(u, v) \\in \\mathbb Z^2$ tel que $au + bv = 1$. Lemme de Gauss : si $a \\mid bc$ et $a \\wedge b = 1$, alors $a \\mid c$. **Méthode** pour $ax + by = c$ : on vérifie que $a \\wedge b$ divise $c$, on trouve une solution particulière avec l'algorithme d'Euclide étendu, puis on obtient toutes les autres avec le lemme de Gauss.",
     "question": "L'ensemble des solutions $(x, y) \\in \\mathbb Z^2$ de $5x + 3y = 1$ est :",
     "choix": ["$\\{(2 + 3k,\\ -3 - 5k),\\ k \\in \\mathbb Z\\}$","$\\{(2 + 5k,\\ -3 - 3k),\\ k \\in \\mathbb Z\\}$","$\\{(2 + 3k,\\ -3 + 5k),\\ k \\in \\mathbb Z\\}$","$\\{(2k,\\ -3k),\\ k \\in \\mathbb Z\\}$"],
     "bonne": 0,
-    "explication": "$(2, -3)$ est solution. Si $(x, y)$ en est une autre, $5(x - 2) = -3(y + 3)$ ; comme $3 \\wedge 5 = 1$, Gauss donne $3 \\mid x - 2$, d'où $x = 2 + 3k$ puis $y = -3 - 5k$. On ajoute à $x$ un multiple du coefficient de $y$, et inversement, avec des signes opposés."
+    "explication": "Le couple $(2, -3)$ est solution, car $10 - 9 = 1$. Si $(x, y)$ est aussi solution, alors $5(x - 2) = -3(y + 3)$. Comme $3 \\wedge 5 = 1$, le lemme de Gauss donne $3 \\mid x - 2$, d'où $x = 2 + 3k$ puis $y = -3 - 5k$, et tous ces couples conviennent. On ajoute à $x$ un multiple du coefficient de $y$, et inversement, avec des signes opposés."
   },
   {
     "id": "arithmetique-cours-02", "ch": "arithmetique", "type": "cours",
     "titre": "Fermat et Euler",
-    "enonce": "Si $p$ est premier et ne divise pas $a$ : $a^{p-1} \\equiv 1 \\pmod p$. Plus généralement, si $a \\wedge n = 1$ : $a^{\\varphi(n)} \\equiv 1 \\pmod n$. **Méthode** : pour calculer $a^k$ modulo $p$, réduire l'exposant modulo $p - 1$.",
+    "enonce": "Si $p$ est premier et ne divise pas $a$, alors $a^{p-1} \\equiv 1 \\pmod p$. Plus généralement, si $a \\wedge n = 1$, alors $a^{\\varphi(n)} \\equiv 1 \\pmod n$. **Méthode** : pour calculer $a^k$ modulo $p$ quand $p$ ne divise pas $a$, on réduit l'exposant modulo $p - 1$.",
     "question": "Le reste de la division de $3^{100}$ par $7$ est :",
     "choix": ["$4$","$2$","$1$","$3$"],
     "bonne": 0,
-    "explication": "$3^6 \\equiv 1 \\pmod 7$ et $100 = 6 \\times 16 + 4$, donc $3^{100} \\equiv 3^4 = 81 = 77 + 4 \\equiv 4 \\pmod 7$."
+    "explication": "Comme $7$ est premier et ne divise pas $3$, on a $3^6 \\equiv 1 \\pmod 7$. Or $100 = 6 \\times 16 + 4$, donc $3^{100} \\equiv 3^4 = 81 = 77 + 4 \\equiv 4 \\pmod 7$."
   },
   {
     "id": "arithmetique-cours-03", "ch": "arithmetique", "type": "cours",
     "titre": "Théorème chinois",
-    "enonce": "Si $m \\wedge n = 1$, l'application $x \\mapsto (x \\bmod m,\\ x \\bmod n)$ est un isomorphisme d'anneaux de $\\mathbb Z/mn\\mathbb Z$ sur $\\mathbb Z/m\\mathbb Z \\times \\mathbb Z/n\\mathbb Z$. Le système $x \\equiv a \\pmod m$, $x \\equiv b \\pmod n$ a donc une solution, unique modulo $mn$. **Méthode** : avec $mu + nv = 1$, $x_0 = a\\,nv + b\\,mu$ convient.",
+    "enonce": "Si $m \\wedge n = 1$, l'application $x \\mapsto (x \\bmod m,\\ x \\bmod n)$ est un isomorphisme d'anneaux de $\\mathbb Z/mn\\mathbb Z$ sur $\\mathbb Z/m\\mathbb Z \\times \\mathbb Z/n\\mathbb Z$. Le système $x \\equiv a \\pmod m$, $x \\equiv b \\pmod n$ a donc une solution, unique modulo $mn$. **Méthode** : si $mu + nv = 1$, alors $x_0 = a\\,nv + b\\,mu$ convient, car $nv \\equiv 1 \\pmod m$ et $mu \\equiv 1 \\pmod n$.",
     "question": "Les entiers $x$ tels que $x \\equiv 2 \\pmod 3$ et $x \\equiv 3 \\pmod 5$ sont exactement ceux qui vérifient :",
     "choix": ["$x \\equiv 8 \\pmod{15}$","$x \\equiv 13 \\pmod{15}$","$x \\equiv 11 \\pmod{15}$","$x \\equiv 8 \\pmod{30}$"],
     "bonne": 0,
-    "explication": "$3 \\times 2 - 5 \\times 1 = 1$, donc $x_0 = 2 \\times (-5) + 3 \\times 6 = 8$ convient, et la solution est unique modulo $15$. Modulo $30$ on oublierait $23$, qui est aussi solution."
+    "explication": "La relation de Bézout $3 \\times 2 - 5 \\times 1 = 1$ donne la solution $x_0 = 2 \\times (-5) + 3 \\times 6 = 8$, qui est unique modulo $15$. Modulo $30$, on oublierait $23$, qui est aussi solution."
   }
 ]

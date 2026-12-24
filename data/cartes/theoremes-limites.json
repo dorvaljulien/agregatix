@@ -3,13 +3,13 @@
     "id": "theoremes-limites-vf-01", "ch": "theoremes-limites", "type": "vf",
     "enonce": "Soient $(X_n)$ et $X$ des variables aléatoires réelles définies sur un même espace probabilisé. Si $(X_n)$ converge en probabilité vers $X$, alors $(X_n)$ converge en loi vers $X$.",
     "reponse": true,
-    "explication": "Pour $\\varepsilon > 0$ et tout réel $x$ : $F_X(x - \\varepsilon) - P(|X_n - X| > \\varepsilon) \\le F_{X_n}(x) \\le F_X(x + \\varepsilon) + P(|X_n - X| > \\varepsilon)$. On fait tendre $n$ vers $+\\infty$, puis $\\varepsilon$ vers $0$ : $F_{X_n}(x) \\to F_X(x)$ en tout point $x$ où $F_X$ est continue."
+    "explication": "Pour $\\varepsilon > 0$ et tout réel $x$, on a l'encadrement $F_X(x - \\varepsilon) - P(|X_n - X| > \\varepsilon) \\le F_{X_n}(x) \\le F_X(x + \\varepsilon) + P(|X_n - X| > \\varepsilon)$. On fait tendre $n$ vers $+\\infty$, puis $\\varepsilon$ vers $0$. On obtient $F_{X_n}(x) \\to F_X(x)$ en tout point $x$ où $F_X$ est continue."
   },
   {
     "id": "theoremes-limites-vf-02", "ch": "theoremes-limites", "type": "vf",
     "enonce": "Soient $(X_n)$ et $X$ des variables aléatoires réelles définies sur un même espace probabilisé. Si $(X_n)$ converge en loi vers $X$, alors $(X_n)$ converge en probabilité vers $X$.",
     "reponse": false,
-    "explication": "La convergence en loi ne porte que sur les lois. Contre-exemple : $X$ de loi de Bernoulli de paramètre $\\frac12$ et $X_n = 1 - X$ pour tout $n$. Les $X_n$ ont la loi de $X$, donc convergent en loi vers $X$, mais $|X_n - X| = 1$. L'implication devient vraie si la limite est une constante."
+    "explication": "La convergence en loi ne porte que sur les lois. Comme contre-exemple, prenons $X$ de loi de Bernoulli de paramètre $\\frac12$ et $X_n = 1 - X$ pour tout $n$. Les $X_n$ ont la loi de $X$, donc elles convergent en loi vers $X$. Mais $|X_n - X| = |1 - 2X| = 1$ : il n'y a pas de convergence en probabilité. L'implication devient vraie si la limite est une constante."
   },
   {
     "id": "theoremes-limites-vf-03", "ch": "theoremes-limites", "type": "vf",
@@ -21,19 +21,19 @@
     "id": "theoremes-limites-vf-04", "ch": "theoremes-limites", "type": "vf",
     "enonce": "Soient $(X_n)$ et $X$ des variables aléatoires réelles définies sur un même espace probabilisé. Si $(X_n)$ converge en probabilité vers $X$, alors $(X_n)$ converge presque sûrement vers $X$.",
     "reponse": false,
-    "explication": "Contre-exemple : $(X_n)_{n \\ge 1}$ indépendantes, $X_n$ de loi de Bernoulli de paramètre $\\frac1n$. On a $P(X_n \\ne 0) = \\frac1n \\to 0$, donc $X_n \\to 0$ en probabilité. Mais les événements $\\{X_n = 1\\}$ sont indépendants et $\\sum \\frac1n$ diverge : par Borel-Cantelli, presque sûrement $X_n = 1$ pour une infinité de $n$. C'est la réciproque qui est vraie : la convergence presque sûre entraîne la convergence en probabilité."
+    "explication": "Comme contre-exemple, prenons des variables $(X_n)_{n \\ge 1}$ indépendantes, où $X_n$ suit la loi de Bernoulli de paramètre $\\frac1n$. On a $P(X_n \\ne 0) = \\frac1n \\to 0$, donc $X_n \\to 0$ en probabilité. Mais les événements $\\{X_n = 1\\}$ sont indépendants et $\\sum \\frac1n$ diverge : par Borel-Cantelli, presque sûrement $X_n = 1$ pour une infinité de $n$. C'est la réciproque qui est vraie : la convergence presque sûre entraîne la convergence en probabilité."
   },
   {
     "id": "theoremes-limites-vf-05", "ch": "theoremes-limites", "type": "vf",
     "enonce": "Si la suite de variables aléatoires réelles $(X_n)$ converge en loi vers $X$, alors $F_{X_n}(x) \\to F_X(x)$ pour **tout** réel $x$.",
     "reponse": false,
-    "explication": "La définition n'exige la convergence qu'aux points de continuité de $F_X$. Contre-exemple : $X_n = \\frac1n$ et $X = 0$ (constantes). Pour $x \\ne 0$, $F_{X_n}(x) \\to F_X(x)$, donc $X_n \\to X$ en loi ; mais $F_{X_n}(0) = 0$ pour tout $n$ alors que $F_X(0) = 1$."
+    "explication": "La définition n'exige la convergence qu'aux points de continuité de $F_X$. Comme contre-exemple, prenons les constantes $X_n = \\frac1n$ et $X = 0$. Pour $x \\ne 0$, $F_{X_n}(x) \\to F_X(x)$, donc $X_n \\to X$ en loi ; mais $F_{X_n}(0) = 0$ pour tout $n$ alors que $F_X(0) = 1$."
   },
   {
     "id": "theoremes-limites-vf-06", "ch": "theoremes-limites", "type": "vf",
     "enonce": "Soient $(X_n)$ et $X$ des variables aléatoires réelles admettant une espérance. Si $(X_n)$ converge en probabilité vers $X$, alors $E(X_n) \\to E(X)$.",
     "reponse": false,
-    "explication": "Contre-exemple : $P(X_n = n) = \\frac1n$ et $P(X_n = 0) = 1 - \\frac1n$. Alors $P(X_n \\ne 0) = \\frac1n \\to 0$, donc $X_n \\to 0$ en probabilité, mais $E(X_n) = 1$ pour tout $n$. Le résultat devient vrai si les $X_n$ et $X$ sont bornées par une même constante $M$ : $|E(X_n) - E(X)| \\le \\varepsilon + 2M\\,P(|X_n - X| > \\varepsilon)$."
+    "explication": "Comme contre-exemple, prenons $X_n$ telle que $P(X_n = n) = \\frac1n$ et $P(X_n = 0) = 1 - \\frac1n$. Alors $P(X_n \\ne 0) = \\frac1n \\to 0$, donc $X_n \\to 0$ en probabilité, mais $E(X_n) = 1$ pour tout $n$. Le résultat devient vrai si les $X_n$ et $X$ sont bornées par une même constante $M$, car alors $|E(X_n) - E(X)| \\le \\varepsilon + 2M\\,P(|X_n - X| > \\varepsilon)$."
   },
   {
     "id": "theoremes-limites-vf-07", "ch": "theoremes-limites", "type": "vf",
@@ -45,19 +45,19 @@
     "id": "theoremes-limites-vf-08", "ch": "theoremes-limites", "type": "vf",
     "enonce": "Soient $(X_n)$, $(Y_n)$, $X$, $Y$ des variables aléatoires réelles sur un même espace probabilisé. Si $X_n \\to X$ et $Y_n \\to Y$ en loi, alors $X_n + Y_n \\to X + Y$ en loi.",
     "reponse": false,
-    "explication": "Contre-exemple : $X$ telle que $P(X = 1) = P(X = -1) = \\frac12$, $X_n = X$ et $Y_n = -X$. Comme $-X$ a la même loi que $X$, on a $X_n \\to X$ et $Y_n \\to X$ en loi. Mais $X_n + Y_n = 0$, alors que $X + X = 2X$ n'est pas de loi $\\delta_0$. La convergence en loi ne voit que les lois marginales, pas la loi du couple."
+    "explication": "Comme contre-exemple, prenons $X$ telle que $P(X = 1) = P(X = -1) = \\frac12$, $Y = X$, $X_n = X$ et $Y_n = -X$. Comme $-X$ a la même loi que $X$, on a $X_n \\to X$ et $Y_n \\to Y$ en loi. Mais $X_n + Y_n = 0$, alors que $X + Y = 2X$ n'est jamais nulle. La convergence en loi ne voit que les lois marginales, pas la loi du couple."
   },
   {
     "id": "theoremes-limites-vf-09", "ch": "theoremes-limites", "type": "vf",
     "enonce": "Soit $(A_n)$ une suite d'événements quelconques (non nécessairement indépendants) telle que $\\sum P(A_n)$ converge. Alors, presque sûrement, seul un nombre fini des $A_n$ est réalisé.",
     "reponse": true,
-    "explication": "C'est la première partie du lemme de Borel-Cantelli, sans hypothèse d'indépendance : $P\\left(\\limsup A_n\\right) \\le P\\left(\\bigcup_{k \\ge n} A_k\\right) \\le \\sum_{k \\ge n} P(A_k)$, reste d'une série convergente, qui tend vers $0$."
+    "explication": "C'est la première partie du lemme de Borel-Cantelli, qui ne demande aucune indépendance. Pour tout $n$, $P\\left(\\limsup A_n\\right) \\le P\\left(\\bigcup_{k \\ge n} A_k\\right) \\le \\sum_{k \\ge n} P(A_k)$. Ce majorant est le reste d'une série convergente : il tend vers $0$, donc $P\\left(\\limsup A_n\\right) = 0$."
   },
   {
     "id": "theoremes-limites-vf-10", "ch": "theoremes-limites", "type": "vf",
     "enonce": "Soit $(A_n)$ une suite d'événements telle que $\\sum P(A_n)$ diverge. Alors, presque sûrement, une infinité des $A_n$ sont réalisés.",
     "reponse": false,
-    "explication": "Il faut l'indépendance mutuelle des $A_n$ (seconde partie du lemme de Borel-Cantelli). Contre-exemple : $A_n = A$ pour tout $n$, avec $P(A) = \\frac12$. La série $\\sum P(A_n)$ diverge, mais $\\limsup A_n = A$ est de probabilité $\\frac12$."
+    "explication": "Il faut l'indépendance mutuelle des $A_n$ (seconde partie du lemme de Borel-Cantelli). Comme contre-exemple, prenons $A_n = A$ pour tout $n$, avec $P(A) = \\frac12$. La série $\\sum P(A_n)$ diverge, mais $\\limsup A_n = A$ est de probabilité $\\frac12$."
   },
   {
     "id": "theoremes-limites-vf-11", "ch": "theoremes-limites", "type": "vf",
@@ -81,7 +81,7 @@
     "id": "theoremes-limites-vf-14", "ch": "theoremes-limites", "type": "vf",
     "enonce": "Soit $(T_n)$ une suite d'estimateurs d'un paramètre réel $\\theta$. Si chaque $T_n$ est sans biais, alors $(T_n)$ est convergente : $T_n \\to \\theta$ en probabilité.",
     "reponse": false,
-    "explication": "Contre-exemple : pour estimer l'espérance $m$ d'une loi non constante, $T_n = X_1$ est sans biais, mais $P(|T_n - m| > \\varepsilon)$ ne dépend pas de $n$ et n'est pas nul pour $\\varepsilon$ assez petit. Il suffit en revanche que le risque quadratique $E\\left((T_n - \\theta)^2\\right)$ tende vers $0$ (Markov appliquée à $(T_n - \\theta)^2$)."
+    "explication": "Voici un contre-exemple : pour estimer l'espérance $m$ d'une loi non constante, $T_n = X_1$ est sans biais, mais $P(|T_n - m| > \\varepsilon)$ ne dépend pas de $n$ et n'est pas nul pour $\\varepsilon$ assez petit. Il suffit en revanche que le risque quadratique $E\\left((T_n - \\theta)^2\\right)$ tende vers $0$ : on applique alors l'inégalité de Markov à $(T_n - \\theta)^2$."
   },
   {
     "id": "theoremes-limites-qcm-01", "ch": "theoremes-limites", "type": "qcm",
@@ -93,7 +93,7 @@
       "admettant une espérance positive ou nulle"
     ],
     "bonne": 0,
-    "explication": "La preuve repose sur $a\\,\\mathbf 1_{\\{X \\ge a\\}} \\le X$, qui demande $X \\ge 0$. Sans positivité : $X = -1$ donne $0 \\le -\\frac1a$, absurde, même avec un moment d'ordre 2. Une espérance positive ne suffit pas non plus : si $P(X = 1) = P(X = -1) = \\frac12$, alors $P(X \\ge 1) = \\frac12 > 0 = E(X)$."
+    "explication": "La preuve repose sur $a\\,\\mathbf 1_{\\{X \\ge a\\}} \\le X$, qui demande $X \\ge 0$. Sans positivité, l'inégalité peut être fausse, même avec un moment d'ordre 2 : la constante $X = -1$ donnerait $0 \\le -\\frac1a$, ce qui est absurde. Une espérance positive ne suffit pas non plus : si $P(X = 1) = P(X = -1) = \\frac12$, alors $P(X \\ge 1) = \\frac12 > 0 = E(X)$."
   },
   {
     "id": "theoremes-limites-qcm-02", "ch": "theoremes-limites", "type": "qcm",
@@ -105,7 +105,7 @@
       "indépendantes, de même loi, à valeurs dans $[m - 1, m + 1]$"
     ],
     "bonne": 0,
-    "explication": "Aucun moment d'ordre 2 n'est requis. Sans même loi : $X_n = m + \\varepsilon_n 3^n$ avec $\\varepsilon_n = \\pm 1$ indépendants équiprobables ; alors $|\\bar X_n - m| \\ge \\frac{3^n}{2n} \\to +\\infty$. Sans indépendance : $X_n = X_1$ non constante. Valeurs dans $[m-1, m+1]$ : avec $m = 0$ et la loi de Bernoulli de paramètre $\\frac13$, $\\bar X_n \\to \\frac13$."
+    "explication": "La loi forte ne demande aucun moment d'ordre 2. Il faut que les variables aient la même loi : si $X_n = m + \\varepsilon_n 3^n$, où les $\\varepsilon_n$ sont indépendants et valent $\\pm 1$ avec probabilité $\\frac12$, alors $|\\bar X_n - m| \\ge \\frac{3^n}{2n} \\to +\\infty$. Il faut aussi l'indépendance : si $X_n = X_1$ pour tout $n$, avec $X_1$ non constante, la moyenne reste égale à $X_1$. Enfin, prendre des valeurs dans $[m-1, m+1]$ ne dit pas que l'espérance est $m$ : pour $m = 0$ et la loi de Bernoulli de paramètre $\\frac13$, $\\bar X_n \\to \\frac13$."
   },
   {
     "id": "theoremes-limites-qcm-03", "ch": "theoremes-limites", "type": "qcm",
@@ -117,7 +117,7 @@
       "$\\dfrac{S_n - m}{\\sigma\\sqrt n}$"
     ],
     "bonne": 0,
-    "explication": "On centre et on réduit $S_n$ : $E(S_n) = nm$ et $V(S_n) = n\\sigma^2$. Diviser par $n\\sigma$ donne une variance $\\frac1n$, donc une limite nulle (c'est la loi des grands nombres). Diviser par $\\sigma^2\\sqrt n$ donne la limite $\\mathcal N(0, \\frac{1}{\\sigma^2})$ : faux dès que $\\sigma = 2$. Le dernier choix est faux dès que $m = 1$ : il vaut $\\frac{S_n - nm}{\\sigma\\sqrt n} + \\frac{n - 1}{\\sigma\\sqrt n}$, qui tend vers $+\\infty$ en probabilité."
+    "explication": "On centre et on réduit $S_n$, sachant que $E(S_n) = nm$ et $V(S_n) = n\\sigma^2$. Si l'on divise par $n\\sigma$, la variance vaut $\\frac1n$ et la limite est nulle : c'est la loi des grands nombres. Si l'on divise par $\\sigma^2\\sqrt n$, la limite est $\\mathcal N(0, \\frac{1}{\\sigma^2})$, ce qui ne convient pas, par exemple, pour $\\sigma = 2$. Enfin, $\\frac{S_n - m}{\\sigma\\sqrt n}$ ne convient pas, par exemple, pour $m = 1$ : cette variable vaut $\\frac{S_n - nm}{\\sigma\\sqrt n} + \\frac{n - 1}{\\sigma\\sqrt n}$, qui tend vers $+\\infty$ en probabilité."
   },
   {
     "id": "theoremes-limites-qcm-04", "ch": "theoremes-limites", "type": "qcm",
@@ -129,7 +129,7 @@
       "$n^2 p_n \\to \\lambda$"
     ],
     "bonne": 0,
-    "explication": "Si $np_n \\to \\lambda$, alors $P(X_n = k) \\to e^{-\\lambda}\\frac{\\lambda^k}{k!}$ pour tout $k$. Les leurres échouent dès $k = 0$, alors que la limite exigerait $P(X_n = 0) \\to e^{-\\lambda}$. Si $np_n \\to +\\infty$ (cas $p_n = \\frac1{\\sqrt n}$ ou $\\sqrt n\\,p_n \\to \\lambda$), $P(X_n = 0) = (1-p_n)^n \\le e^{-np_n} \\to 0$. Si $np_n \\to 0$, $P(X_n = 0) \\ge 1 - np_n \\to 1$."
+    "explication": "Si $np_n \\to \\lambda$, alors $P(X_n = k) \\to e^{-\\lambda}\\frac{\\lambda^k}{k!}$ pour tout $k$. Les leurres échouent dès $k = 0$, alors que la limite exigerait $P(X_n = 0) \\to e^{-\\lambda}$. Si $\\sqrt n\\,p_n \\to \\lambda$, ou si $p_n = \\frac1{\\sqrt n}$, alors $np_n \\to +\\infty$ et $P(X_n = 0) = (1-p_n)^n \\le e^{-np_n} \\to 0$. Si $n^2p_n \\to \\lambda$, alors $np_n \\to 0$ et $P(X_n = 0) \\ge 1 - np_n \\to 1$."
   },
   {
     "id": "theoremes-limites-qcm-05", "ch": "theoremes-limites", "type": "qcm",
@@ -141,7 +141,7 @@
       "$\\dfrac{1}{\\sqrt{n\\alpha}}$"
     ],
     "bonne": 0,
-    "explication": "$V(\\bar X_n) = \\frac{p(1-p)}{n} \\le \\frac{1}{4n}$, donc $P(|\\bar X_n - p| \\ge a) \\le \\frac{1}{4na^2}$, qui vaut $\\alpha$ pour $a = \\frac{1}{2\\sqrt{n\\alpha}}$. L'intervalle $[\\bar X_n - a, \\bar X_n + a]$ est alors un intervalle de confiance de niveau au moins $1 - \\alpha$, pour tout $n$ (non asymptotique)."
+    "explication": "On a $V(\\bar X_n) = \\frac{p(1-p)}{n} \\le \\frac{1}{4n}$, donc $P(|\\bar X_n - p| \\ge a) \\le \\frac{1}{4na^2}$, qui vaut $\\alpha$ pour $a = \\frac{1}{2\\sqrt{n\\alpha}}$. L'intervalle $[\\bar X_n - a, \\bar X_n + a]$ est alors un intervalle de confiance de niveau au moins $1 - \\alpha$ pour tout $n$, et pas seulement quand $n \\to +\\infty$."
   },
   {
     "id": "theoremes-limites-qcm-06", "ch": "theoremes-limites", "type": "qcm",
@@ -153,7 +153,7 @@
       "$0{,}82$"
     ],
     "bonne": 0,
-    "explication": "Par le TCL, la probabilité que $p$ soit dans l'intervalle tend vers $P\\left(|Z| \\le \\frac{c}{\\sqrt{p(1-p)}}\\right)$. Comme $\\sqrt{p(1-p)} \\le \\frac12$ avec égalité en $p = \\frac12$, il faut et il suffit que $2c \\ge 1{,}96$. Le choix $1{,}96$ convient mais n'est pas le plus petit ; $0{,}82 = \\frac{1{,}64}{2}$ correspond au niveau $0{,}90$."
+    "explication": "Par le théorème central limite, la probabilité que $p$ soit dans l'intervalle tend vers $P\\left(|Z| \\le \\frac{c}{\\sqrt{p(1-p)}}\\right)$. Comme $\\sqrt{p(1-p)} \\le \\frac12$ avec égalité en $p = \\frac12$, il faut et il suffit que $2c \\ge 1{,}96$. Le choix $1{,}96$ convient mais n'est pas le plus petit ; $0{,}82 = \\frac{1{,}64}{2}$ correspond au niveau $0{,}90$."
   },
   {
     "id": "theoremes-limites-qcm-07", "ch": "theoremes-limites", "type": "qcm",
@@ -165,7 +165,7 @@
       "$\\dfrac{\\theta^2}{3n^2}$"
     ],
     "bonne": 0,
-    "explication": "Le risque quadratique vaut biais au carré plus variance. Ici $E(T_n) = 2 \\cdot \\frac\\theta2 = \\theta$ : le biais est nul. Puis $V(T_n) = 4\\,V(\\bar X_n) = 4 \\cdot \\frac{\\theta^2}{12n} = \\frac{\\theta^2}{3n}$, par indépendance. Le piège : oublier que le facteur $2$ sort au carré de la variance."
+    "explication": "Le risque quadratique est la somme du biais au carré et de la variance. Ici $E(T_n) = 2 \\cdot \\frac\\theta2 = \\theta$, donc le biais est nul. Une loi uniforme sur $[0, \\theta]$ a pour variance $\\frac{\\theta^2}{12}$, donc, par indépendance, $V(T_n) = 4\\,V(\\bar X_n) = 4 \\cdot \\frac{\\theta^2}{12n} = \\frac{\\theta^2}{3n}$. Le piège est d'oublier que le facteur $2$ sort de la variance au carré."
   },
   {
     "id": "theoremes-limites-qcm-08", "ch": "theoremes-limites", "type": "qcm",
@@ -177,7 +177,7 @@
       "$\\displaystyle\\int_0^1 |f - I|$"
     ],
     "bonne": 0,
-    "explication": "On applique le TCL aux $f(U_k)$, indépendantes, de même loi, bornées, d'espérance $I$ et de variance $\\sigma^2 = E(f(U)^2) - I^2 = \\int_0^1 f^2 - I^2$ (théorème de transfert), non nulle car $f$ est continue non constante. $\\frac1{12}$ est la variance de $U$, pas de $f(U)$ : pour $f(x) = 2x$, $\\sigma^2 = \\frac13$."
+    "explication": "On applique le théorème central limite aux $f(U_k)$, indépendantes, de même loi, bornées, d'espérance $I$ et de variance $\\sigma^2 = E(f(U)^2) - I^2 = \\int_0^1 f^2 - I^2$ (théorème de transfert), non nulle car $f$ est continue non constante. $\\frac1{12}$ est la variance de $U$, pas de $f(U)$ : pour $f(x) = 2x$, $\\sigma^2 = \\frac13$."
   },
   {
     "id": "theoremes-limites-err-01", "ch": "theoremes-limites", "type": "erreur",
@@ -199,7 +199,7 @@
       "Par le lemme de Borel-Cantelli, presque sûrement une infinité des $A_n$ sont réalisés : $(X_n)$ ne converge pas presque sûrement vers $0$."
     ],
     "fausse": 2,
-    "explication": "La seconde partie du lemme de Borel-Cantelli exige des événements mutuellement indépendants. Ici les $A_n$ sont emboîtés, et la conclusion est fausse : pour tout $\\omega$, $X_n(\\omega) = 0$ dès que $n > \\frac{1}{U(\\omega)}$. Donc $X_n \\to 0$ partout, a fortiori presque sûrement."
+    "explication": "La seconde partie du lemme de Borel-Cantelli exige des événements mutuellement indépendants. Ici les $A_n$ sont emboîtés, et la conclusion est fausse : pour tout $\\omega$, $X_n(\\omega) = 0$ dès que $n > \\frac{1}{U(\\omega)}$. Donc $X_n \\to 0$ en tout point, et à plus forte raison presque sûrement."
   },
   {
     "id": "theoremes-limites-err-03", "ch": "theoremes-limites", "type": "erreur",
@@ -222,7 +222,7 @@
       "Comme $E(\\bar X_n) = m$, on a $E(\\bar X_n^2) = m^2$, donc $E(V_n) = \\sigma^2$ : $V_n$ est sans biais."
     ],
     "fausse": 2,
-    "explication": "$E(Y^2) = E(Y)^2$ est faux en général : $E(\\bar X_n^2) = V(\\bar X_n) + m^2 = \\frac{\\sigma^2}{n} + m^2$, par indépendance. Donc $E(V_n) = \\frac{n-1}{n}\\sigma^2$ : $V_n$ est biaisé, mais asymptotiquement sans biais."
+    "explication": "L'égalité $E(Y^2) = E(Y)^2$ est fausse en général. Ici, $E(\\bar X_n^2) = V(\\bar X_n) + m^2 = \\frac{\\sigma^2}{n} + m^2$, par indépendance. Donc $E(V_n) = \\frac{n-1}{n}\\sigma^2$ : $V_n$ est biaisé, mais asymptotiquement sans biais."
   },
   {
     "id": "theoremes-limites-err-05", "ch": "theoremes-limites", "type": "erreur",
@@ -234,7 +234,7 @@
       "L'ensemble $\\bigcap_{\\varepsilon > 0} \\Omega_\\varepsilon$ est de probabilité $1$, car toute intersection d'événements de probabilité $1$ est de probabilité $1$."
     ],
     "fausse": 3,
-    "explication": "Ce n'est vrai que pour une intersection **dénombrable**. Contre-exemple : si $U$ suit la loi uniforme sur $[0, 1]$, chaque événement $\\{U \\ne x\\}$ est de probabilité $1$, mais leur intersection pour $x \\in [0, 1]$ est vide. Réparation : $\\Omega_\\varepsilon$ croît avec $\\varepsilon$, donc $\\bigcap_{\\varepsilon > 0} \\Omega_\\varepsilon = \\bigcap_{k \\ge 1} \\Omega_{1/k}$, intersection dénombrable."
+    "explication": "Ce n'est vrai que pour une intersection **dénombrable**. Voici un contre-exemple : si $U$ suit la loi uniforme sur $[0, 1]$, chaque événement $\\{U \\ne x\\}$ est de probabilité $1$, mais leur intersection pour $x \\in [0, 1]$ est vide. On répare ainsi la preuve : $\\Omega_\\varepsilon$ croît avec $\\varepsilon$, donc $\\bigcap_{\\varepsilon > 0} \\Omega_\\varepsilon = \\bigcap_{k \\ge 1} \\Omega_{1/k}$, qui est une intersection dénombrable."
   },
   {
     "id": "theoremes-limites-err-06", "ch": "theoremes-limites", "type": "erreur",
@@ -245,7 +245,7 @@
       "Par le théorème central limite, $S_n$ converge en loi vers la loi normale $\\mathcal N\\big(np, np(1-p)\\big)$."
     ],
     "fausse": 2,
-    "explication": "Une limite ne peut pas dépendre de $n$. Le théorème dit que $\\frac{S_n - np}{\\sqrt{np(1-p)}}$ converge en loi vers $\\mathcal N(0, 1)$. $S_n$ elle-même ne converge pas en loi : $P(S_n \\le x) \\to 0$ pour tout $x$. Le jury note que l'énoncé exact du TCL est souvent mal connu."
+    "explication": "Une limite ne peut pas dépendre de $n$. Le théorème dit que $\\frac{S_n - np}{\\sqrt{np(1-p)}}$ converge en loi vers $\\mathcal N(0, 1)$. $S_n$ elle-même ne converge pas en loi : $P(S_n \\le x) \\to 0$ pour tout $x$. Le jury note que l'énoncé exact de ce théorème est souvent mal connu."
   },
   {
     "id": "theoremes-limites-piste-01", "ch": "theoremes-limites", "type": "piste",
@@ -255,7 +255,7 @@
         "titre": "Inégalité de Bienaymé-Tchebychev",
         "info": "Si $Y$ admet un moment d'ordre 2, alors pour tout $\\varepsilon > 0$, $P(|Y - E(Y)| \\ge \\varepsilon) \\le \\frac{V(Y)}{\\varepsilon^2}$.",
         "verdict": "bon",
-        "retour": "$E\\left(\\frac{X_n}{n}\\right) = 1$ et $V\\left(\\frac{X_n}{n}\\right) = \\frac{n}{n^2} = \\frac1n$ : la majoration tend vers $0$."
+        "retour": "On a $E\\left(\\frac{X_n}{n}\\right) = 1$ et $V\\left(\\frac{X_n}{n}\\right) = \\frac{n}{n^2} = \\frac1n$ : la majoration tend vers $0$."
       },
       {
         "titre": "Écrire $X_n$ comme une somme, puis la loi faible des grands nombres",
@@ -276,7 +276,7 @@
         "retour": "Une espérance constante ne dit rien de la concentration : il faut contrôler l'écart à la moyenne, donc la variance."
       }
     ],
-    "direction": "Bienaymé-Tchebychev donne directement $P\\left(\\left|\\frac{X_n}{n} - 1\\right| \\ge \\varepsilon\\right) \\le \\frac{1}{n\\varepsilon^2} \\to 0$. C'est la preuve de la loi faible, appliquée à une seule variable."
+    "direction": "On a $E\\left(\\frac{X_n}{n}\\right) = 1$ et $V\\left(\\frac{X_n}{n}\\right) = \\frac1n$. L'inégalité de Bienaymé-Tchebychev donne donc $P\\left(\\left|\\frac{X_n}{n} - 1\\right| \\ge \\varepsilon\\right) \\le \\frac{1}{n\\varepsilon^2} \\to 0$. C'est la preuve de la loi faible, appliquée à une seule variable."
   },
   {
     "id": "theoremes-limites-piste-02", "ch": "theoremes-limites", "type": "piste",
@@ -284,7 +284,7 @@
     "choix": [
       {
         "titre": "Lemme de Borel-Cantelli, première partie",
-        "info": "Si $\\sum P(A_n)$ converge, alors $P(\\limsup A_n) = 0$ : presque sûrement, seul un nombre fini des $A_n$ est réalisé. Aucune hypothèse d'indépendance.",
+        "info": "Si $\\sum P(A_n)$ converge, alors $P(\\limsup A_n) = 0$ : presque sûrement, seul un nombre fini des $A_n$ est réalisé. Ce résultat ne demande aucune hypothèse d'indépendance.",
         "verdict": "bon",
         "retour": "Avec $A_n = \\{X_n > 2\\ln n\\}$, la loi exponentielle donne $P(A_n)$ exactement, et c'est le terme général d'une série convergente."
       },
@@ -298,7 +298,7 @@
         "titre": "Inégalité de Markov appliquée à $X_n$",
         "info": "Si $Y \\ge 0$ admet une espérance et $a > 0$, alors $P(Y \\ge a) \\le \\frac{E(Y)}{a}$.",
         "verdict": "impasse",
-        "retour": "Elle donne $P(X_n \\ge 2\\ln n) \\le \\frac{1}{2\\ln n}$, terme général d'une série divergente : trop grossier, alors que la loi exacte est connue."
+        "retour": "Elle donne $P(X_n \\ge 2\\ln n) \\le \\frac{1}{2\\ln n}$, qui est le terme général d'une série divergente. Cette majoration est trop grossière, alors que la loi exacte est connue."
       },
       {
         "titre": "Loi forte des grands nombres",
@@ -307,7 +307,7 @@
         "retour": "Elle porte sur les moyennes, pas sur la taille de chaque $X_n$ à l'échelle $\\ln n$."
       }
     ],
-    "direction": "$P(X_n > 2\\ln n) = e^{-2\\ln n} = \\frac{1}{n^2}$, et $\\sum \\frac{1}{n^2}$ converge. Par Borel-Cantelli, $P(\\limsup \\{X_n > 2\\ln n\\}) = 0$ : presque sûrement, $X_n > 2\\ln n$ n'a lieu que pour un nombre fini de $n$."
+    "direction": "Pour $n \\ge 1$, $P(X_n > 2\\ln n) = e^{-2\\ln n} = \\frac{1}{n^2}$, et $\\sum \\frac{1}{n^2}$ converge. Par Borel-Cantelli, $P(\\limsup \\{X_n > 2\\ln n\\}) = 0$ : presque sûrement, $X_n > 2\\ln n$ n'a lieu que pour un nombre fini de $n$."
   },
   {
     "id": "theoremes-limites-piste-03", "ch": "theoremes-limites", "type": "piste",
@@ -329,7 +329,7 @@
         "titre": "Étudier la loi de $\\max(X_1, \\dots, X_n)$",
         "info": "Par indépendance, $P(\\max(X_1, \\dots, X_n) \\le x) = (1 - e^{-x})^n$ pour $x \\ge 0$.",
         "verdict": "impasse",
-        "retour": "On obtient $P(\\max_{k \\le n} X_k \\ge \\ln n) \\to 1 - e^{-1}$ : une information à $n$ fixé, pas un « infiniment souvent » presque sûr."
+        "retour": "On obtient $P(\\max_{k \\le n} X_k \\ge \\ln n) \\to 1 - e^{-1}$ . C'est une information à $n$ fixé : elle ne dit pas que l'événement se produit, presque sûrement, une infinité de fois."
       },
       {
         "titre": "Loi forte des grands nombres",
@@ -338,7 +338,7 @@
         "retour": "Elle contrôle la moyenne, qui tend vers $1$ ; elle ne dit rien des grandes valeurs isolées."
       }
     ],
-    "direction": "$P(X_n \\ge \\ln n) = e^{-\\ln n} = \\frac1n$ et $\\sum \\frac1n$ diverge. Les événements étant mutuellement indépendants, la seconde partie de Borel-Cantelli donne $P(\\limsup \\{X_n \\ge \\ln n\\}) = 1$."
+    "direction": "Pour $n \\ge 1$, $P(X_n \\ge \\ln n) = e^{-\\ln n} = \\frac1n$ et $\\sum \\frac1n$ diverge. Les événements étant mutuellement indépendants, la seconde partie de Borel-Cantelli donne $P(\\limsup \\{X_n \\ge \\ln n\\}) = 1$."
   },
   {
     "id": "theoremes-limites-piste-04", "ch": "theoremes-limites", "type": "piste",
@@ -366,10 +366,10 @@
         "titre": "L'indicatrice $\\mathbf 1_{\\{X_1 = 0\\}}$",
         "info": "$E(\\mathbf 1_{\\{X_1 = 0\\}}) = P(X_1 = 0)$.",
         "verdict": "impasse",
-        "retour": "Sans biais, mais elle ne dépend pas de $n$ : elle ne converge pas vers $e^{-\\lambda}$."
+        "retour": "Elle est sans biais, mais elle ne dépend pas de $n$ : elle ne converge pas vers $e^{-\\lambda}$."
       }
     ],
-    "direction": "$T_n = \\frac1n \\sum_{k=1}^n \\mathbf 1_{\\{X_k = 0\\}}$ est la moyenne de $n$ variables indépendantes de loi de Bernoulli de paramètre $e^{-\\lambda}$. Donc $E(T_n) = e^{-\\lambda}$ et le risque quadratique vaut $V(T_n) = \\frac{e^{-\\lambda}(1 - e^{-\\lambda})}{n} \\to 0$, ce qui donne la convergence."
+    "direction": "On propose $T_n = \\frac1n \\sum_{k=1}^n \\mathbf 1_{\\{X_k = 0\\}}$, qui est la moyenne de $n$ variables indépendantes de loi de Bernoulli de paramètre $e^{-\\lambda}$. Donc $E(T_n) = e^{-\\lambda}$ et le risque quadratique vaut $V(T_n) = \\frac{e^{-\\lambda}(1 - e^{-\\lambda})}{n} \\to 0$. L'inégalité de Bienaymé-Tchebychev donne alors la convergence en probabilité."
   },
   {
     "id": "theoremes-limites-piste-05", "ch": "theoremes-limites", "type": "piste",
@@ -379,13 +379,13 @@
         "titre": "Loi $P(N = k) = \\frac{1}{k(k+1)}$ sur $\\mathbb N^*$ et $Y = \\frac{N+1}{N^2}$",
         "info": "Si $U$ suit la loi uniforme sur $]0, 1]$, $N = \\lfloor 1/U \\rfloor$ vérifie $P(N = k) = \\frac1k - \\frac1{k+1}$. Pour $g \\ge 0$, $E(g(N)) = \\sum_k g(k)P(N = k)$.",
         "verdict": "bon",
-        "retour": "$E(Y) = \\sum_k \\frac{k+1}{k^2} \\cdot \\frac{1}{k(k+1)} = S$, et $E(Y^2) = \\sum_k \\frac{k+1}{k^5} < +\\infty$ : la variance est finie."
+        "retour": "On a $E(Y) = \\sum_k \\frac{k+1}{k^2} \\cdot \\frac{1}{k(k+1)} = S$, et $E(Y^2) = \\sum_k \\frac{k+1}{k^5} < +\\infty$ : la variance est finie."
       },
       {
         "titre": "Loi géométrique $P(N = k) = 2^{-k}$ et $Y = \\frac{2^N}{N^3}$",
         "info": "Pour $g \\ge 0$, $E(g(N)) = \\sum_{k \\ge 1} g(k)\\,2^{-k}$. La loi forte des grands nombres demande seulement une espérance finie.",
         "verdict": "possible",
-        "retour": "$E(Y) = S$ et la moyenne empirique converge presque sûrement. Mais $E(Y^2) = \\sum_k \\frac{2^k}{k^6} = +\\infty$ : aucun contrôle par Bienaymé-Tchebychev."
+        "retour": "On a $E(Y) = S$, et la moyenne empirique converge presque sûrement. Mais $E(Y^2) = \\sum_k \\frac{2^k}{k^6} = +\\infty$, donc l'inégalité de Bienaymé-Tchebychev ne donne aucun contrôle de l'erreur."
       },
       {
         "titre": "$N$ de loi uniforme sur $\\mathbb N^*$ et $Y = \\frac{1}{N^3}$",
@@ -400,7 +400,7 @@
         "retour": "On estime une somme partielle : il faut ajouter l'erreur de troncature, ce qui demande d'ajuster $n$ et la taille de l'échantillon."
       }
     ],
-    "direction": "On simule $N_1, \\dots, N_m$ indépendantes de loi $\\frac{1}{k(k+1)}$ via $\\lfloor 1/U \\rfloor$, et on pose $\\bar Y_m = \\frac1m \\sum_i \\frac{N_i + 1}{N_i^2}$. Sans biais, de variance $\\frac{V(Y)}{m}$ finie : Bienaymé-Tchebychev donne $P(|\\bar Y_m - S| \\ge \\varepsilon) \\le \\frac{V(Y)}{m\\varepsilon^2}$, et $V(Y) \\le E(Y^2) = \\sum_k \\frac{k+1}{k^5}$."
+    "direction": "On simule $N_1, \\dots, N_m$ indépendantes, de loi $P(N_i = k) = \\frac{1}{k(k+1)}$, à l'aide de $\\lfloor 1/U \\rfloor$. On pose $\\bar Y_m = \\frac1m \\sum_i \\frac{N_i + 1}{N_i^2}$. Cet estimateur de $S$ est sans biais et sa variance $\\frac{V(Y)}{m}$ est finie. L'inégalité de Bienaymé-Tchebychev donne donc $P(|\\bar Y_m - S| \\ge \\varepsilon) \\le \\frac{V(Y)}{m\\varepsilon^2}$, avec $V(Y) \\le E(Y^2) = \\sum_k \\frac{k+1}{k^5}$."
   },
   {
     "id": "theoremes-limites-piste-06", "ch": "theoremes-limites", "type": "piste",
@@ -410,13 +410,13 @@
         "titre": "Bienaymé-Tchebychev et majoration de la variance",
         "info": "$P(|Y - E(Y)| \\ge \\varepsilon) \\le \\frac{V(Y)}{\\varepsilon^2}$. Une variable $Z$ à valeurs dans $[0, 1]$ vérifie $Z^2 \\le Z$, donc $V(Z) \\le E(Z) - E(Z)^2 \\le \\frac14$.",
         "verdict": "bon",
-        "retour": "$V(I_n) = \\frac{V(f(U_1))}{n} \\le \\frac{1}{4n}$ : on obtient une condition explicite sur $n$, valable pour tout $f$."
+        "retour": "On a $V(I_n) = \\frac{V(f(U_1))}{n} \\le \\frac{1}{4n}$ : on obtient une condition explicite sur $n$, valable pour tout $f$."
       },
       {
         "titre": "Théorème central limite",
         "info": "Pour $(Y_k)$ indépendantes de même loi, de variance $\\sigma^2 > 0$ : $\\frac{\\sqrt n(\\bar Y_n - E(Y_1))}{\\sigma}$ converge en loi vers $\\mathcal N(0, 1)$.",
         "verdict": "impasse",
-        "retour": "Il donne une approximation pour $n$ grand (environ $n \\approx 9600$), sans contrôle de l'erreur pour $n$ fixé : aucune garantie."
+        "retour": "Il donne une approximation pour $n$ grand (environ $n \\approx 9600$), sans contrôle de l'erreur pour $n$ fixé. Il ne donne donc aucune garantie."
       },
       {
         "titre": "Inégalité de Markov appliquée à $|I_n - I|$",
@@ -447,7 +447,7 @@
         "titre": "Théorème central limite",
         "info": "Pour des variables indépendantes de même loi de variance finie non nulle, la somme centrée réduite converge en loi vers $\\mathcal N(0, 1)$.",
         "verdict": "impasse",
-        "retour": "$M_n$ n'est pas une somme : le TCL ne s'applique pas, et la limite n'est d'ailleurs pas normale."
+        "retour": "$M_n$ n'est pas une somme : le théorème central limite ne s'applique pas, et la limite n'est d'ailleurs pas normale."
       },
       {
         "titre": "Calculer $E(n(1 - M_n))$ et $V(n(1 - M_n))$",
@@ -462,7 +462,7 @@
         "retour": "Elle concerne des moyennes, pas un maximum."
       }
     ],
-    "direction": "Pour $0 \\le x \\le n$, $P(n(1 - M_n) > x) = P(M_n < 1 - \\frac xn) = \\left(1 - \\frac xn\\right)^n \\to e^{-x}$. La fonction de répartition converge donc vers $1 - e^{-x}$ pour $x \\ge 0$ et vaut $0$ pour $x < 0$ : la limite est la loi exponentielle de paramètre $1$."
+    "direction": "Pour $0 \\le x \\le n$, $P(n(1 - M_n) > x) = P(M_n < 1 - \\frac xn) = \\left(1 - \\frac xn\\right)^n$ par indépendance, et cette quantité tend vers $e^{-x}$ quand $n \\to +\\infty$. La fonction de répartition converge donc vers $1 - e^{-x}$ pour $x \\ge 0$ et vaut $0$ pour $x < 0$ : la limite est la loi exponentielle de paramètre $1$."
   },
   {
     "id": "theoremes-limites-piste-08", "ch": "theoremes-limites", "type": "piste",
@@ -493,7 +493,7 @@
         "retour": "Il décrit les fluctuations de $\\bar X_n$ en loi, pas une convergence presque sûre de $S_n^2$."
       }
     ],
-    "direction": "On écrit $S_n^2 = \\frac{n}{n-1}\\left(\\frac1n \\sum_{k=1}^n X_k^2 - \\bar X_n^2\\right)$. La loi forte donne $\\frac1n \\sum X_k^2 \\to E(X_1^2)$ et $\\bar X_n \\to E(X_1)$ presque sûrement. Sur l'intersection de ces deux événements de probabilité $1$, $S_n^2 \\to E(X_1^2) - E(X_1)^2 = \\sigma^2$."
+    "direction": "En développant les carrés, on écrit $S_n^2 = \\frac{n}{n-1}\\left(\\frac1n \\sum_{k=1}^n X_k^2 - \\bar X_n^2\\right)$. La loi forte donne $\\frac1n \\sum X_k^2 \\to E(X_1^2)$ et $\\bar X_n \\to E(X_1)$ presque sûrement. Sur l'intersection de ces deux événements de probabilité $1$, $S_n^2 \\to E(X_1^2) - E(X_1)^2 = \\sigma^2$."
   },
   {
     "id": "theoremes-limites-piste-09", "ch": "theoremes-limites", "type": "piste",
@@ -546,13 +546,13 @@
         "titre": "Calcul exact avec la loi binomiale",
         "info": "$P(S = k) = \\binom{n}{k} p^k (1-p)^{n-k}$ pour $S$ de loi $\\mathcal B(n, p)$.",
         "verdict": "possible",
-        "retour": "Faisable avec une calculatrice : trois termes avec des puissances $0{,}998^{998}$ à $0{,}998^{1000}$. On trouve presque exactement la même valeur."
+        "retour": "C'est faisable avec une calculatrice : il y a trois termes, avec des puissances allant de $0{,}998^{998}$ à $0{,}998^{1000}$. On trouve presque exactement la même valeur."
       },
       {
         "titre": "Inégalité de Bienaymé-Tchebychev",
         "info": "Si $S$ admet un moment d'ordre 2, alors pour tout $\\varepsilon > 0$, $P(|S - E(S)| \\ge \\varepsilon) \\le \\frac{V(S)}{\\varepsilon^2}$.",
         "verdict": "impasse",
-        "retour": "Elle majore une probabilité d'écart, elle n'en donne pas de valeur approchée."
+        "retour": "Elle majore une probabilité d'écart, mais elle n'en donne pas de valeur approchée."
       }
     ],
     "direction": "Le nombre $S$ de pièces défectueuses suit $\\mathcal B(1000\\,;\\,0{,}002)$, approchée par la loi de Poisson de paramètre $\\lambda = np = 2$. Donc $P(S \\le 2) \\approx e^{-2}\\left(1 + 2 + \\frac{4}{2}\\right) = 5e^{-2} \\approx 0{,}677$, très proche de la valeur exacte."
@@ -571,7 +571,7 @@
         "titre": "Inégalité de Bienaymé-Tchebychev",
         "info": "$P(|\\bar X_n - p| \\ge a) \\le \\frac{p(1-p)}{na^2} \\le \\frac{1}{4na^2}$.",
         "verdict": "possible",
-        "retour": "On obtient un intervalle de niveau au moins $0{,}95$ pour tout $n$, donc a fortiori asymptotique, mais plus large : $0{,}4 \\pm 0{,}056$."
+        "retour": "On obtient un intervalle de niveau au moins $0{,}95$ pour tout $n$, ce qui répond à la question. Mais il est plus large : on trouve $0{,}4 \\pm 0{,}056$."
       },
       {
         "titre": "Approximation par la loi de Poisson",
@@ -602,7 +602,7 @@
         "titre": "Fonctions génératrices",
         "info": "$G_{X_n}(t) = \\left(1 + \\frac{\\lambda(t-1)}{n}\\right)^n \\to e^{\\lambda(t-1)}$, fonction génératrice de la loi de Poisson.",
         "verdict": "possible",
-        "retour": "Le calcul est immédiat, mais « convergence des fonctions génératrices entraîne convergence en loi » est hors programme, à redémontrer."
+        "retour": "Le calcul est immédiat, mais le théorème qui passe de la convergence des fonctions génératrices à la convergence en loi est hors programme : il faudrait le redémontrer."
       },
       {
         "titre": "Théorème central limite",
@@ -617,7 +617,7 @@
         "retour": "Ce sont les moments de la loi de Poisson, mais deux moments ne déterminent pas une loi limite."
       }
     ],
-    "direction": "$P(X_n = k) = \\frac{n(n-1)\\cdots(n-k+1)}{n^k} \\cdot \\frac{\\lambda^k}{k!} \\cdot \\left(1 - \\frac\\lambda n\\right)^{n-k}$. Le premier facteur tend vers $1$ et le dernier vers $e^{-\\lambda}$. On conclut en sommant sur $k \\le \\lfloor x \\rfloor$."
+    "direction": "Fixons $k \\in \\mathbb N$. Pour $n \\ge k$, $P(X_n = k) = \\frac{n(n-1)\\cdots(n-k+1)}{n^k} \\cdot \\frac{\\lambda^k}{k!} \\cdot \\left(1 - \\frac\\lambda n\\right)^{n-k}$. Quand $n \\to +\\infty$, le premier facteur tend vers $1$, car c'est un produit de $k$ facteurs qui tendent vers $1$, et le dernier tend vers $e^{-\\lambda}$. Donc $P(X_n = k) \\to e^{-\\lambda}\\frac{\\lambda^k}{k!}$. En sommant sur $k \\le \\lfloor x \\rfloor$, on obtient la convergence des fonctions de répartition en tout réel $x$."
   },
   {
     "id": "theoremes-limites-cours-01", "ch": "theoremes-limites", "type": "cours",
@@ -626,25 +626,25 @@
     "question": "On lance $n$ fois une pièce équilibrée ; $F_n$ est la fréquence des piles. Le plus petit $n$ pour lequel Bienaymé-Tchebychev garantit $P\\left(\\left|F_n - \\frac12\\right| \\ge 0{,}05\\right) \\le 0{,}01$ est :",
     "choix": ["$10\\,000$","$1\\,000$","$400$","$40\\,000$"],
     "bonne": 0,
-    "explication": "$V(F_n) = \\frac{1}{4n}$, donc la majoration vaut $\\frac{1}{4n \\times 0{,}0025} = \\frac{100}{n}$, inférieure à $0{,}01$ dès que $n \\ge 10\\,000$. L'inégalité est très prudente : l'approximation normale donnerait un $n$ bien plus petit."
+    "explication": "On a $V(F_n) = \\frac{1}{4n}$, donc la majoration vaut $\\frac{1}{4n \\times 0{,}0025} = \\frac{100}{n}$, inférieure à $0{,}01$ dès que $n \\ge 10\\,000$. L'inégalité est très prudente : l'approximation normale donnerait un $n$ bien plus petit."
   },
   {
     "id": "theoremes-limites-cours-02", "ch": "theoremes-limites", "type": "cours",
     "titre": "Théorème central limite",
-    "enonce": "Pour des $X_i$ indépendantes de même loi, d'espérance $m$ et d'écart-type $\\sigma > 0$, avec $S_n = X_1 + \\dots + X_n$ : $\\dfrac{S_n - nm}{\\sigma\\sqrt n}$ converge en loi vers $\\mathcal N(0, 1)$. **Usage** : approcher $P(a \\le S_n \\le b)$, construire des intervalles de confiance asymptotiques. Repère : si $Z \\sim \\mathcal N(0, 1)$, $P(|Z| \\le 1{,}96) \\approx 0{,}95$.",
+    "enonce": "Pour des $X_i$ indépendantes de même loi, d'espérance $m$ et d'écart-type $\\sigma > 0$, avec $S_n = X_1 + \\dots + X_n$ : $\\dfrac{S_n - nm}{\\sigma\\sqrt n}$ converge en loi vers $\\mathcal N(0, 1)$. Ce théorème sert à approcher $P(a \\le S_n \\le b)$ et à construire des intervalles de confiance asymptotiques. Retiens ce repère : si $Z \\sim \\mathcal N(0, 1)$, $P(|Z| \\le 1{,}96) \\approx 0{,}95$.",
     "figure": {"x":[-3.6,3.6],"y":[-0.07,0.47],"h":0.5,"unites":false,"legende":"Densité de $\\mathcal N(0, 1)$ : $95\\,\\%$ de l'aire entre $-1{,}96$ et $1{,}96$.","el":[{"t":"zone","e":"exp(-x*x/2)/sqrt(2*PI)","de":-1.96,"a":1.96},{"t":"f","e":"exp(-x*x/2)/sqrt(2*PI)"},{"t":"txt","p":[-1.96,0],"s":"−1,96","pos":"s"},{"t":"txt","p":[1.96,0],"s":"1,96","pos":"s"}]},
     "question": "On lance $400$ fois une pièce équilibrée. D'après l'approximation normale, le nombre de piles est, avec une probabilité d'environ $0{,}95$, dans l'intervalle :",
     "choix": ["$[180, 220]$","$[190, 210]$","$[160, 240]$","$[196, 204]$"],
     "bonne": 0,
-    "explication": "$S_{400}$ a pour espérance $200$ et pour écart-type $\\sqrt{400 \\times \\frac14} = 10$. L'intervalle est $200 \\pm 1{,}96 \\times 10$, soit environ $[180, 220]$. L'écart-type croît comme $\\sqrt n$, pas comme $n$."
+    "explication": "Le nombre de piles $S_{400}$ a pour espérance $200$ et pour écart-type $\\sqrt{400 \\times \\frac14} = 10$. L'intervalle est $200 \\pm 1{,}96 \\times 10$, soit environ $[180, 220]$. L'écart-type croît comme $\\sqrt n$, pas comme $n$."
   },
   {
     "id": "theoremes-limites-cours-03", "ch": "theoremes-limites", "type": "cours",
     "titre": "Estimateurs",
-    "enonce": "Un estimateur $T_n$ de $\\theta$ est **sans biais** si $E(T_n) = \\theta$, **convergent** si $T_n \\to \\theta$ en probabilité. Il suffit pour cela que le risque quadratique $E\\left((T_n - \\theta)^2\\right) = V(T_n) + (E(T_n) - \\theta)^2$ tende vers $0$. La moyenne empirique $\\overline{X_n}$ est un estimateur sans biais et convergent de l'espérance.",
+    "enonce": "Un estimateur $T_n$ de $\\theta$ est **sans biais** si $E(T_n) = \\theta$, et **convergent** si $T_n \\to \\theta$ en probabilité. Il suffit pour cela que le risque quadratique $E\\left((T_n - \\theta)^2\\right) = V(T_n) + (E(T_n) - \\theta)^2$ tende vers $0$. La moyenne empirique $\\overline{X_n}$ est un estimateur sans biais et convergent de l'espérance.",
     "question": "Soient $X_1, \\dots, X_n$ indépendantes de même loi, de variance $\\sigma^2$. L'estimateur $\\frac1n\\displaystyle\\sum_{i=1}^n\\left(X_i - \\overline{X_n}\\right)^2$ de $\\sigma^2$ :",
     "choix": ["est biaisé : son espérance vaut $\\frac{n-1}{n}\\sigma^2$","est sans biais","est biaisé : son espérance vaut $\\frac{n}{n-1}\\sigma^2$","est sans biais dès que les $X_i$ sont centrées"],
     "bonne": 0,
-    "explication": "$\\sum(X_i - \\overline{X_n})^2 = \\sum(X_i - m)^2 - n(\\overline{X_n} - m)^2$, d'espérance $n\\sigma^2 - n \\times \\frac{\\sigma^2}{n} = (n - 1)\\sigma^2$. D'où la division par $n - 1$ dans la variance empirique corrigée. Le biais ne dépend pas de la valeur de $m$."
+    "explication": "Avec $m = E(X_i)$, on a $\\sum(X_i - \\overline{X_n})^2 = \\sum(X_i - m)^2 - n(\\overline{X_n} - m)^2$. L'espérance de cette somme est donc $n\\sigma^2 - n \\times \\frac{\\sigma^2}{n} = (n - 1)\\sigma^2$. C'est pour cela que l'on divise par $n - 1$ dans la variance empirique corrigée. Le biais ne dépend pas de la valeur de $m$."
   }
 ]
