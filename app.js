@@ -54,9 +54,10 @@ function fmtTexte(texte) {
     let h;
     try { h = katex.renderToString(affiche ? bout.slice(2, -2) : bout.slice(1, -1), { displayMode: affiche, throwOnError: false }); }
     catch (e) { h = echapper(bout); }
+    if (!affiche && bout.length <= 20) h = `<span class="insec">${h}</span>`;      // une formule courte ne se coupe pas en fin de ligne
     return `\u0001${formules.push(h) - 1}\u0001`;
   }).join('');
-  return t.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>').replace(/\u0001(\d+)\u0001/g, (_, i) => formules[i]);
+  return t.replace(/ (?=[:;?!»])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>').replace(/\u0001(\d+)\u0001/g, (_, i) => formules[i]);
 }
 
 /* ---------- Figures ----------
@@ -360,7 +361,7 @@ async function ecranNiveau(id, k) {
     <h1 class="titre-niv">${fmt(niv.titre)}</h1><p class="objectif"><b>Objectif.</b> ${fmt(niv.objectif)}</p>
     <nav class="sommaire">${niv.etapes.map((e, j) => `<button data-a="relire" data-e="${j}">${j + 1}. ${fmt(e.titre)}</button>`).join('')}</nav>`;
   niv.etapes.forEach((e, j) => {
-    h += `<section class="etape" id="etape-${j}"><h2><span>${j + 1}</span>${fmt(e.titre)}</h2>${e.blocs.map(bloc).join('')}
+    h += `<section class="etape" id="etape-${j}"><h2><span>${j + 1}</span><b>${fmt(e.titre)}</b></h2>${e.blocs.map(bloc).join('')}
       <div class="quiz"><h3>Vérifie que c'est clair</h3>${e.quiz.map((q, m) => question(niv, j, m)).join('')}</div></section>`;
   });
   h += `<div id="bilan"></div>`;
@@ -648,6 +649,18 @@ document.addEventListener('click', ev => {
     default: clicAccueil(a, b) || clicEcrit(a, b);
   }
 });
+
+/* Formules affichées trop larges pour l'écran : réduites jusqu'à 70 %, au-delà elles défilent. */
+function ajusterFormules() {
+  document.querySelectorAll('.katex-display:not([data-aj])').forEach(e => {
+    const k = e.querySelector('.katex'); if (!k || !e.clientWidth) return;
+    e.dataset.aj = 1;
+    const r = e.clientWidth / e.scrollWidth;
+    if (r < .995) k.style.fontSize = `${(1.05 * Math.max(.7, r * .985)).toFixed(3)}em`;
+  });
+}
+let ajustement = 0;
+new MutationObserver(() => { if (!ajustement) ajustement = requestAnimationFrame(() => { ajustement = 0; ajusterFormules(); }); }).observe(document.body, { childList: true, subtree: true });
 
 /* ---------- Démarrage ---------- */
 async function demarrer() {

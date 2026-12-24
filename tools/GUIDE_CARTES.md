@@ -158,7 +158,25 @@ Chaque chapitre a deux parties : **partie 1**, un cours progressif en niveaux, e
 Un parcours s'écrit dans `tools/parcours/<id-chapitre>.mjs` avec les briques de `tools/parcours/_outils.mjs`, puis `node tools/parcours.mjs` vérifie tout (formules comprises), écrit `data/parcours/<id-chapitre>.json` et reporte le nombre de niveaux dans `index.json` (champ `parcours`). Modèle : `tools/parcours/reduction.mjs`.
 
 - Un **niveau** = une page : un titre, un objectif (« ce que tu sauras faire »), puis 2 à 4 **étapes**. Chaque étape = des blocs de cours suivis de 2 à 4 questions.
-- Blocs : `p` (texte courant), `def`, `thm` (affiché « À retenir »), `ex`, `att` (« Piège »), `met` (« Méthode »), `fig`. Ligne vide = nouveau paragraphe, lignes « - » = liste.
+- Blocs : `p` (texte courant), `def`, `thm` (affiché « À retenir »), `ex`, `att` (« Piège »), `met` (« Méthode »), `fig`, `labo('id')` (une animation de `labos.js`). Une suite « 1. … 2. … 3. … » sur une même ligne devient une liste d'étapes. Ligne vide = nouveau paragraphe, lignes « - » = liste.
 - **Repartir de bas** : le lecteur n'a pas vu le chapitre depuis dix ans. Rédiger en phrases complètes, donner l'idée intuitive avant la définition, un exemple chiffré après chaque résultat, et le contre-exemple classique. Ne pas compresser.
 - **Questions faisables de tête**, sans papier : comprendre, pas calculer. Chacune se résout avec l'étape juste au-dessus. `vf(énoncé, vrai/faux, explication)` ou `qcm(énoncé, [bonne, leurres…], explication)`, bonne réponse en premier.
 - L'explication dit pourquoi, et nomme le leurre tentant. En cas d'erreur, l'appli propose de relire l'étape.
+- Un nouveau niveau n'apparaît dans la mission du jour que s'il est inscrit dans `ETAPES` (`accueil.js`), avec une priorité A ou B.
+
+## Problèmes à rédiger et kit de survie
+
+`tools/problemes/algebre.mjs` et `analyse.mjs` contiennent les problèmes, `kit.mjs` les réflexes. `node tools/problemes.mjs` vérifie tout (20 points par problème, formules) et écrit `data/problemes.json` et `data/kit.json`.
+
+- Une question : `q(points, énoncé, [indices gradués], corrigé, [critères])`. Le corrigé est une **copie modèle** : ce qu'il faut écrire, pas un commentaire.
+- Un critère est une phrase que l'on peut chercher dans sa copie (« la domination ne dépend pas de $n$ »), pas une appréciation. Les critères réutilisés sont dans l'objet `C`, pour que le bilan les additionne.
+- Une carte du kit : quand je vois, je pense à, j'écris, piège facultatif.
+
+## Animations du Labo
+
+Chaque animation est un objet `labo('id', { … })` de `labos.js` ; les champs sont décrits en tête de `labo.js`. Une idée, un ou deux réglages, deux à quatre défis vérifiables, puis « À retenir » et « À l'écrit ». Tout défi doit être faisable au doigt : prévoir un aimant dès qu'une position exacte est demandée.
+
+## Publier
+
+Après toute modification d'un fichier, changer le numéro de `CACHE` dans `sw.js`. Ne jamais changer la clé `agregatix.v1`, ni l'identifiant d'une carte ou d'un niveau : la progression y est attachée.
+

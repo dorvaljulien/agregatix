@@ -277,7 +277,7 @@ function carteProgramme() {
   }
   return `<div class="carte-prog" style="aspect-ratio:${L}/${H}">${out}</div>`;
 }
-const NOMS_COURTS = { 'arithmetique': 'Arithmétique', 'anneaux-polynomes': 'Polynômes', 'espaces-vectoriels': 'Espaces vectoriels', 'determinants-dualite': 'Déterminants', 'reduction': 'Réduction', 'quadratique-euclidien': 'Euclidien', 'reels-suites': 'Suites', 'series': 'Séries', 'fonctions': 'Fonctions', 'integration': 'Intégration', 'analyse-numerique': 'Num.', 'series-entieres': 'S. entières', 'suites-series-fonctions': 'Suites de fonctions', 'calcul-differentiel': 'Diff.', 'equations-differentielles': 'Éq. diff.', 'geometrie-affine-euclidienne': 'Géom.', 'integrales-multiples': '∬', 'probabilites': 'Probas', 'theoremes-limites': 'Lim.', 'logique-ensembles': 'Logique', 'algorithmique': 'Algo', 'topologie': 'Topologie', 'fourier': 'Fourier', 'courbes': 'Crb.', 'coniques': 'Con.', 'groupes': 'Groupes' };
+const NOMS_COURTS = { 'arithmetique': 'Arithmétique', 'anneaux-polynomes': 'Polynômes', 'espaces-vectoriels': 'Espaces vectoriels', 'determinants-dualite': 'Déterminants', 'reduction': 'Réduction', 'quadratique-euclidien': 'Euclidien', 'reels-suites': 'Suites', 'series': 'Séries', 'fonctions': 'Fonctions', 'integration': 'Intégration', 'analyse-numerique': 'Num.', 'series-entieres': 'S. entières', 'suites-series-fonctions': 'S. de fonctions', 'calcul-differentiel': 'Diff.', 'equations-differentielles': 'Éq. diff.', 'geometrie-affine-euclidienne': 'Géom.', 'integrales-multiples': '∬', 'probabilites': 'Probas', 'theoremes-limites': 'Lim.', 'logique-ensembles': 'Logique', 'algorithmique': 'Algo', 'topologie': 'Topologie', 'fourier': 'Fourier', 'courbes': 'Crb.', 'coniques': 'Con.', 'groupes': 'Groupes' };
 /* Force d'un chapitre : moitié cours validé, moitié cartes (la boîte 3 suffit d'ici l'écrit). */
 function force(ch) {
   const l = parChapitre[ch.id] || [], m = l.length ? l.reduce((t, c) => t + Math.min(3, suivi(c.id) ? suivi(c.id).b : 0), 0) / (3 * l.length) : 0;
@@ -285,7 +285,7 @@ function force(ch) {
 }
 function caseCarte(c, x, y, w, h, H) {
   const f = force(c), t = `hsl(${Math.round(225 - 80 * f)}, ${Math.round(24 + 34 * f)}%, ${Math.round(22 + 22 * f)}%)`;
-  return `<button data-a="chapitre" data-ch="${c.id}" aria-label="${c.nom} : ${Math.round(100 * f)} %" style="left:${x}%;top:${100 * y / H}%;width:${w}%;height:${100 * h / H}%"><i style="background:${t}"><span style="font-size:${w > 24 ? 13 : w > 17 ? 11 : 9.5}px">${NOMS_COURTS[c.id] || c.nom}</span>${w > 15 && h > 11 ? `<b>${Math.round(100 * f)} %</b>` : ''}</i></button>`;
+  return `<button data-a="chapitre" data-ch="${c.id}" aria-label="${c.nom} : ${Math.round(100 * f)} %" style="left:${x}%;top:${100 * y / H}%;width:${w}%;height:${100 * h / H}%"><i style="background:${t}"><span style="font-size:${w > 24 ? 13 : w > 17 ? 10 : 9}px">${NOMS_COURTS[c.id] || c.nom}</span>${w > 15 && h > 11 ? `<b>${Math.round(100 * f)} %</b>` : ''}</i></button>`;
 }
 function ecranBilan() {
   noterRoute({ v: 'bilan' });

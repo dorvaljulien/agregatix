@@ -18,7 +18,7 @@ Il reste donc environ **34 jours, soit 24 h de travail**. Toutes les décisions 
 | 2 | L'accueil propose 26 chapitres et aucune prochaine action, hormis « Session du jour ». | Le temps court part dans le choix. | Un écran **Aujourd'hui** : compte à rebours et mission du jour calibrée. |
 | 3 | La répétition espacée monte à 35 jours, plus que le temps restant. | Des cartes sues ne reviennent qu'après le concours. | L'intervalle ne dépasse jamais la moitié du temps restant. |
 | 4 | On ne fait que **reconnaître** une réponse, jamais la **produire**. L'écrit, lui, demande de rédiger pendant 6 h. | Illusion de maîtrise, points perdus en rédaction. | Des **problèmes à rédiger** sur papier : indices gradués, corrigé modèle, grille d'auto-évaluation. |
-| 5 | 18 chapitres sur 26 n'ont pas de cours, dont le cadre euclidien (9 sujets), les déterminants (7), l'arithmétique (6), Fourier (6), les séries (5). | On s'entraîne sur des notions jamais réexpliquées. | Neuf nouveaux cours. |
+| 5 | 18 chapitres sur 26 n'ont pas de cours, dont le cadre euclidien (9 sujets), les déterminants (7), l'arithmétique (6), Fourier (6), les séries (5). | On s'entraîne sur des notions jamais réexpliquées. | Neuf nouveaux cours, 24 niveaux. 17 chapitres sur 26 sont couverts, dont tous les plus fréquents aux écrits sauf « Logique et ensembles ». |
 | 6 | Quelques figures fixes seulement, y compris pour les notions dynamiques (convergence uniforme, vecteurs propres, domination). | Les idées difficiles restent des formules. | Un **Labo** d'animations à manipuler, chacune avec des défis et le lien avec l'écrit. |
 | 7 | Aucune préparation au jour J : gestion des 6 h, choix des questions, phrases de rédaction. | Des points faciles perdus. | Un **kit de survie** et une page de stratégie. |
 | 8 | La touche Retour d'Android ferme l'appli au lieu de revenir à l'écran précédent. | Frustration, sessions perdues. | Navigation reliée à l'historique. |
@@ -36,5 +36,17 @@ Coniques, courbes, intégrales multiples, analyse numérique, calcul différenti
 ## Limites connues
 
 - La fréquence des chapitres est une estimation par mots-clés, pas un étiquetage question par question.
-- Le pourcentage « prêt pour l'écrit » mesure la part du parcours et des cartes essentielles travaillée. Ce n'est pas une prévision de note.
+- Le pourcentage « Parcours essentiel » mesure la part du parcours prioritaire déjà travaillée, en minutes. Ce n'est pas une prévision de note.
+- Les durées (14 min par niveau, 5 min par animation, 45 à 50 min par problème) sont des estimations, pas des mesures.
+- Les nouveaux cours et problèmes ont été relus une fois par leur auteur (Claude), pas par un tiers. En cas de doute sur un énoncé, vérifier dans un livre.
 - Les rapports de jury n'ont pas pu être relus en ligne pendant cette refonte.
+
+## Où trouver quoi
+
+| Fichier | Rôle |
+|---|---|
+| `accueil.js` | Mission du jour, parcours (`ETAPES` : ordre, priorité A ou B, minutes), bilan, onglets, touche Retour. Date et heures par défaut : `REGLAGES`. |
+| `labo.js`, `labos.js` | Moteur des animations, puis les 25 animations. |
+| `ecrit.js` | Problèmes, kit de survie, épreuves blanches, stratégie. |
+| `app.js` | Cartes, répétition espacée, cours en niveaux, sauvegarde. |
+| `tools/problemes/`, `tools/parcours/` | Sources des problèmes, du kit et des cours. Voir `tools/GUIDE_CARTES.md`. |
