@@ -127,7 +127,7 @@
       },
       {
        "k": "p",
-       "t": "Deux conséquences très utilisées. Si $a \\neq b$ et si $X - a$ et $X - b$ divisent $P$, alors $(X - a)(X - b)$ divise $P$. Et deux polynômes de $\\mathbb C[X]$ sont premiers entre eux si et seulement s'ils n'ont **aucune racine commune** dans $\\mathbb C$."
+       "t": "Voici deux conséquences très utilisées. Si $a \\neq b$ et si $X - a$ et $X - b$ divisent $P$, alors $(X - a)(X - b)$ divise $P$. Et deux polynômes de $\\mathbb C[X]$ sont premiers entre eux si et seulement s'ils n'ont **aucune racine commune** dans $\\mathbb C$."
       },
       {
        "k": "ex",
@@ -191,13 +191,13 @@
        "type": "vf",
        "enonce": "Un polynôme de degré au plus $3$ qui s'annule en $0$, $1$, $2$ et $3$ est le polynôme nul.",
        "reponse": true,
-       "explication": "Quatre racines, degré au plus trois."
+       "explication": "$P$ aurait quatre racines alors qu'il est de degré au plus $3$ : il est forcément nul."
       },
       {
        "type": "vf",
        "enonce": "Si $P(n) = 0$ pour tout entier $n \\in \\mathbb N$, alors $P = 0$.",
        "reponse": true,
-       "explication": "$P$ a une infinité de racines."
+       "explication": "$P$ a une infinité de racines, or un polynôme non nul n'en a qu'un nombre fini."
       },
       {
        "type": "qcm",
@@ -254,7 +254,7 @@
        "type": "vf",
        "enonce": "Si $P(a) = 0$ et $P'(a) = 0$, alors $a$ est racine double de $P$.",
        "reponse": false,
-       "explication": "Seulement **au moins** double. $0$ est racine triple de $X^3$, qui vérifie $P(0) = P'(0) = 0$."
+       "explication": "On sait seulement que $a$ est racine **au moins** double. Par exemple, $0$ est racine triple de $X^3$, qui vérifie $P(0) = P'(0) = 0$."
       }
      ]
     },
@@ -338,7 +338,7 @@
         "$12$"
        ],
        "bonne": 0,
-       "explication": "Les six racines sixièmes de l'unité, toutes distinctes. Seules deux sont réelles : $\\pm 1$."
+       "explication": "Ce sont les six racines sixièmes de l'unité, et elles sont toutes distinctes. Deux seulement sont réelles : $1$ et $-1$."
       },
       {
        "type": "vf",
@@ -387,13 +387,13 @@
         "$X^2 + 2$"
        ],
        "bonne": 0,
-       "explication": "$\\mathrm{Re}(z) = 1$ et $|z|^2 = 1 + 1 = 2$."
+       "explication": "Pour $z = 1 + i$, le produit vaut $X^2 - 2\\,\\mathrm{Re}(z)X + |z|^2$, avec $\\mathrm{Re}(z) = 1$ et $|z|^2 = 1 + 1 = 2$."
       },
       {
        "type": "vf",
        "enonce": "$X^2 + X + 1$ est irréductible dans $\\mathbb R[X]$.",
        "reponse": true,
-       "explication": "Son discriminant vaut $1 - 4 = -3 < 0$."
+       "explication": "Il est de degré $2$ et son discriminant vaut $1 - 4 = -3 < 0$ : il n'a pas de racine réelle."
       },
       {
        "type": "vf",
@@ -432,7 +432,7 @@
         "$\\frac72$"
        ],
        "bonne": 0,
-       "explication": "$-\\frac{a_2}{a_3} = -\\frac{-4}{2} = 2$."
+       "explication": "La somme des racines est $-\\frac{a_2}{a_3} = -\\frac{-4}{2} = 2$."
       },
       {
        "type": "qcm",
@@ -444,7 +444,7 @@
         "$3$"
        ],
        "bonne": 0,
-       "explication": "$(-1)^4\\frac{a_0}{a_4} = -5$. En degré pair, pas de changement de signe."
+       "explication": "Le produit des racines vaut $(-1)^4\\frac{a_0}{a_4} = -5$. En degré pair, il n'y a pas de changement de signe."
       },
       {
        "type": "qcm",
@@ -527,7 +527,7 @@
        "type": "vf",
        "enonce": "Il existe un unique polynôme de degré au plus $2$ qui vaut $1$ en $0$, $3$ en $1$ et $5$ en $2$.",
        "reponse": true,
-       "explication": "Trois abscisses distinctes, degré au plus $2$ : existence et unicité. Ici c'est $2X + 1$, de degré $1$, ce qui est permis."
+       "explication": "Les trois abscisses sont distinctes et on demande un degré au plus $2$ : le théorème donne l'existence et l'unicité. Ici c'est $2X + 1$, de degré $1$, ce qui est permis."
       }
      ]
     },

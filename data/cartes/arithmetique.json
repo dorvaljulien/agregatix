@@ -405,7 +405,7 @@
         "titre": "Algorithme d'Euclide étendu",
         "info": "Si $a = bq + r$, alors $\\mathrm{pgcd}(a, b) = \\mathrm{pgcd}(b, r)$. Les restes successifs décroissent strictement jusqu'à $0$ ; le dernier reste non nul est le PGCD.",
         "verdict": "bon",
-        "retour": "Chaque reste est combinaison entière de $a$ et $b$ : par récurrence, le dernier reste non nul l'est aussi. Preuve constructive."
+        "retour": "Chaque reste est combinaison entière de $a$ et $b$ : par récurrence, le dernier reste non nul l'est aussi. Cette preuve a l'avantage de donner un moyen de calculer $u$ et $v$."
       },
       {
         "titre": "Théorème de Gauss",
@@ -473,7 +473,7 @@
         "titre": "Triangle isocèle d'angles $36°, 72°, 72°$",
         "info": "Dans ce triangle, la bissectrice d'un angle de la base découpe un triangle semblable au premier, ce qui fournit une équation sur le rapport des côtés.",
         "verdict": "possible",
-        "retour": "On obtient $\\cos 36°$ par le nombre d'or, puis $\\cos 72° = 2\\cos^2 36° - 1$. Joli mais plus long à rédiger proprement."
+        "retour": "On obtient $\\cos 36°$ par le nombre d'or, puis $\\cos 72° = 2\\cos^2 36° - 1$. La méthode est jolie, mais plus longue à rédiger proprement."
       },
       {
         "titre": "Théorème des valeurs intermédiaires",
@@ -529,7 +529,7 @@
         "titre": "Calculer l'ordre de chaque inversible",
         "info": "Les inversibles sont les classes de $1, 2, 4, 7, 8, 11, 13, 14$ ; l'ordre de $x$ est le plus petit $k \\ge 1$ tel que $x^k = \\bar 1$.",
         "verdict": "possible",
-        "retour": "Huit calculs courts montrent qu'aucun ordre ne vaut $8$. Correct, mais sans idée de structure."
+        "retour": "Huit calculs courts montrent qu'aucun ordre ne vaut $8$. C'est correct, mais cela n'explique pas pourquoi."
       },
       {
         "titre": "Théorème de Lagrange",
@@ -606,7 +606,7 @@
         "retour": "Elle montre que les calendriers se répètent tous les $400$ ans, pas que chaque année contient un vendredi 13."
       }
     ],
-    "direction": "Année ordinaire : les décalages des 13 depuis janvier sont, modulo $7$, $0, 3, 3, 6, 1, 4, 6, 2, 5, 0, 3, 5$, qui prennent les sept valeurs. Année bissextile : $0, 3, 4, 0, 2, 5, 0, 3, 6, 1, 4, 6$, idem. Un des 13 tombe donc un vendredi."
+    "direction": "Année ordinaire : les décalages des 13 depuis janvier sont, modulo $7$, $0, 3, 3, 6, 1, 4, 6, 2, 5, 0, 3, 5$, qui prennent les sept valeurs. Année bissextile : $0, 3, 4, 0, 2, 5, 0, 3, 6, 1, 4, 6$, qui prennent aussi les sept valeurs. Un des 13 tombe donc un vendredi."
   },
   {
     "id": "arithmetique-cours-01", "ch": "arithmetique", "type": "cours",

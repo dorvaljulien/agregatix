@@ -51,7 +51,7 @@
        "type": "vf",
        "enonce": "$x \\mapsto \\frac{x}{|x|}$ a une limite en $0$.",
        "reponse": false,
-       "explication": "Limite à droite $1$, limite à gauche $-1$ : elles diffèrent, donc pas de limite."
+       "explication": "La limite à droite vaut $1$ et la limite à gauche vaut $-1$. Elles sont différentes, donc la fonction n'a pas de limite en $0$."
       },
       {
        "type": "vf",
@@ -519,7 +519,7 @@
        "type": "vf",
        "enonce": "$x \\mapsto \\sqrt[3]{x}$ est dérivable en $0$.",
        "reponse": false,
-       "explication": "C'est la réciproque de $x^3$, dont la dérivée est nulle en $0$ : tangente verticale. Le taux $\\frac{\\sqrt[3]{x}}{x} = x^{-2/3}$ tend vers $+\\infty$."
+       "explication": "C'est la réciproque de $x^3$, dont la dérivée est nulle en $0$ : sa courbe a donc une tangente verticale. Le taux $\\frac{\\sqrt[3]{x}}{x} = x^{-2/3}$ tend vers $+\\infty$."
       }
      ]
     },
@@ -640,7 +640,7 @@
        "type": "vf",
        "enonce": "Si un polynôme réel a trois racines réelles distinctes, sa dérivée a au moins deux racines réelles distinctes.",
        "reponse": true,
-       "explication": "Rolle entre la première et la deuxième racine, puis entre la deuxième et la troisième : deux points distincts, dans des intervalles disjoints."
+       "explication": "On applique le théorème de Rolle entre la première et la deuxième racine, puis entre la deuxième et la troisième. On obtient deux points distincts, car ils sont dans des intervalles disjoints."
       },
       {
        "type": "qcm",
@@ -680,7 +680,7 @@
       {
        "k": "thm",
        "titre": "Limite de la dérivée",
-       "t": "Si $f$ est continue sur $[a, b]$, dérivable sur $]a, b]$, et si $f'(x) \\to \\ell$ (finie) quand $x \\to a^+$, alors $f$ est dérivable en $a$ et $f'(a) = \\ell$. La preuve : accroissements finis sur $[a, x]$."
+       "t": "Si $f$ est continue sur $[a, b]$, dérivable sur $]a, b]$, et si $f'(x) \\to \\ell$ (finie) quand $x \\to a^+$, alors $f$ est dérivable en $a$ et $f'(a) = \\ell$. Pour le prouver, on applique le théorème des accroissements finis sur $[a, x]$, puis on fait tendre $x$ vers $a$."
       }
      ],
      "quiz": [
@@ -1258,7 +1258,7 @@
        "type": "vf",
        "enonce": "Une fonction continue $f : \\mathbb R \\to \\mathbb R$ telle que $f(x + y) = f(x) + f(y)$ pour tous $x, y$ est de la forme $x \\mapsto ax$.",
        "reponse": true,
-       "explication": "Linéarité sur les rationnels, puis continuité et densité de $\\mathbb Q$."
+       "explication": "On montre d'abord que $f(q) = qf(1)$ pour tout rationnel $q$, puis on conclut pour tous les réels grâce à la continuité de $f$ et à la densité de $\\mathbb Q$."
       },
       {
        "type": "qcm",
@@ -1326,7 +1326,7 @@
       {
        "k": "def",
        "titre": "$\\arcsin$, $\\arccos$, $\\arctan$",
-       "t": "- $\\arcsin$ : réciproque de $\\sin$ restreinte à $\\left[-\\frac\\pi2, \\frac\\pi2\\right]$ ; de $[-1, 1]$ dans $\\left[-\\frac\\pi2, \\frac\\pi2\\right]$.\n- $\\arccos$ : réciproque de $\\cos$ restreinte à $[0, \\pi]$ ; de $[-1, 1]$ dans $[0, \\pi]$.\n- $\\arctan$ : réciproque de $\\tan$ restreinte à $\\left]-\\frac\\pi2, \\frac\\pi2\\right[$ ; de $\\mathbb R$ dans $\\left]-\\frac\\pi2, \\frac\\pi2\\right[$."
+       "t": "- $\\arcsin$ est la réciproque de $\\sin$ restreinte à $\\left[-\\frac\\pi2, \\frac\\pi2\\right]$. Elle va de $[-1, 1]$ dans $\\left[-\\frac\\pi2, \\frac\\pi2\\right]$.\n- $\\arccos$ est la réciproque de $\\cos$ restreinte à $[0, \\pi]$. Elle va de $[-1, 1]$ dans $[0, \\pi]$.\n- $\\arctan$ est la réciproque de $\\tan$ restreinte à $\\left]-\\frac\\pi2, \\frac\\pi2\\right[$. Elle va de $\\mathbb R$ dans $\\left]-\\frac\\pi2, \\frac\\pi2\\right[$."
       },
       {
        "k": "thm",

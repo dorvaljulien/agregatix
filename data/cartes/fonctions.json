@@ -325,7 +325,7 @@
         "titre": "Convexité",
         "info": "Une fonction de classe $\\mathcal C^2$ telle que $g'' \\ge 0$ est convexe, et sa courbe est au-dessous de ses cordes.",
         "verdict": "bon",
-        "retour": "$g = f + \\frac{M_2}{2}(t - a)(t - b)$ vérifie $g'' = f'' + M_2 \\ge 0$ et $g(a) = g(b) = 0$, donc $g \\le 0$ sur $[a, b]$. Même chose avec $-f$."
+        "retour": "$g = f + \\frac{M_2}{2}(t - a)(t - b)$ vérifie $g'' = f'' + M_2 \\ge 0$ et $g(a) = g(b) = 0$, donc $g \\le 0$ sur $[a, b]$. On recommence avec $-f$ pour obtenir la valeur absolue."
       },
       {
         "titre": "Taylor-Lagrange en $a$",

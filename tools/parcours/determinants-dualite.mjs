@@ -17,27 +17,27 @@ export default chapitre(
       att(r`$\det(A + B) \neq \det A + \det B$ en général. Avec $A = I_2$ et $B = -I_2$ : $\det(A + B) = 0$, mais $\det A + \det B = 2$.`),
     ], [
       qcm(r`$A \in M_3(\mathbb R)$ et $\det A = 5$. Que vaut $\det(2A)$ ?`, [r`$40$`, r`$10$`, r`$30$`, r`$20$`], r`$2^3 \times 5 = 40$ : chacune des trois colonnes est multipliée par $2$.`),
-      vf(r`Si $A^2 = A$, alors $\det A \in \{0, 1\}$.`, true, r`$(\det A)^2 = \det A$.`),
-      vf(r`Si $A \in M_3(\mathbb R)$ est antisymétrique ($A^{\mathsf T} = -A$), alors $A$ n'est pas inversible.`, true, r`$\det A = \det(A^{\mathsf T}) = \det(-A) = (-1)^3\det A = -\det A$, donc $\det A = 0$. En dimension paire, l'argument tombe.`),
+      vf(r`Si $A^2 = A$, alors $\det A \in \{0, 1\}$.`, true, r`En prenant les déterminants, $(\det A)^2 = \det A$, donc $\det A$ vaut $0$ ou $1$.`),
+      vf(r`Si $A \in M_3(\mathbb R)$ est antisymétrique ($A^{\mathsf T} = -A$), alors $A$ n'est pas inversible.`, true, r`$\det A = \det(A^{\mathsf T}) = \det(-A) = (-1)^3\det A = -\det A$, donc $\det A = 0$. En dimension paire, le signe vaut $+1$ et l'argument ne donne plus rien.`),
     ]),
     etape(r`Calculer sans se noyer`, [
       thm(r`Opérations`, r`- $C_i \leftarrow C_i + kC_j$ ($j \neq i$) : le déterminant ne change pas.
 - $C_i \leftrightarrow C_j$ : il change de signe.
 - $C_i \leftarrow kC_i$ : il est multiplié par $k$.
-- Matrice triangulaire, ou triangulaire par blocs : produit des (déterminants des blocs) diagonaux.`),
-      met(r`La stratégie`, r`1. Cherche une somme de lignes ou de colonnes constante : ajoute tout sur la première, factorise. 2. Fais apparaître des zéros par soustraction. 3. Seulement ensuite, développe selon la ligne ou la colonne la plus creuse.`),
-      ex(r`$D = \begin{vmatrix} a & b & b \\ b & a & b \\ b & b & a \end{vmatrix}$. Chaque ligne a pour somme $a + 2b$. Avec $C_1 \leftarrow C_1 + C_2 + C_3$, on factorise : $D = (a + 2b)\begin{vmatrix} 1 & b & b \\ 1 & a & b \\ 1 & b & a \end{vmatrix}$. Puis $L_2 \leftarrow L_2 - L_1$ et $L_3 \leftarrow L_3 - L_1$ : $D = (a + 2b)(a - b)^2$.`, r`Le grand classique`),
+- Si la matrice est triangulaire, son déterminant est le produit des coefficients diagonaux. Si elle est triangulaire par blocs, c'est le produit des déterminants des blocs diagonaux.`),
+      met(r`La stratégie`, r`1. Regarde si la somme des coefficients est la même sur chaque ligne. Si oui, ajoute toutes les colonnes à la première : tu peux alors mettre ce nombre en facteur. 2. Fais apparaître des zéros par soustraction. 3. Seulement ensuite, développe selon la ligne ou la colonne la plus creuse.`),
+      ex(r`$D = \begin{vmatrix} a & b & b \\ b & a & b \\ b & b & a \end{vmatrix}$. Chaque ligne a pour somme $a + 2b$. Avec $C_1 \leftarrow C_1 + C_2 + C_3$, on factorise : $D = (a + 2b)\begin{vmatrix} 1 & b & b \\ 1 & a & b \\ 1 & b & a \end{vmatrix}$. On effectue ensuite $L_2 \leftarrow L_2 - L_1$ et $L_3 \leftarrow L_3 - L_1$ : la matrice devient triangulaire, avec $1$, $a - b$ et $a - b$ sur la diagonale. Donc $D = (a + 2b)(a - b)^2$.`, r`Le grand classique`),
     ], [
       qcm(r`$\begin{vmatrix} 3 & 1 & 1 \\ 1 & 3 & 1 \\ 1 & 1 & 3 \end{vmatrix}$ vaut :`, [r`$20$`, r`$27$`, r`$16$`, r`$8$`], r`$(a + 2b)(a - b)^2$ avec $a = 3$ et $b = 1$ : $5 \times 4 = 20$.`),
       vf(r`L'opération $C_1 \leftarrow 2C_1 + C_2$ ne change pas le déterminant.`, false, r`Elle le multiplie par $2$. Seul l'ajout d'un multiple d'une **autre** colonne à la colonne inchangée conserve le déterminant.`),
-      qcm(r`$\begin{vmatrix} 2 & 5 & 7 \\ 0 & 3 & 1 \\ 0 & 1 & 1 \end{vmatrix}$ vaut :`, [r`$4$`, r`$6$`, r`$8$`, r`$2$`], r`Triangulaire par blocs : $2 \times (3 \times 1 - 1 \times 1) = 4$. Le leurre $6$ multiplie la diagonale, comme si la matrice était triangulaire.`),
+      qcm(r`$\begin{vmatrix} 2 & 5 & 7 \\ 0 & 3 & 1 \\ 0 & 1 & 1 \end{vmatrix}$ vaut :`, [r`$4$`, r`$6$`, r`$8$`, r`$2$`], r`La matrice est triangulaire par blocs, donc le déterminant vaut $2 \times (3 \times 1 - 1 \times 1) = 4$. Le leurre $6$ multiplie la diagonale, comme si la matrice était triangulaire.`),
     ]),
     etape(r`Le déterminant de Vandermonde`, [
       thm(r`Vandermonde`, r`$$\begin{vmatrix} 1 & x_1 & \cdots & x_1^{n-1} \\ \vdots & \vdots & & \vdots \\ 1 & x_n & \cdots & x_n^{n-1} \end{vmatrix} = \prod_{1 \le i < j \le n}(x_j - x_i).$$ Il est non nul si et seulement si les $x_i$ sont **deux à deux distincts**.`),
       p(r`Pourquoi c'est naturel : cette matrice est celle de l'application $P \mapsto (P(x_1), \dots, P(x_n))$ sur les polynômes de degré au plus $n - 1$. Si les $x_i$ sont distincts, un polynôme non nul de degré au plus $n - 1$ ne peut pas s'annuler en $n$ points : l'application est injective, donc bijective.`),
       met(r`Quand y penser`, r`Dès que des **puissances** successives de scalaires distincts apparaissent en système : $\sum_ic_i\lambda_i^k = 0$ pour $k = 0, \dots, n - 1$ entraîne $c_i = 0$ pour tout $i$. On s'en sert pour montrer que des suites géométriques ou des exponentielles sont indépendantes.`),
     ], [
-      qcm(r`$\begin{vmatrix} 1 & 1 & 1 \\ 1 & 2 & 4 \\ 1 & 3 & 9 \end{vmatrix}$ vaut :`, [r`$2$`, r`$6$`, r`$0$`, r`$1$`], r`$(2 - 1)(3 - 1)(3 - 2) = 2$.`),
+      qcm(r`$\begin{vmatrix} 1 & 1 & 1 \\ 1 & 2 & 4 \\ 1 & 3 & 9 \end{vmatrix}$ vaut :`, [r`$2$`, r`$6$`, r`$0$`, r`$1$`], r`C'est un déterminant de Vandermonde avec $1$, $2$ et $3$ : il vaut $(2 - 1)(3 - 1)(3 - 2) = 2$.`),
       vf(r`Si $a + b + c = 0$, $a + 2b + 3c = 0$ et $a + 4b + 9c = 0$, alors $a = b = c = 0$.`, true, r`C'est un système de Vandermonde pour les nombres distincts $1$, $2$, $3$ : son déterminant est non nul.`),
       vf(r`Si deux des $x_i$ sont égaux, le déterminant de Vandermonde est nul.`, true, r`Deux lignes sont alors égales, et un facteur $x_j - x_i$ est nul.`),
     ]),
@@ -61,11 +61,11 @@ export default chapitre(
       p(r`Un système de $p$ équations linéaires décrit une intersection de $p$ hyperplans. Chaque nouvelle équation fait perdre **au plus** une dimension : exactement une si elle est indépendante des précédentes.`),
       thm(r`Compter les dimensions`, r`En dimension $n$, soient $\varphi_1, \dots, \varphi_p \in E^*$ de rang $r$. Alors $\displaystyle\dim\bigcap_{i=1}^p\ker\varphi_i = n - r$. Réciproquement, tout sous-espace de dimension $n - r$ est l'intersection de $r$ hyperplans bien choisis.`),
       thm(r`Dépendance`, r`$\varphi$ est combinaison linéaire de $\varphi_1, \dots, \varphi_p$ si et seulement si $\displaystyle\bigcap_{i=1}^p\ker\varphi_i \subset \ker\varphi$.`),
-      met(r`Trouver les équations d'un sous-espace`, r`Pour $F = \mathrm{Vect}(v_1, \dots, v_k)$ dans $\mathbb R^n$, cherche les $(a_1, \dots, a_n)$ tels que $a_1x_1 + \dots + a_nx_n = 0$ sur chaque $v_i$. Tu dois trouver $n - \dim F$ équations indépendantes.`),
+      met(r`Trouver les équations d'un sous-espace`, r`Pour $F = \mathrm{Vect}(v_1, \dots, v_k)$ dans $\mathbb R^n$, cherche les coefficients $(a_1, \dots, a_n)$ tels que chaque $v_i$ vérifie l'équation $a_1x_1 + \dots + a_nx_n = 0$. C'est un système linéaire d'inconnues $a_1, \dots, a_n$. Tu dois trouver $n - \dim F$ équations indépendantes.`),
     ], [
       qcm(r`Dans $\mathbb R^5$, l'intersection de deux hyperplans distincts est de dimension :`, [r`$3$`, r`$4$`, r`$2$`, r`$3$ ou $4$ selon le cas`], r`Distincts veut dire que les deux formes ne sont pas proportionnelles : elles sont de rang $2$, donc $5 - 2 = 3$.`),
       vf(r`Trois hyperplans de $\mathbb R^3$ se coupent toujours seulement en $\{0\}$.`, false, r`Seulement si les trois formes sont indépendantes. Les plans $x = 0$, $y = 0$ et $x + y = 0$ contiennent tous l'axe des $z$.`),
-      qcm(r`Combien faut-il d'équations indépendantes pour décrire une droite de $\mathbb R^4$ ?`, [r`$3$`, r`$1$`, r`$2$`, r`$4$`], r`$n - \dim F = 4 - 1 = 3$.`),
+      qcm(r`Combien faut-il d'équations indépendantes pour décrire une droite de $\mathbb R^4$ ?`, [r`$3$`, r`$1$`, r`$2$`, r`$4$`], r`Il faut $n - \dim F$ équations, soit $4 - 1 = 3$.`),
     ]),
     etape(r`La base duale`, [
       p(r`Quand tu lis la deuxième coordonnée d'un vecteur, tu appliques une forme linéaire. Les formes « $i$-ième coordonnée » constituent la base duale.`),

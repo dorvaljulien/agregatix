@@ -304,11 +304,11 @@ export default chapitre(
     etape(r`Le théorème de convergence dominée`, [
       thm(r`Convergence dominée`, r`Soit $(f_n)$ une suite de fonctions continues par morceaux sur un intervalle $I$, à valeurs complexes, qui converge simplement vers une fonction $f$ continue par morceaux sur $I$. S'il existe une fonction $\varphi$ **intégrable** sur $I$, **indépendante de $n$**, telle que $$|f_n(t)| \le \varphi(t) \quad \text{pour tout } n \text{ et tout } t \in I,$$ alors $f$ est intégrable sur $I$ et $\int_I f_n \to \int_I f$.`),
       p(r`L'intuition : la fonction $\varphi$ est un « toit » fixe sous lequel toutes les $f_n$ doivent rester. Comme ce toit a une aire finie, l'aire ne peut s'échapper ni dans un pic, ni vers l'infini. Dans les deux contre-exemples précédents, un tel toit n'existe pas : il devrait couvrir toutes les bosses, donc valoir au moins de l'ordre de $\frac1t$ près de $0$, ce qui n'est pas intégrable.`),
-      met(r`Plan de rédaction`, r`- Trouver la limite simple $f$, en fixant $t$.
-- Majorer $|f_n(t)|$ par une expression $\varphi(t)$ **sans $n$**.
+      met(r`Plan de rédaction`, r`- On cherche la limite simple $f$, en fixant $t$.
+- On majore $|f_n(t)|$ par une expression $\varphi(t)$ **sans $n$**.
 - Vérifier que $\varphi$ est intégrable sur $I$.
 - Conclure : $\int_I f_n \to \int_I f$.`),
-      ex(r`$\int_0^{+\infty} \frac{\mathrm dt}{1 + t^n}$, pour $n \ge 2$. Limite simple : $1$ sur $[0, 1[$, $\frac12$ en $1$, $0$ sur $]1, +\infty[$. Domination : $\frac{1}{1 + t^n} \le 1$ sur $[0, 1]$, et $\frac{1}{1 + t^n} \le \frac{1}{t^n} \le \frac{1}{t^2}$ pour $t \ge 1$. Le toit $\varphi$ (égal à $1$ puis à $\frac{1}{t^2}$) est intégrable, donc l'intégrale tend vers $\int_0^1 1\,\mathrm dt = 1$.`),
+      ex(r`$\int_0^{+\infty} \frac{\mathrm dt}{1 + t^n}$, pour $n \ge 2$. La limite simple vaut $1$ sur $[0, 1[$, $\frac12$ en $1$ et $0$ sur $]1, +\infty[$. Cherchons une domination : $\frac{1}{1 + t^n} \le 1$ sur $[0, 1]$, et $\frac{1}{1 + t^n} \le \frac{1}{t^n} \le \frac{1}{t^2}$ pour $t \ge 1$. Le toit $\varphi$ (égal à $1$ puis à $\frac{1}{t^2}$) est intégrable, donc l'intégrale tend vers $\int_0^1 1\,\mathrm dt = 1$.`),
       ex(r`$\int_0^n \left(1 - \frac tn\right)^n\mathrm dt \to \int_0^{+\infty} e^{-t}\,\mathrm dt = 1$. On prolonge l'intégrande par $0$ au-delà de $n$, et l'inégalité $1 - u \le e^{-u}$ fournit le toit $\varphi(t) = e^{-t}$.`),
     ], [
       vf(r`Dans le théorème de convergence dominée, la fonction dominante $\varphi$ peut dépendre de $n$.`, false,

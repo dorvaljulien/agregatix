@@ -555,7 +555,7 @@
         "retour": "Faisable, mais les calculs en coordonnées générales sont lourds et masquent la condition géométrique $b \\perp a$."
       }
     ],
-    "direction": "Si $\\langle a, b \\rangle \\ne 0$, pas de solution. Sinon, $x_0 = \\frac{b \\wedge a}{\\|a\\|^2}$ convient, car $a \\wedge (b \\wedge a) = \\|a\\|^2 b - \\langle a, b \\rangle a = \\|a\\|^2 b$. L'ensemble des solutions est $x_0 + \\mathbb R a$."
+    "direction": "Si $\\langle a, b \\rangle \\ne 0$, il n'y a pas de solution, car $a \\wedge x$ est toujours orthogonal à $a$. Sinon, $x_0 = \\frac{b \\wedge a}{\\|a\\|^2}$ convient, car $a \\wedge (b \\wedge a) = \\|a\\|^2 b - \\langle a, b \\rangle a = \\|a\\|^2 b$. L'ensemble des solutions est $x_0 + \\mathbb R a$."
   },
   {
     "id": "quadratique-euclidien-piste-10", "ch": "quadratique-euclidien", "type": "piste",
@@ -633,7 +633,7 @@
         "titre": "Inégalité $t + \\frac1t \\ge 2$ ponctuelle",
         "info": "Pour tout $t > 0$, $t + \\frac1t \\ge 2$. On peut l'appliquer à $\\lambda f(x)$ pour tout réel $\\lambda > 0$.",
         "verdict": "possible",
-        "retour": "Intégrée, elle donne $\\lambda \\int f + \\frac1\\lambda \\int \\frac1f \\ge 2$ pour tout $\\lambda > 0$ ; en optimisant en $\\lambda$, on conclut. Correct, mais détourné."
+        "retour": "Intégrée, elle donne $\\lambda \\int f + \\frac1\\lambda \\int \\frac1f \\ge 2$ pour tout $\\lambda > 0$ ; en optimisant en $\\lambda$, on conclut. C'est correct, mais c'est un détour."
       },
       {
         "titre": "Inégalité de la moyenne",

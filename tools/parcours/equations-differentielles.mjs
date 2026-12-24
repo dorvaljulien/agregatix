@@ -8,27 +8,27 @@ export default chapitre(
     etape(r`L'ordre 1`, [
       p(r`La structure est toujours la même : **solution générale = une solution particulière + solutions de l'équation homogène**. C'est la même que pour $AX = B$ ou $ax + by = c$.`),
       thm(r`Équation homogène`, r`Soit $a$ continue sur un **intervalle** $I$. Les solutions de $y' + a(x)y = 0$ sur $I$ sont les fonctions $x \mapsto \lambda e^{-A(x)}$, où $A$ est une primitive de $a$ et $\lambda \in \mathbb R$. Elles forment une droite vectorielle.`),
-      met(r`Avec second membre : la variation de la constante`, r`Pour $y' + a(x)y = b(x)$, cherche $y(x) = \lambda(x)e^{-A(x)}$. Tout se simplifie et il reste $\lambda'(x) = b(x)e^{A(x)}$. Avant cela, cherche une solution évidente : une constante, un polynôme, la même forme que $b$.`),
-      ex(r`$y' + \dfrac yx = x$ sur $]0, +\infty[$. $A(x) = \ln x$, solutions homogènes : $\dfrac\lambda x$. On cherche une solution particulière $cx^2$ : $2cx + cx = x$ donne $c = \frac13$. Solutions : $\dfrac{x^2}3 + \dfrac\lambda x$.`),
+      met(r`Avec second membre : la variation de la constante`, r`Pour $y' + a(x)y = b(x)$, cherche $y(x) = \lambda(x)e^{-A(x)}$. En reportant dans l'équation, les termes en $\lambda(x)$ se simplifient et il reste $\lambda'(x) = b(x)e^{A(x)}$, qu'on intègre. Avant de te lancer dans ce calcul, cherche s'il existe une solution évidente : une constante, un polynôme, ou une fonction de la même forme que $b$.`),
+      ex(r`$y' + \dfrac yx = x$ sur $]0, +\infty[$. Ici $A(x) = \ln x$, donc les solutions de l'équation homogène sont les $\dfrac\lambda x$. On cherche une solution particulière de la forme $cx^2$ : on obtient $2cx + cx = x$, donc $c = \frac13$. Les solutions sont les fonctions $x \mapsto \dfrac{x^2}3 + \dfrac\lambda x$ avec $\lambda \in \mathbb R$.`),
       att(r`Pour une équation $\alpha(x)y' + \beta(x)y = \gamma(x)$, on divise par $\alpha(x)$ : il faut donc travailler séparément sur les intervalles où $\alpha$ ne s'annule pas. On étudie ensuite les **raccords** : continuité, puis dérivabilité au point.`),
     ], [
       qcm(r`Les solutions de $y' = 2xy$ sur $\mathbb R$ sont :`, [r`$\lambda e^{x^2}$`, r`$\lambda e^{2x}$`, r`$e^{x^2} + \lambda$`, r`$\lambda x^2$`], r`Une primitive de $2x$ est $x^2$. La constante est multiplicative : l'équation est homogène.`),
-      vf(r`Une solution non nulle de $y' + a(x)y = 0$, avec $a$ continue sur l'intervalle $I$, ne s'annule jamais.`, true, r`$\lambda e^{-A(x)}$ avec $\lambda \neq 0$ ne s'annule pas.`),
-      qcm(r`Sur $\mathbb R$, les solutions dérivables de $xy' - y = 0$ sont :`, [r`$x \mapsto \lambda x$`, r`$x \mapsto \lambda|x|$`, r`$x \mapsto \lambda e^x$`, r`la fonction nulle seulement`], r`Sur $]0, +\infty[$ : $\lambda x$ ; sur $]-\infty, 0[$ : $\mu x$. La dérivabilité en $0$ impose $\lambda = \mu$.`),
+      vf(r`Une solution non nulle de $y' + a(x)y = 0$, avec $a$ continue sur l'intervalle $I$, ne s'annule jamais.`, true, r`Elle s'écrit $\lambda e^{-A(x)}$ avec $\lambda \neq 0$, et une exponentielle ne s'annule jamais.`),
+      qcm(r`Sur $\mathbb R$, les solutions dérivables de $xy' - y = 0$ sont :`, [r`$x \mapsto \lambda x$`, r`$x \mapsto \lambda|x|$`, r`$x \mapsto \lambda e^x$`, r`la fonction nulle seulement`], r`Sur $]0, +\infty[$, les solutions sont les $\lambda x$. Sur $]-\infty, 0[$, ce sont les $\mu x$. La dérivabilité en $0$ impose que les deux pentes soient égales : $\lambda = \mu$.`),
     ]),
     etape(r`L'ordre 2 à coefficients constants`, [
       thm(r`Équation homogène $y'' + ay' + by = 0$`, r`On résout l'**équation caractéristique** $r^2 + ar + b = 0$, avec $a, b$ réels.
-- Deux racines réelles $r_1 \neq r_2$ : $\lambda e^{r_1x} + \mu e^{r_2x}$.
-- Une racine double $r_0$ : $(\lambda x + \mu)e^{r_0x}$.
-- Deux racines conjuguées $\alpha \pm i\omega$ : $e^{\alpha x}(\lambda\cos\omega x + \mu\sin\omega x)$.
+- S'il y a deux racines réelles $r_1 \neq r_2$, les solutions sont $\lambda e^{r_1x} + \mu e^{r_2x}$.
+- S'il y a une racine double $r_0$, ce sont $(\lambda x + \mu)e^{r_0x}$.
+- S'il y a deux racines conjuguées $\alpha \pm i\omega$, ce sont $e^{\alpha x}(\lambda\cos\omega x + \mu\sin\omega x)$.
 
 Les solutions forment un espace vectoriel de **dimension 2**.`),
       met(r`Second membre $P(x)e^{mx}$`, r`Cherche une solution $x^kQ(x)e^{mx}$ avec $\deg Q = \deg P$, où $k = 0$ si $m$ n'est pas racine de l'équation caractéristique, $k = 1$ si $m$ est racine simple, $k = 2$ si $m$ est racine double. Pour $\cos(\omega x)$, prends $m = i\omega$ et garde la partie réelle.`),
       thm(r`Problème de Cauchy`, r`Pour $x_0 \in I$ et $y_0, y_0' \in \mathbb R$, il existe **une unique** solution telle que $y(x_0) = y_0$ et $y'(x_0) = y_0'$. C'est aussi vrai à coefficients continus.`),
-      ex(r`$y'' + y = \cos x$ : $i$ est racine, on cherche $x(\alpha\cos x + \beta\sin x)$, d'où $y = \dfrac{x\sin x}2$. L'amplitude grandit sans limite : c'est la résonance.`),
+      ex(r`Pour $y'' + y = \cos x$, le nombre $i$ est racine simple de $r^2 + 1$. On cherche donc une solution $y = x(\alpha\cos x + \beta\sin x)$. En reportant, $-2\alpha\sin x + 2\beta\cos x = \cos x$, donc $y = \dfrac{x\sin x}2$. L'amplitude grandit sans limite : c'est la résonance.`),
     ], [
       qcm(r`Les solutions de $y'' - 4y' + 4y = 0$ sont :`, [r`$(\lambda x + \mu)e^{2x}$`, r`$\lambda e^{2x} + \mu e^{-2x}$`, r`$\lambda e^{2x}$`, r`$\lambda\cos2x + \mu\sin2x$`], r`$r^2 - 4r + 4 = (r - 2)^2$ : racine double.`),
-      vf(r`Toutes les solutions de $y'' + y' + y = 0$ tendent vers $0$ en $+\infty$.`, true, r`Racines $\frac{-1 \pm i\sqrt3}2$ : la partie réelle $-\frac12$ est strictement négative.`),
+      vf(r`Toutes les solutions de $y'' + y' + y = 0$ tendent vers $0$ en $+\infty$.`, true, r`L'équation caractéristique a pour racines $\frac{-1 \pm i\sqrt3}2$. Leur partie réelle, $-\frac12$, est strictement négative, donc le facteur $e^{-x/2}$ écrase toutes les solutions.`),
       qcm(r`Pour $y'' - y = e^x$, on cherche une solution particulière de la forme :`, [r`$\alpha xe^x$`, r`$\alpha e^x$`, r`$\alpha x^2e^x$`, r`$\alpha e^{-x}$`], r`$1$ est racine simple de $r^2 - 1$. $\alpha e^x$ est solution de l'équation homogène, donc inutile ici. On trouve $\alpha = \frac12$.`),
     ]),
     etape(r`L'ordre 2 à coefficients variables`, [
@@ -37,11 +37,11 @@ Les solutions forment un espace vectoriel de **dimension 2**.`),
       met(r`Trouver une deuxième solution`, r`- Si $y_1$ ne s'annule pas, pose $y = \lambda(x)y_1(x)$ : on obtient une équation d'ordre $1$ en $\lambda'$.
 - Pour trouver une première solution : essaie $x^k$, $e^{kx}$, ou une **série entière**.
 - Équation d'Euler $x^2y'' + axy' + by = 0$ : pose $x = e^t$.`),
-      ex(r`$x^2y'' - 2y = 0$ sur $]0, +\infty[$. On essaie $x^k$ : $k(k - 1) = 2$, donc $k = 2$ ou $k = -1$. Solutions : $\lambda x^2 + \dfrac\mu x$.`),
+      ex(r`$x^2y'' - 2y = 0$ sur $]0, +\infty[$. On essaie $y = x^k$ : il faut $k(k - 1) = 2$, donc $k = 2$ ou $k = -1$. On a ainsi deux solutions indépendantes, et l'espace des solutions est de dimension $2$ : ce sont les fonctions $\lambda x^2 + \dfrac\mu x$.`),
     ], [
       vf(r`Une solution non nulle de $y'' + b(x)y = 0$, avec $b$ continue sur $I$, peut vérifier $y(x_0) = 0$ et $y'(x_0) = 0$.`, false, r`La fonction nulle vérifie les mêmes conditions. Par unicité, c'est la seule.`),
       qcm(r`Pour $y'' + b(x)y = 0$ (sans terme en $y'$), le wronskien de deux solutions est :`, [r`constant`, r`toujours nul`, r`égal à $b$`, r`croissant`], r`$W' = -a(x)W$ avec $a = 0$.`),
-      qcm(r`Quelle puissance $x^k$ est solution de $x^2y'' + xy' - y = 0$ sur $]0, +\infty[$ ?`, [r`$k = 1$`, r`$k = 2$`, r`$k = 0$`, r`$k = \frac12$`], r`$k(k - 1) + k - 1 = k^2 - 1 = 0$ : $k = 1$ ou $k = -1$.`),
+      qcm(r`Quelle puissance $x^k$ est solution de $x^2y'' + xy' - y = 0$ sur $]0, +\infty[$ ?`, [r`$k = 1$`, r`$k = 2$`, r`$k = 0$`, r`$k = \frac12$`], r`En reportant $y = x^k$, on obtient $k(k - 1) + k - 1 = k^2 - 1 = 0$, donc $k = 1$ ou $k = -1$.`),
     ]),
   ),
 
@@ -55,7 +55,7 @@ Les solutions forment un espace vectoriel de **dimension 2**.`),
       ex(r`$x' = x + 2y$, $y' = 2x + y$. $A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$ a pour valeurs propres $3$ (vecteur $(1, 1)$) et $-1$ (vecteur $(1, -1)$). Donc $x = c_1e^{3t} + c_2e^{-t}$ et $y = c_1e^{3t} - c_2e^{-t}$.`),
       thm(r`Stabilité`, r`Toutes les solutions de $X' = AX$ tendent vers $0$ en $+\infty$ si et seulement si toutes les valeurs propres complexes de $A$ ont une partie réelle **strictement négative**.`),
     ], [
-      qcm(r`$A$ (réelle, $2 \times 2$) a pour valeurs propres $\pm i$. Les trajectoires non nulles de $X' = AX$ sont :`, [r`des ellipses`, r`des spirales`, r`des droites`, r`des hyperboles`], r`Partie réelle nulle : ni amortissement ni explosion. Les solutions sont $2\pi$-périodiques.`),
+      qcm(r`$A$ (réelle, $2 \times 2$) a pour valeurs propres $\pm i$. Les trajectoires non nulles de $X' = AX$ sont :`, [r`des ellipses`, r`des spirales`, r`des droites`, r`des hyperboles`], r`La partie réelle des valeurs propres est nulle : rien ne s'amortit et rien n'explose. Les solutions sont $2\pi$-périodiques et parcourent des ellipses.`),
       vf(r`$e^{t(A + B)} = e^{tA}e^{tB}$ pour toutes matrices carrées $A$ et $B$ de même taille.`, false, r`C'est vrai si $A$ et $B$ commutent.`),
       vf(r`L'équation $y'' + ay' + by = 0$ se ramène à un système $X' = AX$.`, true, r`Avec $X = (y, y')$ et $A = \begin{pmatrix} 0 & 1 \\ -b & -a \end{pmatrix}$. Le polynôme caractéristique de $A$ est l'équation caractéristique.`),
     ]),

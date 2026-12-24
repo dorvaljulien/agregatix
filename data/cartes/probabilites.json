@@ -195,7 +195,7 @@
       "mutuellement indépendants"
     ],
     "bonne": 0,
-    "explication": "Continuité croissante. Décroissante ou incompatibles : $A_0 = \\Omega$ et $A_n = \\emptyset$ pour $n \\ge 1$ donnent $1$ à gauche et $0$ à droite. Indépendants : avec $A_n$ = « pile au $n$-ième lancer » d'une pièce équilibrée, la réunion est de probabilité $1$ et $P(A_n) = \\frac12$."
+    "explication": "C'est la propriété de continuité croissante. Elle devient fausse pour des événements décroissants ou incompatibles : $A_0 = \\Omega$ et $A_n = \\emptyset$ pour $n \\ge 1$ donnent $1$ à gauche et $0$ à droite. Elle est fausse aussi pour des événements indépendants : avec $A_n$ = « pile au $n$-ième lancer » d'une pièce équilibrée, la réunion est de probabilité $1$ et $P(A_n) = \\frac12$."
   },
   {
     "id": "probabilites-err-01", "ch": "probabilites", "type": "erreur",

@@ -87,7 +87,7 @@
     "id": "topologie-vf-15", "ch": "topologie", "type": "vf",
     "enonce": "Soit $(e_n)_{n \\in \\mathbb N}$ une famille orthonormale d'un espace préhilbertien réel $E$. Pour tout $x \\in E$, la série $\\sum \\langle x, e_n\\rangle^2$ converge et sa somme est au plus $\\|x\\|^2$.",
     "reponse": true,
-    "explication": "C'est l'inégalité de Bessel. Pour tout $N$, $\\sum_{k=0}^N \\langle x, e_k\\rangle^2 = \\|p_N(x)\\|^2 \\le \\|x\\|^2$, où $p_N$ est la projection orthogonale sur $\\mathrm{Vect}(e_0, \\dots, e_N)$ (Pythagore). Série à termes positifs aux sommes partielles majorées."
+    "explication": "C'est l'inégalité de Bessel. Pour tout $N$, $\\sum_{k=0}^N \\langle x, e_k\\rangle^2 = \\|p_N(x)\\|^2 \\le \\|x\\|^2$, où $p_N$ est la projection orthogonale sur $\\mathrm{Vect}(e_0, \\dots, e_N)$ (Pythagore). La série est donc à termes positifs et ses sommes partielles sont majorées : elle converge."
   },
   {
     "id": "topologie-qcm-01", "ch": "topologie", "type": "qcm",
@@ -147,7 +147,7 @@
       "il existe une suite d'éléments de $E \\setminus A$ qui converge vers $x$"
     ],
     "bonne": 0,
-    "explication": "Caractérisation séquentielle de l'adhérence. Le deuxième choix caractérise l'intérieur. Un point isolé de $A$ (par exemple $2$ pour $A = [0,1] \\cup \\{2\\}$) est adhérent sans être d'accumulation. Le dernier caractérise l'adhérence du complémentaire."
+    "explication": "C'est la caractérisation de l'adhérence par les suites. Le deuxième choix caractérise l'intérieur. Un point isolé de $A$ (par exemple $2$ pour $A = [0,1] \\cup \\{2\\}$) est adhérent sans être d'accumulation. Le dernier caractérise l'adhérence du complémentaire."
   },
   {
     "id": "topologie-qcm-06", "ch": "topologie", "type": "qcm",
@@ -516,7 +516,7 @@
         "titre": "Étudier la suite des itérés $x_{n+1} = f(x_n)$",
         "info": "Dans un compact, toute suite admet une sous-suite convergente.",
         "verdict": "possible",
-        "retour": "Pas de majoration géométrique, mais ça aboutit : $\\|x_n - f(x_n)\\|$ décroît vers $d$, une valeur d'adhérence $y$ vérifie $\\|y - f(y)\\| = \\|f(y) - f(f(y))\\| = d$, d'où $d = 0$. Plus délicat."
+        "retour": "Pas de majoration géométrique, mais ça aboutit : $\\|x_n - f(x_n)\\|$ décroît vers $d$, une valeur d'adhérence $y$ vérifie $\\|y - f(y)\\| = \\|f(y) - f(f(y))\\| = d$, d'où $d = 0$. C'est plus délicat à rédiger."
       },
       {
         "titre": "Théorème des valeurs intermédiaires",
@@ -665,7 +665,7 @@
         "titre": "Raisonnement par l'absurde avec trois points",
         "info": "Une fonction continue sur un intervalle prend toutes les valeurs comprises entre deux de ses valeurs (TVI).",
         "verdict": "bon",
-        "retour": "Si $f$ n'est pas monotone, il existe $a < b < c$ avec $f(b)$ hors de l'intervalle entre $f(a)$ et $f(c)$ ; le TVI fournit alors deux antécédents d'une même valeur. Plus long à rédiger proprement."
+        "retour": "Si $f$ n'est pas monotone, il existe $a < b < c$ avec $f(b)$ hors de l'intervalle entre $f(a)$ et $f(c)$ ; le TVI fournit alors deux antécédents d'une même valeur. C'est plus long à rédiger proprement."
       },
       {
         "titre": "Signe de la dérivée",

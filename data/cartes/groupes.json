@@ -255,7 +255,7 @@
         "titre": "Théorème de Lagrange appliqué à $\\langle g \\rangle$",
         "info": "Si $H$ est un sous-groupe d'un groupe fini $G$, alors $|H|$ divise $|G|$. L'ordre d'un élément $g$ est le cardinal du sous-groupe $\\langle g \\rangle$ qu'il engendre, et $g^m = e$ si et seulement si cet ordre divise $m$.",
         "verdict": "bon",
-        "retour": "L'ordre $d$ de $g$ divise $n$, et $g^n = (g^d)^{n/d} = e$. Deux lignes."
+        "retour": "L'ordre $d$ de $g$ divise $n$, et $g^n = (g^d)^{n/d} = e$. La preuve tient en deux lignes."
       },
       {
         "titre": "Produit de tous les éléments",

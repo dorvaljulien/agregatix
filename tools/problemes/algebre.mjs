@@ -21,14 +21,14 @@ Comme $A = I_3 + J$, si $JX = \mu X$ alors $AX = (1 + \mu)X$. Donc :
 La somme des dimensions des sous-espaces propres ne dépasse pas $3$. Donc $\dim\ker(A - 4I_3) = 1$, ce sous-espace est $\mathrm{Vect}(V)$, et il n'y a pas d'autre valeur propre.`,
     [r`Le rang de $J$ est utilisé au lieu de développer un déterminant $3 \times 3$`, r`On explique pourquoi il n'y a pas d'autre valeur propre`, r`Une base de chaque sous-espace propre est donnée`]),
   q(4, r`Montrer que pour tout $n \in \mathbb N$, $A^n = I_3 + \dfrac{4^n - 1}3\,J$.`,
-    [r`Deux routes : une récurrence, ou la formule du binôme.`, r`Pour le binôme : $I_3$ et $J$ commutent, et $J^k = 3^{k-1}J$ pour $k \ge 1$.`],
-    r`Les matrices $I_3$ et $J$ **commutent** : on peut appliquer la formule du binôme. De $J^2 = 3J$, on tire par récurrence immédiate $J^k = 3^{k-1}J$ pour tout $k \ge 1$. Donc pour $n \in \mathbb N$ :
+    [r`Tu as le choix entre une récurrence et la formule du binôme.`, r`Si tu choisis le binôme, remarque que $I_3$ et $J$ commutent, et $J^k = 3^{k-1}J$ pour $k \ge 1$.`],
+    r`Les matrices $I_3$ et $J$ **commutent** : on peut appliquer la formule du binôme. Montrons par récurrence que $J^k = 3^{k-1}J$ pour tout $k \ge 1$. C'est vrai pour $k = 1$. Si $J^k = 3^{k-1}J$, alors $J^{k+1} = 3^{k-1}J^2 = 3^{k-1} \times 3J = 3^kJ$. Donc pour $n \in \mathbb N$ :
 $$A^n = (I_3 + J)^n = I_3 + \sum_{k=1}^n\binom nk 3^{k-1}J = I_3 + \frac13\left(\sum_{k=1}^n\binom nk3^k\right)J.$$
 Or $\displaystyle\sum_{k=1}^n\binom nk3^k = (1 + 3)^n - 1 = 4^n - 1$. D'où le résultat, valable aussi pour $n = 0$ : la somme est alors vide et $A^0 = I_3$.`,
     [r`« $I_3$ et $J$ commutent » est écrit avant le binôme (ou la récurrence est complète)`, r`Le terme $k = 0$ est traité à part, car $J^0 = I_3 \neq 3^{-1}J$`]),
   q(3, r`En déduire $a_n$, $b_n$, $c_n$, puis leur comportement quand $n \to +\infty$ selon la valeur de $s = a_0 + b_0 + c_0$.`,
     [r`Pose $X_n = (a_n, b_n, c_n)$ en colonne : $X_{n+1} = AX_n$.`],
-    r`Avec $X_n = \begin{pmatrix} a_n \\ b_n \\ c_n \end{pmatrix}$, on a $X_{n+1} = AX_n$, donc $X_n = A^nX_0$ par récurrence. Comme $JX_0 = s\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ :
+    r`Avec $X_n = \begin{pmatrix} a_n \\ b_n \\ c_n \end{pmatrix}$, on a $X_{n+1} = AX_n$, donc par récurrence $X_n = A^nX_0 = X_0 + \dfrac{4^n - 1}3JX_0$. Comme $JX_0 = s\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ :
 $$a_n = a_0 + \frac{4^n - 1}3s, \quad b_n = b_0 + \frac{4^n - 1}3s, \quad c_n = c_0 + \frac{4^n - 1}3s.$$
 - Si $s = 0$, les trois suites sont constantes.
 - Si $s \neq 0$, $a_n \sim b_n \sim c_n \sim \dfrac{4^ns}3$ : les trois suites tendent vers $+\infty$ si $s > 0$ et vers $-\infty$ si $s < 0$.`,
@@ -56,7 +56,7 @@ probleme('annulateurs', 1, 45, ['reduction', 'espaces-vectoriels'], r`Les endomo
 Toute valeur propre de $u$ est racine de tout polynôme annulateur de $u$, donc $\mathrm{Sp}(u) \subset \{-1, 0, 1\}$.`,
     [r`« Scindé **à racines simples** » est écrit`, r`On écrit $\subset$ et non $=$ pour le spectre`]),
   q(3, r`En déduire que $E = \ker u \oplus \ker(u - \mathrm{id}) \oplus \ker(u + \mathrm{id})$.`,
-    [r`Lemme des noyaux, ou caractérisation de la diagonalisabilité.`],
+    [r`Pense au lemme des noyaux, ou à la caractérisation d'un endomorphisme diagonalisable par ses sous-espaces propres.`],
     r`Les polynômes $X$, $X - 1$ et $X + 1$ sont deux à deux premiers entre eux et leur produit annule $u$. Le lemme des noyaux donne
 $$E = \ker(u^3 - u) = \ker u \oplus \ker(u - \mathrm{id}) \oplus \ker(u + \mathrm{id}).$$
 Certains de ces sous-espaces peuvent être réduits à $\{0\}$ ; l'égalité reste vraie.`,
@@ -75,10 +75,10 @@ Le rang de $u$ est le nombre de coefficients diagonaux non nuls : $\mathrm{rg}\,
 $$p = \frac{\mathrm{tr}(u^2) + \mathrm{tr}(u)}2, \qquad q = \frac{\mathrm{tr}(u^2) - \mathrm{tr}(u)}2.$$`,
     [r`La base adaptée est introduite clairement`, r`On utilise que la trace ne dépend pas de la base`]),
   q(3, r`Combien y a-t-il de classes de similitude de matrices $A \in M_n(\mathbb R)$ telles que $A^3 = A$ ?`,
-    [r`Quels nombres suffisent à décrire $A$ à similitude près ?`, r`Compte les couples d'entiers naturels $(p, q)$ tels que $p + q \le n$.`],
+    [r`Dans la question 4, deux entiers décrivaient entièrement la matrice diagonale. Lesquels ?`, r`Compte les couples d'entiers naturels $(p, q)$ tels que $p + q \le n$.`],
     r`D'après ce qui précède, une telle matrice est semblable à $D_{p,q} = \mathrm{diag}(1, \dots, 1, -1, \dots, -1, 0, \dots, 0)$, avec $p$ fois $1$ et $q$ fois $-1$. Réciproquement, chaque $D_{p,q}$ vérifie $D_{p,q}^3 = D_{p,q}$.
 
-Deux matrices $D_{p,q}$ et $D_{p',q'}$ semblables ont la même trace et leurs carrés aussi, donc $(p, q) = (p', q')$ d'après la question 4. Il y a donc autant de classes que de couples $(p, q) \in \mathbb N^2$ tels que $p + q \le n$, soit
+Deux matrices $D_{p,q}$ et $D_{p',q'}$ semblables ont la même trace et leurs carrés aussi, donc $(p, q) = (p', q')$ d'après la question 4. Il y a donc autant de classes que de couples $(p, q) \in \mathbb N^2$ tels que $p + q \le n$. Pour chaque valeur $k$ de la somme $p + q$, il y a $k + 1$ couples. Le nombre de classes est donc
 $$\sum_{k=0}^n(k + 1) = \frac{(n + 1)(n + 2)}2.$$`,
     [r`On montre que des couples différents donnent des classes différentes`, C.recip]),
   q(4, r`On suppose maintenant $u^3 = u^2$. Montrer que $E = \ker(u^2) \oplus \ker(u - \mathrm{id})$. Un tel $u$ est-il toujours diagonalisable ?`,
@@ -94,13 +94,13 @@ La racine double $0$ de $X^2(X - 1)$ empêche d'appliquer le critère de la ques
 probleme('moindres-carres', 1, 45, ['quadratique-euclidien'], r`La meilleure droite`, r`Projection orthogonale, Gram-Schmidt, moindres carrés`,
   r`Soit $E = \mathcal C^0([0, 1], \mathbb R)$. Pour $f, g \in E$, on pose $\langle f, g\rangle = \displaystyle\int_0^1 f(t)g(t)\,\mathrm dt$. On cherche $$m = \min_{(a, b) \in \mathbb R^2}\int_0^1\left(t^2 - at - b\right)^2\mathrm dt.$$`, [
   q(3, r`Montrer que $\langle\cdot, \cdot\rangle$ est un produit scalaire sur $E$.`,
-    [r`Bilinéaire, symétrique, positif, défini. Le dernier point demande un argument précis.`],
+    [r`Vérifie quatre points : la forme est symétrique, bilinéaire, positive et définie. C'est le dernier qui demande un argument précis.`],
     r`La symétrie et la bilinéarité viennent de la commutativité du produit et de la linéarité de l'intégrale. Pour $f \in E$, $\langle f, f\rangle = \displaystyle\int_0^1 f^2 \ge 0$ car $f^2 \ge 0$ et $0 < 1$.
 
 Supposons $\displaystyle\int_0^1 f^2 = 0$. La fonction $f^2$ est **continue, positive et d'intégrale nulle** sur $[0, 1]$, donc elle est nulle, et $f = 0$. La forme est définie positive : c'est un produit scalaire.`,
     [r`« Continue, positive, d'intégrale nulle » : les trois mots y sont`, r`La bilinéarité et la symétrie sont mentionnées`]),
   q(3, r`Soit $F = \mathrm{Vect}(1, t)$, le sous-espace des fonctions affines. Construire une base orthonormée $(e_0, e_1)$ de $F$.`,
-    [r`Gram-Schmidt : $e_0 = 1$, puis retire à $t$ sa composante sur $e_0$.`, r`$\displaystyle\int_0^1\left(t - \tfrac12\right)^2\mathrm dt = \tfrac1{12}$.`],
+    [r`Applique le procédé de Gram-Schmidt : pars de $e_0 = 1$, puis retire à $t$ sa composante sur $e_0$.`, r`$\displaystyle\int_0^1\left(t - \tfrac12\right)^2\mathrm dt = \tfrac1{12}$.`],
     r`On applique le procédé de Gram-Schmidt à la famille libre $(1, t)$.
 
 $\|1\|^2 = \displaystyle\int_0^1 1\,\mathrm dt = 1$, donc $e_0 = 1$. Ensuite $\langle t, e_0\rangle = \frac12$, et on pose $h(t) = t - \frac12$. On a $\|h\|^2 = \displaystyle\int_0^1\left(t - \tfrac12\right)^2\mathrm dt = \frac1{12}$. Donc
@@ -126,8 +126,8 @@ atteint pour $a = 1$ et $b = -\frac16$.`,
     [r`Place-toi dans $\mathbb R^n$ avec son produit scalaire usuel, et pose $x = (x_1, \dots, x_n)$, $\mathbf 1 = (1, \dots, 1)$.`, r`Écris que $y - ax - b\mathbf 1$ est orthogonal à $\mathbf 1$, puis à $x$.`],
     r`Dans $\mathbb R^n$ euclidien usuel, posons $x = (x_i)$, $y = (y_i)$ et $\mathbf 1 = (1, \dots, 1)$. La somme vaut $\|y - (ax + b\mathbf 1)\|^2$. Soit $G = \mathrm{Vect}(x, \mathbf 1)$. Le minimum est atteint quand $ax + b\mathbf 1$ est le projeté orthogonal de $y$ sur $G$, qui existe et est unique. Comme les $x_i$ ne sont pas tous égaux, $(x, \mathbf 1)$ est **libre** : le couple $(a, b)$ est unique lui aussi.
 
-Orthogonalité à $\mathbf 1$ : $\sum(y_i - ax_i - b) = 0$, soit $b = \bar y - a\bar x$. En reportant, l'orthogonalité à $x$, ou ce qui revient au même à $x - \bar x\mathbf 1$, donne
-$$a = \frac{\sum_i(x_i - \bar x)(y_i - \bar y)}{\sum_i(x_i - \bar x)^2}.$$
+Orthogonalité à $\mathbf 1$ : $\sum(y_i - ax_i - b) = 0$, soit $b = \bar y - a\bar x$. Le vecteur $y - ax - b\mathbf 1$ est aussi orthogonal à $x$, donc à $x - \bar x\mathbf 1$. Or, en remplaçant $b$ par sa valeur, sa $i$-ème coordonnée est $(y_i - \bar y) - a(x_i - \bar x)$. L'orthogonalité s'écrit donc
+$$\sum_i(x_i - \bar x)(y_i - \bar y) - a\sum_i(x_i - \bar x)^2 = 0, \qquad \text{d'où} \qquad a = \frac{\sum_i(x_i - \bar x)(y_i - \bar y)}{\sum_i(x_i - \bar x)^2}.$$
 Le dénominateur est non nul car les $x_i$ ne sont pas tous égaux.`,
     [r`L'unicité de $(a, b)$ vient de la liberté de $(x, \mathbf 1)$`, r`On vérifie que le dénominateur n'est pas nul`]),
   q(3, r`Soit $p$ la projection orthogonale sur un sous-espace $F$ d'un espace euclidien $E$. Montrer que $\langle p(x), y\rangle = \langle x, p(y)\rangle$ pour tous $x, y$, et que $\|p(x)\| \le \|x\|$, avec égalité si et seulement si $x \in F$.`,
@@ -147,13 +147,13 @@ probleme('racines-unite', 1, 50, ['arithmetique', 'groupes', 'anneaux-polynomes'
 L'élément $\omega_n^k$ est générateur si et seulement s'il existe $u \in \mathbb Z$ tel que $\omega_n^{ku} = \omega_n$, c'est-à-dire $ku \equiv 1 \pmod n$, c'est-à-dire s'il existe $u, v \in \mathbb Z$ avec $ku + nv = 1$. D'après le théorème de Bézout, cela équivaut à $k \wedge n = 1$.`,
     [r`On justifie qu'il n'y a pas plus de $n$ éléments`, r`Bézout est cité pour les générateurs`]),
   q(3, r`Factoriser $X^n - 1$ dans $\mathbb C[X]$. Pour $n \ge 2$, calculer la somme et le produit des éléments de $\mathbb U_n$.`,
-    [r`Relations entre coefficients et racines.`],
+    [r`Utilise les relations entre les coefficients et les racines d'un polynôme.`],
     r`Le polynôme $X^n - 1$ est unitaire de degré $n$ et a $n$ racines distinctes, donc $X^n - 1 = \displaystyle\prod_{k=0}^{n-1}(X - \omega_n^k)$.
 
 Pour $n \ge 2$, le coefficient de $X^{n-1}$ est nul, donc la somme des racines est $0$. Le terme constant est $-1 = (-1)^n\displaystyle\prod_{k=0}^{n-1}\omega_n^k$, donc le produit des racines vaut $(-1)^{n-1}$.`,
     [r`Les racines sont **distinctes** : c'est dit`, r`Le signe $(-1)^n$ du produit est correct`]),
   q(4, r`Montrer que $\mathbb U_n \cap \mathbb U_m = \mathbb U_{n \wedge m}$. En déduire le PGCD de $X^n - 1$ et $X^m - 1$ dans $\mathbb C[X]$.`,
-    [r`Double inclusion. Pour le sens difficile, écris $n \wedge m = nu + mv$.`, r`Des polynômes à racines simples : le PGCD se lit sur les racines communes.`],
+    [r`Raisonne par double inclusion. Pour le sens difficile, écris $n \wedge m = nu + mv$.`, r`Ces polynômes sont scindés à racines simples : leur PGCD se lit donc sur leurs racines communes.`],
     r`Notons $d = n \wedge m$. Si $z^d = 1$, comme $d$ divise $n$ et $m$, alors $z^n = z^m = 1$ : $\mathbb U_d \subset \mathbb U_n \cap \mathbb U_m$.
 
 Réciproquement, soit $z \in \mathbb U_n \cap \mathbb U_m$. D'après Bézout, il existe $u, v \in \mathbb Z$ tels que $nu + mv = d$. Alors $z^d = (z^n)^u(z^m)^v = 1$, ce qui a un sens car $z \neq 0$. Donc $z \in \mathbb U_d$.
@@ -176,7 +176,7 @@ Dans $\mathbb C[X]$, $X^n - 1$ et $X^m - 1$ sont scindés à racines simples. Le
 $$\prod_{k=1}^{n-1}(X - \omega_n^k) = \frac{X^n - 1}{X - 1} = 1 + X + \dots + X^{n-1}.$$
 C'est une égalité entre **polynômes** : on peut l'évaluer en $1$. Le membre de droite vaut $n$.`,
     [r`On n'évalue pas une fraction en $1$ : on passe par l'égalité de polynômes`, C.concl])],
-  r`Trois mondes, un seul outil : **Bézout**. Il donne les générateurs du groupe, l'intersection $\mathbb U_n \cap \mathbb U_m$ et $A = I_p$. Et $X^n - 1$, à racines simples sur $\mathbb C$, rend diagonalisable toute matrice d'ordre fini.`),
+  r`Un même outil a servi partout : le théorème de **Bézout**. Il donne les générateurs du groupe, l'intersection $\mathbb U_n \cap \mathbb U_m$ et $A = I_p$. Et $X^n - 1$, à racines simples sur $\mathbb C$, rend diagonalisable toute matrice d'ordre fini.`),
 
 probleme('racine-carree', 1, 85, ['quadratique-euclidien', 'reduction'], r`Racine carrée et décomposition polaire`, r`Théorème spectral, matrices symétriques positives`,
   r`On note $S_n^+$ l'ensemble des matrices $S \in M_n(\mathbb R)$ symétriques telles que $X^{\mathsf T}SX \ge 0$ pour toute colonne $X \in \mathbb R^n$, et $S_n^{++}$ celles qui vérifient $X^{\mathsf T}SX > 0$ pour toute colonne $X \neq 0$.`, [
@@ -184,7 +184,7 @@ probleme('racine-carree', 1, 85, ['quadratique-euclidien', 'reduction'], r`Racin
     [r`Pour un sens, prends $X$ vecteur propre. Pour l'autre, utilise une base orthonormée de vecteurs propres.`],
     r`$\Rightarrow$ Soit $\lambda$ une valeur propre de $S$ et $X \neq 0$ un vecteur propre associé. Alors $0 \le X^{\mathsf T}SX = \lambda\|X\|^2$ et $\|X\|^2 > 0$, donc $\lambda \ge 0$.
 
-$\Leftarrow$ D'après le théorème spectral, il existe une base orthonormée $(X_1, \dots, X_n)$ de vecteurs propres, associés à $\lambda_1, \dots, \lambda_n \ge 0$. Pour $X = \sum x_iX_i$, on obtient $X^{\mathsf T}SX = \sum\lambda_ix_i^2 \ge 0$.`,
+$\Leftarrow$ D'après le théorème spectral, il existe une base orthonormée $(X_1, \dots, X_n)$ de vecteurs propres, associés à $\lambda_1, \dots, \lambda_n \ge 0$. Soit $X = \sum x_iX_i$. Alors $SX = \sum\lambda_ix_iX_i$, et comme la base est orthonormée, $X^{\mathsf T}SX = \sum\lambda_ix_i^2 \ge 0$.`,
     [C.nom, C.recip]),
   q(3, r`Soit $M \in M_n(\mathbb R)$. Montrer que $M^{\mathsf T}M \in S_n^+$, et que $M^{\mathsf T}M \in S_n^{++}$ si et seulement si $M$ est inversible.`,
     [r`$X^{\mathsf T}M^{\mathsf T}MX = \|MX\|^2$.`],
@@ -207,7 +207,7 @@ $R$ est symétrique réelle donc diagonalisable : la somme des dimensions des $\
 Ainsi, sur chaque sous-espace propre $\ker(S - \lambda I_n)$, $R$ agit comme la multiplication par $\sqrt\lambda$. Comme $\mathbb R^n$ est la somme de ces sous-espaces, $R$ est entièrement déterminée par $S$.`,
     [r`On utilise que les $\mu_i$ sont positifs pour que les carrés soient distincts`, r`L'égalité des noyaux est prouvée par les dimensions`, C.concl]),
   q(2, r`Calculer $\sqrt S$ pour $S = \begin{pmatrix} 5 & 4 \\ 4 & 5 \end{pmatrix}$.`,
-    [r`Vecteurs propres évidents : $(1, 1)$ et $(1, -1)$.`],
+    [r`Deux vecteurs propres se voient sans calcul : essaie $(1, 1)$ et $(1, -1)$.`],
     r`$S\begin{pmatrix} 1 \\ 1 \end{pmatrix} = 9\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ et $S\begin{pmatrix} 1 \\ -1 \end{pmatrix} = \begin{pmatrix} 1 \\ -1 \end{pmatrix}$. Donc $R = \sqrt S$ a les mêmes vecteurs propres, avec les valeurs propres $3$ et $1$.
 
 $R = \begin{pmatrix} a & b \\ b & a \end{pmatrix}$ avec $a + b = 3$ et $a - b = 1$, soit $\sqrt S = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$. Vérification : son carré est bien $S$.`,
@@ -273,5 +273,5 @@ Réciproquement, chacun est atteint, par des matrices entières de déterminant 
 
 Pour ces trois dernières, $\chi_A = X^2 - tX + 1$ avec $t \in \{-1, 0, 1\}$ : le calcul de la question 4, qui n'utilise que Cayley-Hamilton, montre qu'elles sont bien d'ordre fini, égal à $3$, $4$ et $6$.`,
     [r`Tous les cas sont récapitulés`, r`Un exemple explicite est donné pour chaque ordre`, C.recip])],
-  r`Deux contraintes se rencontrent : les valeurs propres sont de **module 1** et la trace est un **entier**. Il ne reste que cinq valeurs possibles. C'est aussi pourquoi un pavage du plan ne peut pas avoir de symétrie de rotation d'ordre $5$.`),
+  r`Deux contraintes se rencontrent : les valeurs propres sont de **module 1** et la trace est un **entier**. Il ne reste que cinq valeurs possibles. C'est aussi pour cette raison qu'un pavage **périodique** du plan ne peut pas avoir de symétrie de rotation d'ordre $5$.`),
 ];

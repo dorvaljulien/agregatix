@@ -57,7 +57,7 @@
     "id": "reduction-vf-10", "ch": "reduction", "type": "vf",
     "enonce": "Une matrice carrée $A$ et sa transposée $A^{\\mathsf T}$ ont les mêmes valeurs propres et les mêmes sous-espaces propres.",
     "reponse": false,
-    "explication": "Mêmes valeurs propres, oui (même polynôme caractéristique). Mêmes sous-espaces propres, non : pour $A = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$, le noyau de $A$ est engendré par $e_1$ et celui de $A^{\\mathsf T}$ par $e_2$."
+    "explication": "Les valeurs propres sont bien les mêmes, car les deux matrices ont le même polynôme caractéristique. Les sous-espaces propres, eux, peuvent différer : pour $A = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$, le noyau de $A$ est engendré par $e_1$ et celui de $A^{\\mathsf T}$ par $e_2$."
   },
   {
     "id": "reduction-qcm-01", "ch": "reduction", "type": "qcm",
@@ -105,7 +105,7 @@
       "$\\ker d \\cap \\ker n = \\{0\\}$"
     ],
     "bonne": 0,
-    "explication": "Sans la commutation, plus d'unicité. Piège : $\\begin{pmatrix} 1 & 1 \\\\ 0 & 2 \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 0 & 2 \\end{pmatrix} + \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ n'est **pas** la décomposition de Dunford : les deux termes ne commutent pas. La matrice de gauche est diagonalisable, donc $d = u$ et $n = 0$."
+    "explication": "Si l'on oublie la commutation, l'unicité est perdue. Par exemple, $\\begin{pmatrix} 1 & 1 \\\\ 0 & 2 \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 0 & 2 \\end{pmatrix} + \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ n'est **pas** la décomposition de Dunford : les deux termes ne commutent pas. La matrice de gauche est diagonalisable, donc $d = u$ et $n = 0$."
   },
   {
     "id": "reduction-qcm-05", "ch": "reduction", "type": "qcm",

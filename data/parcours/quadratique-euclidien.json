@@ -94,7 +94,7 @@
         "$0$"
        ],
        "bonne": 0,
-       "explication": "Cauchy-Schwarz : $100 \\le 10\\sum x_i^2$. L'égalité a lieu quand tous les $x_i$ sont égaux, donc à $1$."
+       "explication": "L'inégalité de Cauchy-Schwarz donne $100 \\le 10\\sum x_i^2$. L'égalité a lieu quand tous les $x_i$ sont égaux, donc à $1$."
       },
       {
        "type": "vf",
@@ -237,7 +237,7 @@
       },
       {
        "k": "ex",
-       "t": "Dans $\\mathbb R^2$, $v_1 = (3, 4)$ et $v_2 = (1, 0)$. $e_1 = \\left(\\frac35, \\frac45\\right)$, $\\langle v_2, e_1\\rangle = \\frac35$, $w_2 = (1, 0) - \\frac35\\left(\\frac35, \\frac45\\right) = \\left(\\frac{16}{25}, -\\frac{12}{25}\\right)$, de norme $\\frac45$, donc $e_2 = \\left(\\frac45, -\\frac35\\right)$."
+       "t": "Dans $\\mathbb R^2$, $v_1 = (3, 4)$ et $v_2 = (1, 0)$. La norme de $v_1$ est $5$, donc $e_1 = \\left(\\frac35, \\frac45\\right)$. Ensuite $\\langle v_2, e_1\\rangle = \\frac35$, donc $w_2 = (1, 0) - \\frac35\\left(\\frac35, \\frac45\\right) = \\left(\\frac{16}{25}, -\\frac{12}{25}\\right)$, de norme $\\frac45$, donc $e_2 = \\left(\\frac45, -\\frac35\\right)$."
       }
      ],
      "quiz": [
@@ -308,7 +308,7 @@
         "$p(x) \\in F$ et $\\|p(x)\\| = \\|x\\|$"
        ],
        "bonne": 0,
-       "explication": "Deux conditions : appartenir à $F$, et laisser un reste orthogonal à $F$ tout entier."
+       "explication": "Il y a deux conditions : le point appartient à $F$, et le reste $x - p(x)$ est orthogonal à $F$ tout entier."
       },
       {
        "type": "vf",
@@ -339,12 +339,12 @@
       },
       {
        "k": "ex",
-       "t": "Projeté de $x = (1, 2, 3)$ sur la droite dirigée par $v = (1, 1, 1)$ : $p(x) = \\dfrac{\\langle x, v\\rangle}{\\|v\\|^2}v = \\dfrac63v = (2, 2, 2)$. Reste : $(-1, 0, 1)$, bien orthogonal à $v$."
+       "t": "Projeté de $x = (1, 2, 3)$ sur la droite dirigée par $v = (1, 1, 1)$ : $p(x) = \\dfrac{\\langle x, v\\rangle}{\\|v\\|^2}v = \\dfrac63v = (2, 2, 2)$. Le reste $x - p(x) = (-1, 0, 1)$ est bien orthogonal à $v$."
       },
       {
        "k": "met",
        "titre": "Passer par l'orthogonal",
-       "t": "Si $F$ est un **hyperplan** de vecteur normal unitaire $n$, alors $p(x) = x - \\langle x, n\\rangle n$ et $d(x, F) = |\\langle x, n\\rangle|$. Projeter sur une droite est toujours plus court."
+       "t": "Si $F$ est un **hyperplan** de vecteur normal unitaire $n$, alors $p(x) = x - \\langle x, n\\rangle n$ et $d(x, F) = |\\langle x, n\\rangle|$. On n'a ainsi qu'une projection sur une droite à calculer."
       }
      ],
      "quiz": [
@@ -376,7 +376,7 @@
         "$p(x) \\perp x$"
        ],
        "bonne": 0,
-       "explication": "Pythagore : $\\|x\\|^2 = \\|p(x)\\|^2 + \\|x - p(x)\\|^2$."
+       "explication": "D'après le théorème de Pythagore, $\\|x\\|^2 = \\|p(x)\\|^2 + \\|x - p(x)\\|^2$."
       }
      ]
     },
@@ -394,7 +394,7 @@
       },
       {
        "k": "ex",
-       "t": "$\\displaystyle\\min_a\\int_0^1(t^2 - at)^2\\,\\mathrm dt$ : orthogonalité à $t$ : $\\int_0^1(t^2 - at)t\\,\\mathrm dt = \\frac14 - \\frac a3 = 0$, donc $a = \\frac34$. Minimum : $\\langle t^2, t^2 - \\frac34t\\rangle = \\frac15 - \\frac3{16} = \\frac1{80}$."
+       "t": "Calculons $\\displaystyle\\min_a\\int_0^1(t^2 - at)^2\\,\\mathrm dt$. Le reste $t^2 - at$ doit être orthogonal à $t$ : $\\int_0^1(t^2 - at)t\\,\\mathrm dt = \\frac14 - \\frac a3 = 0$, donc $a = \\frac34$. Le minimum vaut alors $\\left\\langle t^2, t^2 - \\frac34t\\right\\rangle = \\frac15 - \\frac34 \\times \\frac14 = \\frac1{80}$."
       }
      ],
      "quiz": [

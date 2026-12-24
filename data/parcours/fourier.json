@@ -21,16 +21,16 @@
       {
        "k": "def",
        "titre": "Coefficients de Fourier",
-       "t": "Soit $f$ continue par morceaux et $2\\pi$-périodique. Pour $n \\in \\mathbb Z$ : $$c_n(f) = \\frac1{2\\pi}\\int_{-\\pi}^\\pi f(x)e^{-inx}\\,\\mathrm dx.$$ En réel : $a_n = \\displaystyle\\frac1\\pi\\int_{-\\pi}^\\pi f(x)\\cos(nx)\\,\\mathrm dx$ et $b_n = \\displaystyle\\frac1\\pi\\int_{-\\pi}^\\pi f(x)\\sin(nx)\\,\\mathrm dx$. La somme partielle est $$S_N(f)(x) = \\sum_{n=-N}^Nc_ne^{inx} = \\frac{a_0}2 + \\sum_{n=1}^N\\big(a_n\\cos(nx) + b_n\\sin(nx)\\big).$$"
+       "t": "Soit $f$ continue par morceaux et $2\\pi$-périodique. Pour $n \\in \\mathbb Z$ : $$c_n(f) = \\frac1{2\\pi}\\int_{-\\pi}^\\pi f(x)e^{-inx}\\,\\mathrm dx.$$ Pour une écriture réelle, on utilise $a_n = \\displaystyle\\frac1\\pi\\int_{-\\pi}^\\pi f(x)\\cos(nx)\\,\\mathrm dx$ et $b_n = \\displaystyle\\frac1\\pi\\int_{-\\pi}^\\pi f(x)\\sin(nx)\\,\\mathrm dx$. La somme partielle est $$S_N(f)(x) = \\sum_{n=-N}^Nc_ne^{inx} = \\frac{a_0}2 + \\sum_{n=1}^N\\big(a_n\\cos(nx) + b_n\\sin(nx)\\big).$$"
       },
       {
        "k": "met",
        "titre": "Avant de calculer",
-       "t": "- $f$ **paire** : $b_n = 0$ et $a_n = \\displaystyle\\frac2\\pi\\int_0^\\pi f(x)\\cos(nx)\\,\\mathrm dx$.\n- $f$ **impaire** : $a_n = 0$ et $b_n = \\displaystyle\\frac2\\pi\\int_0^\\pi f(x)\\sin(nx)\\,\\mathrm dx$.\n- On peut intégrer sur n'importe quel intervalle de longueur $2\\pi$.\n- $\\cos(n\\pi) = (-1)^n$ et $\\sin(n\\pi) = 0$."
+       "t": "- Si $f$ est **paire**, $b_n = 0$ et $a_n = \\displaystyle\\frac2\\pi\\int_0^\\pi f(x)\\cos(nx)\\,\\mathrm dx$.\n- Si $f$ est **impaire**, $a_n = 0$ et $b_n = \\displaystyle\\frac2\\pi\\int_0^\\pi f(x)\\sin(nx)\\,\\mathrm dx$.\n- On peut intégrer sur n'importe quel intervalle de longueur $2\\pi$.\n- $\\cos(n\\pi) = (-1)^n$ et $\\sin(n\\pi) = 0$."
       },
       {
        "k": "ex",
-       "t": "Créneau : $f(x) = 1$ sur $]0, \\pi[$, $-1$ sur $]-\\pi, 0[$. Impaire : $a_n = 0$, et $b_n = \\displaystyle\\frac2\\pi\\int_0^\\pi\\sin(nx)\\,\\mathrm dx = \\frac{2(1 - (-1)^n)}{\\pi n}$. Donc $b_n = \\dfrac4{\\pi n}$ si $n$ est impair, $0$ sinon."
+       "t": "Le créneau est défini par $f(x) = 1$ sur $]0, \\pi[$ et $f(x) = -1$ sur $]-\\pi, 0[$. Cette fonction est impaire, donc $a_n = 0$, et $b_n = \\displaystyle\\frac2\\pi\\int_0^\\pi\\sin(nx)\\,\\mathrm dx = \\frac{2(1 - (-1)^n)}{\\pi n}$. Donc $b_n = \\dfrac4{\\pi n}$ si $n$ est impair, et $b_n = 0$ si $n$ est pair."
       }
      ],
      "quiz": [
@@ -62,7 +62,7 @@
        "type": "vf",
        "enonce": "Les coefficients de Fourier de $f(x) = 3\\cos(2x) - \\sin(5x)$ se lisent sans calcul.",
        "reponse": true,
-       "explication": "$a_2 = 3$, $b_5 = -1$, tous les autres sont nuls. $f$ est déjà un polynôme trigonométrique, et la décomposition est unique."
+       "explication": "On lit $a_2 = 3$ et $b_5 = -1$, et tous les autres coefficients sont nuls. En effet, $f$ est déjà un polynôme trigonométrique, et la décomposition est unique."
       }
      ]
     },
@@ -80,12 +80,12 @@
       },
       {
        "k": "ex",
-       "t": "Avec le créneau : $1 = \\displaystyle\\frac12\\sum_{k \\ge 0}\\frac{16}{\\pi^2(2k + 1)^2}$, donc $\\displaystyle\\sum_{k=0}^{+\\infty}\\frac1{(2k + 1)^2} = \\frac{\\pi^2}8$. On en tire $\\displaystyle\\sum_{n=1}^{+\\infty}\\frac1{n^2}$ : si $S$ est cette somme, les termes pairs donnent $\\frac S4$, donc $\\frac34S = \\frac{\\pi^2}8$ et $S = \\frac{\\pi^2}6$."
+       "t": "Appliquons Parseval au créneau. Le carré de $f$ vaut $1$ (sauf en des points isolés), donc $1 = \\displaystyle\\frac12\\sum_{k \\ge 0}\\frac{16}{\\pi^2(2k + 1)^2}$, d'où $\\displaystyle\\sum_{k=0}^{+\\infty}\\frac1{(2k + 1)^2} = \\frac{\\pi^2}8$. On en tire $\\displaystyle\\sum_{n=1}^{+\\infty}\\frac1{n^2}$ : si $S$ est cette somme, la somme des termes d'indice pair est $\\sum\\frac1{(2k)^2} = \\frac S4$. Les termes d'indice impair donnent donc $\\frac34S = \\frac{\\pi^2}8$, et $S = \\frac{\\pi^2}6$."
       },
       {
        "k": "met",
        "titre": "Quand y penser",
-       "t": "- Une somme de **carrés** de coefficients : Parseval.\n- « $f$ est continue et tous ses $c_n$ sont nuls » : alors $\\int|f|^2 = 0$, donc $f = 0$.\n- Toujours vrai : $c_n(f) \\to 0$, car $\\sum|c_n|^2$ converge."
+       "t": "- Quand la somme à calculer est faite de **carrés** de coefficients, applique Parseval.\n- « $f$ est continue et tous ses $c_n$ sont nuls » : alors $\\int|f|^2 = 0$, donc $f = 0$.\n- Toujours vrai : $c_n(f) \\to 0$, car $\\sum|c_n|^2$ converge."
       }
      ],
      "quiz": [
@@ -99,7 +99,7 @@
         "$\\displaystyle\\left(\\sum_{n \\ge 1}\\frac1{n^2}\\right)^2$"
        ],
        "bonne": 0,
-       "explication": "Attention au facteur $\\frac12$ devant $\\sum(a_n^2 + b_n^2)$ : la moyenne de $\\sin^2(nx)$ est $\\frac12$."
+       "explication": "Il ne faut pas oublier le facteur $\\frac12$ devant $\\sum(a_n^2 + b_n^2)$ : il vient de ce que la moyenne de $\\sin^2(nx)$ est $\\frac12$."
       },
       {
        "type": "vf",
@@ -138,7 +138,7 @@
       {
        "k": "met",
        "titre": "Choisir",
-       "t": "- « Calculer $\\sum\\frac1{n^2}$ avec une valeur de $f$ » : Dirichlet, ou convergence normale.\n- « Calculer $\\sum\\frac1{n^4}$ avec des coefficients en $\\frac1{n^2}$ » : Parseval.\n- « Intégrer ou échanger des limites » : convergence normale."
+       "t": "- Pour calculer $\\sum\\frac1{n^2}$ à partir d'une valeur de $f$, utilise le théorème de Dirichlet ou la convergence normale.\n- Pour calculer $\\sum\\frac1{n^4}$ avec des coefficients en $\\frac1{n^2}$, utilise Parseval.\n- Pour intégrer terme à terme ou échanger des limites, il te faut la convergence normale."
       },
       {
        "k": "att",
@@ -156,7 +156,7 @@
         "elle diverge"
        ],
        "bonne": 0,
-       "explication": "Demi-somme des limites : $\\frac{\\pi + (-\\pi)}2 = 0$."
+       "explication": "Le théorème de Dirichlet donne la demi-somme des limites à gauche et à droite : $\\frac{\\pi + (-\\pi)}2 = 0$."
       },
       {
        "type": "vf",
@@ -193,11 +193,11 @@
       {
        "k": "met",
        "titre": "Résoudre une équation avec Fourier",
-       "t": "Pour trouver les solutions $2\\pi$-périodiques de $y'' + ky = f$, on prend les coefficients de chaque côté : $(k - n^2)c_n(y) = c_n(f)$. On en déduit $c_n(y)$ si $k \\neq n^2$. Si $k = n^2$ pour un certain $n$, il faut $c_n(f) = 0$ : c'est la **résonance**."
+       "t": "Pour trouver les solutions $2\\pi$-périodiques de $y'' + ky = f$, on prend les coefficients de chaque côté : $(k - n^2)c_n(y) = c_n(f)$. On en déduit $c_n(y)$ si $k \\neq n^2$. Si $k = n^2$ pour un certain $n$, il faut $c_n(f) = 0$ , sinon il n'y a aucune solution périodique : c'est le phénomène de **résonance**."
       },
       {
        "k": "ex",
-       "t": "$y'' - y = \\cos(2x)$ : on cherche $y = \\alpha\\cos(2x)$, d'où $-5\\alpha = 1$. L'unique solution $2\\pi$-périodique est $y = -\\frac15\\cos(2x)$."
+       "t": "Pour $y'' - y = \\cos(2x)$, on cherche $y = \\alpha\\cos(2x)$. En reportant, $-4\\alpha - \\alpha = 1$, donc $\\alpha = -\\frac15$. L'unique solution $2\\pi$-périodique est $y = -\\frac15\\cos(2x)$."
       }
      ],
      "quiz": [

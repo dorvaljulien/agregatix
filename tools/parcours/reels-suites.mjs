@@ -46,7 +46,7 @@ export default chapitre(
 - $n^\alpha \to +\infty$ si $\alpha > 0$, et $n^\alpha \to 0$ si $\alpha < 0$.
 - Croissances comparées : pour $\alpha > 0$ et $q > 1$, $$\ln n \ll n^\alpha \ll q^n \ll n!$$ où $a_n \ll b_n$ signifie $\frac{a_n}{b_n} \to 0$.`),
       thm(r`Opérations`, r`Somme, produit et quotient (si la limite du dénominateur n'est pas nulle) de suites convergentes convergent vers la somme, le produit, le quotient des limites. Les cas où l'on ne peut pas conclure directement sont les **formes indéterminées** : $\infty - \infty$, $0 \times \infty$, $\frac\infty\infty$, $\frac00$, et aussi $1^\infty$.`),
-      met(r`Lever une indétermination`, r`Mettre en facteur le terme dominant. Par exemple : $$\frac{3n^2 + n}{2n^2 - 5} = \frac{n^2(3 + 1/n)}{n^2(2 - 5/n^2)} \to \frac32.$$`),
+      met(r`Lever une indétermination`, r`On met en facteur le terme dominant. Par exemple : $$\frac{3n^2 + n}{2n^2 - 5} = \frac{n^2(3 + 1/n)}{n^2(2 - 5/n^2)} \to \frac32.$$`),
       att(r`La forme $1^\infty$ est un piège classique : $\left(1 + \frac1n\right)^n \to e$, et non $1$. On l'écrit $\exp\left(n\ln\left(1 + \frac1n\right)\right)$, et on utilise $\ln(1 + x) \sim x$ quand $x \to 0$.`),
     ], [
       qcm(r`La limite de $\dfrac{2^n + n^{10}}{3^n}$ est :`,
@@ -102,7 +102,7 @@ Version avec les suites : $M$ majore $A$, et il existe une suite d'éléments de
     ]),
 
     etape(r`Suites monotones et suites adjacentes`, [
-      thm(r`Théorème de la limite monotone`, r`Une suite croissante et majorée converge (vers la borne supérieure de ses termes). Une suite croissante non majorée tend vers $+\infty$. Mêmes énoncés pour une suite décroissante et minorée.`),
+      thm(r`Théorème de la limite monotone`, r`Une suite croissante et majorée converge (vers la borne supérieure de ses termes). Une suite croissante non majorée tend vers $+\infty$. De même, une suite décroissante et minorée converge, et une suite décroissante non minorée tend vers $-\infty$.`),
       p(r`C'est l'outil principal pour prouver une convergence **sans connaître la limite**. On identifie la limite ensuite, souvent en passant à la limite dans une relation que vérifie la suite.`),
       def(r`Suites adjacentes`, r`$(u_n)$ et $(v_n)$ sont adjacentes si l'une est croissante, l'autre décroissante, et si $v_n - u_n \to 0$.`),
       thm(r`Théorème des suites adjacentes`, r`Deux suites adjacentes convergent vers la même limite $\ell$. Si $(u_n)$ croît et $(v_n)$ décroît, on a de plus $u_n \le \ell \le v_n$ pour tout $n$.`),
@@ -115,7 +115,7 @@ Version avec les suites : $M$ majore $A$, et il existe une suite d'éléments de
         r`Elle est décroissante et minorée par $0$.`),
       qcm(r`$(u_n)$ est croissante, $(v_n)$ est décroissante, et $v_n - u_n = \frac1n$ pour tout $n \ge 1$. Alors :`,
         [r`elles convergent vers la même limite`, r`elles convergent, vers des limites qui peuvent être différentes`, r`on ne peut rien dire sans savoir si elles sont bornées`, r`$(u_n)$ tend vers $+\infty$`],
-        r`Ce sont exactement des suites adjacentes. Le théorème donne la convergence et la limite commune, sans hypothèse de borne : elle découle de $u_0 \le u_n \le v_n \le v_1$.`),
+        r`Ce sont exactement des suites adjacentes. Le théorème donne la convergence et la limite commune, sans hypothèse de borne : elle découle de $u_1 \le u_n \le v_n \le v_1$.`),
     ]),
 
     etape(r`Sous-suites et Bolzano-Weierstrass`, [
@@ -224,7 +224,7 @@ Version avec les suites : $M$ majore $A$, et il existe une suite d'éléments de
         r`$1 - \cos\frac1n \sim \frac{1}{2n^2}$, donc le produit tend vers $\frac12$.`),
       qcm(r`Un équivalent de $\dfrac{3n^3 - n}{n^2 + 1}$ est :`,
         [r`$3n$`, r`$3n^3$`, r`$3$`, r`$-n$`],
-        r`Quotient des termes dominants : $\frac{3n^3}{n^2} = 3n$.`),
+        r`On garde le terme dominant en haut et en bas : le quotient est équivalent à $\frac{3n^3}{n^2} = 3n$.`),
     ]),
 
     etape(r`Les pièges : somme et composition`, [

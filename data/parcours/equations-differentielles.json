@@ -22,11 +22,11 @@
       {
        "k": "met",
        "titre": "Avec second membre : la variation de la constante",
-       "t": "Pour $y' + a(x)y = b(x)$, cherche $y(x) = \\lambda(x)e^{-A(x)}$. Tout se simplifie et il reste $\\lambda'(x) = b(x)e^{A(x)}$. Avant cela, cherche une solution évidente : une constante, un polynôme, la même forme que $b$."
+       "t": "Pour $y' + a(x)y = b(x)$, cherche $y(x) = \\lambda(x)e^{-A(x)}$. En reportant dans l'équation, les termes en $\\lambda(x)$ se simplifient et il reste $\\lambda'(x) = b(x)e^{A(x)}$, qu'on intègre. Avant de te lancer dans ce calcul, cherche s'il existe une solution évidente : une constante, un polynôme, ou une fonction de la même forme que $b$."
       },
       {
        "k": "ex",
-       "t": "$y' + \\dfrac yx = x$ sur $]0, +\\infty[$. $A(x) = \\ln x$, solutions homogènes : $\\dfrac\\lambda x$. On cherche une solution particulière $cx^2$ : $2cx + cx = x$ donne $c = \\frac13$. Solutions : $\\dfrac{x^2}3 + \\dfrac\\lambda x$."
+       "t": "$y' + \\dfrac yx = x$ sur $]0, +\\infty[$. Ici $A(x) = \\ln x$, donc les solutions de l'équation homogène sont les $\\dfrac\\lambda x$. On cherche une solution particulière de la forme $cx^2$ : on obtient $2cx + cx = x$, donc $c = \\frac13$. Les solutions sont les fonctions $x \\mapsto \\dfrac{x^2}3 + \\dfrac\\lambda x$ avec $\\lambda \\in \\mathbb R$."
       },
       {
        "k": "att",
@@ -50,7 +50,7 @@
        "type": "vf",
        "enonce": "Une solution non nulle de $y' + a(x)y = 0$, avec $a$ continue sur l'intervalle $I$, ne s'annule jamais.",
        "reponse": true,
-       "explication": "$\\lambda e^{-A(x)}$ avec $\\lambda \\neq 0$ ne s'annule pas."
+       "explication": "Elle s'écrit $\\lambda e^{-A(x)}$ avec $\\lambda \\neq 0$, et une exponentielle ne s'annule jamais."
       },
       {
        "type": "qcm",
@@ -62,7 +62,7 @@
         "la fonction nulle seulement"
        ],
        "bonne": 0,
-       "explication": "Sur $]0, +\\infty[$ : $\\lambda x$ ; sur $]-\\infty, 0[$ : $\\mu x$. La dérivabilité en $0$ impose $\\lambda = \\mu$."
+       "explication": "Sur $]0, +\\infty[$, les solutions sont les $\\lambda x$. Sur $]-\\infty, 0[$, ce sont les $\\mu x$. La dérivabilité en $0$ impose que les deux pentes soient égales : $\\lambda = \\mu$."
       }
      ]
     },
@@ -72,7 +72,7 @@
       {
        "k": "thm",
        "titre": "Équation homogène $y'' + ay' + by = 0$",
-       "t": "On résout l'**équation caractéristique** $r^2 + ar + b = 0$, avec $a, b$ réels.\n- Deux racines réelles $r_1 \\neq r_2$ : $\\lambda e^{r_1x} + \\mu e^{r_2x}$.\n- Une racine double $r_0$ : $(\\lambda x + \\mu)e^{r_0x}$.\n- Deux racines conjuguées $\\alpha \\pm i\\omega$ : $e^{\\alpha x}(\\lambda\\cos\\omega x + \\mu\\sin\\omega x)$.\n\nLes solutions forment un espace vectoriel de **dimension 2**."
+       "t": "On résout l'**équation caractéristique** $r^2 + ar + b = 0$, avec $a, b$ réels.\n- S'il y a deux racines réelles $r_1 \\neq r_2$, les solutions sont $\\lambda e^{r_1x} + \\mu e^{r_2x}$.\n- S'il y a une racine double $r_0$, ce sont $(\\lambda x + \\mu)e^{r_0x}$.\n- S'il y a deux racines conjuguées $\\alpha \\pm i\\omega$, ce sont $e^{\\alpha x}(\\lambda\\cos\\omega x + \\mu\\sin\\omega x)$.\n\nLes solutions forment un espace vectoriel de **dimension 2**."
       },
       {
        "k": "met",
@@ -86,7 +86,7 @@
       },
       {
        "k": "ex",
-       "t": "$y'' + y = \\cos x$ : $i$ est racine, on cherche $x(\\alpha\\cos x + \\beta\\sin x)$, d'où $y = \\dfrac{x\\sin x}2$. L'amplitude grandit sans limite : c'est la résonance."
+       "t": "Pour $y'' + y = \\cos x$, le nombre $i$ est racine simple de $r^2 + 1$. On cherche donc une solution $y = x(\\alpha\\cos x + \\beta\\sin x)$. En reportant, $-2\\alpha\\sin x + 2\\beta\\cos x = \\cos x$, donc $y = \\dfrac{x\\sin x}2$. L'amplitude grandit sans limite : c'est la résonance."
       }
      ],
      "quiz": [
@@ -106,7 +106,7 @@
        "type": "vf",
        "enonce": "Toutes les solutions de $y'' + y' + y = 0$ tendent vers $0$ en $+\\infty$.",
        "reponse": true,
-       "explication": "Racines $\\frac{-1 \\pm i\\sqrt3}2$ : la partie réelle $-\\frac12$ est strictement négative."
+       "explication": "L'équation caractéristique a pour racines $\\frac{-1 \\pm i\\sqrt3}2$. Leur partie réelle, $-\\frac12$, est strictement négative, donc le facteur $e^{-x/2}$ écrase toutes les solutions."
       },
       {
        "type": "qcm",
@@ -141,7 +141,7 @@
       },
       {
        "k": "ex",
-       "t": "$x^2y'' - 2y = 0$ sur $]0, +\\infty[$. On essaie $x^k$ : $k(k - 1) = 2$, donc $k = 2$ ou $k = -1$. Solutions : $\\lambda x^2 + \\dfrac\\mu x$."
+       "t": "$x^2y'' - 2y = 0$ sur $]0, +\\infty[$. On essaie $y = x^k$ : il faut $k(k - 1) = 2$, donc $k = 2$ ou $k = -1$. On a ainsi deux solutions indépendantes, et l'espace des solutions est de dimension $2$ : ce sont les fonctions $\\lambda x^2 + \\dfrac\\mu x$."
       }
      ],
      "quiz": [
@@ -173,7 +173,7 @@
         "$k = \\frac12$"
        ],
        "bonne": 0,
-       "explication": "$k(k - 1) + k - 1 = k^2 - 1 = 0$ : $k = 1$ ou $k = -1$."
+       "explication": "En reportant $y = x^k$, on obtient $k(k - 1) + k - 1 = k^2 - 1 = 0$, donc $k = 1$ ou $k = -1$."
       }
      ]
     }
@@ -226,7 +226,7 @@
         "des hyperboles"
        ],
        "bonne": 0,
-       "explication": "Partie réelle nulle : ni amortissement ni explosion. Les solutions sont $2\\pi$-périodiques."
+       "explication": "La partie réelle des valeurs propres est nulle : rien ne s'amortit et rien n'explose. Les solutions sont $2\\pi$-périodiques et parcourent des ellipses."
       },
       {
        "type": "vf",

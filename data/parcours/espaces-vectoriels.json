@@ -139,7 +139,7 @@
         "infinie"
        ],
        "bonne": 0,
-       "explication": "Une base est $(1, X, X^2, X^3, X^4)$ : cinq vecteurs. Ne pas oublier la constante."
+       "explication": "Une base est $(1, X, X^2, X^3, X^4)$ : cinq vecteurs. Il ne faut pas oublier le polynôme constant $1$."
       },
       {
        "type": "vf",
@@ -317,7 +317,7 @@
         "$5$"
        ],
        "bonne": 0,
-       "explication": "$\\mathrm{rg}\\,f = 3$, donc $\\dim \\ker f = 5 - 3 = 2$."
+       "explication": "$f$ est surjective, donc $\\mathrm{rg}\\,f = 3$. D'après le théorème du rang, $\\dim \\ker f = 5 - 3 = 2$."
       },
       {
        "type": "vf",
@@ -391,7 +391,7 @@
         "$0$"
        ],
        "bonne": 0,
-       "explication": "Son image est $\\mathbb R_1[X]$, de dimension $2$. Sur la matrice : deux colonnes non nulles et non colinéaires."
+       "explication": "Son image est $\\mathbb R_1[X]$, de dimension $2$. On le voit aussi sur la matrice : elle a deux colonnes non nulles, et ces colonnes ne sont pas colinéaires."
       }
      ]
     },

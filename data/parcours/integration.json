@@ -1180,11 +1180,11 @@
       {
        "k": "met",
        "titre": "Plan de rédaction",
-       "t": "- Trouver la limite simple $f$, en fixant $t$.\n- Majorer $|f_n(t)|$ par une expression $\\varphi(t)$ **sans $n$**.\n- Vérifier que $\\varphi$ est intégrable sur $I$.\n- Conclure : $\\int_I f_n \\to \\int_I f$."
+       "t": "- On cherche la limite simple $f$, en fixant $t$.\n- On majore $|f_n(t)|$ par une expression $\\varphi(t)$ **sans $n$**.\n- Vérifier que $\\varphi$ est intégrable sur $I$.\n- Conclure : $\\int_I f_n \\to \\int_I f$."
       },
       {
        "k": "ex",
-       "t": "$\\int_0^{+\\infty} \\frac{\\mathrm dt}{1 + t^n}$, pour $n \\ge 2$. Limite simple : $1$ sur $[0, 1[$, $\\frac12$ en $1$, $0$ sur $]1, +\\infty[$. Domination : $\\frac{1}{1 + t^n} \\le 1$ sur $[0, 1]$, et $\\frac{1}{1 + t^n} \\le \\frac{1}{t^n} \\le \\frac{1}{t^2}$ pour $t \\ge 1$. Le toit $\\varphi$ (égal à $1$ puis à $\\frac{1}{t^2}$) est intégrable, donc l'intégrale tend vers $\\int_0^1 1\\,\\mathrm dt = 1$."
+       "t": "$\\int_0^{+\\infty} \\frac{\\mathrm dt}{1 + t^n}$, pour $n \\ge 2$. La limite simple vaut $1$ sur $[0, 1[$, $\\frac12$ en $1$ et $0$ sur $]1, +\\infty[$. Cherchons une domination : $\\frac{1}{1 + t^n} \\le 1$ sur $[0, 1]$, et $\\frac{1}{1 + t^n} \\le \\frac{1}{t^n} \\le \\frac{1}{t^2}$ pour $t \\ge 1$. Le toit $\\varphi$ (égal à $1$ puis à $\\frac{1}{t^2}$) est intégrable, donc l'intégrale tend vers $\\int_0^1 1\\,\\mathrm dt = 1$."
       },
       {
        "k": "ex",

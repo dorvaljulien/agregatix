@@ -17,12 +17,12 @@
       {
        "k": "thm",
        "titre": "Lemme d'Abel",
-       "t": "Si la suite $(a_nz_0^n)$ est **bornée**, alors $\\sum a_nz^n$ converge absolument pour tout $z$ tel que $|z| < |z_0|$. Preuve : $|a_nz^n| = |a_nz_0^n|\\left|\\dfrac z{z_0}\\right|^n \\le M\\left|\\dfrac z{z_0}\\right|^n$, série géométrique."
+       "t": "Si la suite $(a_nz_0^n)$ est **bornée**, alors $\\sum a_nz^n$ converge absolument pour tout $z$ tel que $|z| < |z_0|$. Pour le prouver, on écrit $|a_nz^n| = |a_nz_0^n|\\left|\\dfrac z{z_0}\\right|^n \\le M\\left|\\dfrac z{z_0}\\right|^n$, qui est le terme général d'une série géométrique convergente."
       },
       {
        "k": "def",
        "titre": "Rayon de convergence",
-       "t": "$R = \\sup\\{\\rho \\ge 0 : (a_n\\rho^n)\\text{ est bornée}\\} \\in [0, +\\infty]$.\n- Si $|z| < R$ : convergence absolue.\n- Si $|z| > R$ : divergence grossière.\n- Si $|z| = R$ : **tout est possible**, il faut étudier à part."
+       "t": "$R = \\sup\\{\\rho \\ge 0 : (a_n\\rho^n)\\text{ est bornée}\\} \\in [0, +\\infty]$.\n- Si $|z| < R$, la série converge absolument.\n- Si $|z| > R$, elle diverge grossièrement.\n- Si $|z| = R$, **tout est possible** : il faut étudier ces points à part."
       },
       {
        "k": "ex",
@@ -46,7 +46,7 @@
        "type": "vf",
        "enonce": "Si $R = 1$, la série diverge en $z = 1$.",
        "reponse": false,
-       "explication": "$\\sum\\frac{z^n}{n^2}$ converge en $1$. Sur le cercle, aucune règle générale."
+       "explication": "$\\sum\\frac{z^n}{n^2}$ converge en $1$. Il n'y a pas de règle générale pour les points du cercle."
       },
       {
        "type": "vf",
@@ -75,7 +75,7 @@
       },
       {
        "k": "ex",
-       "t": "$a_n = \\cos n$ : la suite est bornée, donc $R \\ge 1$ ; $(\\cos n)$ ne tend pas vers $0$, donc la série diverge en $1$ et $R \\le 1$. Conclusion : $R = 1$. Aucun quotient à calculer."
+       "t": "$a_n = \\cos n$ : la suite est bornée, donc $R \\ge 1$ ; $(\\cos n)$ ne tend pas vers $0$, donc la série diverge en $1$ et $R \\le 1$. Conclusion : $R = 1$. On n'a eu besoin de calculer aucun quotient."
       }
      ],
      "quiz": [
@@ -107,7 +107,7 @@
        "type": "vf",
        "enonce": "Si $\\sum a_nz^n$ a pour rayon $R$, alors $\\sum n^3a_nz^n$ a le même rayon.",
        "reponse": true,
-       "explication": "On multiplie trois fois de suite par $n$ : le rayon ne change pas. Face à une puissance, un polynôme ne compte pas."
+       "explication": "On multiplie trois fois de suite par $n$ : le rayon ne change pas. Un facteur polynomial en $n$ ne change jamais le rayon de convergence."
       }
      ]
     },
@@ -227,7 +227,7 @@
       {
        "k": "met",
        "titre": "Quatre techniques",
-       "t": "1. **Opérations** : somme, produit de Cauchy, substitution de $ax^k$. 2. **Dériver ou intégrer** un développement connu : idéal pour $\\ln$, $\\arctan$, $\\arcsin$. 3. **Fraction rationnelle** : décomposer en éléments simples, puis $\\dfrac1{a - x} = \\dfrac1a \\times \\dfrac1{1 - x/a}$. 4. **Équation différentielle** : trouver une équation linéaire vérifiée par $f$, injecter $\\sum a_nx^n$, en déduire une récurrence sur $a_n$."
+       "t": "1. **Combiner des développements connus** : on les additionne, on en fait le produit de Cauchy, ou on remplace $x$ par $ax^k$. 2. **Dériver ou intégrer** un développement connu : c'est idéal pour $\\ln$, $\\arctan$ et $\\arcsin$. 3. **Décomposer une fraction rationnelle** en éléments simples, puis utiliser $\\dfrac1{a - x} = \\dfrac1a \\times \\dfrac1{1 - x/a}$. 4. **Passer par une équation différentielle** : on trouve une équation linéaire vérifiée par $f$, on y remplace $f(x)$ par $\\sum a_nx^n$, et on en déduit une relation de récurrence sur les $a_n$."
       },
       {
        "k": "ex",
@@ -235,7 +235,7 @@
       },
       {
        "k": "ex",
-       "t": "Trouver $y$ telle que $y' = 2xy$, $y(0) = 1$. On pose $y = \\sum a_nx^n$. En identifiant les coefficients de $x^{n+1}$ : $(n + 2)a_{n+2} = 2a_n$ et $a_1 = 0$. Donc $a_{2p+1} = 0$ et $a_{2p} = \\dfrac1{p!}$ : on reconnaît $y = e^{x^2}$.",
+       "t": "Trouver $y$ telle que $y' = 2xy$, $y(0) = 1$. On pose $y = \\sum a_nx^n$. Alors $y' = \\sum na_nx^{n-1}$ et $2xy = \\sum2a_nx^{n+1}$. On identifie le terme constant : $a_1 = 0$. On identifie ensuite les coefficients de $x^{n+1}$ : $(n + 2)a_{n+2} = 2a_n$. Les coefficients d'indice impair sont donc tous nuls. Comme $a_0 = 1$, ceux d'indice pair vérifient $a_{2p} = \\dfrac{a_{2p-2}}p$, d'où $a_{2p} = \\dfrac1{p!}$. On reconnaît $y = \\displaystyle\\sum\\frac{x^{2p}}{p!} = e^{x^2}$.",
        "titre": "La méthode de l'équation différentielle"
       },
       {

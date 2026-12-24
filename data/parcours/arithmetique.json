@@ -1,6 +1,6 @@
 {
  "ch": "arithmetique",
- "intro": "L'arithmétique donne souvent les premières questions d'une partie d'algèbre : des points accessibles, à condition d'utiliser les bons théorèmes. Tout repose sur Bézout. Ce qui est vrai ici pour les entiers le sera aussi pour les polynômes.",
+ "intro": "L'arithmétique donne souvent les premières questions d'une partie d'algèbre : des points accessibles, à condition d'utiliser les bons théorèmes. Presque tout découle du théorème de Bézout. Ce qui est vrai ici pour les entiers le sera aussi pour les polynômes.",
  "niveaux": [
   {
    "id": "arithmetique-n1",
@@ -39,7 +39,7 @@
         "$18$"
        ],
        "bonne": 0,
-       "explication": "$84 = 2 \\times 36 + 12$ et $36 = 3 \\times 12$."
+       "explication": "$84 = 2 \\times 36 + 12$ et $36 = 3 \\times 12 + 0$ : le dernier reste non nul est $12$."
       },
       {
        "type": "vf",
@@ -80,7 +80,7 @@
       },
       {
        "k": "p",
-       "t": "Preuve en une ligne : $au + bv = 1$ donne $c = acu + bcv$, et $a$ divise les deux termes. C'est le modèle de presque toutes les preuves d'arithmétique : **multiplier une relation de Bézout**."
+       "t": "La preuve tient en une ligne. On multiplie $au + bv = 1$ par $c$ : on obtient $c = acu + bcv$, et $a$ divise les deux termes, donc $a$ divise $c$. C'est le modèle de presque toutes les preuves d'arithmétique : **multiplier une relation de Bézout**."
       },
       {
        "k": "thm",
@@ -99,7 +99,7 @@
        "type": "vf",
        "enonce": "Si $4 \\mid n$ et $6 \\mid n$, alors $24 \\mid n$.",
        "reponse": false,
-       "explication": "$n = 12$. Il faudrait $4 \\wedge 6 = 1$. On obtient seulement $4 \\vee 6 = 12 \\mid n$."
+       "explication": "$n = 12$ est un contre-exemple. La propriété demande que les deux diviseurs soient premiers entre eux, ce qui n'est pas le cas de $4$ et $6$. On sait seulement que leur PPCM, $12$, divise $n$."
       },
       {
        "type": "qcm",
@@ -121,11 +121,11 @@
       {
        "k": "met",
        "titre": "La méthode complète",
-       "t": "1. Soit $d = a \\wedge b$. Si $d \\nmid c$, il n'y a **aucune** solution. 2. Sinon, on divise tout par $d$ : $a'x + b'y = c'$ avec $a' \\wedge b' = 1$. 3. Une solution particulière $(x_0, y_0)$ vient de Bézout, multiplié par $c'$. 4. En soustrayant : $a'(x - x_0) = -b'(y - y_0)$. Par Gauss, $b' \\mid x - x_0$. Les solutions sont $$(x_0 + kb',\\ y_0 - ka'), \\quad k \\in \\mathbb Z.$$ 5. On vérifie qu'elles conviennent."
+       "t": "1. Soit $d = a \\wedge b$. Si $d \\nmid c$, il n'y a **aucune** solution. 2. Sinon, on divise tout par $d$ : $a'x + b'y = c'$ avec $a' \\wedge b' = 1$. 3. Une solution particulière $(x_0, y_0)$ vient de Bézout, multiplié par $c'$. 4. Si $(x, y)$ est une autre solution, on soustrait les deux égalités : $a'(x - x_0) = -b'(y - y_0)$. Comme $a' \\wedge b' = 1$, le lemme de Gauss donne $b' \\mid x - x_0$. On pose $x = x_0 + kb'$ et on en tire $y$. Les solutions sont $$(x_0 + kb',\\ y_0 - ka'), \\quad k \\in \\mathbb Z.$$ 5. On vérifie que ces couples sont bien tous solutions."
       },
       {
        "k": "ex",
-       "t": "$42x + 30y = 18$ : $d = 6$ divise $18$, donc $7x + 5y = 3$. Bézout : $7 \\times (-2) + 5 \\times 3 = 1$, donc $(-6, 9)$ est une solution. Solutions : $(-6 + 5k,\\ 9 - 7k)$, $k \\in \\mathbb Z$."
+       "t": "Résolvons $42x + 30y = 18$. Le PGCD de $42$ et $30$ est $6$, qui divise $18$ : l'équation équivaut à $7x + 5y = 3$. On remarque que $7 \\times (-2) + 5 \\times 3 = 1$. En multipliant par $3$, on voit que $(-6, 9)$ est une solution. L'ensemble des solutions est formé des couples $(-6 + 5k,\\ 9 - 7k)$ avec $k \\in \\mathbb Z$."
       },
       {
        "k": "p",
@@ -247,11 +247,11 @@
       },
       {
        "k": "ex",
-       "t": "$x \\equiv 2 \\pmod 5$ et $x \\equiv 3 \\pmod 7$. $5 \\times 3 + 7 \\times (-2) = 1$. $x_0 = 2 \\times (-14) + 3 \\times 15 = 17$. Solutions : $17 + 35k$. Vérification : $17 = 15 + 2 = 14 + 3$."
+       "t": "Résolvons $x \\equiv 2 \\pmod 5$ et $x \\equiv 3 \\pmod 7$. On a la relation de Bézout $5 \\times 3 + 7 \\times (-2) = 1$. Le nombre $-14$ vaut donc $1$ modulo $5$ et $0$ modulo $7$, et $15$ vaut $0$ modulo $5$ et $1$ modulo $7$. On prend $x_0 = 2 \\times (-14) + 3 \\times 15 = 17$. Les solutions sont les $17 + 35k$ avec $k \\in \\mathbb Z$. On vérifie : $17 = 15 + 2 = 14 + 3$."
       },
       {
        "k": "att",
-       "t": "Si $m \\wedge n \\neq 1$, il peut n'y avoir aucune solution : $x \\equiv 0 \\pmod 4$ et $x \\equiv 1 \\pmod 6$ sont incompatibles (parité)."
+       "t": "Si $m \\wedge n \\neq 1$, il peut n'y avoir aucune solution : $x \\equiv 0 \\pmod 4$ et $x \\equiv 1 \\pmod 6$ sont incompatibles, car $x$ devrait être à la fois pair et impair."
       }
      ],
      "quiz": [
@@ -299,7 +299,7 @@
       {
        "k": "met",
        "titre": "Traduire en valuations",
-       "t": "- $a \\mid b \\iff v_p(a) \\le v_p(b)$ pour tout $p$.\n- $v_p(ab) = v_p(a) + v_p(b)$.\n- PGCD : le minimum des valuations. PPCM : le maximum. D'où $(a \\wedge b)(a \\vee b) = |ab|$.\n- $n$ est un carré $\\iff$ toutes ses valuations sont paires."
+       "t": "- $a \\mid b \\iff v_p(a) \\le v_p(b)$ pour tout $p$.\n- $v_p(ab) = v_p(a) + v_p(b)$.\n- Pour le PGCD, on prend le minimum des valuations ; pour le PPCM, le maximum. On en déduit que $(a \\wedge b)(a \\vee b) = |ab|$.\n- $n$ est un carré $\\iff$ toutes ses valuations sont paires."
       },
       {
        "k": "ex",
@@ -340,7 +340,7 @@
         "$4$"
        ],
        "bonne": 0,
-       "explication": "$20 \\times \\frac12 \\times \\frac45 = 8$."
+       "explication": "Les nombres premiers qui divisent $20$ sont $2$ et $5$, donc $\\varphi(20) = 20 \\times \\left(1 - \\frac12\\right)\\left(1 - \\frac15\\right) = 20 \\times \\frac12 \\times \\frac45 = 8$."
       },
       {
        "type": "vf",
@@ -366,12 +366,12 @@
       {
        "k": "met",
        "titre": "Réduire une grande puissance",
-       "t": "Pour $a^k \\bmod n$ avec $a \\wedge n = 1$ : écris $k = q\\varphi(n) + s$, alors $a^k \\equiv a^s$. Exemple : $3^{2027} \\bmod 7$ : $\\varphi(7) = 6$ et $2027 = 6 \\times 337 + 5$, donc $3^{2027} \\equiv 3^5 = 243 \\equiv 5 \\pmod 7$."
+       "t": "On cherche le reste de $a^k$ modulo $n$, avec $a \\wedge n = 1$. On divise l'exposant par $\\varphi(n)$ : $k = q\\varphi(n) + s$. Alors $a^k = \\left(a^{\\varphi(n)}\\right)^qa^s \\equiv a^s \\pmod n$. Par exemple, pour $3^{2027}$ modulo $7$ : $\\varphi(7) = 6$ et $2027 = 6 \\times 337 + 5$, donc $3^{2027} \\equiv 3^5 = 243 \\equiv 5 \\pmod 7$."
       },
       {
        "k": "thm",
        "titre": "Théorème de Wilson",
-       "t": "Pour $p \\ge 2$ : $p$ est premier $\\iff (p - 1)! \\equiv -1 \\pmod p$. Idée : dans le corps $\\mathbb Z/p\\mathbb Z$, chaque élément se simplifie avec son inverse, sauf $1$ et $-1$, qui sont leur propre inverse."
+       "t": "Pour $p \\ge 2$ : $p$ est premier $\\iff (p - 1)! \\equiv -1 \\pmod p$. Idée : dans le corps $\\mathbb Z/p\\mathbb Z$, chaque élément se simplifie avec son inverse, sauf $1$ et $-1$, qui sont leur propre inverse. Il reste donc le produit $1 \\times (-1) = -1$."
       }
      ],
      "quiz": [
@@ -397,7 +397,7 @@
        "type": "vf",
        "enonce": "$a^{\\varphi(n)} \\equiv 1 \\pmod n$ pour tout entier $a$.",
        "reponse": false,
-       "explication": "Il faut $a \\wedge n = 1$. Avec $a = 2$ et $n = 4$ : $2^2 \\equiv 0 \\pmod 4$."
+       "explication": "Il faut que $a \\wedge n = 1$. Par exemple, pour $a = 2$ et $n = 4$, $\\varphi(4) = 2$ mais $2^2 \\equiv 0 \\pmod 4$."
       }
      ]
     }

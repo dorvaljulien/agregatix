@@ -11,7 +11,11 @@ export default chapitre(
       thm(r`Règles de calcul`, r`- $P(\overline A) = 1 - P(A)$.
 - $P(A \cup B) = P(A) + P(B) - P(A \cap B)$.
 - **Continuité** : si $(A_n)$ est croissante, $P\left(\bigcup A_n\right) = \lim P(A_n)$ ; si elle est décroissante, $P\left(\bigcap A_n\right) = \lim P(A_n)$.`),
-      met(r`Traduire`, r`« Au moins un » : passe au **complémentaire** « aucun ». « Tous » : une intersection. « L'un des » : une réunion. « Jamais » : une intersection infinie, dont la probabilité est une limite.`),
+      met(r`Traduire`, r`Certains mots de l'énoncé se traduisent toujours de la même façon :
+- « au moins un » invite à passer au **complémentaire**, « aucun » ;
+- « tous » correspond à une intersection ;
+- « l'un des » correspond à une réunion ;
+- « jamais » correspond à une intersection infinie, dont la probabilité est une limite.`),
       ex(r`On lance un dé équilibré indéfiniment. Soit $A_n$ : « aucun $6$ lors des $n$ premiers lancers ». $P(A_n) = \left(\frac56\right)^n$. Les $A_n$ décroissent, donc $P(\text{jamais de }6) = \lim\left(\frac56\right)^n = 0$. L'événement n'est pas vide, mais il est **négligeable**.`),
     ], [
       qcm(r`On lance $4$ fois un dé équilibré. La probabilité d'obtenir au moins un $6$ est :`, [r`$1 - \left(\frac56\right)^4$`, r`$\frac46$`, r`$\left(\frac16\right)^4$`, r`$1 - \left(\frac16\right)^4$`], r`Le contraire est « aucun $6$ », de probabilité $\left(\frac56\right)^4$. Cela fait environ $0{,}52$.`),
@@ -46,10 +50,10 @@ export default chapitre(
     r`Reconnaître les lois usuelles, et calculer une espérance et une variance sans se perdre.`,
     etape(r`Reconnaître une loi`, [
       p(r`Une variable aléatoire est un nombre qui dépend du hasard. Sa loi donne les valeurs possibles et leurs probabilités. Reconnaître une loi usuelle évite tout le calcul.`),
-      thm(r`Les lois à connaître`, r`- **Bernoulli** $\mathcal B(p)$ : un succès ou un échec. Espérance $p$, variance $p(1 - p)$.
-- **Binomiale** $\mathcal B(n, p)$ : nombre de succès en $n$ épreuves indépendantes. $P(X = k) = \binom nkp^k(1 - p)^{n-k}$, espérance $np$, variance $np(1 - p)$.
-- **Géométrique** $\mathcal G(p)$ : rang du premier succès. $P(X = k) = (1 - p)^{k-1}p$ pour $k \ge 1$, espérance $\frac1p$, variance $\frac{1 - p}{p^2}$.
-- **Poisson** $\mathcal P(\lambda)$ : événements rares. $P(X = k) = e^{-\lambda}\frac{\lambda^k}{k!}$, espérance $\lambda$, variance $\lambda$.`),
+      thm(r`Les lois à connaître`, r`- La loi de **Bernoulli** $\mathcal B(p)$ décrit une épreuve à deux issues : $X$ vaut $1$ en cas de succès et $0$ sinon. Son espérance est $p$ et sa variance $p(1 - p)$.
+- La loi **binomiale** $\mathcal B(n, p)$ compte les succès en $n$ épreuves indépendantes : $P(X = k) = \binom nkp^k(1 - p)^{n-k}$. Son espérance est $np$ et sa variance $np(1 - p)$.
+- La loi **géométrique** $\mathcal G(p)$ donne le rang du premier succès : $P(X = k) = (1 - p)^{k-1}p$ pour $k \ge 1$. Son espérance est $\frac1p$ et sa variance $\frac{1 - p}{p^2}$.
+- La loi de **Poisson** $\mathcal P(\lambda)$ compte des événements rares : $P(X = k) = e^{-\lambda}\frac{\lambda^k}{k!}$. Son espérance et sa variance valent toutes deux $\lambda$.`),
       met(r`Rédiger une loi binomiale`, r`« On répète $n$ fois, de façon **indépendante**, une épreuve de Bernoulli dont le succès a pour probabilité $p$. $X$ compte les succès, donc $X$ suit la loi $\mathcal B(n, p)$. » Les trois informations sont attendues.`),
       thm(r`De la binomiale à la loi de Poisson`, r`Si $np_n \to \lambda > 0$ et $X_n \sim \mathcal B(n, p_n)$, alors pour tout $k$, $P(X_n = k) \to e^{-\lambda}\dfrac{\lambda^k}{k!}$.`),
     ], [
@@ -61,7 +65,7 @@ export default chapitre(
       def(r`Espérance`, r`$E(X) = \displaystyle\sum_xx\,P(X = x)$, si cette série converge **absolument**. C'est la moyenne des valeurs, pondérée par leurs probabilités.`),
       thm(r`Transfert et linéarité`, r`- **Transfert** : $E(g(X)) = \displaystyle\sum_xg(x)P(X = x)$, sans calculer la loi de $g(X)$.
 - **Linéarité** : $E(aX + bY) = aE(X) + bE(Y)$, **même si $X$ et $Y$ ne sont pas indépendantes**.`),
-      met(r`La technique des indicatrices`, r`Pour compter des objets, écris $X = X_1 + \dots + X_n$ où $X_i$ vaut $1$ si le $i$-ème objet convient, $0$ sinon. Alors $E(X) = \displaystyle\sum P(X_i = 1)$. Pas besoin de la loi de $X$.`),
+      met(r`La technique des indicatrices`, r`Pour compter des objets, écris $X = X_1 + \dots + X_n$ où $X_i$ vaut $1$ si le $i$-ème objet convient, $0$ sinon. Alors $E(X) = \displaystyle\sum P(X_i = 1)$. On n'a pas besoin de connaître la loi de $X$.`),
       ex(r`$n$ personnes reprennent au hasard un chapeau parmi leurs $n$ chapeaux. $X_i = 1$ si la $i$-ème retrouve le sien : $P(X_i = 1) = \frac1n$. Donc $E(X) = n \times \frac1n = 1$, quel que soit $n$.`),
       thm(r`Pour une variable à valeurs dans $\mathbb N$`, r`$E(X) = \displaystyle\sum_{n=1}^{+\infty}P(X \ge n)$, que cette somme soit finie ou non.`),
     ], [
@@ -87,11 +91,11 @@ export default chapitre(
     r`Utiliser Markov et Tchebychev, calculer avec une densité et énoncer la loi des grands nombres et le théorème central limite.`,
     etape(r`Des inégalités à la loi des grands nombres`, [
       p(r`Si une moyenne est petite, une variable positive ne peut pas être souvent grande. Cette idée presque évidente suffit à démontrer la loi des grands nombres.`),
-      thm(r`Inégalité de Markov`, r`Si $X \ge 0$ et $a > 0$ : $P(X \ge a) \le \dfrac{E(X)}a$. Preuve : $X \ge a\,\mathbb 1_{\{X \ge a\}}$, puis on prend l'espérance.`),
+      thm(r`Inégalité de Markov`, r`Si $X \ge 0$ et $a > 0$ : $P(X \ge a) \le \dfrac{E(X)}a$. Pour le prouver, on remarque que $X \ge a\,\mathbf 1_{\{X \ge a\}}$, puis on prend l'espérance des deux membres.`),
       thm(r`Inégalité de Bienaymé-Tchebychev`, r`Si $X$ a une variance et $\varepsilon > 0$ : $P\big(|X - E(X)| \ge \varepsilon\big) \le \dfrac{V(X)}{\varepsilon^2}$. C'est Markov appliqué à $(X - E(X))^2$.`),
       labo('grands-nombres'),
       thm(r`Loi faible des grands nombres`, r`Soient $(X_i)$ des variables indépendantes de même loi, d'espérance $m$ et de variance $\sigma^2$, et $M_n = \frac1n(X_1 + \dots + X_n)$. Pour tout $\varepsilon > 0$ : $$P(|M_n - m| \ge \varepsilon) \le \frac{\sigma^2}{n\varepsilon^2} \to 0.$$`),
-      p(r`La preuve tient en deux lignes : $E(M_n) = m$ et, par indépendance, $V(M_n) = \frac{\sigma^2}n$. On applique Tchebychev. À savoir refaire.`),
+      p(r`La preuve tient en deux lignes : $E(M_n) = m$ et, par indépendance, $V(M_n) = \frac{\sigma^2}n$. On applique ensuite l'inégalité de Bienaymé-Tchebychev. Cette preuve est à savoir refaire.`),
     ], [
       qcm(r`$X \ge 0$ et $E(X) = 2$. Markov donne $P(X \ge 10) \le$`, [r`$\frac15$`, r`$\frac12$`, r`$5$`, r`$\frac1{50}$`], r`$\frac2{10} = \frac15$.`),
       vf(r`Après dix « pile » de suite avec une pièce équilibrée, « face » est plus probable au lancer suivant.`, false, r`Les lancers sont indépendants. La loi des grands nombres ne compense pas les écarts, elle les dilue dans un grand nombre de lancers.`),
@@ -99,9 +103,9 @@ export default chapitre(
     ]),
     etape(r`Variables à densité`, [
       def(r`Densité`, r`$X$ a pour densité $f$, positive et d'intégrale $1$ sur $\mathbb R$, si $P(a \le X \le b) = \displaystyle\int_a^bf(t)\,\mathrm dt$. La **fonction de répartition** est $F(x) = P(X \le x) = \displaystyle\int_{-\infty}^xf$. On a $E(X) = \displaystyle\int_{-\infty}^{+\infty}tf(t)\,\mathrm dt$, si l'intégrale converge absolument.`),
-      thm(r`Lois à connaître`, r`- **Uniforme** sur $[a, b]$ : densité $\frac1{b - a}$, espérance $\frac{a + b}2$, variance $\frac{(b - a)^2}{12}$.
-- **Exponentielle** $\mathcal E(\lambda)$ : densité $\lambda e^{-\lambda t}$ sur $[0, +\infty[$, $P(X > t) = e^{-\lambda t}$, espérance $\frac1\lambda$, variance $\frac1{\lambda^2}$. Elle est **sans mémoire**.
-- **Normale** $\mathcal N(m, \sigma^2)$ : densité $\dfrac1{\sigma\sqrt{2\pi}}e^{-\frac{(t - m)^2}{2\sigma^2}}$.`),
+      thm(r`Lois à connaître`, r`- La loi **uniforme** sur $[a, b]$ a pour densité $\frac1{b - a}$ sur cet intervalle. Son espérance est $\frac{a + b}2$ et sa variance $\frac{(b - a)^2}{12}$.
+- La loi **exponentielle** $\mathcal E(\lambda)$ a pour densité $\lambda e^{-\lambda t}$ sur $[0, +\infty[$, et $P(X > t) = e^{-\lambda t}$ pour $t \ge 0$. Son espérance est $\frac1\lambda$ et sa variance $\frac1{\lambda^2}$. Elle est **sans mémoire** : $P(X > s + t \mid X > s) = P(X > t)$.
+- La loi **normale** $\mathcal N(m, \sigma^2)$ a pour densité $\dfrac1{\sigma\sqrt{2\pi}}e^{-\frac{(t - m)^2}{2\sigma^2}}$. Son espérance est $m$ et sa variance $\sigma^2$.`),
       met(r`Trouver la loi de $Y = g(X)$`, r`Passe **toujours** par la fonction de répartition : écris $P(Y \le y)$, ramène-toi à $X$, puis dérive. Pour un maximum : $P(\max(X_1, \dots, X_n) \le x) = F(x)^n$ si les $X_i$ sont indépendantes de même loi. Pour un minimum : passe par $P(\min > x) = (1 - F(x))^n$.`),
       ex(r`$U$ uniforme sur $]0, 1[$ et $Y = -\ln U$. Pour $y \ge 0$ : $P(Y > y) = P(U < e^{-y}) = e^{-y}$. Donc $Y$ suit $\mathcal E(1)$. C'est ainsi qu'un ordinateur simule une loi exponentielle.`),
     ], [

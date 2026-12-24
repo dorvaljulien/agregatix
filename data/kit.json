@@ -42,23 +42,23 @@
    "id": "kit-alg-1",
    "th": "alg",
    "quand": "Montrer qu'un endomorphisme $u$ d'un espace de dimension finie est bijectif",
-   "pense": "Le théorème du rang : il suffit de montrer $\\ker u = \\{0\\}$.",
-   "ecris": "Soit $x \\in \\ker u$. […] Donc $x = 0$ et $u$ est injectif. Comme $E$ est de dimension finie, $u$ est bijectif.",
-   "piege": "Faux en dimension infinie : la dérivation sur $\\mathbb R[X]$ est surjective et non injective."
+   "pense": "Grâce au théorème du rang, il suffit de montrer que $\\ker u = \\{0\\}$.",
+   "ecris": "Soit $x \\in \\ker u$. (Ici, tu démontres que $x$ est nul.) Donc $\\ker u = \\{0\\}$ et $u$ est injectif. Comme $E$ est de dimension finie, $u$ est bijectif.",
+   "piege": "Ce raisonnement est faux en dimension infinie : $P \\mapsto XP$ est injective sur $\\mathbb R[X]$, mais pas surjective, car le polynôme constant $1$ n'est pas atteint."
   },
   {
    "id": "kit-alg-2",
    "th": "alg",
    "quand": "Montrer que $E = F \\oplus G$",
-   "pense": "En dimension finie : $F \\cap G = \\{0\\}$ et $\\dim F + \\dim G = \\dim E$. Sinon, analyse et synthèse.",
-   "ecris": "Soit $x \\in F \\cap G$. […] Donc $x = 0$. De plus $\\dim F + \\dim G = \\dim E$, donc $E = F \\oplus G$.",
-   "piege": "L'égalité des dimensions seule ne suffit pas."
+   "pense": "En dimension finie, il suffit de montrer que $F \\cap G = \\{0\\}$ et que $\\dim F + \\dim G = \\dim E$. Sinon, on raisonne par analyse et synthèse : on cherche ce que doivent être les deux morceaux d'un vecteur, puis on vérifie qu'ils conviennent.",
+   "ecris": "Soit $x \\in F \\cap G$. (Ici, tu démontres que $x$ est nul.) Donc $F \\cap G = \\{0\\}$. De plus $\\dim F + \\dim G = \\dim E$, donc $E = F \\oplus G$.",
+   "piege": "L'égalité des dimensions ne suffit pas à elle seule : dans le plan, deux fois la même droite donne bien $1 + 1 = 2$."
   },
   {
    "id": "kit-alg-3",
    "th": "alg",
    "quand": "Montrer que $\\mathrm{Im}\\,v \\subset \\ker u$, ou l'inverse",
-   "pense": "Traduire par une composée : $\\mathrm{Im}\\,v \\subset \\ker u \\iff u \\circ v = 0$.",
+   "pense": "Je traduis l'inclusion par une composée : $\\mathrm{Im}\\,v \\subset \\ker u \\iff u \\circ v = 0$.",
    "ecris": "Soit $y \\in \\mathrm{Im}\\,v$. Il existe $x$ tel que $y = v(x)$, donc $u(y) = u(v(x)) = 0$.",
    "piege": "$u \\circ v = 0$ n'entraîne ni $u = 0$ ni $v = 0$."
   },
@@ -66,44 +66,44 @@
    "id": "kit-alg-4",
    "th": "alg",
    "quand": "Montrer que deux sous-espaces de dimension finie sont égaux",
-   "pense": "Une inclusion et l'égalité des dimensions.",
+   "pense": "Il suffit de prouver une inclusion et l'égalité des dimensions.",
    "ecris": "On a $F \\subset G$ et $\\dim F = \\dim G$ (finie), donc $F = G$."
   },
   {
    "id": "kit-alg-5",
    "th": "alg",
    "quand": "Une famille de vecteurs dont il faut montrer qu'elle est libre",
-   "pense": "Une combinaison nulle, puis une application bien choisie : évaluer en un point, dériver, appliquer $u$, comparer les degrés ou les limites.",
+   "pense": "J'écris une combinaison linéaire nulle, puis je la transforme pour isoler un coefficient : évaluer en un point, dériver, appliquer $u$, comparer les degrés ou les limites.",
    "ecris": "Soient $\\lambda_1, \\dots, \\lambda_n$ des scalaires tels que $\\sum\\lambda_ix_i = 0$. Montrons qu'ils sont tous nuls."
   },
   {
    "id": "kit-alg-6",
    "th": "alg",
    "quand": "Un polynôme $P$ de degré au plus $n$ connu par ses valeurs en $n + 1$ points distincts",
-   "pense": "Interpolation de Lagrange : $P \\mapsto (P(x_0), \\dots, P(x_n))$ est un isomorphisme.",
+   "pense": "C'est l'interpolation de Lagrange : l'application $P \\mapsto (P(x_0), \\dots, P(x_n))$ est un isomorphisme.",
    "ecris": "Cette application linéaire est injective, car un polynôme non nul de degré au plus $n$ a au plus $n$ racines. Les dimensions sont égales : elle est bijective."
   },
   {
    "id": "kit-red-1",
    "th": "red",
    "quand": "Une relation du type $A^2 = A$, $A^2 = I$, $A^3 = A$, $A^m = I$",
-   "pense": "C'est un polynôme annulateur. Factorise-le et regarde si les racines sont simples.",
+   "pense": "Cette relation donne un polynôme annulateur. Je le factorise et je regarde si ses racines sont simples.",
    "ecris": "Le polynôme $P = \\dots$ annule $A$ et il est scindé à racines simples, donc $A$ est diagonalisable.",
-   "piege": "$X^m - 1$ est scindé sur $\\mathbb C$, pas sur $\\mathbb R$ en général."
+   "piege": "$X^m - 1$ est scindé sur $\\mathbb C$, mais il ne l'est pas sur $\\mathbb R$ dès que $m \\ge 3$."
   },
   {
    "id": "kit-red-2",
    "th": "red",
    "quand": "Montrer qu'une matrice **symétrique réelle** est diagonalisable",
-   "pense": "Théorème spectral, rien à calculer.",
+   "pense": "Le théorème spectral suffit : il n'y a rien à calculer.",
    "ecris": "$A$ est symétrique à coefficients réels, donc diagonalisable dans une base orthonormée d'après le théorème spectral.",
-   "piege": "Faux pour une matrice symétrique complexe : $\\begin{pmatrix} 1 & i \\\\ i & -1 \\end{pmatrix}$ est nilpotente non nulle."
+   "piege": "C'est faux pour une matrice symétrique complexe : $\\begin{pmatrix} 1 & i \\\\ i & -1 \\end{pmatrix}$ est nilpotente non nulle."
   },
   {
    "id": "kit-red-3",
    "th": "red",
    "quand": "Une matrice $n \\times n$ avec $n$ valeurs propres distinctes",
-   "pense": "Diagonalisable, et chaque sous-espace propre est une droite.",
+   "pense": "La matrice est diagonalisable, et chaque sous-espace propre est une droite.",
    "ecris": "$\\chi_A$ est scindé à racines simples, donc $A$ est diagonalisable et ses sous-espaces propres sont de dimension $1$.",
    "piege": "C'est une condition suffisante, pas nécessaire : $I_n$ est diagonalisable."
   },
@@ -111,29 +111,29 @@
    "id": "kit-red-4",
    "th": "red",
    "quand": "Une seule valeur propre $\\lambda$ et une question de diagonalisabilité",
-   "pense": "Diagonalisable avec une seule valeur propre $\\iff A = \\lambda I$.",
+   "pense": "Une matrice qui n'a qu'une valeur propre $\\lambda$ est diagonalisable si et seulement si elle est égale à $\\lambda I_n$.",
    "ecris": "Si $A$ était diagonalisable, elle serait semblable à $\\lambda I_n$, donc égale à $\\lambda I_n$, ce qui n'est pas le cas."
   },
   {
    "id": "kit-red-5",
    "th": "red",
    "quand": "$u \\circ v = v \\circ u$",
-   "pense": "Chaque sous-espace propre de $u$ est stable par $v$ (de même noyaux et images).",
+   "pense": "Chaque sous-espace propre de $u$ est stable par $v$. Le noyau et l'image de $u$ le sont aussi.",
    "ecris": "Soit $x \\in E_\\lambda(u)$. Alors $u(v(x)) = v(u(x)) = \\lambda v(x)$, donc $v(x) \\in E_\\lambda(u)$."
   },
   {
    "id": "kit-red-6",
    "th": "red",
    "quand": "Calculer $A^k$",
-   "pense": "Selon le cas : diagonaliser, diviser $X^k$ par un polynôme annulateur, ou binôme si $A = \\lambda I + N$ avec $N$ nilpotente.",
+   "pense": "Trois méthodes selon le cas : diagonaliser $A$ ; diviser $X^k$ par un polynôme annulateur $P$ ; ou appliquer la formule du binôme si $A = \\lambda I_n + N$ avec $N$ nilpotente.",
    "ecris": "La division euclidienne donne $X^k = PQ_k + R_k$ avec $\\deg R_k < \\deg P$, donc $A^k = R_k(A)$.",
-   "piege": "Le binôme exige que les deux matrices commutent."
+   "piege": "La formule du binôme exige que les deux matrices commutent."
   },
   {
    "id": "kit-euc-1",
    "th": "euc",
    "quand": "Minimiser $\\int(f - at - b)^2$ ou une somme de carrés",
-   "pense": "Distance à un sous-espace de dimension finie : projection orthogonale.",
+   "pense": "C'est le carré d'une distance à un sous-espace de dimension finie : on la calcule avec une projection orthogonale.",
    "ecris": "C'est $d(f, F)^2$, avec $F$ de dimension finie. Le minimum est atteint en l'unique $g \\in F$ tel que $f - g \\perp F$.",
    "piege": "Vérifie que l'expression vient bien d'un produit scalaire."
   },
@@ -141,37 +141,37 @@
    "id": "kit-euc-2",
    "th": "euc",
    "quand": "Montrer que $\\langle f, g\\rangle = \\int_a^bfg$ est défini",
-   "pense": "Fonction continue, positive, d'intégrale nulle sur un segment.",
+   "pense": "Une fonction continue et positive, d'intégrale nulle sur un segment, est nulle partout sur ce segment.",
    "ecris": "$f^2$ est continue, positive et d'intégrale nulle sur $[a, b]$ avec $a < b$, donc $f^2 = 0$, donc $f = 0$."
   },
   {
    "id": "kit-euc-3",
    "th": "euc",
    "quand": "Une inégalité entre un produit et deux carrés, avec une somme ou une intégrale",
-   "pense": "Cauchy-Schwarz : choisis le produit scalaire et les deux vecteurs. Souvent, l'un est la constante $1$.",
+   "pense": "C'est l'inégalité de Cauchy-Schwarz. Reste à choisir le produit scalaire et les deux vecteurs ; souvent, l'un des deux est constant, égal à $1$.",
    "ecris": "D'après l'inégalité de Cauchy-Schwarz, $\\left(\\sum a_kb_k\\right)^2 \\le \\sum a_k^2\\sum b_k^2$, avec égalité si et seulement si les vecteurs sont colinéaires."
   },
   {
    "id": "kit-euc-4",
    "th": "euc",
    "quand": "Montrer qu'une matrice symétrique est (définie) positive",
-   "pense": "Calcule $X^{\\mathsf T}AX$ et cherche une somme de carrés. Sinon, signe des valeurs propres.",
-   "ecris": "Pour toute colonne $X$, $X^{\\mathsf T}M^{\\mathsf T}MX = \\|MX\\|^2 \\ge 0$.",
-   "piege": "Des coefficients diagonaux positifs ne suffisent pas."
+   "pense": "Je calcule $X^{\\mathsf T}AX$ et je cherche une somme de carrés. Sinon, j'étudie le signe des valeurs propres.",
+   "ecris": "$A$ est symétrique et s'écrit $A = M^{\\mathsf T}M$. Pour toute colonne $X$, $X^{\\mathsf T}AX = (MX)^{\\mathsf T}(MX) = \\|MX\\|^2 \\ge 0$, donc $A$ est positive.",
+   "piege": "Avoir des coefficients diagonaux positifs ne suffit pas : $\\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$ a pour valeurs propres $3$ et $-1$."
   },
   {
    "id": "kit-euc-5",
    "th": "euc",
    "quand": "Montrer qu'une matrice $O$ est orthogonale",
-   "pense": "Vérifie $O^{\\mathsf T}O = I_n$, ou que les colonnes forment une base orthonormée.",
+   "pense": "Je vérifie que $O^{\\mathsf T}O = I_n$, ou que les colonnes forment une base orthonormée.",
    "ecris": "$O$ est carrée et $O^{\\mathsf T}O = I_n$, donc $O \\in O_n(\\mathbb R)$.",
-   "piege": "$\\det O = \\pm1$ est nécessaire, pas suffisant."
+   "piege": "La condition $\\det O = \\pm1$ est nécessaire, mais elle ne suffit pas."
   },
   {
    "id": "kit-ari-1",
    "th": "ari",
    "quand": "Montrer que deux entiers (ou polynômes) sont premiers entre eux",
-   "pense": "Trouve une relation de Bézout $au + bv = 1$, ou un diviseur premier commun, et cherche l'absurdité.",
+   "pense": "Je cherche une relation de Bézout $au + bv = 1$. Sinon, je suppose qu'ils ont un diviseur premier commun et j'aboutis à une contradiction.",
    "ecris": "On a $au + bv = 1$, donc d'après le théorème de Bézout, $a \\wedge b = 1$.",
    "piege": "$au + bv = d$ prouve seulement que $a \\wedge b$ divise $d$."
   },
@@ -179,30 +179,30 @@
    "id": "kit-ari-2",
    "th": "ari",
    "quand": "$a$ divise $bc$ et $a \\wedge b = 1$",
-   "pense": "Lemme de Gauss.",
+   "pense": "C'est exactement la situation du lemme de Gauss.",
    "ecris": "$a$ divise $bc$ et $a$ est premier avec $b$, donc $a$ divise $c$ d'après le lemme de Gauss."
   },
   {
    "id": "kit-ari-3",
    "th": "ari",
    "quand": "Une grande puissance modulo $n$",
-   "pense": "Euler ou Fermat, puis division euclidienne de l'exposant.",
-   "ecris": "$a \\wedge n = 1$, donc $a^{\\varphi(n)} \\equiv 1 \\pmod n$. On écrit $k = q\\varphi(n) + s$ : $a^k \\equiv a^s$.",
+   "pense": "J'applique le théorème d'Euler (ou de Fermat si $n$ est premier), puis je divise l'exposant par $\\varphi(n)$.",
+   "ecris": "$a \\wedge n = 1$, donc $a^{\\varphi(n)} \\equiv 1 \\pmod n$. On effectue la division euclidienne $k = q\\varphi(n) + s$. Alors $a^k = \\left(a^{\\varphi(n)}\\right)^q a^s \\equiv a^s \\pmod n$.",
    "piege": "Vérifie $a \\wedge n = 1$ avant d'appliquer Euler."
   },
   {
    "id": "kit-ari-4",
    "th": "ari",
    "quand": "L'ordre d'un élément $x$ dans un groupe",
-   "pense": "$x^k = e \\iff \\mathrm{ord}(x) \\mid k$. Pour montrer que l'ordre est $m$ : $x^m = e$ et $x^{m/p} \\neq e$ pour chaque premier $p \\mid m$.",
-   "ecris": "$x^m = e$, donc l'ordre de $x$ divise $m$. De plus […], donc il est exactement $m$.",
+   "pense": "$x^k = e \\iff \\mathrm{ord}(x) \\mid k$. Pour montrer que l'ordre est exactement $m$, je vérifie que $x^m = e$ et que $x^{m/p} \\neq e$ pour chaque premier $p \\mid m$.",
+   "ecris": "$x^m = e$, donc l'ordre de $x$ divise $m$. De plus $x^{m/p} \\neq e$ pour tout diviseur premier $p$ de $m$, donc cet ordre est exactement $m$.",
    "piege": "$x^m = e$ ne prouve pas que l'ordre est $m$."
   },
   {
    "id": "kit-ari-5",
    "th": "ari",
    "quand": "Un groupe fini et le cardinal d'un sous-groupe ou l'ordre d'un élément",
-   "pense": "Théorème de Lagrange : il divise l'ordre du groupe.",
+   "pense": "D'après le théorème de Lagrange, ce cardinal ou cet ordre divise le cardinal du groupe.",
    "ecris": "D'après le théorème de Lagrange, l'ordre de $x$ divise $|G|$, donc $x^{|G|} = e$.",
    "piege": "Un diviseur de $|G|$ n'est pas toujours l'ordre d'un sous-groupe : $A_4$ n'a pas de sous-groupe d'ordre $6$."
   },
@@ -210,14 +210,14 @@
    "id": "kit-ari-6",
    "th": "ari",
    "quand": "Montrer qu'un morphisme de groupes $f$ est injectif",
-   "pense": "$\\ker f = \\{e\\}$.",
-   "ecris": "Soit $x \\in \\ker f$. […] Donc $x = e$, et $f$ est injectif."
+   "pense": "Il suffit de montrer que son noyau est réduit à l'élément neutre : $\\ker f = \\{e\\}$.",
+   "ecris": "Soit $x \\in \\ker f$, c'est-à-dire $f(x) = e$. (Ici, tu démontres que $x$ est le neutre.) Donc $\\ker f = \\{e\\}$ et $f$ est injectif."
   },
   {
    "id": "kit-ari-7",
    "th": "ari",
    "quand": "Un polynôme qui s'annule en une infinité de points",
-   "pense": "Il est nul.",
+   "pense": "Ce polynôme est nul, car un polynôme non nul a un nombre fini de racines.",
    "ecris": "$P - Q$ a une infinité de racines, donc $P - Q = 0$.",
    "piege": "Une **fonction** peut avoir une infinité de zéros sans être nulle : précise que c'est un polynôme."
   },
@@ -225,22 +225,22 @@
    "id": "kit-ari-8",
    "th": "ari",
    "quand": "Montrer que $a$ est racine d'ordre $m$ de $P$",
-   "pense": "$P(a) = P'(a) = \\dots = P^{(m-1)}(a) = 0$ et $P^{(m)}(a) \\neq 0$ (sur $\\mathbb R$ ou $\\mathbb C$).",
-   "ecris": "On a $P^{(k)}(a) = 0$ pour $k < m$ et $P^{(m)}(a) \\neq 0$ : $a$ est racine d'ordre exactement $m$."
+   "pense": "Sur $\\mathbb R$ ou $\\mathbb C$, je calcule les dérivées successives en $a$ : les $m$ premières valeurs, de $P(a)$ à $P^{(m-1)}(a)$, doivent être nulles, et $P^{(m)}(a)$ ne doit pas l'être.",
+   "ecris": "On a $P^{(k)}(a) = 0$ pour tout $k \\in \\{0, \\dots, m - 1\\}$ et $P^{(m)}(a) \\neq 0$ : $a$ est racine d'ordre exactement $m$."
   },
   {
    "id": "kit-sui-1",
    "th": "sui",
    "quand": "$u_{n+1} = f(u_n)$",
-   "pense": "Intervalle stable, monotonie, borne, puis point fixe par continuité.",
-   "ecris": "$f(I) \\subset I$ et $u_0 \\in I$, donc $u_n \\in I$ pour tout $n$ […]. $f$ étant continue, la limite vérifie $f(\\ell) = \\ell$.",
-   "piege": "$f$ croissante ne donne pas $(u_n)$ croissante : c'est le signe de $u_1 - u_0$ qui décide."
+   "pense": "Dans l'ordre : je trouve un intervalle fermé $I$ stable par $f$, j'étudie la monotonie de la suite, je vérifie qu'elle est bornée, puis je cherche la limite parmi les points fixes de $f$.",
+   "ecris": "$f(I) \\subset I$ et $u_0 \\in I$, donc par récurrence $u_n \\in I$ pour tout $n$. La suite est monotone et bornée, donc elle converge vers un réel $\\ell \\in I$, car $I$ est fermé. Comme $f$ est continue, $f(\\ell) = \\ell$.",
+   "piege": "Même si $f$ est croissante, la suite $(u_n)$ peut être décroissante : c'est le signe de $u_1 - u_0$ qui décide."
   },
   {
    "id": "kit-sui-2",
    "th": "sui",
    "quand": "Une série à termes positifs",
-   "pense": "Cherche un équivalent ou une majoration, puis compare à $\\frac1{n^\\alpha}$ ou à une série géométrique.",
+   "pense": "Je cherche un équivalent ou une majoration du terme général, puis je compare à $\\frac1{n^\\alpha}$ ou à une série géométrique.",
    "ecris": "$u_n \\sim \\frac C{n^\\alpha}$ avec $C > 0$, et les termes sont positifs, donc $\\sum u_n$ converge si et seulement si $\\alpha > 1$.",
    "piege": "La comparaison par équivalents exige un signe constant à partir d'un certain rang."
   },
@@ -248,128 +248,128 @@
    "id": "kit-sui-3",
    "th": "sui",
    "quand": "Une série dont les termes changent de signe",
-   "pense": "D'abord la convergence absolue. Sinon, critère des séries alternées, ou développement asymptotique.",
+   "pense": "Je teste d'abord la convergence absolue. Si elle échoue, j'essaie le critère des séries alternées, ou un développement asymptotique du terme général.",
    "ecris": "La suite $(a_n)$ est positive, décroissante et tend vers $0$, donc $\\sum(-1)^na_n$ converge d'après le critère des séries alternées.",
-   "piege": "Le critère exige la décroissance. $a_n \\to 0$ seul ne suffit pas."
+   "piege": "Le critère exige aussi que $(a_n)$ soit décroissante : il ne suffit pas que $a_n \\to 0$."
   },
   {
    "id": "kit-sui-4",
    "th": "sui",
    "quand": "Un équivalent d'une somme $\\sum_{k \\le n}f(k)$ avec $f$ monotone",
-   "pense": "Comparaison série-intégrale.",
-   "ecris": "$f$ est décroissante, donc $\\int_k^{k+1}f \\le f(k) \\le \\int_{k-1}^kf$. On somme."
+   "pense": "Je compare la somme à une intégrale de $f$, en encadrant $f$ sur chaque intervalle $[k, k + 1]$.",
+   "ecris": "$f$ est décroissante, donc $\\int_k^{k+1}f \\le f(k) \\le \\int_{k-1}^kf$ pour tout $k \\ge 2$. En sommant ces encadrements, on encadre $\\sum_{k \\le n}f(k)$ entre deux intégrales de $f$."
   },
   {
    "id": "kit-sui-5",
    "th": "sui",
    "quand": "Un terme avec $n!$, $a^n$ ou des quotients",
-   "pense": "Règle de d'Alembert.",
+   "pense": "La règle de d'Alembert convient bien, car le quotient $\\frac{u_{n+1}}{u_n}$ se simplifie.",
    "ecris": "$u_n > 0$ et $\\frac{u_{n+1}}{u_n} \\to \\ell$. Si $\\ell < 1$, la série converge ; si $\\ell > 1$, elle diverge grossièrement.",
-   "piege": "Si $\\ell = 1$, la règle ne dit rien."
+   "piege": "Si $\\ell = 1$, la règle ne permet pas de conclure."
   },
   {
    "id": "kit-sui-6",
    "th": "sui",
    "quand": "$u_{n+1} - u_n$ se calcule bien",
    "pense": "La suite $(u_n)$ et la série $\\sum(u_{n+1} - u_n)$ sont de même nature.",
-   "ecris": "$\\sum(u_{n+1} - u_n)$ converge, donc la suite $(u_n)$ converge, par télescopage."
+   "ecris": "La somme est télescopique : $\\sum_{k=0}^{n-1}(u_{k+1} - u_k) = u_n - u_0$. La série $\\sum(u_{n+1} - u_n)$ converge, donc la suite $(u_n)$ converge."
   },
   {
    "id": "kit-int-1",
    "th": "int",
    "quand": "$\\displaystyle\\lim_n\\int f_n$",
-   "pense": "Convergence dominée : limite simple, puis fonction dominante.",
-   "ecris": "Pour tout $n$ et tout $t$, $|f_n(t)| \\le \\varphi(t)$, où $\\varphi$ ne dépend pas de $n$ et est intégrable car […]. Par convergence dominée, […].",
-   "piege": "La borne doit être intégrable sur **tout** l'intervalle."
+   "pense": "J'applique le théorème de convergence dominée : je calcule la limite simple des $f_n$, puis je cherche une fonction intégrable qui les domine toutes.",
+   "ecris": "Pour tout $n$ et tout $t$, $|f_n(t)| \\le \\varphi(t)$, où $\\varphi$ ne dépend pas de $n$ et est intégrable (tu dis pourquoi). De plus, $(f_n)$ converge simplement vers $f$. D'après le théorème de convergence dominée, $\\int f_n \\to \\int f$.",
+   "piege": "La fonction $\\varphi$ doit être intégrable sur **tout** l'intervalle, pas seulement près d'une borne."
   },
   {
    "id": "kit-int-2",
    "th": "int",
    "quand": "Montrer qu'une fonction est intégrable sur $]a, b[$ ou $[a, +\\infty[$",
-   "pense": "Continuité, puis étude à **chaque** borne ouverte par équivalent ou domination.",
-   "ecris": "$f$ est continue sur $]0, +\\infty[$. En $0$ : […]. En $+\\infty$ : $t^2f(t) \\to 0$, donc $f(t) = o\\left(\\frac1{t^2}\\right)$ […].",
-   "piege": "En $0$, $\\frac1{t^\\alpha}$ est intégrable si $\\alpha < 1$ ; en $+\\infty$, si $\\alpha > 1$."
+   "pense": "Je vérifie que la fonction est continue, puis j'étudie **chaque** borne ouverte séparément, avec un équivalent ou une majoration.",
+   "ecris": "$f$ est continue sur $]0, +\\infty[$. En $0$, $f(t) \\sim \\frac C{\\sqrt t}$ et $\\frac12 < 1$, donc $f$ est intégrable sur $]0, 1]$. En $+\\infty$, $t^2f(t) \\to 0$, donc $f(t) = o\\left(\\frac1{t^2}\\right)$ et $f$ est intégrable sur $[1, +\\infty[$.",
+   "piege": "Les deux conditions sont inversées : $\\frac1{t^\\alpha}$ est intégrable au voisinage de $0$ si $\\alpha < 1$, et au voisinage de $+\\infty$ si $\\alpha > 1$."
   },
   {
    "id": "kit-int-3",
    "th": "int",
    "quand": "Dériver $F(x) = \\displaystyle\\int h(x, t)\\,\\mathrm dt$",
-   "pense": "Dérivation sous l'intégrale : on domine $\\frac{\\partial h}{\\partial x}$, sur tout segment ou sur $[a, +\\infty[$.",
-   "ecris": "Soit $a > 0$. Pour $x \\ge a$ et tout $t$, $\\left|\\frac{\\partial h}{\\partial x}(x, t)\\right| \\le \\varphi_a(t)$, intégrable et indépendante de $x$.",
-   "piege": "On domine la dérivée partielle, pas seulement $h$."
+   "pense": "J'applique le théorème de dérivation sous le signe intégrale. Il faut dominer $\\frac{\\partial h}{\\partial x}$, en général sur chaque segment ou sur chaque $[a, +\\infty[$ plutôt que sur l'intervalle entier.",
+   "ecris": "Soit $a > 0$. Pour $x \\ge a$ et tout $t$, $\\left|\\frac{\\partial h}{\\partial x}(x, t)\\right| \\le \\varphi_a(t)$, où $\\varphi_a$ est intégrable et ne dépend pas de $x$.",
+   "piege": "C'est la dérivée partielle qu'il faut dominer. Dominer $h$ ne suffit pas."
   },
   {
    "id": "kit-int-4",
    "th": "int",
    "quand": "Une intégrale $I_n$ avec une puissance $n$",
-   "pense": "Intégration par parties pour une relation de récurrence.",
-   "ecris": "Les fonctions $u$ et $v$ sont de classe $\\mathcal C^1$ sur $[a, b]$. Par intégration par parties, […].",
-   "piege": "Sur un intervalle non borné, travaille sur un segment, puis passe à la limite dans le crochet."
+   "pense": "Une intégration par parties donne souvent une relation entre $I_n$ et $I_{n-1}$ ou $I_{n-2}$.",
+   "ecris": "Les fonctions $u$ et $v$ sont de classe $\\mathcal C^1$ sur $[a, b]$. Par intégration par parties, $\\int_a^bu'v = [uv]_a^b - \\int_a^buv'$.",
+   "piege": "Sur un intervalle non borné, il faut d'abord intégrer sur un segment, puis passer à la limite dans chaque terme."
   },
   {
    "id": "kit-int-5",
    "th": "int",
    "quand": "$\\displaystyle\\int\\sum_nf_n = \\sum_n\\int f_n$",
-   "pense": "Théorème d'intégration terme à terme : $\\sum\\int|f_n|$ converge.",
+   "pense": "J'applique le théorème d'intégration terme à terme. L'hypothèse principale est la convergence de la série de nombres $\\sum\\int|f_n|$.",
    "ecris": "La série $\\sum f_n$ converge simplement vers $S$ continue par morceaux, les $f_n$ sont intégrables et $\\sum\\int|f_n|$ converge. On peut donc intégrer terme à terme."
   },
   {
    "id": "kit-int-6",
    "th": "int",
    "quand": "$\\displaystyle\\frac1n\\sum_{k=1}^nf\\left(\\frac kn\\right)$, ou une somme qui y ressemble",
-   "pense": "Somme de Riemann.",
+   "pense": "C'est une somme de Riemann : elle tend vers une intégrale sur $[0, 1]$.",
    "ecris": "$f$ est continue sur $[0, 1]$, donc cette somme tend vers $\\int_0^1f$."
   },
   {
    "id": "kit-fon-1",
    "th": "fon",
    "quand": "Montrer une convergence uniforme",
-   "pense": "Majorer $|f_n(x) - f(x)|$ par une suite indépendante de $x$ qui tend vers $0$. Au besoin, étudier la fonction $f_n - f$.",
+   "pense": "Je majore $|f_n(x) - f(x)|$ par une suite qui ne dépend pas de $x$ et qui tend vers $0$. Au besoin, j'étudie les variations de $f_n - f$ pour trouver son maximum.",
    "ecris": "Pour tout $x \\in I$, $|f_n(x) - f(x)| \\le \\alpha_n$, avec $\\alpha_n \\to 0$ indépendant de $x$. Donc $(f_n)$ converge uniformément vers $f$ sur $I$."
   },
   {
    "id": "kit-fon-2",
    "th": "fon",
    "quand": "Montrer qu'une convergence n'est **pas** uniforme",
-   "pense": "Une suite $x_n$ telle que $|f_n(x_n) - f(x_n)| \\not\\to 0$. Ou une limite discontinue de fonctions continues.",
-   "ecris": "Avec $x_n = \\frac1n$, $|f_n(x_n) - f(x_n)| = \\frac12$, donc $\\|f_n - f\\|_\\infty \\ge \\frac12$ ne tend pas vers $0$."
+   "pense": "Je cherche une suite $(x_n)$ telle que $|f_n(x_n) - f(x_n)|$ ne tende pas vers $0$. Autre argument possible : les $f_n$ sont continues et leur limite ne l'est pas.",
+   "ecris": "(Exemple avec $f_n(x) = \\frac{nx}{1 + n^2x^2}$ et $f = 0$.) Posons $x_n = \\frac1n$. Alors $|f_n(x_n) - f(x_n)| = \\frac12$, donc $\\|f_n - f\\|_\\infty \\ge \\frac12$ : cette norme ne tend pas vers $0$."
   },
   {
    "id": "kit-fon-3",
    "th": "fon",
    "quand": "Continuité d'une somme $\\sum f_n$",
-   "pense": "Convergence normale sur tout segment.",
+   "pense": "Il suffit que les $f_n$ soient continues et que la série converge normalement sur tout segment.",
    "ecris": "Soit $[a, b] \\subset I$. Pour $x \\in [a, b]$, $|f_n(x)| \\le \\alpha_n$ et $\\sum\\alpha_n$ converge. Les $f_n$ étant continues, la somme l'est sur $[a, b]$, donc sur $I$.",
-   "piege": "Normale sur tout segment ne veut pas dire normale sur $I$ : ne l'écris pas."
+   "piege": "La convergence normale sur tout segment n'entraîne pas la convergence normale sur $I$ entier. N'écris donc que ce que tu as prouvé."
   },
   {
    "id": "kit-fon-4",
    "th": "fon",
    "quand": "Dériver une somme $\\sum f_n$",
    "pense": "C'est la série des dérivées qui doit converger uniformément (normalement sur tout segment).",
-   "ecris": "Les $f_n$ sont de classe $\\mathcal C^1$, $\\sum f_n$ converge simplement et $\\sum f_n'$ converge normalement sur tout segment de $I$. Donc […]."
+   "ecris": "Les $f_n$ sont de classe $\\mathcal C^1$, $\\sum f_n$ converge simplement et $\\sum f_n'$ converge normalement sur tout segment de $I$. Donc la somme $S$ est de classe $\\mathcal C^1$ et $S' = \\sum f_n'$."
   },
   {
    "id": "kit-fon-5",
    "th": "fon",
    "quand": "Le rayon de convergence de $\\sum a_nz^n$",
-   "pense": "D'Alembert sur $|a_nz^n|$, comparaison, ou : $R = \\sup\\{r \\ge 0 \\mid (a_nr^n)\\text{ bornée}\\}$.",
-   "ecris": "Pour $z \\neq 0$, $\\frac{|a_{n+1}z^{n+1}|}{|a_nz^n|} \\to L|z|$. La série converge absolument si $|z| < \\frac1L$ et diverge si $|z| > \\frac1L$, donc $R = \\frac1L$.",
-   "piege": "Si une puissance sur deux manque, applique d'Alembert au terme général complet."
+   "pense": "J'applique la règle de d'Alembert à $|a_nz^n|$. Sinon, je compare à une série connue, ou je reviens à la définition : $R = \\sup\\{r \\ge 0 \\mid (a_nr^n)\\text{ bornée}\\}$.",
+   "ecris": "Pour $z \\neq 0$, $\\frac{|a_{n+1}z^{n+1}|}{|a_nz^n|} \\to L|z|$ avec $L > 0$. La série converge absolument si $|z| < \\frac1L$ et diverge si $|z| > \\frac1L$, donc $R = \\frac1L$.",
+   "piege": "Si une puissance sur deux manque, le quotient $\\frac{a_{n+1}}{a_n}$ n'a pas de sens : j'applique la règle à deux termes non nuls consécutifs de la série."
   },
   {
    "id": "kit-fon-6",
    "th": "fon",
    "quand": "Calculer $\\sum\\frac1{n^2}$, $\\sum\\frac1{(2n+1)^2}$, $\\sum\\frac1{n^4}$ avec Fourier",
-   "pense": "Valeur en un point (Dirichlet) ou Parseval. Puissance $2p$ avec des coefficients en $\\frac1{n^p}$ : Parseval.",
-   "ecris": "$f$ est continue par morceaux et $2\\pi$-périodique, donc d'après la formule de Parseval, […].",
-   "piege": "En un point de discontinuité, la série converge vers la demi-somme des limites."
+   "pense": "Deux possibilités : prendre la valeur de la série de Fourier en un point (théorème de Dirichlet), ou appliquer la formule de Parseval, qui élève les coefficients au carré. Des coefficients en $\\frac1{n^2}$ donnent ainsi $\\sum\\frac1{n^4}$.",
+   "ecris": "$f$ est continue par morceaux et $2\\pi$-périodique, donc d'après la formule de Parseval, $\\frac1{2\\pi}\\int_{-\\pi}^\\pi|f|^2 = \\frac{|a_0|^2}4 + \\frac12\\sum_{n \\ge 1}(|a_n|^2 + |b_n|^2)$.",
+   "piege": "En un point de discontinuité, la série ne converge pas vers $f(x)$ en général, mais vers la demi-somme des limites à gauche et à droite."
   },
   {
    "id": "kit-top-1",
    "th": "top",
    "quand": "Montrer qu'un ensemble est fermé (ou ouvert)",
-   "pense": "Image réciproque d'un fermé par une application continue. Sinon, caractérisation par les suites.",
+   "pense": "Je l'écris comme image réciproque d'un fermé (ou d'un ouvert) par une application continue. Sinon, pour un fermé, j'utilise les suites : la limite d'une suite de points de l'ensemble doit rester dans l'ensemble.",
    "ecris": "$F = f^{-1}(\\{0\\})$ avec $f$ continue et $\\{0\\}$ fermé, donc $F$ est fermé.",
    "piege": "L'image **directe** d'un fermé par une application continue n'est pas toujours fermée."
   },
@@ -377,67 +377,67 @@
    "id": "kit-top-2",
    "th": "top",
    "quand": "Montrer qu'un maximum ou un minimum existe",
-   "pense": "Fonction continue sur un compact non vide.",
+   "pense": "Une fonction continue à valeurs réelles sur un compact non vide est bornée et atteint ses bornes.",
    "ecris": "$K$ est fermé et borné en dimension finie, donc compact. $f$ est continue sur $K$ non vide, donc bornée, et elle atteint ses bornes.",
-   "piege": "Fermé et borné ne suffit pas en dimension infinie."
+   "piege": "En dimension infinie, un ensemble fermé et borné n'est pas toujours compact : la boule unité fermée ne l'est jamais."
   },
   {
    "id": "kit-top-3",
    "th": "top",
    "quand": "Montrer qu'une application linéaire est continue",
-   "pense": "Dimension finie au départ : automatique. Sinon, chercher $C$ tel que $\\|u(x)\\| \\le C\\|x\\|$.",
+   "pense": "Si l'espace de départ est de dimension finie, c'est automatique. Sinon, je cherche une constante $C$ telle que $\\|u(x)\\| \\le C\\|x\\|$ pour tout $x$.",
    "ecris": "$u$ est linéaire et pour tout $x$, $\\|u(x)\\| \\le C\\|x\\|$, donc $u$ est continue."
   },
   {
    "id": "kit-top-4",
    "th": "top",
    "quand": "Existence d'une solution de $f(x) = 0$ ou $f(x) = x$ sur un intervalle",
-   "pense": "Valeurs intermédiaires, appliquées à $x \\mapsto f(x) - x$ pour un point fixe. Unicité : stricte monotonie.",
+   "pense": "J'applique le théorème des valeurs intermédiaires à $f$, ou à $x \\mapsto f(x) - x$ pour un point fixe. L'unicité vient de la stricte monotonie, si elle est vraie.",
    "ecris": "$g$ est continue sur l'intervalle $[a, b]$, avec $g(a) \\le 0 \\le g(b)$. Par le théorème des valeurs intermédiaires, il existe $c \\in [a, b]$ tel que $g(c) = 0$."
   },
   {
    "id": "kit-top-5",
    "th": "top",
    "quand": "Une inégalité valable pour tout $x$, du type $e^x \\ge 1 + x$",
-   "pense": "Convexité (tangente ou corde), ou étude de la différence.",
+   "pense": "J'utilise la convexité, en comparant la courbe à une tangente ou à une corde. Sinon, j'étudie les variations de la différence des deux membres.",
    "ecris": "$\\exp$ est convexe sur $\\mathbb R$, donc au-dessus de sa tangente en $0$ : $e^x \\ge 1 + x$."
   },
   {
    "id": "kit-top-6",
    "th": "top",
    "quand": "Majorer $|f(b) - f(a)|$, ou l'erreur d'une approximation",
-   "pense": "Inégalité des accroissements finis ; à l'ordre supérieur, Taylor-Lagrange.",
+   "pense": "J'utilise l'inégalité des accroissements finis. Si l'on connaît une majoration d'une dérivée d'ordre supérieur, c'est l'inégalité de Taylor-Lagrange.",
    "ecris": "$f$ est de classe $\\mathcal C^1$ sur $[a, b]$ et $|f'| \\le M$, donc $|f(b) - f(a)| \\le M|b - a|$.",
-   "piege": "Taylor-Young est local et ne donne aucune majoration sur un intervalle."
+   "piege": "La formule de Taylor-Young décrit seulement le comportement près d'un point : elle ne donne aucune majoration sur un intervalle."
   },
   {
    "id": "kit-pro-1",
    "th": "pro",
    "quand": "Une expérience en deux temps",
-   "pense": "Probabilités totales sur un système complet d'événements.",
+   "pense": "J'utilise la formule des probabilités totales, en distinguant les résultats possibles de la première étape.",
    "ecris": "$(A_1, \\dots, A_n)$ est un système complet d'événements de probabilités non nulles, donc $\\mathbb P(B) = \\sum\\mathbb P(A_i)\\mathbb P_{A_i}(B)$."
   },
   {
    "id": "kit-pro-2",
    "th": "pro",
    "quand": "L'espérance d'un nombre d'objets (points fixes, collisions, records)",
-   "pense": "Écrire $X$ comme somme d'indicatrices, puis linéarité.",
-   "ecris": "$X = \\sum\\mathbf 1_{A_i}$, donc par linéarité $\\mathbb E(X) = \\sum\\mathbb P(A_i)$.",
-   "piege": "Pas besoin d'indépendance pour l'espérance. Pour la variance, si."
+   "pense": "J'écris $X$ comme une somme de variables qui valent $0$ ou $1$, une par objet, puis j'utilise la linéarité de l'espérance.",
+   "ecris": "Soit $A_i$ l'événement « le $i$-ème objet convient ». Alors $X = \\sum\\mathbf 1_{A_i}$, donc par linéarité $\\mathbb E(X) = \\sum\\mathbb P(A_i)$.",
+   "piege": "La linéarité de l'espérance ne demande aucune indépendance. En revanche, l'indépendance sert à additionner les variances."
   },
   {
    "id": "kit-pro-3",
    "th": "pro",
    "quand": "Majorer la probabilité de s'écarter de la moyenne",
-   "pense": "Bienaymé-Tchebychev.",
+   "pense": "J'applique l'inégalité de Bienaymé-Tchebychev, après avoir calculé l'espérance et la variance.",
    "ecris": "$X$ admet une variance, donc pour tout $\\varepsilon > 0$, $\\mathbb P(|X - \\mathbb E(X)| \\ge \\varepsilon) \\le \\frac{\\mathbb V(X)}{\\varepsilon^2}$."
   },
   {
    "id": "kit-pro-4",
    "th": "pro",
    "quand": "La loi d'un maximum ou d'un minimum de variables indépendantes",
-   "pense": "Fonction de répartition : $\\{\\max \\le x\\}$ est une intersection ; $\\{\\min > x\\}$ aussi.",
-   "ecris": "Par indépendance, $\\mathbb P(\\max X_i \\le x) = \\prod\\mathbb P(X_i \\le x)$."
+   "pense": "Je passe par la fonction de répartition. Le maximum est inférieur ou égal à $x$ quand toutes les variables le sont, et le minimum est strictement supérieur à $x$ quand toutes le sont : dans les deux cas, on obtient une intersection.",
+   "ecris": "Pour tout réel $x$, $\\{\\max X_i \\le x\\} = \\bigcap\\{X_i \\le x\\}$. Par indépendance, $\\mathbb P(\\max X_i \\le x) = \\prod\\mathbb P(X_i \\le x)$."
   }
  ]
 }

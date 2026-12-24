@@ -272,7 +272,7 @@
        "type": "vf",
        "enonce": "Si $g$ est d'ordre $6$, alors $g^{30} = e$.",
        "reponse": true,
-       "explication": "$6$ divise $30$."
+       "explication": "Comme $g^6 = e$ et que $30 = 6 \\times 5$, on a $g^{30} = (g^6)^5 = e$."
       }
      ]
     },
@@ -713,7 +713,7 @@
         "$150$ éléments"
        ],
        "bonne": 0,
-       "explication": "$|G \\cdot x| = \\frac{30}{5} = 6$."
+       "explication": "D'après la relation orbite-stabilisateur, $|G \\cdot x| = \\frac{30}{5} = 6$."
       },
       {
        "type": "vf",
@@ -844,7 +844,7 @@
        "type": "vf",
        "enonce": "$(1\\,2)$ et $(2\\,3)$ commutent.",
        "reponse": false,
-       "explication": "$(1\\,2)(2\\,3)$ envoie $1$ sur $2$, alors que $(2\\,3)(1\\,2)$ envoie $1$ sur $3$. Leurs supports se touchent en $2$."
+       "explication": "$(1\\,2)(2\\,3)$ envoie $1$ sur $2$, alors que $(2\\,3)(1\\,2)$ envoie $1$ sur $3$. Les deux transpositions déplacent toutes les deux le $2$ : leurs supports ne sont pas disjoints."
       }
      ]
     },
@@ -908,7 +908,7 @@
       {
        "k": "met",
        "titre": "Calculer une signature",
-       "t": "Décomposer en cycles disjoints, puis multiplier les signatures des cycles. Pour $(1\\,2)(3\\,4\\,5)(6\\,7)$ : $(-1) \\times 1 \\times (-1) = 1$, la permutation est paire. Attention : un cycle de longueur **paire** est **impair**."
+       "t": "On décompose en cycles disjoints, puis on multiplie les signatures des cycles. Pour $(1\\,2)(3\\,4\\,5)(6\\,7)$, on trouve $(-1) \\times 1 \\times (-1) = 1$ : la permutation est paire. Attention : un cycle de longueur **paire** est **impair**."
       },
       {
        "k": "def",
@@ -1098,7 +1098,7 @@
         "rapport $2i$, angle $\\pi$"
        ],
        "bonne": 0,
-       "explication": "$a = 2i = 2e^{i\\pi/2}$ : le rapport est $|a| = 2$ et l'angle $\\arg a = \\frac\\pi2$. Le terme $3$ ne joue que sur le centre."
+       "explication": "$a = 2i = 2e^{i\\pi/2}$ : le rapport est $|a| = 2$ et l'angle $\\arg a = \\frac\\pi2$. Le terme $3$ change seulement la position du centre."
       },
       {
        "type": "vf",
@@ -1357,7 +1357,7 @@
        "type": "vf",
        "enonce": "Le groupe de toutes les isométries d'un cube a $48$ éléments.",
        "reponse": true,
-       "explication": "$24$ déplacements, et autant d'isométries qui renversent l'orientation (les composées des déplacements avec $-\\mathrm{id}$)."
+       "explication": "Le groupe contient $24$ déplacements, et autant d'isométries qui renversent l'orientation (les composées des déplacements avec $-\\mathrm{id}$)."
       }
      ]
     }

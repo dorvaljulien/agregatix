@@ -7,26 +7,26 @@ export default chapitre(
     r`Déterminer un rayon de convergence et savoir ce qui est permis dans le disque ouvert.`,
     etape(r`Un disque, une frontière`, [
       p(r`Pour $\sum z^n$, la frontière est nette : convergence si $|z| < 1$, divergence si $|z| \ge 1$. Le lemme d'Abel dit que toutes les séries entières se comportent ainsi, avec un rayon qui dépend de $(a_n)$.`),
-      thm(r`Lemme d'Abel`, r`Si la suite $(a_nz_0^n)$ est **bornée**, alors $\sum a_nz^n$ converge absolument pour tout $z$ tel que $|z| < |z_0|$. Preuve : $|a_nz^n| = |a_nz_0^n|\left|\dfrac z{z_0}\right|^n \le M\left|\dfrac z{z_0}\right|^n$, série géométrique.`),
+      thm(r`Lemme d'Abel`, r`Si la suite $(a_nz_0^n)$ est **bornée**, alors $\sum a_nz^n$ converge absolument pour tout $z$ tel que $|z| < |z_0|$. Pour le prouver, on écrit $|a_nz^n| = |a_nz_0^n|\left|\dfrac z{z_0}\right|^n \le M\left|\dfrac z{z_0}\right|^n$, qui est le terme général d'une série géométrique convergente.`),
       def(r`Rayon de convergence`, r`$R = \sup\{\rho \ge 0 : (a_n\rho^n)\text{ est bornée}\} \in [0, +\infty]$.
-- Si $|z| < R$ : convergence absolue.
-- Si $|z| > R$ : divergence grossière.
-- Si $|z| = R$ : **tout est possible**, il faut étudier à part.`),
+- Si $|z| < R$, la série converge absolument.
+- Si $|z| > R$, elle diverge grossièrement.
+- Si $|z| = R$, **tout est possible** : il faut étudier ces points à part.`),
       ex(r`$R = 1$ pour les trois séries suivantes, mais sur le cercle : $\sum z^n$ diverge partout ; $\displaystyle\sum\frac{z^n}{n^2}$ converge partout ; $\displaystyle\sum\frac{z^n}n$ diverge en $1$ et converge en $-1$.`),
     ], [
       qcm(r`$\sum a_n3^n$ converge et $\sum a_n5^n$ diverge. On peut affirmer que :`, [r`$3 \le R \le 5$`, r`$R = 3$`, r`$R = 5$`, r`$R = 4$`], r`La convergence en $3$ interdit $R < 3$ et la divergence en $5$ interdit $R > 5$.`),
-      vf(r`Si $R = 1$, la série diverge en $z = 1$.`, false, r`$\sum\frac{z^n}{n^2}$ converge en $1$. Sur le cercle, aucune règle générale.`),
+      vf(r`Si $R = 1$, la série diverge en $z = 1$.`, false, r`$\sum\frac{z^n}{n^2}$ converge en $1$. Il n'y a pas de règle générale pour les points du cercle.`),
       vf(r`Si $\sum a_nz_0^n$ converge sans converger absolument, alors $R = |z_0|$.`, true, r`Si $|z_0| < R$, il y aurait convergence absolue ; si $|z_0| > R$, divergence.`),
     ]),
     etape(r`Calculer $R$`, [
       met(r`Quatre outils`, r`1. **D'Alembert** sur les $a_n$ : si $\left|\dfrac{a_{n+1}}{a_n}\right| \to \ell$, alors $R = \dfrac1\ell$. 2. **Comparaison** : si $|a_n| \le |b_n|$, alors $R_a \ge R_b$. Si $|a_n| \sim |b_n|$, les rayons sont égaux. 3. **Directement** : pour quels $\rho$ la suite $(a_n\rho^n)$ est-elle bornée ? 4. $\sum a_nz^n$ et $\sum na_nz^n$ ont le **même rayon**.`),
       att(r`D'Alembert demande $a_n \neq 0$. Pour une série lacunaire comme $\sum 2^nz^{2n}$, applique la règle au terme complet : $\left|\dfrac{2^{n+1}z^{2n+2}}{2^nz^{2n}}\right| = 2|z|^2 < 1$, donc $R = \dfrac1{\sqrt2}$.`),
       thm(r`Somme et produit`, r`Le rayon de $\sum(a_n + b_n)z^n$ est au moins $\min(R_a, R_b)$, avec égalité si $R_a \neq R_b$. Le produit de Cauchy a aussi un rayon au moins égal à $\min(R_a, R_b)$.`),
-      ex(r`$a_n = \cos n$ : la suite est bornée, donc $R \ge 1$ ; $(\cos n)$ ne tend pas vers $0$, donc la série diverge en $1$ et $R \le 1$. Conclusion : $R = 1$. Aucun quotient à calculer.`),
+      ex(r`$a_n = \cos n$ : la suite est bornée, donc $R \ge 1$ ; $(\cos n)$ ne tend pas vers $0$, donc la série diverge en $1$ et $R \le 1$. Conclusion : $R = 1$. On n'a eu besoin de calculer aucun quotient.`),
     ], [
       qcm(r`Le rayon de $\displaystyle\sum\frac{z^n}{n!}$ est :`, [r`$+\infty$`, r`$0$`, r`$1$`, r`$e$`], r`$\left|\frac{a_{n+1}}{a_n}\right| = \frac1{n + 1} \to 0$, donc $R = +\infty$.`),
       qcm(r`Le rayon de $\sum(2^n + 3^n)z^n$ est :`, [r`$\frac13$`, r`$\frac12$`, r`$3$`, r`$5$`], r`$2^n + 3^n \sim 3^n$, de rayon $\frac13$. C'est le plus petit rayon qui l'emporte.`),
-      vf(r`Si $\sum a_nz^n$ a pour rayon $R$, alors $\sum n^3a_nz^n$ a le même rayon.`, true, r`On multiplie trois fois de suite par $n$ : le rayon ne change pas. Face à une puissance, un polynôme ne compte pas.`),
+      vf(r`Si $\sum a_nz^n$ a pour rayon $R$, alors $\sum n^3a_nz^n$ a le même rayon.`, true, r`On multiplie trois fois de suite par $n$ : le rayon ne change pas. Un facteur polynomial en $n$ ne change jamais le rayon de convergence.`),
     ]),
     etape(r`Dans le disque, tout est permis`, [
       thm(r`Convergence normale`, r`$\sum a_nz^n$ converge **normalement sur tout disque fermé** de rayon $\rho < R$. Donc la somme est continue sur le disque ouvert.`),
@@ -58,9 +58,9 @@ export default chapitre(
       qcm(r`$\displaystyle\sum_{n=0}^{+\infty}\frac{(-1)^n}{n!}2^n$ vaut :`, [r`$e^{-2}$`, r`$e^2$`, r`$-e^2$`, r`$\cos2$`], r`C'est $e^z$ en $z = -2$.`),
     ]),
     etape(r`Fabriquer un développement`, [
-      met(r`Quatre techniques`, r`1. **Opérations** : somme, produit de Cauchy, substitution de $ax^k$. 2. **Dériver ou intégrer** un développement connu : idéal pour $\ln$, $\arctan$, $\arcsin$. 3. **Fraction rationnelle** : décomposer en éléments simples, puis $\dfrac1{a - x} = \dfrac1a \times \dfrac1{1 - x/a}$. 4. **Équation différentielle** : trouver une équation linéaire vérifiée par $f$, injecter $\sum a_nx^n$, en déduire une récurrence sur $a_n$.`),
+      met(r`Quatre techniques`, r`1. **Combiner des développements connus** : on les additionne, on en fait le produit de Cauchy, ou on remplace $x$ par $ax^k$. 2. **Dériver ou intégrer** un développement connu : c'est idéal pour $\ln$, $\arctan$ et $\arcsin$. 3. **Décomposer une fraction rationnelle** en éléments simples, puis utiliser $\dfrac1{a - x} = \dfrac1a \times \dfrac1{1 - x/a}$. 4. **Passer par une équation différentielle** : on trouve une équation linéaire vérifiée par $f$, on y remplace $f(x)$ par $\sum a_nx^n$, et on en déduit une relation de récurrence sur les $a_n$.`),
       ex(r`$f(x) = \dfrac1{(1 - x)(2 - x)} = \dfrac1{1 - x} - \dfrac1{2 - x} = \displaystyle\sum_{n \ge 0}\left(1 - \frac1{2^{n+1}}\right)x^n$, avec $R = 1$ : c'est la distance de $0$ au pôle le plus proche.`),
-      ex(r`Trouver $y$ telle que $y' = 2xy$, $y(0) = 1$. On pose $y = \sum a_nx^n$. En identifiant les coefficients de $x^{n+1}$ : $(n + 2)a_{n+2} = 2a_n$ et $a_1 = 0$. Donc $a_{2p+1} = 0$ et $a_{2p} = \dfrac1{p!}$ : on reconnaît $y = e^{x^2}$.`, r`La méthode de l'équation différentielle`),
+      ex(r`Trouver $y$ telle que $y' = 2xy$, $y(0) = 1$. On pose $y = \sum a_nx^n$. Alors $y' = \sum na_nx^{n-1}$ et $2xy = \sum2a_nx^{n+1}$. On identifie le terme constant : $a_1 = 0$. On identifie ensuite les coefficients de $x^{n+1}$ : $(n + 2)a_{n+2} = 2a_n$. Les coefficients d'indice impair sont donc tous nuls. Comme $a_0 = 1$, ceux d'indice pair vérifient $a_{2p} = \dfrac{a_{2p-2}}p$, d'où $a_{2p} = \dfrac1{p!}$. On reconnaît $y = \displaystyle\sum\frac{x^{2p}}{p!} = e^{x^2}$.`, r`La méthode de l'équation différentielle`),
       att(r`Dans la méthode 4, conclus proprement : calcule le rayon de la série trouvée, vérifie qu'il est strictement positif, puis dis que la somme est solution sur $]-R, R[$.`),
     ], [
       qcm(r`Le rayon de convergence du développement en $0$ de $\dfrac1{(x - 2)(x + 3)}$ est :`, [r`$2$`, r`$3$`, r`$1$`, r`$6$`], r`Le pôle le plus proche de $0$ est $2$.`),

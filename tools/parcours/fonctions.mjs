@@ -62,7 +62,7 @@ export default chapitre(
         [r`$0$`, r`$-\infty$`, r`$1$`, r`elle n'existe pas`],
         r`Croissances comparées : la puissance $x$ l'emporte sur le logarithme. Le leurre $-\infty$ vient de $\ln x \to -\infty$ ; mais il est multiplié par $x \to 0$.`),
       vf(r`$x \mapsto \frac{x}{|x|}$ a une limite en $0$.`, false,
-        r`Limite à droite $1$, limite à gauche $-1$ : elles diffèrent, donc pas de limite.`),
+        r`La limite à droite vaut $1$ et la limite à gauche vaut $-1$. Elles sont différentes, donc la fonction n'a pas de limite en $0$.`),
       vf(r`Une fonction croissante et majorée sur $]0, 1[$ a une limite finie en $1^-$.`, true,
         r`C'est le théorème de la limite monotone, comme pour les suites croissantes majorées.`),
     ]),
@@ -191,7 +191,7 @@ Exemple : $f(x) = x^n + x - 1$ sur $[0, 1]$ vaut $-1$ en $0$ et $1$ en $1$, et e
         [r`$\frac{1}{1 + x^2}$`, r`$\frac{1}{\cos^2 x}$`, r`$1 + x^2$`, r`$\frac{1}{\sqrt{1 - x^2}}$`],
         r`$\tan' = 1 + \tan^2$, donc $\arctan'(x) = \frac{1}{1 + \tan^2(\arctan x)} = \frac{1}{1 + x^2}$. Le leurre $\frac{1}{\cos^2 x}$ est la dérivée de $\tan$ en $x$, pas celle de $\arctan$.`),
       vf(r`$x \mapsto \sqrt[3]{x}$ est dérivable en $0$.`, false,
-        r`C'est la réciproque de $x^3$, dont la dérivée est nulle en $0$ : tangente verticale. Le taux $\frac{\sqrt[3]{x}}{x} = x^{-2/3}$ tend vers $+\infty$.`),
+        r`C'est la réciproque de $x^3$, dont la dérivée est nulle en $0$ : sa courbe a donc une tangente verticale. Le taux $\frac{\sqrt[3]{x}}{x} = x^{-2/3}$ tend vers $+\infty$.`),
     ]),
 
     etape(r`Rolle et les accroissements finis`, [
@@ -206,7 +206,7 @@ Exemple : $f(x) = x^n + x - 1$ sur $[0, 1]$ vaut $-1$ en $0$ et $1$ en $1$, et e
       vf(r`Le théorème de Rolle est vrai pour les fonctions à valeurs complexes.`, false,
         r`$e^{it}$ prend la même valeur en $0$ et en $2\pi$, mais sa dérivée ne s'annule pas.`),
       vf(r`Si un polynôme réel a trois racines réelles distinctes, sa dérivée a au moins deux racines réelles distinctes.`, true,
-        r`Rolle entre la première et la deuxième racine, puis entre la deuxième et la troisième : deux points distincts, dans des intervalles disjoints.`),
+        r`On applique le théorème de Rolle entre la première et la deuxième racine, puis entre la deuxième et la troisième. On obtient deux points distincts, car ils sont dans des intervalles disjoints.`),
       qcm(r`Les accroissements finis appliqués à $\sin$ entre $0$ et $x > 0$ donnent un $c \in ]0, x[$ tel que :`,
         [r`$\sin x = x\cos c$`, r`$\sin x = \cos c$`, r`$\sin x = x\sin c$`, r`$\sin x = c\cos x$`],
         r`$\sin x - \sin 0 = \sin'(c)\,(x - 0) = x\cos c$. On en tire par exemple $\sin x \le x$.`),
@@ -221,7 +221,7 @@ Exemple : $f(x) = x^n + x - 1$ sur $[0, 1]$ vaut $-1$ en $0$ et $1$ en $1$, et e
 - Strictement croissante n'entraîne pas $f' > 0 $ : $x^3$ est strictement croissante et $f'(0) = 0$.`),
       thm(r`Inégalité des accroissements finis`, r`Si $f$ est dérivable sur un intervalle $I$ et si $|f'| \le M$ sur $I$, alors $$|f(x) - f(y)| \le M\,|x - y| \quad \text{pour tous } x, y \in I :$$ $f$ est $M$-lipschitzienne. C'est vrai aussi pour $f$ à **valeurs complexes**.`),
       ex(r`$|\sin x - \sin y| \le |x - y|$, car $|\cos| \le 1$. Et $|e^{ib} - e^{ia}| \le |b - a|$ pour $a, b$ réels, car la dérivée de $t \mapsto e^{it}$ est de module $1$.`),
-      thm(r`Limite de la dérivée`, r`Si $f$ est continue sur $[a, b]$, dérivable sur $]a, b]$, et si $f'(x) \to \ell$ (finie) quand $x \to a^+$, alors $f$ est dérivable en $a$ et $f'(a) = \ell$. La preuve : accroissements finis sur $[a, x]$.`),
+      thm(r`Limite de la dérivée`, r`Si $f$ est continue sur $[a, b]$, dérivable sur $]a, b]$, et si $f'(x) \to \ell$ (finie) quand $x \to a^+$, alors $f$ est dérivable en $a$ et $f'(a) = \ell$. Pour le prouver, on applique le théorème des accroissements finis sur $[a, x]$, puis on fait tendre $x$ vers $a$.`),
     ], [
       vf(r`Si $f$ est dérivable et strictement croissante sur $\mathbb R$, alors $f' > 0$ sur $\mathbb R$.`, false,
         r`$x^3$ est strictement croissante mais sa dérivée s'annule en $0$. On a seulement $f' \ge 0$.`),
@@ -398,7 +398,7 @@ Si $f$ est deux fois dérivable : $f$ est convexe si et seulement si $f'' \ge 0$
         [r`$(1 + \ln x)\,x^x$`, r`$x \cdot x^{x-1}$`, r`$x^x\ln x$`, r`$x^x$`],
         r`On écrit $x^x = e^{x\ln x}$ et on dérive l'exposant : $\ln x + 1$. Le leurre $x \cdot x^{x-1}$ applique à tort la formule de $x^\alpha$ avec un exposant qui varie.`),
       vf(r`Une fonction continue $f : \mathbb R \to \mathbb R$ telle que $f(x + y) = f(x) + f(y)$ pour tous $x, y$ est de la forme $x \mapsto ax$.`, true,
-        r`Linéarité sur les rationnels, puis continuité et densité de $\mathbb Q$.`),
+        r`On montre d'abord que $f(q) = qf(1)$ pour tout rationnel $q$, puis on conclut pour tous les réels grâce à la continuité de $f$ et à la densité de $\mathbb Q$.`),
       qcm(r`Les fonctions continues $f : \mathbb R \to \mathbb R$ telles que $f(x + y) = f(x)f(y)$ sont :`,
         [r`la fonction nulle et les $x \mapsto e^{ax}$`, r`seulement $\exp$`, r`les $x \mapsto ax$`, r`les fonctions constantes`],
         r`Si $f$ ne s'annule pas, $f = f\left(\frac x2\right)^2 > 0$ et $\ln f$ vérifie l'équation additive. Et la fonction nulle convient aussi.`),
@@ -422,9 +422,9 @@ Si $f$ est deux fois dérivable : $f$ est convexe si et seulement si $f'' \ge 0$
     ]),
 
     etape(r`Fonctions circulaires réciproques`, [
-      def(r`$\arcsin$, $\arccos$, $\arctan$`, r`- $\arcsin$ : réciproque de $\sin$ restreinte à $\left[-\frac\pi2, \frac\pi2\right]$ ; de $[-1, 1]$ dans $\left[-\frac\pi2, \frac\pi2\right]$.
-- $\arccos$ : réciproque de $\cos$ restreinte à $[0, \pi]$ ; de $[-1, 1]$ dans $[0, \pi]$.
-- $\arctan$ : réciproque de $\tan$ restreinte à $\left]-\frac\pi2, \frac\pi2\right[$ ; de $\mathbb R$ dans $\left]-\frac\pi2, \frac\pi2\right[$.`),
+      def(r`$\arcsin$, $\arccos$, $\arctan$`, r`- $\arcsin$ est la réciproque de $\sin$ restreinte à $\left[-\frac\pi2, \frac\pi2\right]$. Elle va de $[-1, 1]$ dans $\left[-\frac\pi2, \frac\pi2\right]$.
+- $\arccos$ est la réciproque de $\cos$ restreinte à $[0, \pi]$. Elle va de $[-1, 1]$ dans $[0, \pi]$.
+- $\arctan$ est la réciproque de $\tan$ restreinte à $\left]-\frac\pi2, \frac\pi2\right[$. Elle va de $\mathbb R$ dans $\left]-\frac\pi2, \frac\pi2\right[$.`),
       thm(r`Dérivées`, r`$$\arcsin'(x) = \frac{1}{\sqrt{1 - x^2}}, \qquad \arccos'(x) = -\frac{1}{\sqrt{1 - x^2}} \quad (|x| < 1), \qquad \arctan'(x) = \frac{1}{1 + x^2}.$$`),
       att(r`$\arcsin(\sin x) = x$ seulement pour $x \in \left[-\frac\pi2, \frac\pi2\right]$. Par exemple, $\arcsin(\sin \pi) = \arcsin 0 = 0$, et non $\pi$. Dans l'autre sens, $\sin(\arcsin y) = y$ est toujours vrai pour $y \in [-1, 1]$.`),
       thm(r`Deux relations à connaître`, r`- $\arcsin x + \arccos x = \frac\pi2$ pour $x \in [-1, 1]$.

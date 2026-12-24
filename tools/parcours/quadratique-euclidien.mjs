@@ -31,7 +31,7 @@ La norme associée est $\|x\| = \sqrt{\langle x, x\rangle}$. Un espace **euclidi
       ex(r`Avec $y = (1, \dots, 1)$ dans $\mathbb R^n$ : $\left(\sum x_i\right)^2 \le n\sum x_i^2$. Avec la fonction $g = 1$ sur $[0, 1]$ : $\left(\int_0^1f\right)^2 \le \int_0^1f^2$.`, r`L'astuce du vecteur constant`),
       thm(r`Orthogonal d'une partie`, r`Pour un sous-espace $F$, $F^\perp = \{x \in E \mid \forall y \in F,\ \langle x, y\rangle = 0\}$ est un sous-espace. Si $F$ est de dimension finie, $E = F \oplus F^\perp$. Une famille orthogonale de vecteurs **non nuls** est libre.`),
     ], [
-      qcm(r`Si $x_1 + \dots + x_{10} = 10$, la plus petite valeur possible de $\sum x_i^2$ est :`, [r`$10$`, r`$1$`, r`$100$`, r`$0$`], r`Cauchy-Schwarz : $100 \le 10\sum x_i^2$. L'égalité a lieu quand tous les $x_i$ sont égaux, donc à $1$.`),
+      qcm(r`Si $x_1 + \dots + x_{10} = 10$, la plus petite valeur possible de $\sum x_i^2$ est :`, [r`$10$`, r`$1$`, r`$100$`, r`$0$`], r`L'inégalité de Cauchy-Schwarz donne $100 \le 10\sum x_i^2$. L'égalité a lieu quand tous les $x_i$ sont égaux, donc à $1$.`),
       vf(r`Si $\|x + y\|^2 = \|x\|^2 + \|y\|^2$ dans un espace euclidien, alors $x \perp y$.`, true, r`En développant, il reste $2\langle x, y\rangle = 0$. (Dans le cadre complexe, on n'obtiendrait que la nullité de la partie réelle.)`),
       vf(r`Une famille orthogonale est toujours libre.`, false, r`Il faut que les vecteurs soient non nuls : $(0, x)$ est orthogonale et liée.`),
     ]),
@@ -47,7 +47,7 @@ La norme associée est $\|x\| = \sqrt{\langle x, x\rangle}$. Un espace **euclidi
       fig({ x: [-0.4, 3.4], y: [-0.5, 2.4], axes: false, legende: r`On retire à $v_2$ sa projection sur la droite de $v_1$ : il reste $w_2$, orthogonal à $v_1$.`, el: [
         { t: 'seg', a: [0, 0], b: [3, 0], fleche: true }, { t: 'seg', a: [0, 0], b: [2, 1.8], fleche: true, c: 'm' }, { t: 'seg', a: [2, 0], b: [2, 1.8], c: 'd', tirets: true }, { t: 'seg', a: [0, 0], b: [0, 1.8], fleche: true, c: 'b' }, { t: 'seg', a: [0, 1.8], b: [2, 1.8], c: 'd', tirets: true },
         { t: 'txt', p: [2.9, 0], s: 'v₁', pos: 's' }, { t: 'txt', p: [2, 1.8], s: 'v₂', pos: 'ne' }, { t: 'txt', p: [0, 1.8], s: 'w₂', pos: 'ne' }] }),
-      ex(r`Dans $\mathbb R^2$, $v_1 = (3, 4)$ et $v_2 = (1, 0)$. $e_1 = \left(\frac35, \frac45\right)$, $\langle v_2, e_1\rangle = \frac35$, $w_2 = (1, 0) - \frac35\left(\frac35, \frac45\right) = \left(\frac{16}{25}, -\frac{12}{25}\right)$, de norme $\frac45$, donc $e_2 = \left(\frac45, -\frac35\right)$.`),
+      ex(r`Dans $\mathbb R^2$, $v_1 = (3, 4)$ et $v_2 = (1, 0)$. La norme de $v_1$ est $5$, donc $e_1 = \left(\frac35, \frac45\right)$. Ensuite $\langle v_2, e_1\rangle = \frac35$, donc $w_2 = (1, 0) - \frac35\left(\frac35, \frac45\right) = \left(\frac{16}{25}, -\frac{12}{25}\right)$, de norme $\frac45$, donc $e_2 = \left(\frac45, -\frac35\right)$.`),
     ], [
       qcm(r`$(e_1, e_2, e_3)$ est orthonormée et $x = 2e_1 - e_2 + 2e_3$. Que vaut $\|x\|$ ?`, [r`$3$`, r`$9$`, r`$5$`, r`$\sqrt3$`], r`$\|x\|^2 = 4 + 1 + 4 = 9$. Le leurre $9$ oublie la racine carrée.`),
       vf(r`Tout espace euclidien possède une base orthonormée.`, true, r`Il est de dimension finie : on applique Gram-Schmidt à une base quelconque.`),
@@ -62,24 +62,24 @@ La norme associée est $\|x\| = \sqrt{\langle x, x\rangle}$. Un espace **euclidi
       labo('projection'),
       thm(r`Projection orthogonale`, r`Soit $F$ un sous-espace de **dimension finie**. Tout $x \in E$ s'écrit de façon unique $x = p(x) + z$ avec $p(x) \in F$ et $z \in F^\perp$. Pour tout $y \in F$ : $$\|x - y\| \ge \|x - p(x)\|,$$ avec égalité seulement pour $y = p(x)$. La distance de $x$ à $F$ est donc $d(x, F) = \|x - p(x)\|$.`),
     ], [
-      qcm(r`Le projeté orthogonal $p(x)$ sur $F$ est caractérisé par :`, [r`$p(x) \in F$ et $x - p(x) \in F^\perp$`, r`$p(x) \in F$ et $p(x) \perp x$`, r`$x - p(x) \in F$`, r`$p(x) \in F$ et $\|p(x)\| = \|x\|$`], r`Deux conditions : appartenir à $F$, et laisser un reste orthogonal à $F$ tout entier.`),
+      qcm(r`Le projeté orthogonal $p(x)$ sur $F$ est caractérisé par :`, [r`$p(x) \in F$ et $x - p(x) \in F^\perp$`, r`$p(x) \in F$ et $p(x) \perp x$`, r`$x - p(x) \in F$`, r`$p(x) \in F$ et $\|p(x)\| = \|x\|$`], r`Il y a deux conditions : le point appartient à $F$, et le reste $x - p(x)$ est orthogonal à $F$ tout entier.`),
       vf(r`Pour vérifier que $x - m \in F^\perp$, il suffit de tester les vecteurs d'une base de $F$.`, true, r`Par linéarité, être orthogonal à chaque vecteur d'une base suffit pour être orthogonal à toutes leurs combinaisons linéaires.`),
       vf(r`Si $x \in F$, alors $p(x) = x$ et $d(x, F) = 0$.`, true, r`$x = x + 0$ est la décomposition, avec $0 \in F^\perp$.`),
     ]),
     etape(r`Calculer un projeté`, [
       met(r`Avec une base orthonormée $(e_1, \dots, e_k)$ de $F$`, r`$p(x) = \displaystyle\sum_{i=1}^k\langle x, e_i\rangle e_i$. Il faut que la base soit **orthonormée**.`),
       met(r`Sans base orthonormée`, r`Écris $p(x) = \sum a_jv_j$ avec $(v_j)$ une base quelconque de $F$, puis résous le système $\langle x - p(x), v_i\rangle = 0$ pour chaque $i$. C'est souvent plus rapide que Gram-Schmidt.`),
-      ex(r`Projeté de $x = (1, 2, 3)$ sur la droite dirigée par $v = (1, 1, 1)$ : $p(x) = \dfrac{\langle x, v\rangle}{\|v\|^2}v = \dfrac63v = (2, 2, 2)$. Reste : $(-1, 0, 1)$, bien orthogonal à $v$.`),
-      met(r`Passer par l'orthogonal`, r`Si $F$ est un **hyperplan** de vecteur normal unitaire $n$, alors $p(x) = x - \langle x, n\rangle n$ et $d(x, F) = |\langle x, n\rangle|$. Projeter sur une droite est toujours plus court.`),
+      ex(r`Projeté de $x = (1, 2, 3)$ sur la droite dirigée par $v = (1, 1, 1)$ : $p(x) = \dfrac{\langle x, v\rangle}{\|v\|^2}v = \dfrac63v = (2, 2, 2)$. Le reste $x - p(x) = (-1, 0, 1)$ est bien orthogonal à $v$.`),
+      met(r`Passer par l'orthogonal`, r`Si $F$ est un **hyperplan** de vecteur normal unitaire $n$, alors $p(x) = x - \langle x, n\rangle n$ et $d(x, F) = |\langle x, n\rangle|$. On n'a ainsi qu'une projection sur une droite à calculer.`),
     ], [
       qcm(r`La distance de $x = (1, 2, 3)$ au plan $x_1 + x_2 + x_3 = 0$ vaut :`, [r`$2\sqrt3$`, r`$6$`, r`$\sqrt{14}$`, r`$\sqrt2$`], r`Le vecteur normal unitaire est $n = \frac1{\sqrt3}(1, 1, 1)$, et $|\langle x, n\rangle| = \frac6{\sqrt3} = 2\sqrt3$. Le leurre $\sqrt2$ est la distance à la droite dirigée par $(1, 1, 1)$.`),
       vf(r`Si $(v_1, v_2)$ est une base quelconque de $F$, alors $p(x) = \langle x, v_1\rangle v_1 + \langle x, v_2\rangle v_2$.`, false, r`Cette formule exige une base **orthonormée**. Déjà pour une droite, il faut diviser par $\|v\|^2$.`),
-      qcm(r`$p$ est une projection orthogonale. Alors toujours :`, [r`$\|p(x)\| \le \|x\|$`, r`$\|p(x)\| = \|x\|$`, r`$\|p(x)\| \ge \|x\|$`, r`$p(x) \perp x$`], r`Pythagore : $\|x\|^2 = \|p(x)\|^2 + \|x - p(x)\|^2$.`),
+      qcm(r`$p$ est une projection orthogonale. Alors toujours :`, [r`$\|p(x)\| \le \|x\|$`, r`$\|p(x)\| = \|x\|$`, r`$\|p(x)\| \ge \|x\|$`, r`$p(x) \perp x$`], r`D'après le théorème de Pythagore, $\|x\|^2 = \|p(x)\|^2 + \|x - p(x)\|^2$.`),
     ]),
     etape(r`Reconnaître une distance à l'écrit`, [
       p(r`Une question du type « calculer $\displaystyle\min_{a, b}\int_0^1(t^2 - at - b)^2\,\mathrm dt$ » cache une projection. L'expression à minimiser est $\|f - g\|^2$, où $f(t) = t^2$ et où $g : t \mapsto at + b$ décrit $F = \mathrm{Vect}(1, t)$.`),
       met(r`Rédaction type`, r`1. On munit $E$ du produit scalaire adapté. 2. On reconnaît $d(f, F)^2$ avec $F$ de dimension finie : le minimum existe et il est atteint en un seul point, $p(f)$. 3. On écrit les équations d'orthogonalité et on résout. 4. On calcule $\|f - p(f)\|^2 = \|f\|^2 - \|p(f)\|^2$ ; on a aussi $\|f - p(f)\|^2 = \langle f, f - p(f)\rangle$.`),
-      ex(r`$\displaystyle\min_a\int_0^1(t^2 - at)^2\,\mathrm dt$ : orthogonalité à $t$ : $\int_0^1(t^2 - at)t\,\mathrm dt = \frac14 - \frac a3 = 0$, donc $a = \frac34$. Minimum : $\langle t^2, t^2 - \frac34t\rangle = \frac15 - \frac3{16} = \frac1{80}$.`),
+      ex(r`Calculons $\displaystyle\min_a\int_0^1(t^2 - at)^2\,\mathrm dt$. Le reste $t^2 - at$ doit être orthogonal à $t$ : $\int_0^1(t^2 - at)t\,\mathrm dt = \frac14 - \frac a3 = 0$, donc $a = \frac34$. Le minimum vaut alors $\left\langle t^2, t^2 - \frac34t\right\rangle = \frac15 - \frac34 \times \frac14 = \frac1{80}$.`),
     ], [
       qcm(r`Pour calculer $\displaystyle\min_{a, b, c}\int_{-1}^1(t^3 - at^2 - bt - c)^2\,\mathrm dt$, on projette $t^3$ sur :`, [r`$\mathbb R_2[X]$`, r`$\mathbb R_3[X]$`, r`$\mathrm{Vect}(t^3)$`, r`$\mathbb R_1[X]$`], r`$at^2 + bt + c$ décrit tous les polynômes de degré au plus $2$.`),
       vf(r`Dans l'exemple précédent, on peut prévoir que $a = c = 0$.`, true, r`Sur $[-1, 1]$, $t^3$ est impair, donc orthogonal aux fonctions paires $1$ et $t^2$. Et $t$ leur est orthogonal aussi : le projeté est un multiple de $t$.`),

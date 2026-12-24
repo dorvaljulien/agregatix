@@ -49,7 +49,7 @@ export default chapitre(
     ], [
       qcm(r`La dimension de $\mathbb R_4[X]$, l'espace des polynômes de degré au plus $4$, est :`,
         [r`$5$`, r`$4$`, r`$3$`, r`infinie`],
-        r`Une base est $(1, X, X^2, X^3, X^4)$ : cinq vecteurs. Ne pas oublier la constante.`),
+        r`Une base est $(1, X, X^2, X^3, X^4)$ : cinq vecteurs. Il ne faut pas oublier le polynôme constant $1$.`),
       vf(r`Dans $\mathbb R^3$, toute famille de $4$ vecteurs est liée.`, true,
         r`Une famille libre de $\mathbb R^3$ a au plus $3$ vecteurs.`),
       vf(r`Dans $\mathbb R^3$, toute famille de $3$ vecteurs est une base.`, false,
@@ -109,7 +109,7 @@ Contre-exemples : $x \mapsto x + 1$ (elle n'envoie pas $0$ sur $0$), $x \mapsto 
     ], [
       qcm(r`$f : \mathbb R^5 \to \mathbb R^3$ est linéaire et surjective. Alors $\dim \ker f$ vaut :`,
         [r`$2$`, r`$3$`, r`$0$`, r`$5$`],
-        r`$\mathrm{rg}\,f = 3$, donc $\dim \ker f = 5 - 3 = 2$.`),
+        r`$f$ est surjective, donc $\mathrm{rg}\,f = 3$. D'après le théorème du rang, $\dim \ker f = 5 - 3 = 2$.`),
       vf(r`Il existe une application linéaire injective de $\mathbb R^4$ dans $\mathbb R^3$.`, false,
         r`Le rang vaut au plus $3$, donc $\dim \ker f \ge 4 - 3 = 1$ : le noyau n'est jamais réduit à $\{0\}$.`),
       vf(r`Si $A \in M_n(\mathbb R)$ et si le système $AX = 0$ n'a que la solution $X = 0$, alors $A$ est inversible.`, true,
@@ -135,7 +135,7 @@ Règle à retenir : **les colonnes sont les images des vecteurs de base**.`),
         r`$A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ vérifie $A \times A = 0$ sans être nulle.`),
       qcm(r`Le rang de la dérivation $P \mapsto P'$ sur $\mathbb R_2[X]$ est :`,
         [r`$2$`, r`$3$`, r`$1$`, r`$0$`],
-        r`Son image est $\mathbb R_1[X]$, de dimension $2$. Sur la matrice : deux colonnes non nulles et non colinéaires.`),
+        r`Son image est $\mathbb R_1[X]$, de dimension $2$. On le voit aussi sur la matrice : elle a deux colonnes non nulles, et ces colonnes ne sont pas colinéaires.`),
     ]),
 
     etape(r`Changement de base`, [

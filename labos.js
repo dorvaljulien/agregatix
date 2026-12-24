@@ -50,7 +50,13 @@ const app = (M, v) => [M[0] * v[0] + M[1] * v[1], M[2] * v[0] + M[3] * v[1]];
 - Matrice diagonalisable quelconque : assez de directions propres, mais pas forcément orthogonales.
 - **Cisaillement** : une valeur propre double et une seule droite propre, donc non diagonalisable.
 - **Rotation** d'angle droit : aucune valeur propre réelle ; il faut passer dans $\mathbb C$.`,
-    ecrit: R`Pour montrer que $A$ est diagonalisable, tu cherches une base de vecteurs propres. Réflexes dans l'ordre : $A$ symétrique réelle ? $n$ valeurs propres distinctes ? polynôme annulateur scindé à racines simples ? Sinon, calcule $\dim\ker(A - \lambda I)$ pour les valeurs propres multiples.`
+    ecrit: R`Pour montrer que $A$ est diagonalisable, tu cherches une base de vecteurs propres. Pose-toi ces questions dans l'ordre :
+
+- $A$ est-elle symétrique réelle ?
+- A-t-elle $n$ valeurs propres distinctes ?
+- L'énoncé donne-t-il un polynôme annulateur scindé à racines simples ?
+
+Si trois fois la réponse est non, compare la multiplicité de chaque valeur propre $\lambda$ avec $\dim\ker(A - \lambda I)$.`
   });
 }
 
@@ -89,6 +95,39 @@ const app = (M, v) => [M[0] * v[0] + M[1] * v[1], M[2] * v[0] + M[3] * v[1]];
     ecrit: R`Tu t'en sers pour les suites récurrentes linéaires, les chaînes de probabilités à deux états et les systèmes $X_{n+1} = AX_n$. Pense à décomposer $X_0$ sur une base de vecteurs propres plutôt qu'à calculer $P^{-1}$ : c'est plus court.`
   });
 }
+
+labo('applications', {
+  ch: 'logique-ensembles', titre: 'Injective, surjective, bijective', ratio: .85,
+  idee: R`Chaque point de $E$ envoie **une** flèche vers $F$. Touche un point de $E$ : sa flèche passe au point suivant de $F$. Tu peux aussi changer le nombre d'éléments de $F$. En rouge, les points de $F$ atteints plusieurs fois ; en gris, ceux qui ne sont jamais atteints.`,
+  vue: () => [-3, 3, -2.6, 2.6],
+  etat: () => ({ n: 4, f: [0, 1, 1, 3] }),
+  ctrl: [{ k: 'n', opts: [[3, R`$F$ a 3 éléments`], [4, '4 éléments'], [5, '5 éléments']], apres: s => { s.f = s.f.map(j => Math.min(j, s.n - 1)); } }],
+  touche(s, x, y) { if (x < 0) { const i = borner(Math.round(1.5 - y), 0, 3); s.f[i] = (s.f[i] + 1) % s.n; } },
+  compte: s => Array.from({ length: s.n }, (_, j) => s.f.filter(k => k === j).length),
+  dessine(c, s) {
+    const yE = i => 1.5 - i, yF = j => ((s.n - 1) / 2 - j) * .9, k = LABOS.applications.compte(s);
+    const ovale = x => Array.from({ length: 61 }, (_, i) => [x + .8 * Math.cos(i * Math.PI / 30), 2.3 * Math.sin(i * Math.PI / 30)]);
+    c.ligne(ovale(-1.9), 'a', { e: 1.5 }); c.ligne(ovale(1.9), 'm', { e: 1.5 });
+    s.f.forEach((j, i) => c.fleche([-1.8, yE(i)], [1.75, yF(j)], k[j] > 1 ? 'f' : 'b', { e: 2.5 }));
+    for (let i = 0; i < 4; i++) { c.point([-1.9, yE(i)], 'a', 8); c.texte([-1.9, yE(i)], 'abcd'[i], 'a', { dx: -24, dy: 5 }); }
+    for (let j = 0; j < s.n; j++) { c.point([1.9, yF(j)], k[j] > 1 ? 'f' : k[j] ? 'b' : 'd', 8); c.texte([1.9, yF(j)], String(j + 1), k[j] ? 'm' : 'd', { dx: 14, dy: 5 }); }
+    c.texte([-2.8, 2.1], 'E', 'a'); c.texte([2.6, 2.1], 'F', 'm');
+  },
+  lecture(s) {
+    const k = LABOS.applications.compte(s), deux = k.findIndex(x => x > 1), zero = k.indexOf(0);
+    return (deux < 0 ? '**Injective** : aucun point de $F$ ne reçoit deux flèches. ' : `**Pas injective** : $f(${'abcd'[s.f.indexOf(deux)]}) = f(${'abcd'[s.f.lastIndexOf(deux)]}) = ${deux + 1}$. `)
+      + (zero < 0 ? '**Surjective** : tous les points de $F$ sont atteints.' : `**Pas surjective** : $${zero + 1}$ n'a pas d'antécédent.`);
+  },
+  missions: [
+    { t: R`Rends $f$ bijective.`, ok: s => new Set(s.f).size === 4 && s.n === 4 },
+    { t: R`Trouve une application surjective qui n'est pas injective. Combien d'éléments $F$ peut-il avoir ?`, ok: s => new Set(s.f).size === s.n && s.n < 4 },
+    { t: R`Trouve une application injective qui n'est pas surjective.`, ok: s => new Set(s.f).size === 4 && s.n > 4 }],
+  retenir: R`Avec $4$ éléments dans $E$, une application ne peut être injective que si $F$ a au moins $4$ éléments, et surjective que si $F$ en a au plus $4$.
+
+Quand $E$ et $F$ sont finis et ont le **même** nombre d'éléments, être injective et être surjective reviennent au même. C'est faux pour des ensembles infinis.`,
+  ecrit: R`- Pour l'injectivité, écris : « Soient $x$ et $x'$ dans $E$ tels que $f(x) = f(x')$. Montrons que $x = x'$. »
+- Pour la surjectivité, écris : « Soit $y$ dans $F$. Cherchons $x$ dans $E$ tel que $f(x) = y$. »`
+});
 
 labo('determinant', {
   ch: 'determinants-dualite', titre: 'Le déterminant est une aire signée', ratio: .9,
@@ -298,7 +337,14 @@ Toutes ces boules s'emboîtent entre le losange et le carré : $$\|x\|_\infty \l
     retenir: R`- $f$ **croissante** sur un intervalle stable : $(u_n)$ est monotone, et son sens est donné par le signe de $u_1 - u_0$ (l'escalier).
 - $f$ **décroissante** : $(u_{2n})$ et $(u_{2n+1})$ sont monotones de sens contraires (l'escargot).
 - Près d'un point fixe $\ell$ : $|f'(\ell)| < 1$ attire, $|f'(\ell)| > 1$ repousse.`,
-    ecrit: R`Plan en quatre lignes : 1) trouver un intervalle $I$ stable par $f$ et contenant $u_0$ ; 2) monotonie par récurrence ; 3) bornée, donc convergente ; 4) $f$ continue, donc la limite est un point fixe de $f$ dans $\overline I$. Si $|f'| \le k < 1$ sur $I$, les accroissements finis donnent mieux : $|u_n - \ell| \le k^n|u_0 - \ell|$.`
+    ecrit: R`La rédaction tient en quatre étapes.
+
+- On trouve un intervalle **fermé** $I$, stable par $f$ et contenant $u_0$.
+- On montre par récurrence que la suite est monotone.
+- On montre qu'elle est bornée : elle converge donc vers un réel $\ell \in I$.
+- Comme $f$ est continue, $\ell$ est un point fixe de $f$.
+
+Si $|f'| \le k < 1$ sur $I$, les accroissements finis donnent mieux : $|u_n - \ell| \le k^n|u_0 - \ell|$.`
   });
 }
 
@@ -483,12 +529,12 @@ Plus de points ne veut pas dire meilleure approximation : avec des points régul
 
 {
   const G = {
-    g: { f: (x, n) => Math.exp(-Math.PI * (x - n) ** 2), i: () => 1, env: x => x > .5 ? 1 : NaN, v: [-.3, 13, -.18, 1.35], n: 13, txt: 'L\'enveloppe reste à hauteur 1 jusqu\'à l\'infini : son aire est infinie.' },
-    p: { f: (x, n) => n * n * x * Math.exp(-n * x), i: () => 1, env: x => x > .01 ? 4 * Math.exp(-2) / x : NaN, v: [-.05, 2.2, -.9, 7], n: 18, txt: 'L\'enveloppe est en 1/x près de 0 : son aire est infinie.' },
+    g: { f: (x, n) => Math.exp(-Math.PI * (x - n) ** 2), i: () => 1, env: x => x > .5 ? 1 : NaN, v: [-.3, 13, -.18, 1.35], n: 13, txt: 'Une fonction qui domine toutes ces bosses reste au-dessus de 0,45 jusqu\'à l\'infini : son aire est forcément infinie.' },
+    p: { f: (x, n) => n * n * x * Math.exp(-n * x), i: () => 1, env: x => x > .01 ? 4 * Math.exp(-2) / x : NaN, v: [-.05, 2.2, -.9, 7], n: 18, txt: 'Une fonction qui domine tous ces pics est au moins de l\'ordre de 1/x près de 0 : son aire est forcément infinie.' },
     d: { f: (x, n) => Math.exp(-x) * Math.cos(x) ** (2 * n), i: n => { let t = 0; for (let i = 0; i < 6000; i++) t += Math.exp(-(i + .5) / 300) * Math.cos((i + .5) / 300) ** (2 * n) / 300; return t; }, env: x => x >= 0 ? Math.exp(-x) : NaN, v: [-.2, 7, -.16, 1.2], n: 60, txt: 'Toutes les courbes restent sous φ(x) = e⁻ˣ, d\'aire finie.' } };
   labo('domination', {
     ch: 'integration', titre: 'Convergence dominée : où part l\'aire ?', ratio: .9,
-    idee: R`Dans les trois cas, $f_n(x) \to 0$ pour presque tout $x$. L'aire sous la courbe tend-elle vers $0$ ? Augmente $n$, puis affiche l'enveloppe, c'est-à-dire la plus petite fonction qui domine **toutes** les $f_n$.`,
+    idee: R`Dans les trois cas, $f_n(x) \to 0$ pour presque tout $x$. L'aire sous la courbe tend-elle vers $0$ ? Augmente $n$, puis affiche l'enveloppe : une courbe qui passe au-dessus de **toutes** les $f_n$ à la fois.`,
     vue: s => G[s.m].v,
     etat: () => ({ m: 'g', n: 1, e: 0 }),
     anime(s, dt) { s.t += dt * (s.m === 'd' ? 16 : 4); s.n = Math.min(G[s.m].n, 1 + Math.floor(s.t)); return s.n < G[s.m].n; },
@@ -507,7 +553,13 @@ Plus de points ne veut pas dire meilleure approximation : avec des points régul
     retenir: R`Théorème de convergence dominée. Si $f_n \to f$ simplement (fonctions continues par morceaux) et si $|f_n(x)| \le \varphi(x)$ pour tout $n$ et tout $x$, avec $\varphi$ **intégrable et indépendante de $n$**, alors $\displaystyle\int f_n \to \int f$.
 
 La domination empêche l'aire de s'échapper à l'infini ou de se concentrer en un point.`,
-    ecrit: R`Rédige toujours les trois points : 1) convergence simple, à $x$ fixé ; 2) régularité des $f_n$ et de $f$ ; 3) domination, avec la phrase « où $\varphi$ ne dépend pas de $n$ et est intégrable car… ». Le point 3 est celui qui rapporte. Borner $\varphi$ sans dire pourquoi elle est intégrable ne suffit pas.`
+    ecrit: R`Rédige toujours trois points.
+
+- La convergence simple : tu fixes $x$ et tu calcules la limite de $f_n(x)$.
+- La régularité : les $f_n$ et $f$ sont continues par morceaux.
+- La domination : $|f_n(x)| \le \varphi(x)$, « où $\varphi$ ne dépend pas de $n$ et est intégrable, car… ».
+
+Le troisième point est le cœur de la preuve. N'oublie pas d'y dire pourquoi $\varphi$ est intégrable.`
   });
 }
 
@@ -699,7 +751,7 @@ labo('cyclique', {
       { t: R`Dé : rends l'écart inférieur à $1\,\%$. Faut-il un grand $n$ ?`, ok: s => s.m === 'd' && ecart(s) < .01 },
       { t: R`Loi très asymétrique : monte jusqu'à $n = 50$. La cloche finit-elle par gagner ?`, ok: s => s.m === 'r' && s.n >= 50 }],
     retenir: R`Théorème central limite : si les $X_i$ sont **indépendantes, de même loi, avec une variance finie $\sigma^2 > 0$**, alors $\displaystyle\frac{S_n - n\mu}{\sigma\sqrt n}$ converge **en loi** vers $\mathcal N(0, 1)$. La forme de départ s'efface ; seuls comptent $\mu$ et $\sigma$. La vitesse, elle, dépend de l'asymétrie.`,
-    ecrit: R`Loi des grands nombres : $\frac{S_n}n$ tend vers $\mu$. TCL : à quelle échelle elle fluctue, soit $\frac\sigma{\sqrt n}$. On en tire l'intervalle de confiance asymptotique à $95\,\%$ : $\left[\overline X_n \pm 1{,}96\,\frac\sigma{\sqrt n}\right]$.`
+    ecrit: R`La loi des grands nombres dit que la moyenne $\frac{S_n}n$ tend vers $\mu$. Le théorème central limite précise la taille de l'écart qui reste : il est de l'ordre de $\frac\sigma{\sqrt n}$. On en déduit l'intervalle de confiance asymptotique à $95\,\%$ : $\left[\overline X_n \pm 1{,}96\,\frac\sigma{\sqrt n}\right]$.`
   });
 }
 
@@ -724,7 +776,7 @@ labo('cyclique', {
     retenir: R`Tchebychev : $\displaystyle\mathbb P(|X - \mathbb E(X)| \ge \varepsilon) \le \frac{\mathbb V(X)}{\varepsilon^2}$. Appliquée à la moyenne de $n$ variables indépendantes de même loi, la variance devient $\frac{\sigma^2}n$, et la probabilité tend vers $0$ : c'est la loi faible des grands nombres.
 
 La majoration est toujours vraie, mais souvent très prudente.`,
-    ecrit: R`Schéma à réutiliser : calcule $\mathbb E(X)$, calcule $\mathbb V(X)$ en justifiant l'**indépendance** pour sommer les variances, applique Tchebychev, conclus. Pour l'espérance d'une somme, l'indépendance est inutile : c'est la linéarité.`
+    ecrit: R`Le raisonnement est toujours le même. Tu calcules $\mathbb E(X)$, puis $\mathbb V(X)$, en citant l'**indépendance** pour additionner les variances. Tu appliques enfin l'inégalité de Bienaymé-Tchebychev et tu conclus. Pour l'espérance d'une somme, l'indépendance est inutile : c'est la linéarité.`
   });
 }
 

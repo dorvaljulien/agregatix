@@ -137,7 +137,7 @@ Le groupe est **abélien** (ou commutatif) si de plus $gh = hg$ pour tous $g, h$
       vf(r`Si $g^{12} = e$, alors l'ordre de $g$ est $12$.`, false,
         r`L'ordre divise $12$ : il peut valoir $1, 2, 3, 4, 6$ ou $12$.`),
       vf(r`Si $g$ est d'ordre $6$, alors $g^{30} = e$.`, true,
-        r`$6$ divise $30$.`),
+        r`Comme $g^6 = e$ et que $30 = 6 \times 5$, on a $g^{30} = (g^6)^5 = e$.`),
     ]),
 
     etape(r`Groupes cycliques`, [
@@ -267,7 +267,7 @@ Exemple : les rotations qui laissent un cube stable agissent sur ses $6$ faces, 
     ], [
       qcm(r`Un groupe $G$ de $30$ éléments agit sur un ensemble, et le stabilisateur d'un point $x$ a $5$ éléments. L'orbite de $x$ a :`,
         [r`$6$ éléments`, r`$5$ éléments`, r`$25$ éléments`, r`$150$ éléments`],
-        r`$|G \cdot x| = \frac{30}{5} = 6$.`),
+        r`D'après la relation orbite-stabilisateur, $|G \cdot x| = \frac{30}{5} = 6$.`),
       vf(r`La taille d'une orbite divise toujours l'ordre du groupe.`, true,
         r`$|G| = |G \cdot x| \times |G_x|$.`),
       qcm(r`Les rotations qui laissent un tétraèdre régulier stable agissent transitivement sur ses $4$ sommets, et $3$ d'entre elles fixent un sommet donné. Il y a donc :`,
@@ -310,7 +310,7 @@ Exemple : les rotations qui laissent un cube stable agissent sur ses $6$ faces, 
       vf(r`$(1\,2)$ et $(3\,4)$ commutent.`, true,
         r`Leurs supports $\{1, 2\}$ et $\{3, 4\}$ sont disjoints : elles agissent sur des nombres différents.`),
       vf(r`$(1\,2)$ et $(2\,3)$ commutent.`, false,
-        r`$(1\,2)(2\,3)$ envoie $1$ sur $2$, alors que $(2\,3)(1\,2)$ envoie $1$ sur $3$. Leurs supports se touchent en $2$.`),
+        r`$(1\,2)(2\,3)$ envoie $1$ sur $2$, alors que $(2\,3)(1\,2)$ envoie $1$ sur $3$. Les deux transpositions déplacent toutes les deux le $2$ : leurs supports ne sont pas disjoints.`),
     ]),
 
     etape(r`Les transpositions engendrent tout`, [
@@ -335,7 +335,7 @@ Exemple : les rotations qui laissent un cube stable agissent sur ses $6$ faces, 
 - si $\sigma$ est produit de $m$ transpositions, $\varepsilon(\sigma) = (-1)^m$ ;
 - un $k$-cycle a pour signature $(-1)^{k-1}$ ;
 - une permutation est **paire** si sa signature vaut $1$, **impaire** sinon.`),
-      met(r`Calculer une signature`, r`Décomposer en cycles disjoints, puis multiplier les signatures des cycles. Pour $(1\,2)(3\,4\,5)(6\,7)$ : $(-1) \times 1 \times (-1) = 1$, la permutation est paire. Attention : un cycle de longueur **paire** est **impair**.`),
+      met(r`Calculer une signature`, r`On décompose en cycles disjoints, puis on multiplie les signatures des cycles. Pour $(1\,2)(3\,4\,5)(6\,7)$, on trouve $(-1) \times 1 \times (-1) = 1$ : la permutation est paire. Attention : un cycle de longueur **paire** est **impair**.`),
       def(r`Groupe alterné`, r`$\mathfrak A_n = \mathrm{Ker}\,\varepsilon$ est le groupe des permutations paires. C'est un sous-groupe distingué d'indice $2$ de $\mathfrak S_n$, de cardinal $\frac{n!}{2}$. Pour $n \ge 3$, il est engendré par les $3$-cycles.`),
       ex(r`La signature réapparaît dans le déterminant : $\det A = \sum_{\sigma \in \mathfrak S_n} \varepsilon(\sigma)\,a_{\sigma(1)1}\cdots a_{\sigma(n)n}$. Et la matrice de permutation de $\sigma$ a pour déterminant $\varepsilon(\sigma)$.`),
     ], [
@@ -400,7 +400,7 @@ Le rapport est $|a|$. Les similitudes forment un groupe, et les directes un sous
     ], [
       qcm(r`La similitude $z \mapsto 2i\,z + 3$ a pour rapport et angle :`,
         [r`rapport $2$, angle $\frac\pi2$`, r`rapport $2$, angle $0$`, r`rapport $3$, angle $\frac\pi2$`, r`rapport $2i$, angle $\pi$`],
-        r`$a = 2i = 2e^{i\pi/2}$ : le rapport est $|a| = 2$ et l'angle $\arg a = \frac\pi2$. Le terme $3$ ne joue que sur le centre.`),
+        r`$a = 2i = 2e^{i\pi/2}$ : le rapport est $|a| = 2$ et l'angle $\arg a = \frac\pi2$. Le terme $3$ change seulement la position du centre.`),
       vf(r`Toute similitude directe du plan qui n'est pas une translation a un unique point fixe.`, true,
         r`$az + b = z$ équivaut à $z = \frac{b}{1 - a}$, possible et unique dès que $a \ne 1$.`),
       vf(r`$z \mapsto \bar z$ est une similitude directe.`, false,
@@ -445,7 +445,7 @@ Si $r$ est la rotation d'angle $\frac{2\pi}n$ et $s$ une réflexion, alors $srs^
         [r`$\mathfrak A_4$`, r`$\mathfrak S_4$`, r`$\mathbb Z/12\mathbb Z$`, r`$D_6$`],
         r`Ce sont les permutations paires des $4$ sommets : $12$ éléments. $\mathfrak S_4$ est le groupe de toutes les isométries, réflexions comprises.`),
       vf(r`Le groupe de toutes les isométries d'un cube a $48$ éléments.`, true,
-        r`$24$ déplacements, et autant d'isométries qui renversent l'orientation (les composées des déplacements avec $-\mathrm{id}$).`),
+        r`Le groupe contient $24$ déplacements, et autant d'isométries qui renversent l'orientation (les composées des déplacements avec $-\mathrm{id}$).`),
     ]),
   ),
 );

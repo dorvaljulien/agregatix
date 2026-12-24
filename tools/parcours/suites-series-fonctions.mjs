@@ -17,11 +17,14 @@ export default chapitre(
       vf(r`Sur $[-5, 5]$, $f_n(x) = \dfrac xn$ converge uniformément vers $0$.`, true, r`$\sup_{[-5, 5]}\left|\frac xn\right| = \frac5n \to 0$. L'intervalle compte autant que la suite.`),
     ]),
     etape(r`Prouver ou réfuter`, [
-      met(r`Prouver`, r`1. Trouver la limite simple $f$, à $x$ fixé. 2. Majorer $|f_n(x) - f(x)|$ par $\alpha_n$ qui **ne dépend pas de $x$** et tend vers $0$. Si aucune majoration ne saute aux yeux, étudier les variations de $f_n - f$ pour trouver son maximum.`),
-      met(r`Réfuter`, r`- Trouver $x_n \in I$ tel que $|f_n(x_n) - f(x_n)| \not\to 0$. On prend souvent le point où $f_n$ est maximale.
-- Ou : les $f_n$ sont continues et $f$ ne l'est pas.
-- Ou : les $f_n$ sont bornées et $f$ ne l'est pas.`),
-      ex(r`$f_n(x) = nxe^{-nx}$ sur $[0, +\infty[$. Limite simple : $0$. Mais $f_n\left(\frac1n\right) = e^{-1}$ pour tout $n$ : pas de convergence uniforme. Sur $[a, +\infty[$ avec $a > 0$, dès que $\frac1n \le a$, $f_n$ est décroissante et $0 \le f_n(x) \le f_n(a) \to 0$ : convergence uniforme.`),
+      met(r`Prouver`, r`1. Trouve d'abord la limite simple : fixe $x$ et calcule $f(x) = \lim f_n(x)$. 2. Majore ensuite $|f_n(x) - f(x)|$ par $\alpha_n$ qui **ne dépend pas de $x$** et tend vers $0$. Si aucune majoration ne saute aux yeux, étudie les variations de $f_n - f$ pour trouver son maximum.`),
+      met(r`Réfuter`, r`Un seul de ces trois arguments suffit :
+- il existe des points $x_n \in I$ tels que $|f_n(x_n) - f(x_n)|$ ne tende pas vers $0$ (on choisit souvent le point où $f_n$ est maximale) ;
+- les $f_n$ sont continues et $f$ ne l'est pas ;
+- les $f_n$ sont bornées et $f$ ne l'est pas.`),
+      ex(r`Soit $f_n(x) = nxe^{-nx}$ sur $[0, +\infty[$. À $x$ fixé, $f_n(x) \to 0$ : la limite simple est la fonction nulle. Mais $f_n\left(\frac1n\right) = e^{-1}$ pour tout $n$, donc la convergence n'est pas uniforme sur $[0, +\infty[$.
+
+Plaçons-nous maintenant sur $[a, +\infty[$ avec $a > 0$. La fonction $f_n$ est décroissante sur $\left[\frac1n, +\infty\right[$. Dès que $\frac1n \le a$, on a donc $0 \le f_n(x) \le f_n(a)$ pour tout $x \ge a$. Comme $f_n(a) \to 0$, la convergence est uniforme sur $[a, +\infty[$.`),
     ], [
       qcm(r`$f_n(x) = \dfrac{\cos(nx)}{n + 1}$ sur $\mathbb R$ converge vers $0$ :`, [r`uniformément`, r`simplement, pas uniformément`, r`seulement sur les segments, uniformément`, r`pas du tout`], r`$|f_n(x)| \le \dfrac1{n + 1}$, qui ne dépend pas de $x$.`),
       vf(r`Si $(f_n)$ converge uniformément sur $[a, 1]$ pour tout $a \in \,]0, 1]$, alors elle converge uniformément sur $]0, 1]$.`, false, r`$nxe^{-nx}$ est un contre-exemple : le problème se réfugie près de $0$. Uniforme sur tout segment ne veut pas dire uniforme.`),
@@ -62,14 +65,18 @@ export default chapitre(
       ex(r`$\displaystyle\sum_{n \ge 1}\frac{\sin(nx)}{n^2}$ : $\left|\frac{\sin(nx)}{n^2}\right| \le \frac1{n^2}$. La série converge normalement sur $\mathbb R$, et sa somme est continue.`),
       ex(r`$\displaystyle\sum_{n \ge 1}\frac{(-1)^n}{n + x^2}$ ne converge pas normalement sur $\mathbb R$, car le sup vaut $\frac1n$. Mais elle converge **uniformément** : à $x$ fixé, critère des séries alternées, et $|R_n(x)| \le \dfrac1{n + 1 + x^2} \le \dfrac1{n + 1}$.`, r`Uniforme sans être normale`),
     ], [
-      vf(r`$\displaystyle\sum x^n$ converge normalement sur $]-1, 1[$.`, false, r`$\sup_{]-1, 1[}|x^n| = 1$. Elle converge normalement sur $[-a, a]$ pour tout $a \in [0, 1[$.`),
+      vf(r`$\displaystyle\sum x^n$ converge normalement sur $]-1, 1[$.`, false, r`Pour tout $n$, $\sup_{]-1, 1[}|x^n| = 1$, et la série $\sum1$ diverge. En revanche, la série converge normalement sur $[-a, a]$ pour tout $a \in [0, 1[$.`),
       vf(r`Si $\sum f_n$ converge uniformément sur $I$, alors $(f_n)$ converge uniformément vers $0$ sur $I$.`, true, r`$f_n$ est la différence de deux sommes partielles consécutives. C'est un bon test pour réfuter : $\sum x^n$ ne converge pas uniformément sur $]-1, 1[$, car $\|x^n\|_\infty = 1$.`),
       qcm(r`$\displaystyle\sum_{n \ge 1}\frac{x^n}{n^2}$ converge normalement :`, [r`sur $[-1, 1]$`, r`sur $\mathbb R$`, r`seulement sur $]-1, 1[$`, r`nulle part`], r`Pour $|x| \le 1$, $\left|\frac{x^n}{n^2}\right| \le \frac1{n^2}$. Pour $|x| > 1$, le terme général ne tend pas vers $0$.`),
     ]),
     etape(r`Étudier une somme $S(x) = \sum f_n(x)$`, [
-      met(r`Le plan complet`, r`1. **Définition** : convergence simple, à $x$ fixé. 2. **Continuité** : $f_n$ continues et convergence normale sur tout segment. 3. **Dérivabilité** : $f_n$ de classe $\mathcal C^1$ et $\sum f_n'$ normalement convergente sur tout segment. 4. **Limite au bord** : double limite si la convergence est uniforme jusqu'au bord. 5. **Équivalent** : comparaison série-intégrale.`),
+      met(r`Le plan complet`, r`1. **Définition.** On fixe $x$ et on étudie la convergence de la série de nombres $\sum f_n(x)$. 2. **Continuité.** Les $f_n$ sont continues, et on prouve la convergence normale sur tout segment. 3. **Dérivabilité.** Les $f_n$ sont de classe $\mathcal C^1$, et on prouve que $\sum f_n'$ converge normalement sur tout segment. 4. **Limite au bord.** On applique le théorème de la double limite, si la convergence est uniforme jusqu'au bord. 5. **Équivalent.** On compare souvent la série à une intégrale.`),
       thm(r`Intégration terme à terme`, r`Sur un **segment** : si les $f_n$ sont continues et si $\sum f_n$ converge uniformément, $\displaystyle\int_a^b\sum f_n = \sum\int_a^bf_n$. Sur un intervalle quelconque : il suffit que les $f_n$ soient intégrables, que $\sum f_n$ converge simplement vers une fonction continue par morceaux et que $\sum\int|f_n|$ converge.`),
-      ex(r`$S(x) = \displaystyle\sum_{n \ge 1}\frac{e^{-nx}}{n^2}$ sur $[0, +\infty[$. Domination par $\frac1{n^2}$ : $S$ est continue sur $[0, +\infty[$. Dérivées : $\left|\frac{-e^{-nx}}n\right| \le \frac{e^{-na}}n$ pour $x \ge a > 0$, série convergente : $S$ est de classe $\mathcal C^1$ sur $]0, +\infty[$. En $+\infty$ : $S(x) \to 0$.`),
+      ex(r`$S(x) = \displaystyle\sum_{n \ge 1}\frac{e^{-nx}}{n^2}$ sur $[0, +\infty[$. Pour tout $x \ge 0$, $\left|\frac{e^{-nx}}{n^2}\right| \le \frac1{n^2}$. La série converge donc normalement et $S$ est continue sur $[0, +\infty[$.
+
+Soit $a > 0$. Pour $x \ge a$, les dérivées vérifient $\left|\frac{-e^{-nx}}n\right| \le \frac{e^{-na}}n$, terme général d'une série convergente. Donc $S$ est de classe $\mathcal C^1$ sur $[a, +\infty[$ pour tout $a > 0$, c'est-à-dire sur $]0, +\infty[$.
+
+Quand $x \to +\infty$, chaque terme tend vers $0$ et la convergence est uniforme, donc $S(x) \to 0$.`),
       att(r`Écris « normalement sur tout segment de $I$ » et pas « normalement sur $I$ » si ce n'est pas vrai. C'est une faute fréquente, facile à éviter.`),
     ], [
       vf(r`Si $\sum f_n$ converge normalement sur tout segment de $I$ et si les $f_n$ sont continues, la somme est continue sur $I$.`, true, r`La continuité est locale : elle est vraie sur chaque segment, donc sur $I$.`),

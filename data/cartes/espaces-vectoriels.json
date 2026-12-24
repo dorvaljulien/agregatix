@@ -39,7 +39,7 @@
     "id": "espaces-vectoriels-vf-07", "ch": "espaces-vectoriels", "type": "vf",
     "enonce": "Soit $E$ un $K$-espace vectoriel et $u \\in \\mathcal L(E)$ injectif. Alors $u$ est surjectif.",
     "reponse": false,
-    "explication": "Faux en dimension infinie. Contre-exemple : sur $E = K[X]$, $u : P \\mapsto XP$ est injectif, mais le polynôme constant $1$ n'a pas d'antécédent. C'est vrai si $E$ est de dimension finie, par le théorème du rang."
+    "explication": "C'est faux en dimension infinie. Contre-exemple : sur $E = K[X]$, $u : P \\mapsto XP$ est injectif, mais le polynôme constant $1$ n'a pas d'antécédent. C'est vrai si $E$ est de dimension finie, par le théorème du rang."
   },
   {
     "id": "espaces-vectoriels-vf-08", "ch": "espaces-vectoriels", "type": "vf",
@@ -479,7 +479,7 @@
         "titre": "Invariance par similitude",
         "info": "Avec $A = P^{-1}M$ et $B = P$, l'hypothèse donne $f(P^{-1}MP) = f(M)$ pour toute $P$ inversible.",
         "verdict": "possible",
-        "retour": "Juste, mais il reste du chemin : écrire $f = \\mathrm{tr}(C\\, \\cdot)$, en déduire que $C$ commute avec toutes les transvections, donc avec les $E_{ij}$ ($i \\neq j$), donc est scalaire. Plus long que le calcul direct."
+        "retour": "Juste, mais il reste du chemin : écrire $f = \\mathrm{tr}(C\\, \\cdot)$, en déduire que $C$ commute avec toutes les transvections, donc avec les $E_{ij}$ ($i \\neq j$), donc est scalaire. C'est plus long que le calcul direct."
       },
       {
         "titre": "Théorème du rang appliqué à $f$",
@@ -541,13 +541,13 @@
         "titre": "Pivot de Gauss classique avec échanges de lignes",
         "info": "Toute matrice inversible se ramène à $I_n$ par des échanges de lignes, des dilatations $L_i \\leftarrow \\alpha L_i$ et des transvections.",
         "verdict": "possible",
-        "retour": "Il faut ensuite réécrire chaque échange et chaque dilatation intermédiaire : un échange s'écrit avec trois transvections et une dilatation de rapport $-1$. Faisable mais pénible."
+        "retour": "Il faut ensuite réécrire chaque échange et chaque dilatation intermédiaire : un échange s'écrit avec trois transvections et une dilatation de rapport $-1$. C'est faisable, mais pénible."
       },
       {
         "titre": "Multiplicativité du déterminant",
         "info": "$\\det(AB) = \\det A \\det B$, et une transvection est de déterminant $1$.",
         "verdict": "impasse",
-        "retour": "Montre seulement que le dernier facteur doit être de déterminant $\\det A$ : condition nécessaire, pas l'existence de l'écriture."
+        "retour": "Cela montre seulement que le dernier facteur doit être de déterminant $\\det A$ : condition nécessaire, pas l'existence de l'écriture."
       },
       {
         "titre": "Réduire $A$",
@@ -609,7 +609,7 @@
         "titre": "Lemme des noyaux",
         "info": "Si $P$ et $Q$ sont premiers entre eux et $(PQ)(u) = 0$, alors $E = \\ker P(u) \\oplus \\ker Q(u)$.",
         "verdict": "possible",
-        "retour": "Avec $\\chi_u = X^kQ$, $Q(0) \\neq 0$, on obtient $E = \\ker u^k \\oplus \\ker Q(u)$ ; il reste à montrer $\\ker u^k = \\ker u$ et $\\ker Q(u) = \\mathrm{Im}\\, u$. Long détour."
+        "retour": "Avec $\\chi_u = X^kQ$, $Q(0) \\neq 0$, on obtient $E = \\ker u^k \\oplus \\ker Q(u)$ ; il reste à montrer $\\ker u^k = \\ker u$ et $\\ker Q(u) = \\mathrm{Im}\\, u$. C'est un long détour."
       },
       {
         "titre": "Matrice dans une base adaptée à $\\ker u \\oplus \\mathrm{Im}\\, u$",

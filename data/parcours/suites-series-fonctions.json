@@ -67,16 +67,16 @@
       {
        "k": "met",
        "titre": "Prouver",
-       "t": "1. Trouver la limite simple $f$, à $x$ fixé. 2. Majorer $|f_n(x) - f(x)|$ par $\\alpha_n$ qui **ne dépend pas de $x$** et tend vers $0$. Si aucune majoration ne saute aux yeux, étudier les variations de $f_n - f$ pour trouver son maximum."
+       "t": "1. Trouve d'abord la limite simple : fixe $x$ et calcule $f(x) = \\lim f_n(x)$. 2. Majore ensuite $|f_n(x) - f(x)|$ par $\\alpha_n$ qui **ne dépend pas de $x$** et tend vers $0$. Si aucune majoration ne saute aux yeux, étudie les variations de $f_n - f$ pour trouver son maximum."
       },
       {
        "k": "met",
        "titre": "Réfuter",
-       "t": "- Trouver $x_n \\in I$ tel que $|f_n(x_n) - f(x_n)| \\not\\to 0$. On prend souvent le point où $f_n$ est maximale.\n- Ou : les $f_n$ sont continues et $f$ ne l'est pas.\n- Ou : les $f_n$ sont bornées et $f$ ne l'est pas."
+       "t": "Un seul de ces trois arguments suffit :\n- il existe des points $x_n \\in I$ tels que $|f_n(x_n) - f(x_n)|$ ne tende pas vers $0$ (on choisit souvent le point où $f_n$ est maximale) ;\n- les $f_n$ sont continues et $f$ ne l'est pas ;\n- les $f_n$ sont bornées et $f$ ne l'est pas."
       },
       {
        "k": "ex",
-       "t": "$f_n(x) = nxe^{-nx}$ sur $[0, +\\infty[$. Limite simple : $0$. Mais $f_n\\left(\\frac1n\\right) = e^{-1}$ pour tout $n$ : pas de convergence uniforme. Sur $[a, +\\infty[$ avec $a > 0$, dès que $\\frac1n \\le a$, $f_n$ est décroissante et $0 \\le f_n(x) \\le f_n(a) \\to 0$ : convergence uniforme."
+       "t": "Soit $f_n(x) = nxe^{-nx}$ sur $[0, +\\infty[$. À $x$ fixé, $f_n(x) \\to 0$ : la limite simple est la fonction nulle. Mais $f_n\\left(\\frac1n\\right) = e^{-1}$ pour tout $n$, donc la convergence n'est pas uniforme sur $[0, +\\infty[$.\n\nPlaçons-nous maintenant sur $[a, +\\infty[$ avec $a > 0$. La fonction $f_n$ est décroissante sur $\\left[\\frac1n, +\\infty\\right[$. Dès que $\\frac1n \\le a$, on a donc $0 \\le f_n(x) \\le f_n(a)$ pour tout $x \\ge a$. Comme $f_n(a) \\to 0$, la convergence est uniforme sur $[a, +\\infty[$."
       }
      ],
      "quiz": [
@@ -263,7 +263,7 @@
        "type": "vf",
        "enonce": "$\\displaystyle\\sum x^n$ converge normalement sur $]-1, 1[$.",
        "reponse": false,
-       "explication": "$\\sup_{]-1, 1[}|x^n| = 1$. Elle converge normalement sur $[-a, a]$ pour tout $a \\in [0, 1[$."
+       "explication": "Pour tout $n$, $\\sup_{]-1, 1[}|x^n| = 1$, et la série $\\sum1$ diverge. En revanche, la série converge normalement sur $[-a, a]$ pour tout $a \\in [0, 1[$."
       },
       {
        "type": "vf",
@@ -291,7 +291,7 @@
       {
        "k": "met",
        "titre": "Le plan complet",
-       "t": "1. **Définition** : convergence simple, à $x$ fixé. 2. **Continuité** : $f_n$ continues et convergence normale sur tout segment. 3. **Dérivabilité** : $f_n$ de classe $\\mathcal C^1$ et $\\sum f_n'$ normalement convergente sur tout segment. 4. **Limite au bord** : double limite si la convergence est uniforme jusqu'au bord. 5. **Équivalent** : comparaison série-intégrale."
+       "t": "1. **Définition.** On fixe $x$ et on étudie la convergence de la série de nombres $\\sum f_n(x)$. 2. **Continuité.** Les $f_n$ sont continues, et on prouve la convergence normale sur tout segment. 3. **Dérivabilité.** Les $f_n$ sont de classe $\\mathcal C^1$, et on prouve que $\\sum f_n'$ converge normalement sur tout segment. 4. **Limite au bord.** On applique le théorème de la double limite, si la convergence est uniforme jusqu'au bord. 5. **Équivalent.** On compare souvent la série à une intégrale."
       },
       {
        "k": "thm",
@@ -300,7 +300,7 @@
       },
       {
        "k": "ex",
-       "t": "$S(x) = \\displaystyle\\sum_{n \\ge 1}\\frac{e^{-nx}}{n^2}$ sur $[0, +\\infty[$. Domination par $\\frac1{n^2}$ : $S$ est continue sur $[0, +\\infty[$. Dérivées : $\\left|\\frac{-e^{-nx}}n\\right| \\le \\frac{e^{-na}}n$ pour $x \\ge a > 0$, série convergente : $S$ est de classe $\\mathcal C^1$ sur $]0, +\\infty[$. En $+\\infty$ : $S(x) \\to 0$."
+       "t": "$S(x) = \\displaystyle\\sum_{n \\ge 1}\\frac{e^{-nx}}{n^2}$ sur $[0, +\\infty[$. Pour tout $x \\ge 0$, $\\left|\\frac{e^{-nx}}{n^2}\\right| \\le \\frac1{n^2}$. La série converge donc normalement et $S$ est continue sur $[0, +\\infty[$.\n\nSoit $a > 0$. Pour $x \\ge a$, les dérivées vérifient $\\left|\\frac{-e^{-nx}}n\\right| \\le \\frac{e^{-na}}n$, terme général d'une série convergente. Donc $S$ est de classe $\\mathcal C^1$ sur $[a, +\\infty[$ pour tout $a > 0$, c'est-à-dire sur $]0, +\\infty[$.\n\nQuand $x \\to +\\infty$, chaque terme tend vers $0$ et la convergence est uniforme, donc $S(x) \\to 0$."
       },
       {
        "k": "att",

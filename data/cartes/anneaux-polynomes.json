@@ -75,7 +75,7 @@
     "id": "anneaux-polynomes-vf-13", "ch": "anneaux-polynomes", "type": "vf",
     "enonce": "Soit $K$ un corps commutatif. Deux polynômes de $K[X]$ qui définissent la même fonction polynôme sur $K$ sont égaux.",
     "reponse": false,
-    "explication": "Faux sur un corps fini. Dans $K = \\mathbb Z/p\\mathbb Z$, $X^p$ et $X$ sont distincts mais $a^p = a$ pour tout $a \\in K$ (petit théorème de Fermat). L'énoncé est vrai si $K$ est infini : $P - Q$ aurait une infinité de racines, donc serait nul."
+    "explication": "C'est faux sur un corps fini. Dans $K = \\mathbb Z/p\\mathbb Z$, $X^p$ et $X$ sont distincts mais $a^p = a$ pour tout $a \\in K$ (petit théorème de Fermat). L'énoncé est vrai si $K$ est infini : $P - Q$ aurait une infinité de racines, donc serait nul."
   },
   {
     "id": "anneaux-polynomes-vf-14", "ch": "anneaux-polynomes", "type": "vf",

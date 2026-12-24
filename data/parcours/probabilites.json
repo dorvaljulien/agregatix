@@ -27,7 +27,7 @@
       {
        "k": "met",
        "titre": "Traduire",
-       "t": "« Au moins un » : passe au **complémentaire** « aucun ». « Tous » : une intersection. « L'un des » : une réunion. « Jamais » : une intersection infinie, dont la probabilité est une limite."
+       "t": "Certains mots de l'énoncé se traduisent toujours de la même façon :\n- « au moins un » invite à passer au **complémentaire**, « aucun » ;\n- « tous » correspond à une intersection ;\n- « l'un des » correspond à une réunion ;\n- « jamais » correspond à une intersection infinie, dont la probabilité est une limite."
       },
       {
        "k": "ex",
@@ -183,7 +183,7 @@
       {
        "k": "thm",
        "titre": "Les lois à connaître",
-       "t": "- **Bernoulli** $\\mathcal B(p)$ : un succès ou un échec. Espérance $p$, variance $p(1 - p)$.\n- **Binomiale** $\\mathcal B(n, p)$ : nombre de succès en $n$ épreuves indépendantes. $P(X = k) = \\binom nkp^k(1 - p)^{n-k}$, espérance $np$, variance $np(1 - p)$.\n- **Géométrique** $\\mathcal G(p)$ : rang du premier succès. $P(X = k) = (1 - p)^{k-1}p$ pour $k \\ge 1$, espérance $\\frac1p$, variance $\\frac{1 - p}{p^2}$.\n- **Poisson** $\\mathcal P(\\lambda)$ : événements rares. $P(X = k) = e^{-\\lambda}\\frac{\\lambda^k}{k!}$, espérance $\\lambda$, variance $\\lambda$."
+       "t": "- La loi de **Bernoulli** $\\mathcal B(p)$ décrit une épreuve à deux issues : $X$ vaut $1$ en cas de succès et $0$ sinon. Son espérance est $p$ et sa variance $p(1 - p)$.\n- La loi **binomiale** $\\mathcal B(n, p)$ compte les succès en $n$ épreuves indépendantes : $P(X = k) = \\binom nkp^k(1 - p)^{n-k}$. Son espérance est $np$ et sa variance $np(1 - p)$.\n- La loi **géométrique** $\\mathcal G(p)$ donne le rang du premier succès : $P(X = k) = (1 - p)^{k-1}p$ pour $k \\ge 1$. Son espérance est $\\frac1p$ et sa variance $\\frac{1 - p}{p^2}$.\n- La loi de **Poisson** $\\mathcal P(\\lambda)$ compte des événements rares : $P(X = k) = e^{-\\lambda}\\frac{\\lambda^k}{k!}$. Son espérance et sa variance valent toutes deux $\\lambda$."
       },
       {
        "k": "met",
@@ -245,7 +245,7 @@
       {
        "k": "met",
        "titre": "La technique des indicatrices",
-       "t": "Pour compter des objets, écris $X = X_1 + \\dots + X_n$ où $X_i$ vaut $1$ si le $i$-ème objet convient, $0$ sinon. Alors $E(X) = \\displaystyle\\sum P(X_i = 1)$. Pas besoin de la loi de $X$."
+       "t": "Pour compter des objets, écris $X = X_1 + \\dots + X_n$ où $X_i$ vaut $1$ si le $i$-ème objet convient, $0$ sinon. Alors $E(X) = \\displaystyle\\sum P(X_i = 1)$. On n'a pas besoin de connaître la loi de $X$."
       },
       {
        "k": "ex",
@@ -357,7 +357,7 @@
       {
        "k": "thm",
        "titre": "Inégalité de Markov",
-       "t": "Si $X \\ge 0$ et $a > 0$ : $P(X \\ge a) \\le \\dfrac{E(X)}a$. Preuve : $X \\ge a\\,\\mathbb 1_{\\{X \\ge a\\}}$, puis on prend l'espérance."
+       "t": "Si $X \\ge 0$ et $a > 0$ : $P(X \\ge a) \\le \\dfrac{E(X)}a$. Pour le prouver, on remarque que $X \\ge a\\,\\mathbf 1_{\\{X \\ge a\\}}$, puis on prend l'espérance des deux membres."
       },
       {
        "k": "thm",
@@ -375,7 +375,7 @@
       },
       {
        "k": "p",
-       "t": "La preuve tient en deux lignes : $E(M_n) = m$ et, par indépendance, $V(M_n) = \\frac{\\sigma^2}n$. On applique Tchebychev. À savoir refaire."
+       "t": "La preuve tient en deux lignes : $E(M_n) = m$ et, par indépendance, $V(M_n) = \\frac{\\sigma^2}n$. On applique ensuite l'inégalité de Bienaymé-Tchebychev. Cette preuve est à savoir refaire."
       }
      ],
      "quiz": [
@@ -422,7 +422,7 @@
       {
        "k": "thm",
        "titre": "Lois à connaître",
-       "t": "- **Uniforme** sur $[a, b]$ : densité $\\frac1{b - a}$, espérance $\\frac{a + b}2$, variance $\\frac{(b - a)^2}{12}$.\n- **Exponentielle** $\\mathcal E(\\lambda)$ : densité $\\lambda e^{-\\lambda t}$ sur $[0, +\\infty[$, $P(X > t) = e^{-\\lambda t}$, espérance $\\frac1\\lambda$, variance $\\frac1{\\lambda^2}$. Elle est **sans mémoire**.\n- **Normale** $\\mathcal N(m, \\sigma^2)$ : densité $\\dfrac1{\\sigma\\sqrt{2\\pi}}e^{-\\frac{(t - m)^2}{2\\sigma^2}}$."
+       "t": "- La loi **uniforme** sur $[a, b]$ a pour densité $\\frac1{b - a}$ sur cet intervalle. Son espérance est $\\frac{a + b}2$ et sa variance $\\frac{(b - a)^2}{12}$.\n- La loi **exponentielle** $\\mathcal E(\\lambda)$ a pour densité $\\lambda e^{-\\lambda t}$ sur $[0, +\\infty[$, et $P(X > t) = e^{-\\lambda t}$ pour $t \\ge 0$. Son espérance est $\\frac1\\lambda$ et sa variance $\\frac1{\\lambda^2}$. Elle est **sans mémoire** : $P(X > s + t \\mid X > s) = P(X > t)$.\n- La loi **normale** $\\mathcal N(m, \\sigma^2)$ a pour densité $\\dfrac1{\\sigma\\sqrt{2\\pi}}e^{-\\frac{(t - m)^2}{2\\sigma^2}}$. Son espérance est $m$ et sa variance $\\sigma^2$."
       },
       {
        "k": "met",

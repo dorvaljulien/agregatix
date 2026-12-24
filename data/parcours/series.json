@@ -80,11 +80,11 @@
       {
        "k": "met",
        "titre": "Le plan d'attaque",
-       "t": "1. $u_n \\to 0$ ? 2. Signe constant ? 3. Équivalent simple $u_n \\sim \\dfrac C{n^\\alpha}$ : conclure par Riemann. 4. Pas d'équivalent utile (à cause de $\\ln n$, $e^{-\\sqrt n}$…) : montrer que $n^\\alpha u_n \\to 0$ pour un $\\alpha > 1$, donc $u_n = o\\left(\\frac1{n^\\alpha}\\right)$."
+       "t": "1. Vérifie que $u_n \\to 0$ ; sinon, la série diverge grossièrement. 2. Vérifie que les termes sont de signe constant à partir d'un certain rang. 3. Cherche un équivalent simple $u_n \\sim \\dfrac C{n^\\alpha}$ avec $C \\neq 0$, et conclus avec les séries de Riemann. 4. S'il n'y a pas d'équivalent de cette forme, à cause d'un $\\ln n$ ou d'un $e^{-\\sqrt n}$, essaie de montrer que $n^\\alpha u_n \\to 0$ pour un certain $\\alpha > 1$. Alors $u_n = o\\left(\\frac1{n^\\alpha}\\right)$ et la série converge."
       },
       {
        "k": "ex",
-       "t": "- $\\sin\\dfrac1{n^2} \\sim \\dfrac1{n^2}$ : converge.\n- $\\ln\\left(1 + \\dfrac1n\\right) \\sim \\dfrac1n$ : diverge.\n- $\\dfrac{\\ln n}{n^2}$ : $n^{3/2} \\times \\dfrac{\\ln n}{n^2} = \\dfrac{\\ln n}{\\sqrt n} \\to 0$, donc converge."
+       "t": "- $\\sin\\dfrac1{n^2} \\sim \\dfrac1{n^2}$, donc la série $\\sum\\sin\\dfrac1{n^2}$ converge.\n- $\\ln\\left(1 + \\dfrac1n\\right) \\sim \\dfrac1n$, donc la série $\\sum\\ln\\left(1 + \\dfrac1n\\right)$ diverge.\n- $n^{3/2} \\times \\dfrac{\\ln n}{n^2} = \\dfrac{\\ln n}{\\sqrt n} \\to 0$, donc la série $\\sum\\dfrac{\\ln n}{n^2}$ converge."
       }
      ],
      "quiz": [
@@ -125,11 +125,11 @@
       {
        "k": "met",
        "titre": "Quand l'utiliser",
-       "t": "Quand le terme contient des factorielles ou des puissances $a^n$, qui se simplifient dans le quotient. Pour une fraction rationnelle en $n$, le quotient tend toujours vers $1$ : inutile."
+       "t": "Quand le terme contient des factorielles ou des puissances $a^n$, qui se simplifient dans le quotient. Pour une fraction rationnelle en $n$, le quotient tend toujours vers $1$ : la règle est alors inutile."
       },
       {
        "k": "ex",
-       "t": "$u_n = \\dfrac{2^n}{n!}$ : $\\dfrac{u_{n+1}}{u_n} = \\dfrac2{n + 1} \\to 0$, donc la série converge (sa somme est $e^2$)."
+       "t": "Soit $u_n = \\dfrac{2^n}{n!}$. On a $\\dfrac{u_{n+1}}{u_n} = \\dfrac2{n + 1} \\to 0$, donc la série converge (sa somme est $e^2$)."
       }
      ],
      "quiz": [
@@ -176,7 +176,7 @@
       {
        "k": "thm",
        "titre": "Convergence absolue",
-       "t": "Si $\\sum|u_n|$ converge, alors $\\sum u_n$ converge, et $\\left|\\displaystyle\\sum_{n=0}^{+\\infty}u_n\\right| \\le \\sum_{n=0}^{+\\infty}|u_n|$. Valable aussi pour des termes complexes."
+       "t": "Si $\\sum|u_n|$ converge, alors $\\sum u_n$ converge, et $\\left|\\displaystyle\\sum_{n=0}^{+\\infty}u_n\\right| \\le \\sum_{n=0}^{+\\infty}|u_n|$. C'est vrai aussi pour des termes complexes."
       },
       {
        "k": "att",
@@ -184,7 +184,7 @@
       },
       {
        "k": "ex",
-       "t": "$\\displaystyle\\sum\\frac{\\sin n}{n^2}$ : $\\left|\\dfrac{\\sin n}{n^2}\\right| \\le \\dfrac1{n^2}$, donc la série converge absolument, donc converge."
+       "t": "Pour $\\displaystyle\\sum\\frac{\\sin n}{n^2}$, on a $\\left|\\dfrac{\\sin n}{n^2}\\right| \\le \\dfrac1{n^2}$. La série converge donc absolument, et par conséquent elle converge."
       }
      ],
      "quiz": [
@@ -231,7 +231,7 @@
       {
        "k": "met",
        "titre": "Quand le critère échoue : développer",
-       "t": "$\\dfrac{(-1)^n}{\\sqrt n + (-1)^n} = \\dfrac{(-1)^n}{\\sqrt n} \\times \\dfrac1{1 + \\frac{(-1)^n}{\\sqrt n}} = \\dfrac{(-1)^n}{\\sqrt n} - \\dfrac1n + O\\left(\\dfrac1{n^{3/2}}\\right)$. Convergente, moins divergente, plus absolument convergente : la somme **diverge**."
+       "t": "$\\dfrac{(-1)^n}{\\sqrt n + (-1)^n} = \\dfrac{(-1)^n}{\\sqrt n} \\times \\dfrac1{1 + \\frac{(-1)^n}{\\sqrt n}} = \\dfrac{(-1)^n}{\\sqrt n} - \\dfrac1n + O\\left(\\dfrac1{n^{3/2}}\\right)$. Le premier terme donne une série convergente (critère des séries alternées), le deuxième une série divergente, le troisième une série absolument convergente. La série des $u_n$ **diverge** donc."
       }
      ],
      "quiz": [
@@ -251,7 +251,7 @@
        "type": "vf",
        "enonce": "Si $u_n \\sim v_n$ et si $\\sum v_n$ converge, alors $\\sum u_n$ converge.",
        "reponse": false,
-       "explication": "Il manque « de signe constant ». Le contre-exemple est juste au-dessus."
+       "explication": "C'est vrai si les termes sont de signe constant, mais faux en général : l'encadré « Piège » ci-dessus donne un contre-exemple."
       },
       {
        "type": "qcm",
@@ -292,7 +292,7 @@
       },
       {
        "k": "ex",
-       "t": "Avec $f(t) = \\frac1t$ : $\\ln(n + 1) \\le H_n \\le 1 + \\ln n$, donc $H_n \\sim \\ln n$. Mieux : $H_n - \\ln n$ converge vers une constante $\\gamma \\approx 0{,}577$."
+       "t": "Avec $f(t) = \\frac1t$ : $\\ln(n + 1) \\le H_n \\le 1 + \\ln n$, donc $H_n \\sim \\ln n$. On peut même montrer que $H_n - \\ln n$ converge vers une constante $\\gamma \\approx 0{,}577$."
       }
      ],
      "quiz": [

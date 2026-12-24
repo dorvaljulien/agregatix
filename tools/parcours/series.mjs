@@ -23,10 +23,10 @@ export default chapitre(
 - Si $u_n \le v_n$, ou $u_n = O(v_n)$, et si $\sum v_n$ converge, alors $\sum u_n$ converge.
 - Si $u_n \sim v_n$, les deux séries sont **de même nature**.`),
       thm(r`Séries de Riemann`, r`$\displaystyle\sum\frac1{n^\alpha}$ converge si et seulement si $\alpha > 1$.`),
-      met(r`Le plan d'attaque`, r`1. $u_n \to 0$ ? 2. Signe constant ? 3. Équivalent simple $u_n \sim \dfrac C{n^\alpha}$ : conclure par Riemann. 4. Pas d'équivalent utile (à cause de $\ln n$, $e^{-\sqrt n}$…) : montrer que $n^\alpha u_n \to 0$ pour un $\alpha > 1$, donc $u_n = o\left(\frac1{n^\alpha}\right)$.`),
-      ex(r`- $\sin\dfrac1{n^2} \sim \dfrac1{n^2}$ : converge.
-- $\ln\left(1 + \dfrac1n\right) \sim \dfrac1n$ : diverge.
-- $\dfrac{\ln n}{n^2}$ : $n^{3/2} \times \dfrac{\ln n}{n^2} = \dfrac{\ln n}{\sqrt n} \to 0$, donc converge.`),
+      met(r`Le plan d'attaque`, r`1. Vérifie que $u_n \to 0$ ; sinon, la série diverge grossièrement. 2. Vérifie que les termes sont de signe constant à partir d'un certain rang. 3. Cherche un équivalent simple $u_n \sim \dfrac C{n^\alpha}$ avec $C \neq 0$, et conclus avec les séries de Riemann. 4. S'il n'y a pas d'équivalent de cette forme, à cause d'un $\ln n$ ou d'un $e^{-\sqrt n}$, essaie de montrer que $n^\alpha u_n \to 0$ pour un certain $\alpha > 1$. Alors $u_n = o\left(\frac1{n^\alpha}\right)$ et la série converge.`),
+      ex(r`- $\sin\dfrac1{n^2} \sim \dfrac1{n^2}$, donc la série $\sum\sin\dfrac1{n^2}$ converge.
+- $\ln\left(1 + \dfrac1n\right) \sim \dfrac1n$, donc la série $\sum\ln\left(1 + \dfrac1n\right)$ diverge.
+- $n^{3/2} \times \dfrac{\ln n}{n^2} = \dfrac{\ln n}{\sqrt n} \to 0$, donc la série $\sum\dfrac{\ln n}{n^2}$ converge.`),
     ], [
       qcm(r`$\displaystyle\sum\frac{n + 1}{n^3 + 2}$ :`, [r`converge`, r`diverge grossièrement`, r`diverge, sans divergence grossière`, r`a une nature qu'on ne peut pas déterminer`], r`$\dfrac{n + 1}{n^3 + 2} \sim \dfrac1{n^2}$, avec des termes positifs.`),
       vf(r`$\displaystyle\sum\left(1 - \cos\frac1n\right)$ converge.`, true, r`$1 - \cos x \sim \dfrac{x^2}2$ en $0$, donc le terme général est équivalent à $\dfrac1{2n^2}$.`),
@@ -37,8 +37,8 @@ export default chapitre(
 - Si $\ell < 1$, $\sum u_n$ converge.
 - Si $\ell > 1$, $\sum u_n$ diverge grossièrement.
 - Si $\ell = 1$, **on ne peut rien dire**.`),
-      met(r`Quand l'utiliser`, r`Quand le terme contient des factorielles ou des puissances $a^n$, qui se simplifient dans le quotient. Pour une fraction rationnelle en $n$, le quotient tend toujours vers $1$ : inutile.`),
-      ex(r`$u_n = \dfrac{2^n}{n!}$ : $\dfrac{u_{n+1}}{u_n} = \dfrac2{n + 1} \to 0$, donc la série converge (sa somme est $e^2$).`),
+      met(r`Quand l'utiliser`, r`Quand le terme contient des factorielles ou des puissances $a^n$, qui se simplifient dans le quotient. Pour une fraction rationnelle en $n$, le quotient tend toujours vers $1$ : la règle est alors inutile.`),
+      ex(r`Soit $u_n = \dfrac{2^n}{n!}$. On a $\dfrac{u_{n+1}}{u_n} = \dfrac2{n + 1} \to 0$, donc la série converge (sa somme est $e^2$).`),
     ], [
       qcm(r`Pour $\displaystyle\sum\frac{n!}{n^n}$, le quotient $\frac{u_{n+1}}{u_n}$ tend vers :`, [r`$\frac1e$, donc converge`, r`$e$, donc diverge`, r`$1$, donc on ne conclut pas`, r`$0$, donc converge`], r`$\dfrac{u_{n+1}}{u_n} = \left(\dfrac n{n + 1}\right)^n = \dfrac1{(1 + 1/n)^n} \to \dfrac1e < 1$.`),
       vf(r`Si $\frac{u_{n+1}}{u_n} < 1$ pour tout $n$, avec $u_n > 0$, alors $\sum u_n$ converge.`, false, r`Pour $u_n = \frac1n$, le quotient $\frac n{n+1}$ est toujours strictement inférieur à $1$, mais tend vers $1$. C'est la **limite** qui doit être strictement inférieure à $1$.`),
@@ -50,9 +50,9 @@ export default chapitre(
     r`Utiliser la convergence absolue et le critère des séries alternées, et majorer un reste.`,
     etape(r`Convergence absolue`, [
       p(r`Quand les signes changent, la comparaison directe ne marche plus. Première idée : regarder ce qui se passe si l'on enlève les signes.`),
-      thm(r`Convergence absolue`, r`Si $\sum|u_n|$ converge, alors $\sum u_n$ converge, et $\left|\displaystyle\sum_{n=0}^{+\infty}u_n\right| \le \sum_{n=0}^{+\infty}|u_n|$. Valable aussi pour des termes complexes.`),
+      thm(r`Convergence absolue`, r`Si $\sum|u_n|$ converge, alors $\sum u_n$ converge, et $\left|\displaystyle\sum_{n=0}^{+\infty}u_n\right| \le \sum_{n=0}^{+\infty}|u_n|$. C'est vrai aussi pour des termes complexes.`),
       att(r`La réciproque est fausse. $\displaystyle\sum\frac{(-1)^n}n$ converge, mais $\sum\frac1n$ diverge. On parle alors de série **semi-convergente**.`),
-      ex(r`$\displaystyle\sum\frac{\sin n}{n^2}$ : $\left|\dfrac{\sin n}{n^2}\right| \le \dfrac1{n^2}$, donc la série converge absolument, donc converge.`),
+      ex(r`Pour $\displaystyle\sum\frac{\sin n}{n^2}$, on a $\left|\dfrac{\sin n}{n^2}\right| \le \dfrac1{n^2}$. La série converge donc absolument, et par conséquent elle converge.`),
     ], [
       vf(r`$\displaystyle\sum\frac{(-1)^n}{n^2}$ converge absolument.`, true, r`La série des valeurs absolues est $\sum\frac1{n^2}$, qui converge.`),
       vf(r`Si $\sum u_n$ converge, alors $\sum u_n^2$ converge.`, false, r`$u_n = \dfrac{(-1)^n}{\sqrt n}$ : la série converge (alternée), mais $u_n^2 = \frac1n$. C'est vrai si les termes sont positifs, car alors $u_n^2 \le u_n$ à partir d'un certain rang.`),
@@ -63,10 +63,10 @@ export default chapitre(
       thm(r`Critère des séries alternées`, r`Si $(a_n)$ est **positive, décroissante et de limite nulle**, alors $\sum(-1)^na_n$ converge. De plus, le reste est du signe de son premier terme et $$|R_n| \le a_{n+1}.$$`),
       ex(r`$\displaystyle\sum_{n \ge 1}\frac{(-1)^{n-1}}n = \ln2$. Avec $100$ termes, l'erreur est inférieure à $\dfrac1{101}$.`),
       att(r`La décroissance est indispensable. Pour $u_n = \dfrac{(-1)^n}{\sqrt n + (-1)^n}$ ($n \ge 2$), on a $u_n \sim \dfrac{(-1)^n}{\sqrt n}$, série convergente, et pourtant $\sum u_n$ **diverge**. Les équivalents ne marchent pas quand le signe change !`),
-      met(r`Quand le critère échoue : développer`, r`$\dfrac{(-1)^n}{\sqrt n + (-1)^n} = \dfrac{(-1)^n}{\sqrt n} \times \dfrac1{1 + \frac{(-1)^n}{\sqrt n}} = \dfrac{(-1)^n}{\sqrt n} - \dfrac1n + O\left(\dfrac1{n^{3/2}}\right)$. Convergente, moins divergente, plus absolument convergente : la somme **diverge**.`),
+      met(r`Quand le critère échoue : développer`, r`$\dfrac{(-1)^n}{\sqrt n + (-1)^n} = \dfrac{(-1)^n}{\sqrt n} \times \dfrac1{1 + \frac{(-1)^n}{\sqrt n}} = \dfrac{(-1)^n}{\sqrt n} - \dfrac1n + O\left(\dfrac1{n^{3/2}}\right)$. Le premier terme donne une série convergente (critère des séries alternées), le deuxième une série divergente, le troisième une série absolument convergente. La série des $u_n$ **diverge** donc.`),
     ], [
       qcm(r`$\displaystyle\sum\frac{(-1)^n}{\sqrt n}$ est :`, [r`convergente, non absolument`, r`absolument convergente`, r`divergente`, r`grossièrement divergente`], r`$\frac1{\sqrt n}$ décroît vers $0$ : la série converge. Mais $\sum\frac1{\sqrt n}$ diverge ($\alpha = \frac12$).`),
-      vf(r`Si $u_n \sim v_n$ et si $\sum v_n$ converge, alors $\sum u_n$ converge.`, false, r`Il manque « de signe constant ». Le contre-exemple est juste au-dessus.`),
+      vf(r`Si $u_n \sim v_n$ et si $\sum v_n$ converge, alors $\sum u_n$ converge.`, false, r`C'est vrai si les termes sont de signe constant, mais faux en général : l'encadré « Piège » ci-dessus donne un contre-exemple.`),
       qcm(r`Pour $S = \displaystyle\sum_{n=1}^{+\infty}\frac{(-1)^{n-1}}{n^2}$, combien de termes garantissent une erreur d'au plus $10^{-2}$ avec la majoration du reste ?`, [r`$9$`, r`$99$`, r`$100$`, r`$3$`], r`$|R_n| \le \dfrac1{(n+1)^2} \le \dfrac1{100}$ dès que $n + 1 \ge 10$.`),
     ]),
   ),
@@ -77,7 +77,7 @@ export default chapitre(
       p(r`Une somme de $f(k)$ est une aire de rectangles. Si $f$ est monotone, cette aire s'encadre avec l'aire sous la courbe.`),
       labo('serie-integrale'),
       thm(r`Encadrement`, r`Soit $f$ continue, positive et **décroissante** sur $[1, +\infty[$. Pour $k \ge 2$ : $$\int_k^{k+1}f \le f(k) \le \int_{k-1}^kf.$$ Donc $\sum f(n)$ converge si et seulement si $f$ est intégrable sur $[1, +\infty[$.`),
-      ex(r`Avec $f(t) = \frac1t$ : $\ln(n + 1) \le H_n \le 1 + \ln n$, donc $H_n \sim \ln n$. Mieux : $H_n - \ln n$ converge vers une constante $\gamma \approx 0{,}577$.`),
+      ex(r`Avec $f(t) = \frac1t$ : $\ln(n + 1) \le H_n \le 1 + \ln n$, donc $H_n \sim \ln n$. On peut même montrer que $H_n - \ln n$ converge vers une constante $\gamma \approx 0{,}577$.`),
     ], [
       qcm(r`Pour $\alpha \in \,]0, 1[$, $\displaystyle\sum_{k=1}^n\frac1{k^\alpha}$ est équivalent à :`, [r`$\dfrac{n^{1-\alpha}}{1 - \alpha}$`, r`$\dfrac1{n^\alpha}$`, r`$\ln n$`, r`$\dfrac{n^{1-\alpha}}\alpha$`], r`C'est l'ordre de grandeur de $\displaystyle\int_1^n\frac{\mathrm dt}{t^\alpha} = \frac{n^{1-\alpha} - 1}{1 - \alpha}$.`),
       vf(r`$\displaystyle\sum_{n \ge 2}\frac1{n\ln n}$ converge.`, false, r`$\displaystyle\int_2^x\frac{\mathrm dt}{t\ln t} = \ln(\ln x) - \ln(\ln2) \to +\infty$.`),

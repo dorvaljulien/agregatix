@@ -486,7 +486,7 @@
         "retour": "Au mieux on obtient les valeurs de $f$ aux entiers, rien sur les autres réels."
       }
     ],
-    "direction": "Analyse : $x = y = 0$ donne $f(0)^2 = f(0)$. Avec $y = 0$ : $f(0)\\,(f(x) - 1) = x$ pour tout $x$, ce qui exclut $f(0) = 0$ ; donc $f(0) = 1$ et $f(x) = x + 1$. Synthèse : $(x+1)(y+1) - (xy + 1) = x + y$. Une seule solution, $x \\mapsto x + 1$."
+    "direction": "Analyse : $x = y = 0$ donne $f(0)^2 = f(0)$. Avec $y = 0$ : $f(0)\\,(f(x) - 1) = x$ pour tout $x$, ce qui exclut $f(0) = 0$ ; donc $f(0) = 1$ et $f(x) = x + 1$. Synthèse : $(x+1)(y+1) - (xy + 1) = x + y$. Il y a donc une seule solution, $x \\mapsto x + 1$."
   },
   {
     "id": "logique-ensembles-cours-01", "ch": "logique-ensembles", "type": "cours",

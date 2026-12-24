@@ -540,7 +540,7 @@
         "à la fois ouvert et fermé"
        ],
        "bonne": 0,
-       "explication": "Intersection de deux ouverts, chacun défini par une inégalité stricte sur une fonction continue."
+       "explication": "C'est l'intersection de deux ouverts, chacun défini par une inégalité stricte sur une fonction continue."
       },
       {
        "type": "vf",
@@ -645,7 +645,7 @@
        "type": "vf",
        "enonce": "Le cercle unité $\\{(x, y) : x^2 + y^2 = 1\\}$ est compact.",
        "reponse": true,
-       "explication": "Fermé (défini par une égalité sur une fonction continue) et borné, en dimension finie."
+       "explication": "Cet ensemble est fermé, car il est défini par une égalité sur une fonction continue. Il est borné, et l'espace est de dimension finie : il est donc compact."
       },
       {
        "type": "vf",
@@ -735,7 +735,7 @@
        "type": "vf",
        "enonce": "Sur $M_n(\\mathbb R)$, toute application linéaire à valeurs dans $\\mathbb R$ est continue.",
        "reponse": true,
-       "explication": "$M_n(\\mathbb R)$ est de dimension finie $n^2$."
+       "explication": "L'espace de départ $M_n(\\mathbb R)$ est de dimension finie, $n^2$ : toute application linéaire y est continue."
       },
       {
        "type": "vf",

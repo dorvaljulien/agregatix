@@ -45,13 +45,13 @@
        "type": "vf",
        "enonce": "Si $A^2 = A$, alors $\\det A \\in \\{0, 1\\}$.",
        "reponse": true,
-       "explication": "$(\\det A)^2 = \\det A$."
+       "explication": "En prenant les déterminants, $(\\det A)^2 = \\det A$, donc $\\det A$ vaut $0$ ou $1$."
       },
       {
        "type": "vf",
        "enonce": "Si $A \\in M_3(\\mathbb R)$ est antisymétrique ($A^{\\mathsf T} = -A$), alors $A$ n'est pas inversible.",
        "reponse": true,
-       "explication": "$\\det A = \\det(A^{\\mathsf T}) = \\det(-A) = (-1)^3\\det A = -\\det A$, donc $\\det A = 0$. En dimension paire, l'argument tombe."
+       "explication": "$\\det A = \\det(A^{\\mathsf T}) = \\det(-A) = (-1)^3\\det A = -\\det A$, donc $\\det A = 0$. En dimension paire, le signe vaut $+1$ et l'argument ne donne plus rien."
       }
      ]
     },
@@ -61,16 +61,16 @@
       {
        "k": "thm",
        "titre": "Opérations",
-       "t": "- $C_i \\leftarrow C_i + kC_j$ ($j \\neq i$) : le déterminant ne change pas.\n- $C_i \\leftrightarrow C_j$ : il change de signe.\n- $C_i \\leftarrow kC_i$ : il est multiplié par $k$.\n- Matrice triangulaire, ou triangulaire par blocs : produit des (déterminants des blocs) diagonaux."
+       "t": "- $C_i \\leftarrow C_i + kC_j$ ($j \\neq i$) : le déterminant ne change pas.\n- $C_i \\leftrightarrow C_j$ : il change de signe.\n- $C_i \\leftarrow kC_i$ : il est multiplié par $k$.\n- Si la matrice est triangulaire, son déterminant est le produit des coefficients diagonaux. Si elle est triangulaire par blocs, c'est le produit des déterminants des blocs diagonaux."
       },
       {
        "k": "met",
        "titre": "La stratégie",
-       "t": "1. Cherche une somme de lignes ou de colonnes constante : ajoute tout sur la première, factorise. 2. Fais apparaître des zéros par soustraction. 3. Seulement ensuite, développe selon la ligne ou la colonne la plus creuse."
+       "t": "1. Regarde si la somme des coefficients est la même sur chaque ligne. Si oui, ajoute toutes les colonnes à la première : tu peux alors mettre ce nombre en facteur. 2. Fais apparaître des zéros par soustraction. 3. Seulement ensuite, développe selon la ligne ou la colonne la plus creuse."
       },
       {
        "k": "ex",
-       "t": "$D = \\begin{vmatrix} a & b & b \\\\ b & a & b \\\\ b & b & a \\end{vmatrix}$. Chaque ligne a pour somme $a + 2b$. Avec $C_1 \\leftarrow C_1 + C_2 + C_3$, on factorise : $D = (a + 2b)\\begin{vmatrix} 1 & b & b \\\\ 1 & a & b \\\\ 1 & b & a \\end{vmatrix}$. Puis $L_2 \\leftarrow L_2 - L_1$ et $L_3 \\leftarrow L_3 - L_1$ : $D = (a + 2b)(a - b)^2$.",
+       "t": "$D = \\begin{vmatrix} a & b & b \\\\ b & a & b \\\\ b & b & a \\end{vmatrix}$. Chaque ligne a pour somme $a + 2b$. Avec $C_1 \\leftarrow C_1 + C_2 + C_3$, on factorise : $D = (a + 2b)\\begin{vmatrix} 1 & b & b \\\\ 1 & a & b \\\\ 1 & b & a \\end{vmatrix}$. On effectue ensuite $L_2 \\leftarrow L_2 - L_1$ et $L_3 \\leftarrow L_3 - L_1$ : la matrice devient triangulaire, avec $1$, $a - b$ et $a - b$ sur la diagonale. Donc $D = (a + 2b)(a - b)^2$.",
        "titre": "Le grand classique"
       }
      ],
@@ -103,7 +103,7 @@
         "$2$"
        ],
        "bonne": 0,
-       "explication": "Triangulaire par blocs : $2 \\times (3 \\times 1 - 1 \\times 1) = 4$. Le leurre $6$ multiplie la diagonale, comme si la matrice était triangulaire."
+       "explication": "La matrice est triangulaire par blocs, donc le déterminant vaut $2 \\times (3 \\times 1 - 1 \\times 1) = 4$. Le leurre $6$ multiplie la diagonale, comme si la matrice était triangulaire."
       }
      ]
     },
@@ -136,7 +136,7 @@
         "$1$"
        ],
        "bonne": 0,
-       "explication": "$(2 - 1)(3 - 1)(3 - 2) = 2$."
+       "explication": "C'est un déterminant de Vandermonde avec $1$, $2$ et $3$ : il vaut $(2 - 1)(3 - 1)(3 - 2) = 2$."
       },
       {
        "type": "vf",
@@ -229,7 +229,7 @@
       {
        "k": "met",
        "titre": "Trouver les équations d'un sous-espace",
-       "t": "Pour $F = \\mathrm{Vect}(v_1, \\dots, v_k)$ dans $\\mathbb R^n$, cherche les $(a_1, \\dots, a_n)$ tels que $a_1x_1 + \\dots + a_nx_n = 0$ sur chaque $v_i$. Tu dois trouver $n - \\dim F$ équations indépendantes."
+       "t": "Pour $F = \\mathrm{Vect}(v_1, \\dots, v_k)$ dans $\\mathbb R^n$, cherche les coefficients $(a_1, \\dots, a_n)$ tels que chaque $v_i$ vérifie l'équation $a_1x_1 + \\dots + a_nx_n = 0$. C'est un système linéaire d'inconnues $a_1, \\dots, a_n$. Tu dois trouver $n - \\dim F$ équations indépendantes."
       }
      ],
      "quiz": [
@@ -261,7 +261,7 @@
         "$4$"
        ],
        "bonne": 0,
-       "explication": "$n - \\dim F = 4 - 1 = 3$."
+       "explication": "Il faut $n - \\dim F$ équations, soit $4 - 1 = 3$."
       }
      ]
     },

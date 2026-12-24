@@ -41,7 +41,7 @@ export default chapitre(
       def(r`Divisibilité`, r`$B$ **divise** $A$ s'il existe $Q$ tel que $A = BQ$, c'est-à-dire si le reste de la division de $A$ par $B$ est nul.`),
       thm(r`Racine et facteur`, r`$a$ est racine de $P$ si et seulement si $X - a$ divise $P$.`),
       thm(r`Bézout et Gauss`, r`$A$ et $B$ sont **premiers entre eux** si leurs seuls diviseurs communs sont les constantes non nulles. Bézout : c'est le cas si et seulement s'il existe $U, V$ tels que $AU + BV = 1$. Gauss : si $A$ divise $BC$ et si $A$ est premier avec $B$, alors $A$ divise $C$.`),
-      p(r`Deux conséquences très utilisées. Si $a \neq b$ et si $X - a$ et $X - b$ divisent $P$, alors $(X - a)(X - b)$ divise $P$. Et deux polynômes de $\mathbb C[X]$ sont premiers entre eux si et seulement s'ils n'ont **aucune racine commune** dans $\mathbb C$.`),
+      p(r`Voici deux conséquences très utilisées. Si $a \neq b$ et si $X - a$ et $X - b$ divisent $P$, alors $(X - a)(X - b)$ divise $P$. Et deux polynômes de $\mathbb C[X]$ sont premiers entre eux si et seulement s'ils n'ont **aucune racine commune** dans $\mathbb C$.`),
       ex(r`$X^2 - 1 = (X - 1)(X + 1)$ et $X^2 + X = X(X + 1)$ ont pour seule racine commune $-1$ : leur PGCD unitaire est $X + 1$.`),
     ], [
       vf(r`$X^2 + 1$ et $X - 1$ sont premiers entre eux dans $\mathbb R[X]$.`, true,
@@ -66,9 +66,9 @@ export default chapitre(
       ex(r`Si $\deg P \le 3$ et $P(k) = k^2$ pour $k = 0, 1, \dots, 5$, alors $P - X^2$ est de degré au plus $3$ avec $6$ racines : il est nul, donc $P = X^2$.`),
     ], [
       vf(r`Un polynôme de degré au plus $3$ qui s'annule en $0$, $1$, $2$ et $3$ est le polynôme nul.`, true,
-        r`Quatre racines, degré au plus trois.`),
+        r`$P$ aurait quatre racines alors qu'il est de degré au plus $3$ : il est forcément nul.`),
       vf(r`Si $P(n) = 0$ pour tout entier $n \in \mathbb N$, alors $P = 0$.`, true,
-        r`$P$ a une infinité de racines.`),
+        r`$P$ a une infinité de racines, or un polynôme non nul n'en a qu'un nombre fini.`),
       qcm(r`$P$ est de degré au plus $2$ et $P(1) = P(2) = P(3) = 5$. Alors :`,
         [r`$P = 5$`, r`$P = 5(X - 1)(X - 2)(X - 3)$`, r`un tel $P$ n'existe pas`, r`on ne peut pas conclure`],
         r`$P - 5$ est de degré au plus $2$ et a trois racines : il est nul. Le leurre de degré $3$ ne respecte pas l'hypothèse.`),
@@ -85,7 +85,7 @@ export default chapitre(
       vf(r`$1$ est racine double de $X^2 - 2X + 1$.`, true,
         r`$X^2 - 2X + 1 = (X - 1)^2$.`),
       vf(r`Si $P(a) = 0$ et $P'(a) = 0$, alors $a$ est racine double de $P$.`, false,
-        r`Seulement **au moins** double. $0$ est racine triple de $X^3$, qui vérifie $P(0) = P'(0) = 0$.`),
+        r`On sait seulement que $a$ est racine **au moins** double. Par exemple, $0$ est racine triple de $X^3$, qui vérifie $P(0) = P'(0) = 0$.`),
     ]),
 
     etape(r`Polynômes réels`, [
@@ -113,7 +113,7 @@ export default chapitre(
     ], [
       qcm(r`Combien $X^6 - 1$ a-t-il de racines complexes distinctes ?`,
         [r`$6$`, r`$2$`, r`$3$`, r`$12$`],
-        r`Les six racines sixièmes de l'unité, toutes distinctes. Seules deux sont réelles : $\pm 1$.`),
+        r`Ce sont les six racines sixièmes de l'unité, et elles sont toutes distinctes. Deux seulement sont réelles : $1$ et $-1$.`),
       vf(r`$X^4 + 1$ a une racine réelle.`, false,
         r`$x^4 + 1 \ge 1 > 0$ pour tout réel $x$.`),
       vf(r`Tout polynôme de $\mathbb C[X]$ de degré $n \ge 1$ a exactement $n$ racines, comptées avec multiplicité.`, true,
@@ -128,9 +128,9 @@ export default chapitre(
     ], [
       qcm(r`Le produit $\big(X - (1 + i)\big)\big(X - (1 - i)\big)$ vaut :`,
         [r`$X^2 - 2X + 2$`, r`$X^2 + 2X + 2$`, r`$X^2 - 2X$`, r`$X^2 + 2$`],
-        r`$\mathrm{Re}(z) = 1$ et $|z|^2 = 1 + 1 = 2$.`),
+        r`Pour $z = 1 + i$, le produit vaut $X^2 - 2\,\mathrm{Re}(z)X + |z|^2$, avec $\mathrm{Re}(z) = 1$ et $|z|^2 = 1 + 1 = 2$.`),
       vf(r`$X^2 + X + 1$ est irréductible dans $\mathbb R[X]$.`, true,
-        r`Son discriminant vaut $1 - 4 = -3 < 0$.`),
+        r`Il est de degré $2$ et son discriminant vaut $1 - 4 = -3 < 0$ : il n'a pas de racine réelle.`),
       vf(r`Un polynôme réel sans racine réelle est irréductible dans $\mathbb R[X]$.`, false,
         r`$(X^2 + 1)^2$ n'a pas de racine réelle et n'est pas irréductible.`),
     ]),
@@ -142,10 +142,10 @@ export default chapitre(
     ], [
       qcm(r`La somme des racines complexes, comptées avec multiplicité, de $2X^3 - 4X^2 + X - 7$ est :`,
         [r`$2$`, r`$-2$`, r`$4$`, r`$\frac72$`],
-        r`$-\frac{a_2}{a_3} = -\frac{-4}{2} = 2$.`),
+        r`La somme des racines est $-\frac{a_2}{a_3} = -\frac{-4}{2} = 2$.`),
       qcm(r`Le produit des racines complexes de $X^4 + 3X - 5$ est :`,
         [r`$-5$`, r`$5$`, r`$-3$`, r`$3$`],
-        r`$(-1)^4\frac{a_0}{a_4} = -5$. En degré pair, pas de changement de signe.`),
+        r`Le produit des racines vaut $(-1)^4\frac{a_0}{a_4} = -5$. En degré pair, il n'y a pas de changement de signe.`),
       qcm(r`$x_1$ et $x_2$ sont les racines de $X^2 - 3X + 1$. Alors $x_1^2 + x_2^2$ vaut :`,
         [r`$7$`, r`$9$`, r`$11$`, r`$1$`],
         r`$\sigma_1 = 3$, $\sigma_2 = 1$, donc $9 - 2 = 7$. Le leurre $9$ oublie le double produit.`),
@@ -170,7 +170,7 @@ export default chapitre(
         [r`$3$`, r`$4$`, r`$2$`, r`$1$`],
         r`$L_i$ est le produit de $3$ facteurs de degré $1$ (un par abscisse autre que $x_i$).`),
       vf(r`Il existe un unique polynôme de degré au plus $2$ qui vaut $1$ en $0$, $3$ en $1$ et $5$ en $2$.`, true,
-        r`Trois abscisses distinctes, degré au plus $2$ : existence et unicité. Ici c'est $2X + 1$, de degré $1$, ce qui est permis.`),
+        r`Les trois abscisses sont distinctes et on demande un degré au plus $2$ : le théorème donne l'existence et l'unicité. Ici c'est $2X + 1$, de degré $1$, ce qui est permis.`),
     ]),
 
     etape(r`La base de Lagrange et ses identités`, [
